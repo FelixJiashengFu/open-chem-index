@@ -4,6 +4,7 @@ import type { LoadedCatalog } from '../data/loadCatalog';
 import { findSimilarRepos } from '../data/searchEngine';
 import { SOURCE_LABELS, t } from '../i18n/translations';
 import type { Lang, RepoRecord } from '../types/catalog';
+import { PlatformBadge } from './PlatformBadge';
 
 interface RepoDrawerProps {
   repo: RepoRecord | null;
@@ -12,6 +13,7 @@ interface RepoDrawerProps {
   onClose: () => void;
   onInspect: (repo: RepoRecord) => void;
   onSelectDomain: (domId: string) => void;
+  onSelectPlatform?: (platformId: string) => void;
 }
 
 export function RepoDrawer({
@@ -21,10 +23,11 @@ export function RepoDrawer({
   onClose,
   onInspect,
   onSelectDomain,
+  onSelectPlatform,
 }: RepoDrawerProps) {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const [copiedCmd, setCopiedCmd] = useState<'git' | 'gh' | null>(null);
+  const [copiedCmd, setCopiedCmd] = useState<string | null>(null);
   const isOpen = repo !== null;
 
   useEffect(() => {
@@ -73,10 +76,25 @@ export function RepoDrawer({
 
   if (!repo) return null;
 
-  const gitCmd = `git clone https://github.com/${repo.fullName}.git`;
-  const ghCmd = `gh repo clone ${repo.fullName}`;
+  const platformLabel = lang === 'zh' ? repo.platformNameZh : repo.platformNameEn;
+  const openPlatformLabel = `${t(lang, 'openOnPlatformPrefix')}${platformLabel}${t(lang, 'openOnPlatformSuffix')}`;
 
-  const copy = async (text: string, kind: 'git' | 'gh') => {
+  const commands: { kind: string; cmd: string }[] = [];
+  if (!repo.isNonGithub) {
+    commands.push({ kind: 'git', cmd: `git clone https://github.com/${repo.fullName}.git` });
+    commands.push({ kind: 'gh', cmd: `gh repo clone ${repo.fullName}` });
+    if (repo.installCmd) {
+      commands.push({ kind: 'install', cmd: repo.installCmd });
+    }
+  } else {
+    if (repo.installCmd) {
+      commands.push({ kind: 'install', cmd: repo.installCmd });
+    } else if (repo.platformId === 'gitlab' && repo.url) {
+      commands.push({ kind: 'git', cmd: `git clone ${repo.url.replace(/\/$/, '')}.git` });
+    }
+  }
+
+  const copy = async (text: string, kind: string) => {
     try {
       await navigator.clipboard.writeText(text);
       setCopiedCmd(kind);
@@ -88,6 +106,12 @@ export function RepoDrawer({
 
   const matchedDomains = catalog.meta.domains.filter((_, i) => (repo.domMask & (1 << i)) !== 0);
   const matchedSources = catalog.meta.sources.filter((_, i) => (repo.srcMask & (1 << i)) !== 0);
+  const homepageHref = repo.homepage
+    ? repo.homepage.startsWith('http')
+      ? repo.homepage
+      : `https://${repo.homepage}`
+    : '';
+  const showHomepage = Boolean(homepageHref) && homepageHref.replace(/\/$/, '') !== repo.url.replace(/\/$/, '');
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label={repo.fullName}>
@@ -102,9 +126,27 @@ export function RepoDrawer({
       >
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <h2 className="font-mono-num text-lg font-bold break-all" style={{ color: 'var(--accent-primary)' }}>
-              {repo.fullName}
-            </h2>
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="font-mono-num text-lg font-bold break-all" style={{ color: 'var(--accent-primary)' }}>
+                {repo.fullName}
+              </h2>
+              {repo.isNonGithub && (
+                <PlatformBadge
+                  platformId={repo.platformId}
+                  nameZh={repo.platformNameZh}
+                  nameEn={repo.platformNameEn}
+                  lang={lang}
+                  onClick={
+                    onSelectPlatform
+                      ? () => {
+                          onSelectPlatform(repo.platformId);
+                          onClose();
+                        }
+                      : undefined
+                  }
+                />
+              )}
+            </div>
             <p
               className="mt-1.5 text-sm leading-relaxed break-words [overflow-wrap:anywhere]"
               style={{ color: 'var(--text-secondary)' }}
@@ -126,20 +168,22 @@ export function RepoDrawer({
 
         {/* Actions */}
         <div className="flex flex-wrap gap-2">
-          <a
-            href={`https://github.com/${repo.fullName}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-opacity hover:opacity-90"
-            style={{ backgroundColor: 'var(--accent-primary)', color: 'var(--accent-primary-fg)' }}
-          >
-            <span>{t(lang, 'openGithub')}</span>
-            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </a>
-
-          {repo.homepage && (
+          {repo.url && (
             <a
-              href={repo.homepage.startsWith('http') ? repo.homepage : `https://${repo.homepage}`}
+              href={repo.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-opacity hover:opacity-90"
+              style={{ backgroundColor: 'var(--accent-primary)', color: 'var(--accent-primary-fg)' }}
+            >
+              <span>{openPlatformLabel}</span>
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+          )}
+
+          {showHomepage && (
+            <a
+              href={homepageHref}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border"
@@ -156,20 +200,52 @@ export function RepoDrawer({
           className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-3 rounded-xl border text-xs font-mono-num"
           style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--border-default)' }}
         >
-          <div className="min-w-0">
-            <div style={{ color: 'var(--text-muted)' }}>Stars</div>
-            <div className="mt-0.5 font-semibold flex items-center gap-1">
-              <Star className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-amber)' }} aria-hidden="true" />
-              {repo.stars.toLocaleString()}
-            </div>
-          </div>
-          <div className="min-w-0">
-            <div style={{ color: 'var(--text-muted)' }}>Forks</div>
-            <div className="mt-0.5 font-semibold flex items-center gap-1">
-              <GitFork className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              {repo.forks.toLocaleString()}
-            </div>
-          </div>
+          {!repo.isNonGithub ? (
+            <>
+              <div className="min-w-0">
+                <div style={{ color: 'var(--text-muted)' }}>Stars</div>
+                <div className="mt-0.5 font-semibold flex items-center gap-1">
+                  <Star className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-amber)' }} aria-hidden="true" />
+                  {repo.stars.toLocaleString()}
+                </div>
+              </div>
+              <div className="min-w-0">
+                <div style={{ color: 'var(--text-muted)' }}>Forks</div>
+                <div className="mt-0.5 font-semibold flex items-center gap-1">
+                  <GitFork className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  {repo.forks.toLocaleString()}
+                </div>
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="min-w-0">
+                <div style={{ color: 'var(--text-muted)' }}>{t(lang, 'platformLabel')}</div>
+                <div className="mt-0.5 font-semibold truncate">{platformLabel}</div>
+              </div>
+              <div className="min-w-0">
+                {repo.stars > 0 ? (
+                  <>
+                    <div style={{ color: 'var(--text-muted)' }}>Stars</div>
+                    <div className="mt-0.5 font-semibold flex items-center gap-1">
+                      <Star className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-amber)' }} aria-hidden="true" />
+                      {repo.stars.toLocaleString()}
+                    </div>
+                  </>
+                ) : repo.releaseTag ? (
+                  <>
+                    <div style={{ color: 'var(--text-muted)' }}>{t(lang, 'releaseLabel')}</div>
+                    <div className="mt-0.5 font-semibold truncate">{repo.releaseTag}</div>
+                  </>
+                ) : (
+                  <>
+                    <div style={{ color: 'var(--text-muted)' }}>{t(lang, 'createdLabel')}</div>
+                    <div className="mt-0.5 font-semibold truncate">{repo.createdDate || '—'}</div>
+                  </>
+                )}
+              </div>
+            </>
+          )}
           <div className="min-w-0">
             <div style={{ color: 'var(--text-muted)' }}>Language</div>
             <div className="mt-0.5 font-semibold truncate">{repo.language}</div>
@@ -180,38 +256,40 @@ export function RepoDrawer({
           </div>
         </div>
 
-        {/* Clone Commands */}
-        <div className="space-y-2">
-          <h3 className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
-            {t(lang, 'cloneRepo')}
-          </h3>
-          {[{ kind: 'git' as const, cmd: gitCmd }, { kind: 'gh' as const, cmd: ghCmd }].map((item) => (
-            <div
-              key={item.kind}
-              className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg border text-xs font-mono-num"
-              style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--border-default)' }}
-            >
-              <div className="flex items-center gap-2 min-w-0">
-                <Terminal className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
-                <span className="truncate">{item.cmd}</span>
-              </div>
-              <button
-                type="button"
-                aria-label={`${t(lang, 'copy')}: ${item.cmd}`}
-                onClick={() => copy(item.cmd, item.kind)}
-                className="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded border text-[11px] cursor-pointer"
-                style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)' }}
+        {/* Clone / Install Commands */}
+        {commands.length > 0 && (
+          <div className="space-y-2">
+            <h3 className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+              {repo.isNonGithub ? t(lang, 'installCommand') : t(lang, 'cloneRepo')}
+            </h3>
+            {commands.map((item) => (
+              <div
+                key={item.kind}
+                className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg border text-xs font-mono-num"
+                style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--border-default)' }}
               >
-                {copiedCmd === item.kind ? (
-                  <Check className="w-3 h-3" aria-hidden="true" />
-                ) : (
-                  <Copy className="w-3 h-3" aria-hidden="true" />
-                )}
-                <span>{copiedCmd === item.kind ? t(lang, 'copied') : t(lang, 'copy')}</span>
-              </button>
-            </div>
-          ))}
-        </div>
+                <div className="flex items-center gap-2 min-w-0">
+                  <Terminal className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
+                  <span className="truncate">{item.cmd}</span>
+                </div>
+                <button
+                  type="button"
+                  aria-label={`${t(lang, 'copy')}: ${item.cmd}`}
+                  onClick={() => copy(item.cmd, item.kind)}
+                  className="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded border text-[11px] cursor-pointer"
+                  style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)' }}
+                >
+                  {copiedCmd === item.kind ? (
+                    <Check className="w-3 h-3" aria-hidden="true" />
+                  ) : (
+                    <Copy className="w-3 h-3" aria-hidden="true" />
+                  )}
+                  <span>{copiedCmd === item.kind ? t(lang, 'copied') : t(lang, 'copy')}</span>
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
 
         {/* Domains & Subcategories */}
         <div>
@@ -307,7 +385,9 @@ export function RepoDrawer({
                       {sim.fullName}
                     </span>
                     <span className="font-mono-num text-[11px] shrink-0" style={{ color: 'var(--text-muted)' }}>
-                      ★ {sim.stars.toLocaleString()} · {sim.language}
+                      {!sim.isNonGithub || sim.stars > 0
+                        ? `★ ${sim.stars.toLocaleString()} · ${sim.language}`
+                        : `${lang === 'zh' ? sim.platformNameZh : sim.platformNameEn} · ${sim.language}`}
                     </span>
                   </div>
                   <p className="mt-1 text-xs line-clamp-1" style={{ color: 'var(--text-secondary)' }}>

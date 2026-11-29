@@ -6,8 +6,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from taxonomy import (
     DOMAINS,
+    PLATFORMS,
+    PLATFORM_INDEX,
+    SOURCES,
+    SOURCE_BIT,
     classify_repo,
     compute_quality_and_flags,
+    days_since,
+    normalize_platform,
     score_chemistry_relevance,
 )
 
@@ -98,6 +104,198 @@ class TaxonomyTestCase(unittest.TestCase):
         for repo in traps:
             ok, _, reason = score_chemistry_relevance(repo, {"topic"})
             self.assertFalse(ok, f"Trap {repo['full_name']} should be rejected, got reason={reason}")
+
+    def test_v2_platforms_and_sources_contract(self):
+        expected_platforms = [
+            "github", "gitlab", "huggingface", "zenodo", "cran-bioc", "conda-pypi",
+            "biotools-rsd", "spectro-dir", "journals", "sourceforge", "julia-matlab",
+            "maven", "academic-web",
+        ]
+        self.assertEqual([p["id"] for p in PLATFORMS], expected_platforms)
+        self.assertEqual(PLATFORM_INDEX["github"], 0)
+        self.assertEqual(PLATFORM_INDEX["academic-web"], 12)
+        self.assertEqual(normalize_platform("codeberg"), "gitlab")
+
+        expected_sources = [
+            "topic", "readme", "org", "awesome", "joss", "crates", "npm", "seed",
+            "gitlab", "sourceforge", "conda", "cran", "bioconductor", "julia", "matlab", "maven",
+            "zenodo", "figshare", "huggingface", "biotools", "rsd", "aiida", "msutils", "nmrbox",
+            "galaxy", "openalex", "academic",
+        ]
+        self.assertEqual(SOURCES, expected_sources)
+        self.assertEqual(len(SOURCES), 27)
+        self.assertLess(SOURCE_BIT["academic"], 1 << 31)
+
+    def test_non_github_positive_records_and_scoring(self):
+        cases = [
+            (
+                {
+                    "full_name": "gitlab:ase/ase",
+                    "platform": "gitlab",
+                    "description": "Atomic Simulation Environment for computational chemistry and DFT workflows",
+                    "topics": ["computational-chemistry", "dft"],
+                    "stars": 180,
+                    "license": "LGPL-2.1",
+                    "release_tag": "3.23.0",
+                },
+                {"gitlab"},
+                "quantum-chemistry",
+                False,
+            ),
+            (
+                {
+                    "full_name": "CRAN:ChemoSpec",
+                    "platform": "cran-bioc",
+                    "description": "Exploratory chemometrics for spectroscopy (NMR, IR, Raman)",
+                    "topics": ["chemometrics", "nmr"],
+                    "stars": 0,
+                    "downloads": 0,
+                    "license": "GPL-3",
+                    "release_tag": "6.1.10",
+                },
+                {"cran"},
+                "spectroscopy-analytical",
+                False,
+            ),
+            (
+                {
+                    "full_name": "Bioc:xcms",
+                    "platform": "cran-bioc",
+                    "description": "LC/MS and GC/MS mass spectrometry data analysis for metabolomics",
+                    "topics": ["mass-spectrometry", "metabolomics"],
+                    "stars": 0,
+                    "downloads": 0,
+                    "license": "GPL-2",
+                    "release_tag": "4.2.0",
+                },
+                {"bioconductor"},
+                "spectroscopy-analytical",
+                False,
+            ),
+            (
+                {
+                    "full_name": "hf:model/DeepChem/ChemBERTa-77M-MLM",
+                    "platform": "huggingface",
+                    "description": "Pretrained SMILES chemical language model for molecular property prediction",
+                    "topics": ["smiles", "cheminformatics"],
+                    "stars": 85,
+                    "downloads": 120000,
+                    "license": "MIT",
+                },
+                {"huggingface"},
+                "ml-ai-chemistry",
+                False,
+            ),
+            (
+                {
+                    "full_name": "OpenAlex:Multiwfn-Wavefunction-Analyzer",
+                    "platform": "journals",
+                    "description": "Multiwfn: A multifunctional wavefunction analyzer for quantum chemistry",
+                    "topics": ["quantum-chemistry"],
+                    "stars": 15000,
+                    "is_peer_reviewed": True,
+                },
+                {"openalex"},
+                "quantum-chemistry",
+                True,
+            ),
+        ]
+        for repo, sigs, expected_dom, expect_peer_reviewed in cases:
+            ok, score, reason = score_chemistry_relevance(repo, sigs)
+            self.assertTrue(ok, f"Expected {repo['full_name']} accepted, got {reason} (score={score})")
+            primary, doms, _, _ = classify_repo(repo, sigs)
+            self.assertIn(expected_dom, [primary] + doms, f"{repo['full_name']} classified as {primary}/{doms}")
+            quality, flags = compute_quality_and_flags(
+                repo, score, pushed_days_ago=30, created_days_ago=400, signals=sigs, is_awesome=False
+            )
+            self.assertGreaterEqual(quality, 35.0, f"{repo['full_name']} quality too low: {quality}")
+            self.assertLessEqual(quality, 100.0)
+            self.assertTrue(bool(flags & 32), f"{repo['full_name']} must have isNonGithub bit 5 set")
+            self.assertEqual(bool(flags & 8), expect_peer_reviewed)
+
+    def test_non_github_traps_rejected(self):
+        non_gh_traps = [
+            (
+                {
+                    "full_name": "gitlab:ansible/molecule",
+                    "platform": "gitlab",
+                    "description": "Molecule aids in the development and testing of Ansible roles",
+                    "topics": ["ansible-role"],
+                    "stars": 500,
+                },
+                {"gitlab"},
+            ),
+            (
+                {
+                    "full_name": "hf:model/org/generic-chat-7b",
+                    "platform": "huggingface",
+                    "description": "General purpose conversational assistant trained on web text",
+                    "topics": ["llm", "chat"],
+                    "stars": 400,
+                    "downloads": 50000,
+                },
+                {"huggingface"},
+            ),
+            (
+                {
+                    "full_name": "conda:flask",
+                    "platform": "conda-pypi",
+                    "description": "Flask is a micro web framework for Python applications",
+                    "topics": ["flask", "web"],
+                    "downloads": 5000000,
+                },
+                {"conda"},
+            ),
+            (
+                {
+                    "full_name": "maven:org.springframework:spring-boot-starter",
+                    "platform": "maven",
+                    "description": "Core starter for Spring Boot web applications",
+                    "topics": ["spring-boot"],
+                },
+                {"maven"},
+            ),
+            (
+                {
+                    "full_name": "hf:dataset/web3/numeraire-nmr-prices",
+                    "platform": "huggingface",
+                    "description": "Historical cryptocurrency prices for NMR Numeraire ERC20 token",
+                    "topics": ["nmr", "cryptocurrency"],
+                    "stars": 15,
+                },
+                {"huggingface"},
+            ),
+            (
+                {
+                    "full_name": "sf:audio-dft-visualizer",
+                    "platform": "sourceforge",
+                    "description": "Audio spectrum analyzer and music visualizer using discrete fourier transform",
+                    "topics": ["dft", "audio"],
+                    "stars": 30,
+                },
+                {"sourceforge"},
+            ),
+        ]
+        for repo, sigs in non_gh_traps:
+            ok, score, reason = score_chemistry_relevance(repo, sigs)
+            self.assertFalse(ok, f"Non-GitHub trap {repo['full_name']} should be rejected (score={score}, reason={reason})")
+
+    def test_days_since_date_only(self):
+        d = days_since("2026-11-20")
+        self.assertGreaterEqual(d, 0)
+        self.assertLess(d, 100)
+
+    def test_trap_word_boundaries_no_false_defi_hit(self):
+        repo = {
+            "full_name": "jcheminf/ADMETlab",
+            "platform": "journals",
+            "description": "Web platform with well-defined ADMET endpoints and molecular descriptors",
+            "topics": ["admet", "cheminformatics"],
+            "stars": 120,
+            "is_peer_reviewed": True,
+        }
+        ok, score, reason = score_chemistry_relevance(repo, {"openalex"})
+        self.assertTrue(ok, f"Should not false-trigger trap:defi on 'well-defined': reason={reason}, score={score}")
 
 
 if __name__ == "__main__":

@@ -2,9 +2,24 @@ export type Lang = 'zh' | 'en';
 export type ViewTab = 'catalog' | 'weekly' | 'insights';
 export type ViewMode = 'list' | 'grid';
 export type SortKey = 'quality' | 'stars' | 'pushed' | 'rising' | 'created' | 'name';
-export type QuickPreset = 'all' | 'niche' | 'new' | 'active90' | 'joss' | 'systems' | 'awesome';
+export type QuickPreset =
+  | 'all'
+  | 'beyond-github'
+  | 'niche'
+  | 'new'
+  | 'active90'
+  | 'joss'
+  | 'systems'
+  | 'awesome';
 export type StarBucket = 'all' | '500+' | '100-499' | '20-99' | '1-19';
 export type FreshnessFilter = 'all' | '30d' | '180d' | '365d';
+
+export interface PlatformMeta {
+  id: string;
+  name_zh: string;
+  name_en: string;
+  count: number;
+}
 
 export interface SubcategoryMeta {
   id: string;
@@ -41,6 +56,7 @@ export interface CatalogMeta {
   weekly_rising_count: number;
   niche_gems_count: number;
   domains: DomainMeta[];
+  platforms?: PlatformMeta[];
   languages: CountEntry[];
   licenses: CountEntry[];
   sources: string[];
@@ -69,6 +85,7 @@ export interface RepoRecord {
   isNicheGem: boolean;
   isJoss: boolean;
   isAwesome: boolean;
+  isNonGithub: boolean;
   primaryDomIdx: number;
   domMask: number;
   subIdxs: number[];
@@ -80,6 +97,12 @@ export interface RepoRecord {
   releaseTag: string;
   starsDelta: number;
   quality: number;
+  platformIdx: number;
+  platformId: string;
+  platformNameZh: string;
+  platformNameEn: string;
+  url: string;
+  installCmd: string;
 }
 
 export interface DigestEntry {
@@ -94,6 +117,8 @@ export interface DigestEntry {
   pushed_days: number;
   created_date: string;
   flags: number;
+  platform?: string;
+  url?: string;
 }
 
 export interface SyncHistoryItem {
@@ -119,6 +144,7 @@ export interface FilterState {
   q: string;
   domain: string;
   sub: string;
+  platform: string;
   preset: QuickPreset;
   lang: string;
   stars: StarBucket;

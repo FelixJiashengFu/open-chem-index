@@ -2,6 +2,7 @@ import { ArrowUpRight, GitFork, Sparkles, Star, Tag } from 'lucide-react';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { t } from '../i18n/translations';
 import type { Lang, RepoRecord } from '../types/catalog';
+import { PlatformBadge } from './PlatformBadge';
 
 interface RepoRowProps {
   repo: RepoRecord;
@@ -10,6 +11,7 @@ interface RepoRowProps {
   query: string;
   onInspect: (repo: RepoRecord) => void;
   onSelectDomain: (domId: string) => void;
+  onSelectPlatform?: (platformId: string) => void;
 }
 
 export function highlightText(text: string, query: string): React.ReactNode {
@@ -37,10 +39,27 @@ export function highlightText(text: string, query: string): React.ReactNode {
   );
 }
 
-export function RepoRow({ repo, catalog, lang, query, onInspect, onSelectDomain }: RepoRowProps) {
+export function RepoRow({
+  repo,
+  catalog,
+  lang,
+  query,
+  onInspect,
+  onSelectDomain,
+  onSelectPlatform,
+}: RepoRowProps) {
   const primaryDomain = catalog.meta.domains[repo.primaryDomIdx];
-  const pushedText =
-    repo.pushedDays === 0 ? t(lang, 'today') : `${repo.pushedDays}${t(lang, 'daysAgo')}`;
+  const platformLabel = lang === 'zh' ? repo.platformNameZh : repo.platformNameEn;
+  const dateText =
+    repo.pushedDays < 9000
+      ? repo.pushedDays === 0
+        ? t(lang, 'today')
+        : `${repo.pushedDays}${t(lang, 'daysAgo')}`
+      : repo.createdDate || '';
+  const showStars = !repo.isNonGithub || repo.stars > 0;
+  const showForks = !repo.isNonGithub || repo.forks > 0;
+  const jossIdx = catalog.sourceIdxById['joss'];
+  const hasJossSource = jossIdx !== undefined && (repo.srcMask & (1 << jossIdx)) !== 0;
 
   return (
     <article
@@ -62,16 +81,28 @@ export function RepoRow({ repo, catalog, lang, query, onInspect, onSelectDomain 
               {highlightText(repo.fullName, query)}
             </button>
 
-            <a
-              href={`https://github.com/${repo.fullName}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Open ${repo.fullName} on GitHub`}
-              className="p-0.5 rounded hover:opacity-75"
-              style={{ color: 'var(--text-muted)' }}
-            >
-              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </a>
+            {repo.url && (
+              <a
+                href={repo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open ${repo.fullName} on ${platformLabel}`}
+                className="p-0.5 rounded hover:opacity-75"
+                style={{ color: 'var(--text-muted)' }}
+              >
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            )}
+
+            {repo.isNonGithub && (
+              <PlatformBadge
+                platformId={repo.platformId}
+                nameZh={repo.platformNameZh}
+                nameEn={repo.platformNameEn}
+                lang={lang}
+                onClick={onSelectPlatform ? () => onSelectPlatform(repo.platformId) : undefined}
+              />
+            )}
 
             {repo.releaseTag && (
               <span
@@ -111,7 +142,7 @@ export function RepoRow({ repo, catalog, lang, query, onInspect, onSelectDomain 
                 className="px-1.5 py-0.5 rounded text-[10px] font-semibold"
                 style={{ backgroundColor: 'var(--accent-teal-soft)', color: 'var(--accent-teal)' }}
               >
-                {t(lang, 'jossBadge')}
+                {hasJossSource || !repo.isNonGithub ? t(lang, 'jossBadge') : t(lang, 'paperBadge')}
               </span>
             )}
 
@@ -185,34 +216,40 @@ export function RepoRow({ repo, catalog, lang, query, onInspect, onSelectDomain 
           className="flex flex-wrap sm:flex-col items-center sm:items-end justify-between sm:justify-start gap-2 sm:gap-1 shrink-0 text-xs font-mono-num pt-1 sm:pt-0"
           style={{ color: 'var(--text-secondary)' }}
         >
-          <div className="flex items-center gap-3">
-            <span
-              aria-label={`${repo.stars.toLocaleString()} stars`}
-              className="inline-flex items-center gap-1 font-semibold"
-              style={{ color: 'var(--text-primary)' }}
-            >
-              <Star className="w-3.5 h-3.5" style={{ color: 'var(--accent-amber)' }} aria-hidden="true" />
-              {repo.stars.toLocaleString()}
-              {repo.starsDelta > 0 && (
-                <span className="text-[10px]" style={{ color: 'var(--accent-teal)' }}>
-                  +{repo.starsDelta}
+          {(showStars || showForks) && (
+            <div className="flex items-center gap-3">
+              {showStars && (
+                <span
+                  aria-label={`${repo.stars.toLocaleString()} stars`}
+                  className="inline-flex items-center gap-1 font-semibold"
+                  style={{ color: 'var(--text-primary)' }}
+                >
+                  <Star className="w-3.5 h-3.5" style={{ color: 'var(--accent-amber)' }} aria-hidden="true" />
+                  {repo.stars.toLocaleString()}
+                  {repo.starsDelta > 0 && (
+                    <span className="text-[10px]" style={{ color: 'var(--accent-teal)' }}>
+                      +{repo.starsDelta}
+                    </span>
+                  )}
                 </span>
               )}
-            </span>
-            <span
-              aria-label={`${repo.forks.toLocaleString()} forks`}
-              className="inline-flex items-center gap-1"
-              style={{ color: 'var(--text-muted)' }}
-            >
-              <GitFork className="w-3 h-3" aria-hidden="true" />
-              {repo.forks.toLocaleString()}
-            </span>
-          </div>
+              {showForks && (
+                <span
+                  aria-label={`${repo.forks.toLocaleString()} forks`}
+                  className="inline-flex items-center gap-1"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  <GitFork className="w-3 h-3" aria-hidden="true" />
+                  {repo.forks.toLocaleString()}
+                </span>
+              )}
+            </div>
+          )}
 
           <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px]" style={{ color: 'var(--text-muted)' }}>
-            <span>{repo.language}</span>
+            {repo.language && <span>{repo.language}</span>}
             {repo.license && <span>· {repo.license}</span>}
-            <span>· {pushedText}</span>
+            {dateText && <span>· {dateText}</span>}
           </div>
         </div>
       </div>

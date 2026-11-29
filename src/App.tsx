@@ -80,12 +80,14 @@ export function App() {
   const handleExportJson = () => {
     const payload = filteredRepos.slice(0, 5000).map((r) => ({
       full_name: r.fullName,
-      url: `https://github.com/${r.fullName}`,
+      platform: r.platformId,
+      url: r.url,
       stars: r.stars,
       forks: r.forks,
       language: r.language,
       license: r.license,
       release_tag: r.releaseTag,
+      install_cmd: r.installCmd,
       pushed_days_ago: r.pushedDays,
       description: r.desc,
       topics: r.topics,
@@ -139,10 +141,15 @@ export function App() {
         <>
           <StatsStrip
             meta={catalog.meta}
+            platforms={catalog.platforms}
             lang={lang}
             onSelectNiche={() => {
               setActiveTab('catalog');
               updateFilters({ preset: 'niche' });
+            }}
+            onSelectBeyondGithub={() => {
+              setActiveTab('catalog');
+              updateFilters({ preset: 'beyond-github', platform: '' });
             }}
           />
 
@@ -164,6 +171,7 @@ export function App() {
               >
                 <FilterSidebar
                   meta={catalog.meta}
+                  platforms={catalog.platforms}
                   filters={filters}
                   lang={lang}
                   onUpdate={(patch) => updateFilters(patch)}
@@ -191,13 +199,14 @@ export function App() {
                     <div className="space-y-2.5">
                       {pageSlice.map((repo) => (
                         <RepoRow
-                          key={repo.fullName}
+                          key={repo.id}
                           repo={repo}
                           catalog={catalog}
                           lang={lang}
                           query={filters.q}
                           onInspect={setInspectedRepo}
                           onSelectDomain={(domId) => updateFilters({ domain: domId, sub: '' })}
+                          onSelectPlatform={(platformId) => updateFilters({ platform: platformId })}
                         />
                       ))}
                     </div>
@@ -205,13 +214,14 @@ export function App() {
                     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
                       {pageSlice.map((repo) => (
                         <RepoCard
-                          key={repo.fullName}
+                          key={repo.id}
                           repo={repo}
                           catalog={catalog}
                           lang={lang}
                           query={filters.q}
                           onInspect={setInspectedRepo}
                           onSelectDomain={(domId) => updateFilters({ domain: domId, sub: '' })}
+                          onSelectPlatform={(platformId) => updateFilters({ platform: platformId })}
                         />
                       ))}
                     </div>
@@ -244,6 +254,10 @@ export function App() {
               <InsightsView
                 catalog={catalog}
                 lang={lang}
+                onFilterPlatform={(platform) => {
+                  setActiveTab('catalog');
+                  updateFilters({ platform });
+                }}
                 onFilterDomain={(domain) => {
                   setActiveTab('catalog');
                   updateFilters({ domain, sub: '' });
@@ -270,6 +284,10 @@ export function App() {
               setActiveTab('catalog');
               updateFilters({ domain: domId, sub: '' });
             }}
+            onSelectPlatform={(platformId) => {
+              setActiveTab('catalog');
+              updateFilters({ platform: platformId });
+            }}
           />
         </>
       )}
@@ -278,7 +296,7 @@ export function App() {
         className="mt-auto border-t py-4 px-4 sm:px-6 text-center text-xs"
         style={{ borderColor: 'var(--border-default)', color: 'var(--text-muted)' }}
       >
-        OpenChemIndex · Open-source GitHub Chemistry Atlas ·{' '}
+        OpenChemIndex · Global Multi-Platform Open-Source Chemistry Atlas ·{' '}
         <a
           href="https://github.com/FelixJiashengFu/open-chem-index"
           target="_blank"

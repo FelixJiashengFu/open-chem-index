@@ -16,6 +16,7 @@ interface RepoListToolbarProps {
 }
 
 const PRESET_LABEL_KEYS: Record<Exclude<QuickPreset, 'all'>, Parameters<typeof t>[1]> = {
+  'beyond-github': 'presetBeyondGithub',
   niche: 'presetNiche',
   new: 'presetNew',
   active90: 'presetActive',
@@ -48,6 +49,12 @@ export function RepoListToolbar({
     const subMeta = subIdx !== undefined ? catalog.subcategories[subIdx] : undefined;
     const subLabel = subMeta ? (lang === 'zh' ? subMeta.name_zh : subMeta.name_en) : filters.sub;
     chips.push({ key: 'sub', label: subLabel, clear: () => onUpdate({ sub: '' }) });
+  }
+  if (filters.platform) {
+    const platIdx = catalog.platformIdxById[filters.platform];
+    const platMeta = platIdx !== undefined ? catalog.platforms[platIdx] : undefined;
+    const platLabel = platMeta ? (lang === 'zh' ? platMeta.name_zh : platMeta.name_en) : filters.platform;
+    chips.push({ key: 'plat', label: platLabel, clear: () => onUpdate({ platform: '' }) });
   }
   if (filters.preset !== 'all') {
     chips.push({

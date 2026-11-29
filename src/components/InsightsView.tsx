@@ -53,10 +53,10 @@ function DigestColumn({
                   {item.full_name}
                 </button>
                 <a
-                  href={`https://github.com/${item.full_name}`}
+                  href={item.url || `https://github.com/${item.full_name}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Open ${item.full_name} on GitHub`}
+                  aria-label={`Open ${item.full_name}`}
                   className="shrink-0 p-0.5 rounded hover:opacity-75"
                   style={{ color: 'var(--text-muted)' }}
                 >
@@ -73,7 +73,14 @@ function DigestColumn({
                 className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono-num text-[11px]"
                 style={{ color: 'var(--text-muted)' }}
               >
-                <span>★ {item.stars.toLocaleString()}</span>
+                {item.platform && item.platform !== 'github' && (
+                  <span className="px-1 rounded border" style={{ borderColor: 'var(--border-default)' }}>
+                    {item.platform}
+                  </span>
+                )}
+                {(!item.platform || item.platform === 'github' || item.stars > 0) && (
+                  <span>★ {item.stars.toLocaleString()}</span>
+                )}
                 {item.stars_delta > 0 && (
                   <span style={{ color: 'var(--accent-teal)' }}>+{item.stars_delta}</span>
                 )}
@@ -183,6 +190,7 @@ export function WeeklyView({ changelog, lang, onJumpToRepo }: WeeklyViewProps) {
 interface InsightsViewProps {
   catalog: LoadedCatalog;
   lang: Lang;
+  onFilterPlatform: (platformId: string) => void;
   onFilterDomain: (domId: string) => void;
   onFilterLang: (langName: string) => void;
   onFilterSource: (src: string) => void;
@@ -191,15 +199,22 @@ interface InsightsViewProps {
 export function InsightsView({
   catalog,
   lang,
+  onFilterPlatform,
   onFilterDomain,
   onFilterLang,
   onFilterSource,
 }: InsightsViewProps) {
-  const { meta } = catalog;
+  const { meta, platforms } = catalog;
+  const activePlatforms = [...platforms].filter((p) => p.count > 0).sort((a, b) => b.count - a.count);
+  const maxPlat = Math.max(1, ...activePlatforms.map((p) => p.count));
   const maxDom = Math.max(1, ...meta.domains.map((d) => d.count));
   const topLangs = meta.languages.slice(0, 15);
   const maxLang = Math.max(1, ...topLangs.map((l) => l.count));
-  const maxSrc = Math.max(1, ...meta.sources.map((s) => meta.channel_stats?.[s] || 0));
+  const activeSources = [...meta.sources]
+    .filter((s) => (meta.channel_stats?.[s] || 0) > 0)
+    .sort((a, b) => (meta.channel_stats?.[b] || 0) - (meta.channel_stats?.[a] || 0))
+    .slice(0, 15);
+  const maxSrc = Math.max(1, ...activeSources.map((s) => meta.channel_stats?.[s] || 0));
 
   return (
     <div className="max-w-[1440px] mx-auto px-3 sm:px-6 py-6 space-y-6">
@@ -209,6 +224,52 @@ export function InsightsView({
           {t(lang, 'insightsSubtitle')}
         </p>
       </div>
+
+      {/* Multi-Platform Distribution */}
+      {activePlatforms.length > 0 && (
+        <div
+          className="rounded-xl border p-4 space-y-3 min-w-0"
+          style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
+        >
+          <h2 className="text-sm font-semibold">{t(lang, 'platformDistTitle')}</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2.5">
+            {activePlatforms.map((p) => {
+              const rawPct = meta.total_repos > 0 ? (p.count / meta.total_repos) * 100 : 0;
+              const pct = rawPct > 0 && rawPct < 0.1 ? '<0.1' : rawPct.toFixed(1);
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => onFilterPlatform(p.id)}
+                  className="w-full text-left group cursor-pointer"
+                >
+                  <div className="flex justify-between gap-2 text-xs mb-1">
+                    <span className="group-hover:underline truncate font-medium" style={{ color: 'var(--text-primary)' }}>
+                      {lang === 'zh' ? p.name_zh : p.name_en}
+                    </span>
+                    <span className="font-mono-num shrink-0" style={{ color: 'var(--text-muted)' }}>
+                      {p.count.toLocaleString()} ({pct}%)
+                    </span>
+                  </div>
+                  <div
+                    aria-hidden="true"
+                    className="h-2 rounded-full overflow-hidden"
+                    style={{ backgroundColor: 'var(--bg-surface-alt)' }}
+                  >
+                    <div
+                      className="h-full rounded-full transition-all"
+                      style={{
+                        width: `${Math.max(2, (Math.log10(p.count + 1) / Math.log10(maxPlat + 1)) * 100)}%`,
+                        backgroundColor: p.id === 'github' ? 'var(--accent-primary)' : 'var(--accent-teal)',
+                      }}
+                    />
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {/* Domain Distribution */}
@@ -290,14 +351,14 @@ export function InsightsView({
             </div>
           </div>
 
-          {/* 7-Channel Coverage */}
+          {/* Multi-Channel Coverage */}
           <div
             className="rounded-xl border p-4 space-y-3 min-w-0"
             style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
           >
             <h2 className="text-sm font-semibold">{t(lang, 'channelDistTitle')}</h2>
             <div className="space-y-2">
-              {meta.sources.map((src) => {
+              {activeSources.map((src) => {
                 const cnt = meta.channel_stats?.[src] || 0;
                 return (
                   <button

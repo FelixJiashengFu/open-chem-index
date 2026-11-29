@@ -961,6 +961,9 @@ def main() -> None:
         try:
             existing_data = json.loads(existing_repos_file.read_text(encoding="utf-8"))
             for row in existing_data.get("rows", []):
+                # Skip non-GitHub rows in v2 catalogs (platformIdx != 0)
+                if len(row) > 18 and int(row[18]) != 0:
+                    continue
                 slug = row[0]
                 src_mask = int(row[12])
                 for si_idx, s_name in enumerate(SOURCES):

@@ -231,6 +231,91 @@ for _dom in DOMAINS:
         SUBCATEGORY_LIST.append({**_sub, "domain_id": _dom["id"]})
 
 # ---------------------------------------------------------------------------
+# v2.0 Multi-Platform Definitions (13 Platforms & 27 Sources — 27-bit safe)
+# ---------------------------------------------------------------------------
+
+PLATFORMS: list[dict[str, str]] = [
+    {"id": "github", "name_zh": "GitHub", "name_en": "GitHub"},
+    {"id": "gitlab", "name_zh": "GitLab（含科研机构）", "name_en": "GitLab & Institutional"},
+    {"id": "huggingface", "name_zh": "Hugging Face 模型/空间", "name_en": "Hugging Face Hub"},
+    {"id": "zenodo", "name_zh": "Zenodo / Figshare 归档", "name_en": "Zenodo & Figshare"},
+    {"id": "cran-bioc", "name_zh": "CRAN / Bioconductor (R)", "name_en": "CRAN & Bioconductor"},
+    {"id": "conda-pypi", "name_zh": "Conda-Forge / Bioconda", "name_en": "Conda & PyPI"},
+    {"id": "biotools-rsd", "name_zh": "bio.tools / RSD 科研目录", "name_en": "bio.tools & RSD"},
+    {"id": "spectro-dir", "name_zh": "波谱/材料垂直目录", "name_en": "NMRbox / ms-utils / AiiDA"},
+    {"id": "journals", "name_zh": "同行评议软件期刊", "name_en": "Peer-Reviewed Journals"},
+    {"id": "sourceforge", "name_zh": "SourceForge 经典软件", "name_en": "SourceForge"},
+    {"id": "julia-matlab", "name_zh": "Julia / MATLAB 生态", "name_en": "Julia & MATLAB"},
+    {"id": "maven", "name_zh": "Maven Central (Java)", "name_en": "Maven Central"},
+    {"id": "academic-web", "name_zh": "学术官网与独立软件", "name_en": "Academic & Standalone"},
+]
+
+PLATFORM_INDEX: dict[str, int] = {p["id"]: i for i, p in enumerate(PLATFORMS)}
+
+PLATFORM_ALIASES: dict[str, str] = {
+    "codeberg": "gitlab",
+    "bitbucket": "gitlab",
+    "gitlab-inst": "gitlab",
+    "hf": "huggingface",
+    "figshare": "zenodo",
+    "cran": "cran-bioc",
+    "bioconductor": "cran-bioc",
+    "conda": "conda-pypi",
+    "conda-forge": "conda-pypi",
+    "bioconda": "conda-pypi",
+    "pypi": "conda-pypi",
+    "biotools": "biotools-rsd",
+    "rsd": "biotools-rsd",
+    "aiida": "spectro-dir",
+    "msutils": "spectro-dir",
+    "ms-utils": "spectro-dir",
+    "nmrbox": "spectro-dir",
+    "galaxy": "spectro-dir",
+    "openalex": "journals",
+    "journal": "journals",
+    "julia": "julia-matlab",
+    "matlab": "julia-matlab",
+    "academic": "academic-web",
+    "standalone": "academic-web",
+}
+
+SOURCES: list[str] = [
+    "topic", "readme", "org", "awesome", "joss", "crates", "npm", "seed",
+    "gitlab", "sourceforge", "conda", "cran", "bioconductor", "julia", "matlab", "maven",
+    "zenodo", "figshare", "huggingface", "biotools", "rsd", "aiida", "msutils", "nmrbox",
+    "galaxy", "openalex", "academic",
+]
+
+SOURCE_BIT: dict[str, int] = {s: (1 << i) for i, s in enumerate(SOURCES)}
+
+SOURCE_ALIASES: dict[str, str] = {
+    "codeberg": "gitlab",
+    "bitbucket": "gitlab",
+    "conda-forge": "conda",
+    "bioconda": "conda",
+    "hf": "huggingface",
+    "ms-utils": "msutils",
+    "non_github_seed": "seed",
+    "curated": "seed",
+}
+
+
+def normalize_platform(platform: str | None) -> str:
+    p = (platform or "github").strip().lower()
+    if p in PLATFORM_INDEX:
+        return p
+    return PLATFORM_ALIASES.get(p, "academic-web")
+
+
+def normalize_source(source: str | None) -> str | None:
+    if not source:
+        return None
+    base = source.strip().lower().split(":")[0]
+    if base in SOURCE_BIT:
+        return base
+    return SOURCE_ALIASES.get(base)
+
+# ---------------------------------------------------------------------------
 # Strict Topics vs Ambiguous Topics & False-Positive Traps
 # ---------------------------------------------------------------------------
 
@@ -296,39 +381,43 @@ TRAP_KEYWORDS = [
     "webcomponents", "polymer-element", "lit-element", "home-assistant", "vscode-theme",
     "neovim", "vim-plugin", "wordpress", "shopify", "woocommerce", "minecraft", "roblox",
     "discord-bot", "telegram-bot", "flask-admin", "flask-login", "electron-app",
-    "ansible-role", "selenium-webdriver", "ionic-framework",
+    "ansible-role", "selenium-webdriver", "ionic-framework", "saltstack", "sqlalchemy",
+    "spring-boot", "spring-framework", "apache spark", "game engine", "unity3d", "unreal engine",
     # Crypto / Web3 (Numeraire NMR / Alchemy RPC)
     "numeraire", "cryptocurrency", "blockchain", "erc20", "solidity", "ethereum",
-    "defi", "web3", "crypto-address", "address-validator", "bitcoin", "solana",
+    "defi", "web3", "crypto-address", "address-validator", "bitcoin", "solana", "forex",
     # OS / Hardware battery widgets
     "battery-indicator", "battery-monitor", "battery-status", "waybar", "polybar",
     "gnome-shell", "macbook battery", "laptop battery", "android battery", "ios battery",
     "ups monitor", "upower", "acpi battery",
-    # Audio / Radio DSP DFT
+    # Audio / Radio DSP DFT / Astronomy non-chem
     "audio spectrum", "music visualizer", "spectrogram audio", "fft audio",
     "discrete fourier transform audio", "guitar tuner", "sdr", "radio astronomy",
+    "cosmology", "supernova", "exoplanet",
 ]
 
 STRONG_CHEM_TERMS_RE = re.compile(
     r"\b("
     r"chem\w*|molecul\w*|atom\w*|smiles|inchi\w*|selfies|smarts|smirks|"
     r"rdkit|openbabel|pyscf|psi4|cp2k|lammps|gromacs|openmm|pymatgen|xtb|vasp|orca|gaussian|"
-    r"density functional|kohn-sham|b3lyp|pbe0|ab initio|hartree-fock|coupled cluster|tight-binding|mlip|"
+    r"multiwfn|openmolcas|molcas|octopus|siesta|gpaw|abinit|bigdft|nwchem|dalton|dirac|gamess|turbomole|q-chem|dftk|"
+    r"density functional|kohn-sham|b3lyp|pbe0|ab initio|hartree-fock|coupled cluster|tight-binding|mlip|wavefunction|"
     r"force field|interatomic potential|metadynamics|free energy|molecular dynamics|"
-    r"docking|qsar|admet|pharmacophore|retrosynthesis|catalys\w*|microkinetic\w*|"
-    r"nmr|dosy|mass spectrom\w*|mzml|mzxml|lc-ms|gc-ms|chromatograph\w*|hplc|"
-    r"raman|ftir|uv-vis|xps|xanes|exafs|xrd|diffract\w*|rietveld|chemometric\w*|jcamp|"
-    r"crystallograph\w*|cif|space group|mof|metal-organic|zeolite\w*|perovskite\w*|calphad|"
+    r"docking|qsar|admet|pharmacophore|retrosynthesis|catalys\w*|microkinetic\w*|ligand\w*|"
+    r"nmr|nmrpipe|nmrbox|sparky|ccpn|spinach|easyspin|dosy|topspin|mestrenova|"
+    r"spectroscop\w*|mass spectrom\w*|ms/ms|msms|xcms|msnbase|mzml|mzxml|lc-ms|gc-ms|chromatograph\w*|hplc|"
+    r"raman|ftir|uv-vis|xps|xanes|exafs|xrd|diffract\w*|rietveld|gsas|fullprof|shelx|ccp4|chemometric\w*|jcamp|chemospec|hyperspec|"
+    r"crystallograph\w*|cif|space group|mof|metal-organic|zeolite\w*|perovskite\w*|calphad|phonopy|spglib|vesta|jmol|gabedit|molden|"
     r"electrochem\w*|cyclic voltammetry|impedance spectroscopy|potentiostat|electrolyte|cathode|anode|pybamm|"
-    r"thermodynamic\w*|equation of state|peng-robinson|nrtl|unifac|cantera|dwsim|idaes|coolprop|"
-    r"stoichiometr\w*|molar mass|periodic table|electronegativity|titration|chemdraw|cdxml|"
-    r"opentrons|self-driving lab|chemotion|electronic lab notebook|metabolom\w*|proteom\w*"
+    r"thermodynamic\w*|equation of state|peng-robinson|nrtl|unifac|cantera|dwsim|idaes|coolprop|clapeyron|"
+    r"stoichiometr\w*|molar mass|periodic table|electronegativity|titration|chemdraw|cdxml|xdrawchem|bkchem|opsin|"
+    r"opentrons|self-driving lab|chemotion|electronic lab notebook|metabolom\w*|proteom\w*|lipidom\w*|aiida"
     r")\b",
     re.IGNORECASE,
 )
 
 TRAP_RE = re.compile(
-    "|".join(re.escape(k) for k in TRAP_KEYWORDS),
+    r"\b(?:" + "|".join(re.escape(k) for k in TRAP_KEYWORDS) + r")\b",
     re.IGNORECASE,
 )
 
@@ -350,18 +439,25 @@ def score_chemistry_relevance(
     chem_orgs: set[str] | None = None,
 ) -> tuple[bool, int, str]:
     """
-    Determine whether a repo is genuinely chemistry-related.
+    Determine whether a repo/tool across any platform is genuinely chemistry-related.
     Returns (accepted, score, reason).
     """
     full_name = (repo.get("full_name") or "").strip()
     lower_name = full_name.lower()
     owner = lower_name.split("/")[0] if "/" in lower_name else ""
-
-    if seed_entry is not None:
-        return True, 120, "seed"
+    platform = normalize_platform(repo.get("platform") or "github")
+    norm_signals = {ns for s in signals if (ns := normalize_source(s))}
 
     if lower_name in HARD_BLOCKED_REPOS:
         return False, -100, "hard_blocked"
+
+    # Also block known trap repo slugs when prefixed with platform: (e.g. gitlab:ansible/molecule)
+    unprefixed_name = lower_name.split(":", 1)[1] if ":" in lower_name else lower_name
+    if unprefixed_name in HARD_BLOCKED_REPOS:
+        return False, -100, "hard_blocked"
+
+    if seed_entry is not None:
+        return True, 120, "seed"
 
     if repo.get("is_fork"):
         return False, -50, "fork"
@@ -369,6 +465,7 @@ def score_chemistry_relevance(
     desc = (repo.get("description") or "").strip()
     topics = {t.lower() for t in (repo.get("topics") or [])}
     stars = int(repo.get("stars") or 0)
+    downloads = int(repo.get("downloads") or 0)
     has_release = bool(repo.get("release_tag"))
 
     text = _norm_text(repo)
@@ -376,40 +473,85 @@ def score_chemistry_relevance(
     # Check trap keywords unless counterbalanced by strong chemistry evidence
     trap_hits = TRAP_RE.findall(text)
     chem_hits = STRONG_CHEM_TERMS_RE.findall(text)
+    unique_chem_hits = {m.lower() for m in chem_hits}
 
-    if trap_hits and len(chem_hits) < 2 and not (topics & STRICT_CHEM_TOPICS):
+    if trap_hits and len(unique_chem_hits) < 2 and not (topics & STRICT_CHEM_TOPICS):
         return False, -40, f"trap:{trap_hits[0]}"
 
     # Special guard: Polymer.js / webcomponents
-    if "polymer" in topics and not chem_hits and not (topics & (STRICT_CHEM_TOPICS - {"polymer-chemistry"})):
-        return False, -30, "trap:polymer_web"
+    if ("polymer" in topics or "polymer" in lower_name) and not chem_hits and not (
+        topics & (STRICT_CHEM_TOPICS - {"polymer-chemistry"})
+    ):
+        if any(w in text for w in ("webcomponent", "custom element", "html", "javascript", "lit", "dom", "css")):
+            return False, -30, "trap:polymer_web"
+        if "polymer" in topics:
+            return False, -30, "trap:polymer_web"
 
     # Special guard: NMR crypto / wallet
-    if ("nmr" in topics or "nmr" in lower_name) and any(w in text for w in ("crypto", "token", "wallet", "numeraire", "coin", "blockchain")):
+    if ("nmr" in topics or "nmr" in lower_name) and any(
+        w in text for w in ("crypto", "token", "wallet", "numeraire", "coin", "blockchain")
+    ):
         return False, -50, "trap:nmr_crypto"
 
     # Special guard: battery desktop/OS widgets
-    if ("battery" in topics or "batteries" in topics) and not chem_hits and not (
+    if ("battery" in topics or "batteries" in topics or "battery" in lower_name) and not chem_hits and not (
         {"electrochemistry", "pybamm", "lithium", "cathode", "electrolyte", "cyclic-voltammetry"} & topics
     ):
-        if any(w in text for w in ("widget", "tray", "status bar", "percentage", "laptop", "charge level", "macos", "gnome", "kde", "android")):
+        if any(
+            w in text
+            for w in (
+                "widget", "tray", "status bar", "percentage", "laptop", "charge level",
+                "macos", "gnome", "kde", "android", "iphone", "battery saver",
+            )
+        ):
             return False, -40, "trap:battery_os"
 
     # Special guard: DFT audio/signal
-    if "dft" in topics and not chem_hits and any(w in text for w in ("fourier", "fft", "audio", "signal", "image", "spectrum analyzer")):
+    if ("dft" in topics or "dft" in lower_name) and not chem_hits and any(
+        w in text for w in ("fourier", "fft", "audio", "signal", "image", "spectrum analyzer", "dsp")
+    ):
         return False, -40, "trap:dft_dsp"
+
+    # Special guard: non-GitHub general-purpose traps (Flask web, ElectronJS, Crystal lang, Selenium, Ansible Molecule)
+    if platform != "github":
+        if any(
+            w in text
+            for w in (
+                "flask web", "micro web framework", "selenium webdriver", "electron framework",
+                "crystal programming language", "ansible molecule", "saltstack",
+            )
+        ) and len(unique_chem_hits) < 2:
+            return False, -40, "trap:non_chem_software"
 
     score = 0
     if chem_orgs and owner in {o.lower() for o in chem_orgs}:
         score += 35
-    if "org" in signals:
+    if "org" in norm_signals:
         score += 20
-    if "joss" in signals:
+    if "joss" in norm_signals:
         score += 30
-    if "awesome" in signals:
+    if "awesome" in norm_signals:
         score += 25
-    if "readme" in signals:
+    if "readme" in norm_signals:
         score += 25
+
+    # Multi-platform provenance weights (chemistry-dedicated directories vs general platforms)
+    if norm_signals & {"aiida", "msutils", "nmrbox"}:
+        score += 35
+    if "academic" in norm_signals:
+        score += 30
+    if "openalex" in norm_signals:
+        # Peer-reviewed software papers still need >=1 chem hit or strict topic to avoid physics/CS bleed
+        if unique_chem_hits or (topics & STRICT_CHEM_TOPICS):
+            score += 30
+        else:
+            score += 10
+    if norm_signals & {"cran", "bioconductor"}:
+        score += 20
+    if norm_signals & {"biotools", "rsd", "julia", "matlab"}:
+        score += 15
+    if norm_signals & {"gitlab", "zenodo", "figshare", "sourceforge", "conda", "huggingface", "maven", "galaxy"}:
+        score += 10
 
     strict_topic_hits = topics & STRICT_CHEM_TOPICS
     ambig_topic_hits = topics & AMBIGUOUS_TOPICS
@@ -417,10 +559,23 @@ def score_chemistry_relevance(
     if ambig_topic_hits and not strict_topic_hits:
         score += 10
 
-    score += min(45, len(set(m.lower() for m in chem_hits)) * 15)
+    score += min(45, len(unique_chem_hits) * 15)
 
-    # Low-quality empty repo filter
-    if stars == 0 and not desc and not has_release and "org" not in signals and "joss" not in signals and "awesome" not in signals:
+    # For general non-GitHub platforms (HF/Conda/Maven/Zenodo/Figshare/GitLab/SF/Galaxy/bio.tools/RSD),
+    # require explicit chemistry evidence (chem_hits or strict topic or trusted chem-vertical source)
+    trusted_chem_sources = {"seed", "aiida", "msutils", "nmrbox", "academic", "joss", "org", "awesome"}
+    if platform != "github" and not (norm_signals & trusted_chem_sources):
+        if not unique_chem_hits and not strict_topic_hits:
+            return False, score, "non_github_no_chem_evidence"
+
+    # Low-quality empty repo filter (GitHub requires stars/desc/release/trusted signal; non-GitHub allows desc or downloads)
+    if (
+        stars == 0
+        and downloads == 0
+        and not desc
+        and not has_release
+        and not (norm_signals & {"org", "joss", "awesome", "seed", "aiida", "msutils", "nmrbox", "academic"})
+    ):
         return False, 0, "empty_zero_star"
 
     if score >= 25:
@@ -435,25 +590,25 @@ def score_chemistry_relevance(
 
 SUBCATEGORY_RULES: dict[str, list[str]] = {
     # 1. Quantum Chemistry
-    "dft-electronic": ["dft", "density-functional-theory", "density functional", "vasp", "quantum-espresso", "cp2k", "abinit", "gpaw", "siesta", "elk", "wien2k", "kohn-sham", "plane-wave", "electronic-structure", "electronic structure", "bader", "wannier"],
-    "wavefunction-abinitio": ["pyscf", "psi4", "nwchem", "orca", "gaussian", "ab-initio", "ab initio", "hartree-fock", "coupled-cluster", "coupled cluster", "ccsd", "casscf", "mp2", "fci", "mcscf", "qchem", "molpro", "cfour", "dirac"],
+    "dft-electronic": ["dft", "density-functional-theory", "density functional", "vasp", "quantum-espresso", "cp2k", "abinit", "gpaw", "siesta", "elk", "wien2k", "kohn-sham", "plane-wave", "electronic-structure", "electronic structure", "bader", "wannier", "octopus", "bigdft", "exciting", "dftk"],
+    "wavefunction-abinitio": ["pyscf", "psi4", "nwchem", "orca", "gaussian", "ab-initio", "ab initio", "hartree-fock", "coupled-cluster", "coupled cluster", "ccsd", "casscf", "mp2", "fci", "mcscf", "qchem", "molpro", "cfour", "dirac", "multiwfn", "openmolcas", "molcas", "dalton", "mrchem", "gamess"],
     "semiempirical-xtb": ["xtb", "dftb", "mopac", "semiempirical", "tight-binding", "gfn2", "crest", "pm7", "am1"],
     "qc-parsers-workflows": ["cclib", "qcarchive", "qcdb", "ase", "qmflows", "aiida", "custodian", "pyiron", "quantum chemistry", "quantum-chemistry", "computational-chemistry", "transition state", "neb", "irc"],
     "quantum-computing-chem": ["openfermion", "pennylane", "qiskit-nature", "vqe", "quantum computing", "quantum-mechanics", "qubit hamiltonian"],
     # 2. Molecular Dynamics
-    "md-engines": ["lammps", "gromacs", "openmm", "amber", "namd", "charmm", "hoomd", "molecular-dynamics", "molecular dynamics", "molecular-simulation", "cp2k"],
+    "md-engines": ["lammps", "gromacs", "openmm", "amber", "namd", "charmm", "hoomd", "molecular-dynamics", "molecular dynamics", "molecular-simulation", "cp2k", "molly"],
     "force-fields": ["force-field", "force-fields", "force field", "openff", "smirnoff", "antechamber", "parmed", "gaff", "opls", "ambertools", "reaxff"],
     "enhanced-sampling-fe": ["plumed", "free-energy", "free energy", "enhanced-sampling", "metadynamics", "alchemical", "fep", "umbrella sampling", "thermodynamic integration", "pmx"],
     "trajectory-analysis": ["mdanalysis", "mdtraj", "cpptraj", "pytraj", "trajectory", "rmsd", "ramachandran", "vmd"],
     "coarse-grained-mc": ["coarse-grained", "martini", "monte carlo", "mc simulation", "dissipative particle"],
     # 3. ML & AI Chemistry
-    "mlip-potentials": ["mlip", "machine-learning-potentials", "interatomic-potentials", "interatomic potential", "deepmd", "mace", "nequip", "allegro", "chgnet", "m3gnet", "orb-models", "sevennet", "schnet", "painn", "ani-2x", "torchani"],
-    "property-gnn": ["chemprop", "deepchem", "graph neural network", "molecular-graph", "mpnn", "dgllife", "torchdrug", "attentivefp", "admet-ai"],
+    "mlip-potentials": ["mlip", "machine-learning-potentials", "interatomic-potentials", "interatomic potential", "deepmd", "mace", "nequip", "allegro", "chgnet", "m3gnet", "orb-models", "sevennet", "schnet", "painn", "ani-2x", "torchani", "acepotentials"],
+    "property-gnn": ["chemprop", "deepchem", "graph neural network", "molecular-graph", "mpnn", "dgllife", "torchdrug", "attentivefp", "admet-ai", "chemberta"],
     "generative-design": ["molecular-generation", "de novo", "reinvent", "molgan", "jtnn", "diffusion molecule", "3d generation", "scaffold hopping", "drug-design"],
     "chem-llm-agents": ["llm4chem", "ai4chemistry", "chemcrow", "chembench", "chemllm", "mol-instructions", "chemistry agent", "reaction llm"],
     "datasets-benchmarks": ["therapeutics data commons", "tdc", "moleculenet", "qm9", "oc20", "oc22", "open-catalyst", "moses", "guacamol", "matbench", "chem-benchmark"],
     # 4. Cheminformatics
-    "core-toolkits": ["rdkit", "openbabel", "cdk", "indigo", "datamol", "cheminformatics", "chemoinformatics", "blueobelisk", "cinfony"],
+    "core-toolkits": ["rdkit", "openbabel", "cdk", "indigo", "datamol", "cheminformatics", "chemoinformatics", "blueobelisk", "cinfony", "opsin", "rcdk", "chemminer", "knime"],
     "smiles-inchi-selfies": ["smiles", "inchi", "inchikey", "selfies", "smarts", "canonicalize", "bigsmiles", "deepsmiles"],
     "fingerprints-similarity": ["morgan fingerprint", "ecfp", "tanimoto", "maccs", "chemical space", "umap chem", "butina", "scaffold"],
     "conformer-3d": ["conformer", "etkdg", "torsion", "3d geometry", "rmsd align", "chirality", "stereochem"],
@@ -465,21 +620,21 @@ SUBCATEGORY_RULES: dict[str, list[str]] = {
     "sbdd-peptides": ["sbdd", "fbdd", "fragment-based", "peptide", "protac", "macrocycle", "covalent inhibitor", "medicinal-chemistry"],
     "bioactivity-clients": ["chembl", "pubchem", "pubchempy", "drugbank", "bindingdb", "zinc database", "unichem"],
     # 6. Spectroscopy & Analytical
-    "nmr-spectroscopy": ["nmr", "nmr-spectroscopy", "dosy", "topspin", "mnova", "mestrenova", "nmrpipe", "nmrglue", "nmrium", "spectrochempy", "bruker", "chemical shift", "j-coupling", "spin system", "fid"],
-    "mass-spectrometry": ["mass-spectrometry", "mass spectrometry", "msms", "ms/ms", "lc-ms", "gc-ms", "mzml", "mzxml", "openms", "matchms", "fragpipe", "gnps", "sirius", "magma", "metabolomics", "proteomics", "lipidomics", "fragmentation"],
-    "optical-spectroscopy": ["raman", "raman-spectroscopy", "ftir", "atr-ftir", "infrared spectrum", "uv-vis", "absorbance", "fluorescence spectrum", "circular dichroism"],
-    "xray-diffraction": ["xrd", "powder-diffraction", "diffractogram", "rietveld", "xps", "xas", "xanes", "exafs", "saxs", "sans", "synchrotron", "bragg"],
+    "nmr-spectroscopy": ["nmr", "nmr-spectroscopy", "dosy", "topspin", "mnova", "mestrenova", "nmrpipe", "nmrglue", "nmrium", "spectrochempy", "bruker", "chemical shift", "j-coupling", "spin system", "fid", "nmrbox", "sparky", "ccpn", "spinach", "easyspin", "pepsnmr", "rnmr1d", "nmrtools", "gnat", "ssnake", "dmfit"],
+    "mass-spectrometry": ["mass-spectrometry", "mass spectrometry", "msms", "ms/ms", "lc-ms", "gc-ms", "mzml", "mzxml", "openms", "matchms", "fragpipe", "gnps", "sirius", "magma", "metabolomics", "proteomics", "lipidomics", "fragmentation", "xcms", "msnbase", "ms-utils", "maldiquant"],
+    "optical-spectroscopy": ["raman", "raman-spectroscopy", "ftir", "atr-ftir", "infrared spectrum", "uv-vis", "absorbance", "fluorescence spectrum", "circular dichroism", "hyperspec", "chemospec"],
+    "xray-diffraction": ["xrd", "powder-diffraction", "diffractogram", "rietveld", "xps", "xas", "xanes", "exafs", "saxs", "sans", "synchrotron", "bragg", "gsas", "fullprof"],
     "chromatography-separation": ["chromatography", "hplc", "uhplc", "gc-ms", "chromatogram", "retention time", "openchrom", "elution"],
-    "chemometrics-peaks": ["chemometrics", "baseline correction", "peak picking", "peak fitting", "deconvolution", "pls", "mcr-als", "jcamp", "jcamp-dx", "fityk"],
+    "chemometrics-peaks": ["chemometrics", "baseline correction", "peak picking", "peak fitting", "deconvolution", "pls", "mcr-als", "jcamp", "jcamp-dx", "fityk", "mdatools", "prospectr", "chemospec"],
     # 7. Materials & Crystallography
-    "crystal-cif": ["crystallography", "cif", "space group", "spglib", "gemmi", "pyxtal", "wyckoff", "bravais", "miller", "unit cell", "poscar"],
-    "ht-materials-informatics": ["pymatgen", "matminer", "materials-informatics", "computational-materials-science", "materials-science", "atomate", "fireworks", "optimade", "nomad", "aflow", "materials project"],
+    "crystal-cif": ["crystallography", "cif", "space group", "spglib", "gemmi", "pyxtal", "wyckoff", "bravais", "miller", "unit cell", "poscar", "shelx", "ccp4", "vesta", "iucr"],
+    "ht-materials-informatics": ["pymatgen", "matminer", "materials-informatics", "computational-materials-science", "materials-science", "atomate", "fireworks", "optimade", "nomad", "aflow", "materials project", "materials cloud", "aiida"],
     "mofs-zeolites": ["mof", "metal-organic-frameworks", "metal-organic framework", "zeolite", "zeolites", "cof", "poreblazer", "zeo++", "adsorption isotherm", "porosity"],
     "solidstate-calphad": ["phonopy", "phonon", "calphad", "pycalphad", "phase diagram", "band structure", "dos", "elastic tensor", "perovskite", "thermoelectric"],
     "polymers-softmatter": ["polymer-chemistry", "polymers", "copolymer", "monomer", "polymerization", "glass transition", "soft matter", "polymer informatics"],
     # 8. Electrochemistry & Energy
     "battery-modeling": ["pybamm", "battery", "lithium-ion", "cathode", "anode", "electrolyte", "sei", "solid-state battery", "cycling", "capacity fade", "galvanostatic"],
-    "cv-eis": ["cyclic-voltammetry", "cyclic voltammetry", "impedance-spectroscopy", "eis", "nyquist", "bode", "randles", "tafel", "voltammetry", "chronoamperometry"],
+    "cv-eis": ["cyclic-voltammetry", "cyclic voltammetry", "impedance-spectroscopy", "eis", "nyquist", "bode", "randles", "tafel", "voltammetry", "chronoamperometry", "zfit"],
     "potentiostat-parsers": ["potentiostat", "biologic", "gamry", "autolab", "ec-lab", "ixdat", "mpt file", "dta file"],
     "fuelcell-electrocatalysis": ["electrocatalysis", "fuel-cell", "fuel cell", "pem", "oxygen reduction", "orr", "her", "oer", "co2rr", "electrolysis", "corrosion", "electrochemistry"],
     # 9. Synthesis & Catalysis
@@ -489,7 +644,7 @@ SUBCATEGORY_RULES: dict[str, list[str]] = {
     "reaction-db-mech": ["open-reaction-database", "ord-schema", "chemical-reaction", "chemical-reactions", "reaction mechanism", "organic-chemistry", "organometallic"],
     # 10. ChemEng & Thermo
     "process-simulation": ["process-simulation", "process simulation", "dwsim", "idaes", "pyomo", "flowsheet", "aspen", "distillation", "chemical-engineering"],
-    "eos-fluids": ["coolprop", "thermo", "peng-robinson", "soave-redlich-kwong", "nrtl", "unifac", "uniquac", "vle", "equation of state", "chemical-thermodynamics", "fugacity", "activity coefficient"],
+    "eos-fluids": ["coolprop", "thermo", "peng-robinson", "soave-redlich-kwong", "nrtl", "unifac", "uniquac", "vle", "equation of state", "chemical-thermodynamics", "fugacity", "activity coefficient", "clapeyron", "chnosz"],
     "kinetics-combustion": ["cantera", "rmg-py", "chemkin", "combustion", "chemical-kinetics", "ignition delay", "flame speed", "reaction network", "arrhenius"],
     "reactors-separation": ["cstr", "pfr", "packed bed", "membrane separation", "absorption column", "heat exchanger", "mass transfer"],
     # 11. Lab Automation & ELN
@@ -498,9 +653,9 @@ SUBCATEGORY_RULES: dict[str, list[str]] = {
     "flow-microfluidics": ["flow-chemistry", "flow chemistry", "microfluidics", "droplet microfluidics", "slug flow"],
     "eln-lims-mining": ["chemotion", "electronic lab notebook", "eln", "lims", "datalab", "chemdataextractor", "chemical ner", "ocsr", "molecular image recognition"],
     # 12. Visualization & Plotting
-    "3d-mol-viewers": ["molstar", "3dmol", "nglviewer", "avogadro", "pymol", "molecular-visualization", "molecular viewer", "webgl molecule", "ovito"],
-    "2d-editors-chemdraw": ["ketcher", "smilesdrawer", "chemdraw", "cdxml", "kekule", "2d structure", "chemical editor", "jsme", "rdkitjs"],
-    "scientific-plotting": ["plotium", "chemistry-plotter", "figure preparation", "spectra viewer", "spectrum plot", "publication-ready", "periodic trends"],
+    "3d-mol-viewers": ["molstar", "3dmol", "nglviewer", "avogadro", "pymol", "molecular-visualization", "molecular viewer", "webgl molecule", "ovito", "jmol", "gabedit", "molden", "wxmacmolplt", "vesta", "vmd"],
+    "2d-editors-chemdraw": ["ketcher", "smilesdrawer", "chemdraw", "cdxml", "kekule", "2d structure", "chemical editor", "jsme", "rdkitjs", "xdrawchem", "bkchem", "chemtool", "gchempaint"],
+    "scientific-plotting": ["plotium", "chemistry-plotter", "figure preparation", "spectra viewer", "spectrum plot", "publication-ready", "periodic trends", "qtiplot"],
     "reaction-energy-diagrams": ["energy diagram", "reaction coordinate", "potential energy surface", "pes plot", "chemfig", "mhchem"],
     # 13. Biochem & Structural
     "protein-ligand-folding": ["alphafold", "boltz", "colabfold", "protein-ligand", "protein folding", "biopython", "biotite", "prody", "rosetta"],
@@ -618,32 +773,85 @@ def compute_quality_and_flags(
       bit 0 (1): archived
       bit 1 (2): is_new (created <= 14d OR newly discovered in weekly sync)
       bit 2 (4): is_niche_gem (stars < 60, active <= 365d or released, relevance >= 35)
-      bit 3 (8): is_joss
+      bit 3 (8): is_joss / peer-reviewed (joss OR openalex OR is_peer_reviewed)
       bit 4 (16): is_awesome_list
+      bit 5 (32): is_non_github (platform != "github")
     """
+    platform = normalize_platform(repo.get("platform") or "github")
+    norm_signals = {ns for s in signals if (ns := normalize_source(s))}
     stars = int(repo.get("stars") or 0)
+    downloads = int(repo.get("downloads") or 0)
     archived = bool(repo.get("is_archived"))
     has_release = bool(repo.get("release_tag"))
     has_license = bool(repo.get("license"))
     has_desc = len((repo.get("description") or "").strip()) >= 15
+    is_seed = "seed" in norm_signals
 
-    # Balanced quality score (0..100): values stars, recency, engineering hygiene & chem confidence
-    star_pts = min(45.0, math.log10(stars + 1) * 13.5)
-    recency_pts = max(0.0, 22.0 * math.exp(-pushed_days_ago / 365.0))
+    # Normalized multi-platform impact score (0..45)
+    if platform == "github":
+        impact_pts = min(45.0, math.log10(stars + 1) * 13.5)
+    elif platform in ("gitlab", "sourceforge"):
+        star_sig = math.log10(stars + 1) * 15.0
+        dl_sig = math.log10(downloads + 1) * 7.5 if downloads > 0 else 0.0
+        seed_floor = 26.0 if is_seed else 0.0
+        impact_pts = min(45.0, max(star_sig, dl_sig, seed_floor))
+    elif platform == "huggingface":
+        like_sig = math.log10(stars + 1) * 16.0
+        dl_sig = math.log10(downloads + 1) * 8.0 if downloads > 0 else 0.0
+        bonus = 4.0 if (stars > 0 and downloads > 0) else 0.0
+        impact_pts = min(45.0, max(like_sig, dl_sig) + bonus)
+    elif platform in ("conda-pypi", "cran-bioc", "maven", "julia-matlab"):
+        star_sig = math.log10(stars + 1) * 13.5
+        dl_sig = math.log10(downloads + 1) * 7.2 if downloads > 0 else 0.0
+        curated_floor = 28.0 if is_seed else (18.0 if (stars == 0 and downloads == 0) else 14.0)
+        impact_pts = min(45.0, max(star_sig, dl_sig, curated_floor))
+    elif platform == "journals":
+        # stars holds OpenAlex cited_by_count
+        impact_pts = min(45.0, math.log10(stars + 1) * 16.0 + 10.0)
+    else:
+        # zenodo, biotools-rsd, spectro-dir, academic-web
+        curated_floor = 28.0 if is_seed else (20.0 if platform in ("spectro-dir", "biotools-rsd", "academic-web") else 16.0)
+        star_dl = max(
+            math.log10(stars + 1) * 14.0,
+            math.log10(downloads + 1) * 7.5 if downloads > 0 else 0.0,
+        )
+        impact_pts = min(45.0, max(curated_floor, star_dl))
+
+    if pushed_days_ago >= 9999 and platform != "github":
+        recency_pts = 10.0 if (is_seed or platform in ("cran-bioc", "spectro-dir", "academic-web", "biotools-rsd", "journals")) else 6.0
+    else:
+        recency_pts = max(0.0, 22.0 * math.exp(-pushed_days_ago / 365.0))
+
     hygiene_pts = (8.0 if has_release else 0.0) + (6.0 if has_license else 0.0) + (6.0 if has_desc else 0.0)
     provenance_pts = min(13.0, relevance_score / 10.0)
     archive_penalty = 18.0 if archived else 0.0
 
-    quality = round(max(1.0, star_pts + recency_pts + hygiene_pts + provenance_pts - archive_penalty), 1)
+    quality = round(min(100.0, max(1.0, impact_pts + recency_pts + hygiene_pts + provenance_pts - archive_penalty)), 1)
 
     is_new = created_days_ago <= 14 or bool(repo.get("newly_discovered"))
-    is_niche_gem = (
-        not archived
-        and stars < 60
-        and (pushed_days_ago <= 365 or has_release)
-        and (relevance_score >= 35 or "seed" in signals or "joss" in signals or "org" in signals)
-    )
-    is_joss = "joss" in signals
+    is_non_github = platform != "github"
+    if not is_non_github:
+        is_niche_gem = (
+            not archived
+            and stars < 60
+            and (pushed_days_ago <= 365 or has_release)
+            and (relevance_score >= 35 or is_seed or "joss" in norm_signals or "org" in norm_signals)
+        )
+    else:
+        is_niche_gem = (
+            not archived
+            and stars < 60
+            and downloads < 50_000
+            and (
+                pushed_days_ago <= 540
+                or has_release
+                or is_seed
+                or platform in ("spectro-dir", "zenodo", "biotools-rsd")
+            )
+            and (relevance_score >= 35 or is_seed)
+        )
+
+    is_joss = ("joss" in norm_signals) or ("openalex" in norm_signals) or bool(repo.get("is_peer_reviewed"))
 
     flags = 0
     if archived:
@@ -656,6 +864,8 @@ def compute_quality_and_flags(
         flags |= 8
     if is_awesome:
         flags |= 16
+    if is_non_github:
+        flags |= 32
 
     return quality, flags
 
@@ -665,7 +875,13 @@ def days_since(iso_ts: str | None, now: datetime | None = None) -> int:
         return 9999
     now = now or datetime.now(timezone.utc)
     try:
-        dt = datetime.fromisoformat(iso_ts.replace("Z", "+00:00"))
+        raw = iso_ts.strip()
+        if len(raw) == 10 and raw[4] == "-" and raw[7] == "-":
+            dt = datetime.fromisoformat(raw).replace(tzinfo=timezone.utc)
+        else:
+            dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
         return max(0, (now - dt).days)
     except Exception:
         return 9999

@@ -12,7 +12,16 @@ import type {
 
 export { DEFAULT_FILTERS };
 
-const VALID_PRESETS = new Set<QuickPreset>(['all', 'niche', 'new', 'active90', 'joss', 'systems', 'awesome']);
+const VALID_PRESETS = new Set<QuickPreset>([
+  'all',
+  'beyond-github',
+  'niche',
+  'new',
+  'active90',
+  'joss',
+  'systems',
+  'awesome',
+]);
 const VALID_STARS = new Set<StarBucket>(['all', '500+', '100-499', '20-99', '1-19']);
 const VALID_FRESHNESS = new Set<FreshnessFilter>(['all', '30d', '180d', '365d']);
 const VALID_SORTS = new Set<SortKey>(['quality', 'stars', 'pushed', 'rising', 'created', 'name']);
@@ -34,6 +43,7 @@ function readStateFromUrl(): { filters: FilterState; tab: ViewTab } {
       q: sp.get('q') || '',
       domain: sp.get('domain') || '',
       sub: sp.get('sub') || '',
+      platform: sp.get('plat') || '',
       preset: pickEnum(sp.get('preset'), VALID_PRESETS, 'all'),
       lang: sp.get('lang') || '',
       stars: pickEnum(sp.get('stars'), VALID_STARS, 'all'),
@@ -67,6 +77,7 @@ export function useUrlFilters() {
     if (filters.q) sp.set('q', filters.q);
     if (filters.domain) sp.set('domain', filters.domain);
     if (filters.sub) sp.set('sub', filters.sub);
+    if (filters.platform) sp.set('plat', filters.platform);
     if (filters.preset !== 'all') sp.set('preset', filters.preset);
     if (filters.lang) sp.set('lang', filters.lang);
     if (filters.stars !== 'all') sp.set('stars', filters.stars);

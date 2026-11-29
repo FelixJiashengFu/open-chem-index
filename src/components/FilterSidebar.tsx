@@ -6,12 +6,14 @@ import type {
   FilterState,
   FreshnessFilter,
   Lang,
+  PlatformMeta,
   QuickPreset,
   StarBucket,
 } from '../types/catalog';
 
 interface FilterSidebarProps {
   meta: CatalogMeta;
+  platforms: PlatformMeta[];
   filters: FilterState;
   lang: Lang;
   onUpdate: (patch: Partial<FilterState>) => void;
@@ -22,6 +24,7 @@ interface FilterSidebarProps {
 
 export function FilterSidebar({
   meta,
+  platforms,
   filters,
   lang,
   onUpdate,
@@ -30,6 +33,7 @@ export function FilterSidebar({
   onCloseMobile,
 }: FilterSidebarProps) {
   const [showAllLangs, setShowAllLangs] = useState(false);
+  const [showAllChannels, setShowAllChannels] = useState(false);
   const mobileCloseRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -52,6 +56,7 @@ export function FilterSidebar({
 
   const presets: { id: QuickPreset; label: string }[] = [
     { id: 'all', label: t(lang, 'presetAll') },
+    { id: 'beyond-github', label: t(lang, 'presetBeyondGithub') },
     { id: 'niche', label: t(lang, 'presetNiche') },
     { id: 'new', label: t(lang, 'presetNew') },
     { id: 'active90', label: t(lang, 'presetActive') },
@@ -59,6 +64,12 @@ export function FilterSidebar({
     { id: 'systems', label: t(lang, 'presetSystems') },
     { id: 'awesome', label: t(lang, 'presetAwesome') },
   ];
+
+  const populatedPlatforms = platforms.filter((p) => p.count > 0 || filters.platform === p.id);
+  const activeSources = [...meta.sources]
+    .filter((src) => (meta.channel_stats?.[src] ?? 0) > 0 || filters.source === src)
+    .sort((a, b) => (meta.channel_stats?.[b] ?? 0) - (meta.channel_stats?.[a] ?? 0));
+  const visibleSources = showAllChannels ? activeSources : activeSources.slice(0, 10);
 
   const starBuckets: { id: StarBucket; label: string }[] = [
     { id: 'all', label: t(lang, 'starAll') },
@@ -131,6 +142,52 @@ export function FilterSidebar({
           })}
         </div>
       </div>
+
+      {/* Platform */}
+      {populatedPlatforms.length > 1 && (
+        <div>
+          <h3 className="font-semibold mb-2 uppercase tracking-wider text-[11px]" style={{ color: 'var(--text-muted)' }}>
+            {t(lang, 'platformFacet')}
+          </h3>
+          <div className="space-y-1 max-h-60 overflow-y-auto pr-1">
+            <button
+              type="button"
+              aria-pressed={!filters.platform}
+              onClick={() => onUpdate({ platform: '' })}
+              className="w-full text-left px-2.5 py-1 rounded-md cursor-pointer"
+              style={{
+                backgroundColor: !filters.platform ? 'var(--accent-primary-soft)' : 'transparent',
+                color: !filters.platform ? 'var(--accent-primary)' : 'var(--text-secondary)',
+                fontWeight: !filters.platform ? 600 : 400,
+              }}
+            >
+              {t(lang, 'allPlatforms')}
+            </button>
+            {populatedPlatforms.map((plat) => {
+              const active = filters.platform === plat.id;
+              return (
+                <button
+                  key={plat.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => onUpdate({ platform: active ? '' : plat.id })}
+                  className="w-full flex items-center justify-between gap-2 px-2.5 py-1 rounded-md cursor-pointer"
+                  style={{
+                    backgroundColor: active ? 'var(--accent-primary-soft)' : 'transparent',
+                    color: active ? 'var(--accent-primary)' : 'var(--text-secondary)',
+                    fontWeight: active ? 600 : 400,
+                  }}
+                >
+                  <span className="truncate">{lang === 'zh' ? plat.name_zh : plat.name_en}</span>
+                  <span className="font-mono-num text-[11px] shrink-0" style={{ color: 'var(--text-muted)' }}>
+                    {plat.count.toLocaleString()}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* Star Scale */}
       <div>
@@ -257,7 +314,7 @@ export function FilterSidebar({
         <h3 className="font-semibold mb-2 uppercase tracking-wider text-[11px]" style={{ color: 'var(--text-muted)' }}>
           {t(lang, 'channelFacet')}
         </h3>
-        <div className="space-y-1">
+        <div className="space-y-1 max-h-60 overflow-y-auto pr-1">
           <button
             type="button"
             aria-pressed={!filters.source}
@@ -271,7 +328,7 @@ export function FilterSidebar({
           >
             {t(lang, 'allChannels')}
           </button>
-          {meta.sources.map((src) => {
+          {visibleSources.map((src) => {
             const active = filters.source === src;
             const label = SOURCE_LABELS[src]?.[lang] || src;
             const cnt = meta.channel_stats?.[src] ?? 0;
@@ -296,6 +353,17 @@ export function FilterSidebar({
             );
           })}
         </div>
+        {activeSources.length > 10 && (
+          <button
+            type="button"
+            aria-expanded={showAllChannels}
+            onClick={() => setShowAllChannels((v) => !v)}
+            className="mt-1.5 px-2 text-[11px] font-medium cursor-pointer"
+            style={{ color: 'var(--accent-primary)' }}
+          >
+            {showAllChannels ? t(lang, 'showLess') : t(lang, 'showAll')}
+          </button>
+        )}
       </div>
 
       {/* License */}

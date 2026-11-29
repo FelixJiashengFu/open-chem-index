@@ -1,15 +1,24 @@
-import { CalendarClock, Database, Layers, Sparkles, Terminal } from 'lucide-react';
+import { CalendarClock, Database, Globe, Layers, Sparkles, Terminal } from 'lucide-react';
 import { t } from '../i18n/translations';
-import type { CatalogMeta, Lang } from '../types/catalog';
+import type { CatalogMeta, Lang, PlatformMeta } from '../types/catalog';
 
 interface StatsStripProps {
   meta: CatalogMeta;
+  platforms: PlatformMeta[];
   lang: Lang;
   onSelectNiche: () => void;
+  onSelectBeyondGithub: () => void;
 }
 
-export function StatsStrip({ meta, lang, onSelectNiche }: StatsStripProps) {
+export function StatsStrip({
+  meta,
+  platforms,
+  lang,
+  onSelectNiche,
+  onSelectBeyondGithub,
+}: StatsStripProps) {
   const syncDate = meta.generated_at ? meta.generated_at.slice(0, 10) : '';
+  const activePlatforms = platforms.filter((p) => p.count > 0).length || platforms.length;
 
   return (
     <section
@@ -21,7 +30,7 @@ export function StatsStrip({ meta, lang, onSelectNiche }: StatsStripProps) {
       }}
     >
       <div className="max-w-[1440px] mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 sm:gap-x-6 min-w-0">
+        <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 sm:gap-x-5 min-w-0">
           <div className="flex items-center gap-1.5">
             <Database className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-primary)' }} aria-hidden="true" />
             <span style={{ color: 'var(--text-muted)' }}>{t(lang, 'totalIndexed')}:</span>
@@ -30,13 +39,28 @@ export function StatsStrip({ meta, lang, onSelectNiche }: StatsStripProps) {
             </span>
           </div>
 
+          <button
+            type="button"
+            onClick={onSelectBeyondGithub}
+            className="flex items-center gap-1.5 px-2 py-0.5 rounded-md border transition-colors hover:opacity-85 cursor-pointer"
+            style={{
+              backgroundColor: 'var(--accent-teal-soft)',
+              color: 'var(--accent-teal)',
+              borderColor: 'transparent',
+            }}
+          >
+            <Globe className="w-3 h-3 shrink-0" aria-hidden="true" />
+            <span>{t(lang, 'platformsCount')}:</span>
+            <span className="font-mono-num font-semibold">{activePlatforms}</span>
+          </button>
+
           <div className="flex items-center gap-1.5">
             <Layers className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-teal)' }} aria-hidden="true" />
             <span style={{ color: 'var(--text-muted)' }}>{t(lang, 'domainsCount')}:</span>
             <span className="font-mono-num font-semibold">{meta.domains.length}</span>
           </div>
 
-          <div className="hidden sm:flex items-center gap-1.5">
+          <div className="hidden md:flex items-center gap-1.5">
             <Terminal className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
             <span style={{ color: 'var(--text-muted)' }}>{t(lang, 'languagesCount')}:</span>
             <span className="font-mono-num font-semibold">{meta.languages.length}</span>
@@ -66,7 +90,7 @@ export function StatsStrip({ meta, lang, onSelectNiche }: StatsStripProps) {
               {syncDate}
             </strong>
           </span>
-          <span className="hidden md:inline shrink-0">· {t(lang, 'autoScheduleBadge')}</span>
+          <span className="hidden xl:inline shrink-0">· {t(lang, 'autoScheduleBadge')}</span>
         </div>
       </div>
     </section>

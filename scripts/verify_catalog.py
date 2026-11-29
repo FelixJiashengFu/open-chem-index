@@ -1,7 +1,12 @@
 """
-Verification gate for OpenChemIndex catalog data.
-Ensures scale, 14-domain coverage, benchmark inclusion (including nmrtist/plotium
-and rohankishore/Plotium), zero trap false positives, and valid JSON schema.
+Verification gate for OpenChemIndex v2.0 Multi-Platform Catalog Data.
+Ensures:
+  - Scale >= 30,000 verified entries & repos.json < 15 MB
+  - Valid v2 schema (21 fields, 13 platforms with >= 10 populated, 27 sources, 14 domains)
+  - All 24 GitHub benchmark repos (incl. nmrtist/plotium & rohankishore/Plotium)
+  - Non-GitHub platform benchmarks (GitLab ase, CRAN ChemoSpec, Bioconductor xcms,
+    Multiwfn, SourceForge Jmol, Zenodo >= 300, Hugging Face >= 100, bio.tools >= 200, AiiDA >= 40)
+  - Zero forbidden false-positive traps & consistent v2 flags/URLs
 """
 
 from __future__ import annotations
@@ -12,6 +17,9 @@ from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 PUBLIC_DATA = ROOT_DIR / "public" / "data"
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from taxonomy import PLATFORMS, PLATFORM_INDEX, SOURCES, SOURCE_BIT  # noqa: E402
 
 REQUIRED_BENCHMARKS = [
     "nmrtist/plotium",
@@ -63,11 +71,35 @@ def main() -> int:
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
     repos_data = json.loads(repos_path.read_text(encoding="utf-8"))
     rows = repos_data.get("rows") or []
+    fields = repos_data.get("fields") or []
 
+    # 1. Schema version & tuple width
+    if meta.get("v") != 2 or repos_data.get("v") != 2:
+        print(f"FAIL: Expected v2 schema, got meta.v={meta.get('v')}, repos.v={repos_data.get('v')}")
+        return 1
+
+    if len(fields) != 21:
+        print(f"FAIL: Expected 21 fields in v2 repos.json, got {len(fields)}")
+        return 1
+
+    if meta.get("sources") != SOURCES:
+        print(f"FAIL: meta.sources mismatch (expected {len(SOURCES)} canonical v2 sources)")
+        return 1
+
+    platforms_meta = meta.get("platforms") or []
+    if [p.get("id") for p in platforms_meta] != [p["id"] for p in PLATFORMS]:
+        print("FAIL: meta.platforms does not match canonical 13-platform v2 contract")
+        return 1
+
+    # 2. Scale & file size
     total = len(rows)
-    print(f"Total verified repos: {total}")
-    if total < 8000:
-        print(f"FAIL: Expected >= 8000 verified repos, got {total}")
+    print(f"Total verified entries: {total}")
+    if total < 30000:
+        print(f"FAIL: Expected >= 30,000 verified entries in v2 catalog, got {total}")
+        return 1
+
+    if meta.get("total_repos") != total:
+        print(f"FAIL: meta.total_repos ({meta.get('total_repos')}) != len(rows) ({total})")
         return 1
 
     size_mb = repos_path.stat().st_size / (1024 * 1024)
@@ -76,6 +108,17 @@ def main() -> int:
         print(f"FAIL: repos.json too large ({size_mb:.2f} MB > 15 MB)")
         return 1
 
+    # 3. Platforms coverage (>= 10 populated)
+    populated_platforms = [p for p in platforms_meta if int(p.get("count") or 0) > 0]
+    plat_counts = {p["id"]: int(p.get("count") or 0) for p in platforms_meta}
+    print(f"Populated platforms: {len(populated_platforms)}/13")
+    for p in platforms_meta:
+        print(f"  Platform {p['id']:<16} -> {p['count']:>6}")
+    if len(populated_platforms) < 10:
+        print(f"FAIL: Expected >= 10 populated platforms, got {len(populated_platforms)}")
+        return 1
+
+    # 4. 14 Domains coverage
     domains = meta.get("domains") or []
     if len(domains) != 14:
         print(f"FAIL: Expected 14 domains, got {len(domains)}")
@@ -83,30 +126,114 @@ def main() -> int:
 
     for d in domains:
         if d["count"] < 30:
-            print(f"FAIL: Domain {d['id']} has too few repos ({d['count']})")
+            print(f"FAIL: Domain {d['id']} has too few entries ({d['count']})")
             return 1
-        print(f"  Domain {d['id']:<28} -> {d['count']:>5}")
+        print(f"  Domain {d['id']:<28} -> {d['count']:>6}")
 
+    # 5. Row integrity checks across ALL rows
+    expected_len = len(fields)
+    for i, r in enumerate(rows):
+        if len(r) != expected_len:
+            print(f"FAIL: Row width mismatch at index {i} ({r[0]}): {len(r)} != {expected_len}")
+            return 1
+        pidx = r[18]
+        if not isinstance(pidx, int) or pidx < 0 or pidx >= len(PLATFORMS):
+            print(f"FAIL: Invalid platformIdx {pidx} on {r[0]}")
+            return 1
+        is_non_gh_flag = bool(int(r[8]) & 32)
+        if (pidx != 0) != is_non_gh_flag:
+            print(f"FAIL: isNonGithub flag mismatch on {r[0]} (platformIdx={pidx}, flags={r[8]})")
+            return 1
+        if pidx != 0 and not str(r[19] or "").startswith("http"):
+            print(f"FAIL: Missing canonical URL for non-GitHub row {r[0]} (url={r[19]!r})")
+            return 1
+
+    # 6. GitHub 24 benchmarks
     indexed_names = {r[0].lower(): r for r in rows}
-
     missing = [b for b in REQUIRED_BENCHMARKS if b.lower() not in indexed_names]
     if missing:
-        print(f"FAIL: Missing benchmark repos: {missing}")
+        print(f"FAIL: Missing GitHub benchmark repos: {missing}")
         return 1
 
-    traps_present = [t for t in FORBIDDEN_TRAPS if t.lower() in indexed_names]
+    # 7. Non-GitHub platform benchmarks & volume thresholds
+    gitlab_idx = PLATFORM_INDEX["gitlab"]
+    cran_bioc_idx = PLATFORM_INDEX["cran-bioc"]
+    sf_idx = PLATFORM_INDEX["sourceforge"]
+    zenodo_idx = PLATFORM_INDEX["zenodo"]
+    hf_idx = PLATFORM_INDEX["huggingface"]
+    biotools_idx = PLATFORM_INDEX["biotools-rsd"]
+
+    has_gitlab_ase = any(
+        r[18] == gitlab_idx and ("ase/ase" in r[0].lower() or "gitlab.com/ase/ase" in str(r[19]).lower())
+        for r in rows
+    )
+    has_cran_chemospec = any(
+        "chemospec" in r[0].lower() and (r[18] == cran_bioc_idx or bool(int(r[12]) & SOURCE_BIT["cran"]))
+        for r in rows
+    )
+    has_bioc_xcms = any(
+        "xcms" in r[0].lower() and (r[18] == cran_bioc_idx or bool(int(r[12]) & SOURCE_BIT["bioconductor"]))
+        for r in rows
+    )
+    has_multiwfn = any(
+        "multiwfn" in r[0].lower() and r[18] != 0
+        for r in rows
+    )
+    has_sf_jmol = any(
+        r[18] == sf_idx and ("jmol" in r[0].lower() or "sourceforge.net/projects/jmol" in str(r[19]).lower())
+        for r in rows
+    )
+
+    non_gh_checks = [
+        ("ase on GitLab", has_gitlab_ase),
+        ("ChemoSpec on CRAN", has_cran_chemospec),
+        ("xcms on Bioconductor", has_bioc_xcms),
+        ("Multiwfn (non-GitHub)", has_multiwfn),
+        ("Jmol on SourceForge", has_sf_jmol),
+    ]
+    failed_benchmarks = [label for label, ok in non_gh_checks if not ok]
+    if failed_benchmarks:
+        print(f"FAIL: Missing non-GitHub benchmarks: {failed_benchmarks}")
+        return 1
+
+    channel_stats = meta.get("channel_stats") or {}
+    zenodo_count = max(plat_counts.get("zenodo", 0), int(channel_stats.get("zenodo", 0)))
+    hf_count = plat_counts.get("huggingface", 0)
+    biotools_count = max(plat_counts.get("biotools-rsd", 0), int(channel_stats.get("biotools", 0)))
+    aiida_count = int(channel_stats.get("aiida", 0))
+
+    print(
+        f"Non-GitHub benchmarks: GitLab(ase)=OK, CRAN(ChemoSpec)=OK, Bioc(xcms)=OK, "
+        f"Multiwfn=OK, SF(Jmol)=OK | Zenodo={zenodo_count}, HF={hf_count}, "
+        f"bio.tools={biotools_count}, AiiDA={aiida_count}"
+    )
+
+    if zenodo_count < 300:
+        print(f"FAIL: Expected Zenodo >= 300, got {zenodo_count}")
+        return 1
+    if hf_count < 100:
+        print(f"FAIL: Expected Hugging Face >= 100, got {hf_count}")
+        return 1
+    if biotools_count < 200:
+        print(f"FAIL: Expected bio.tools >= 200, got {biotools_count}")
+        return 1
+    if aiida_count < 40:
+        print(f"FAIL: Expected AiiDA >= 40, got {aiida_count}")
+        return 1
+
+    # 8. Zero forbidden traps (exact or platform-prefixed)
+    trap_set = {t.lower() for t in FORBIDDEN_TRAPS}
+    traps_present = []
+    for r in rows:
+        ln = r[0].lower()
+        unprefixed = ln.split(":", 1)[1] if ":" in ln else ln
+        if ln in trap_set or unprefixed in trap_set:
+            traps_present.append(r[0])
     if traps_present:
         print(f"FAIL: Trap repos leaked into catalog: {traps_present}")
         return 1
 
-    # Validate row tuple width
-    expected_len = len(repos_data["fields"])
-    bad_rows = [r[0] for r in rows[:200] if len(r) != expected_len]
-    if bad_rows:
-        print(f"FAIL: Row width mismatch on {bad_rows[:5]}")
-        return 1
-
-    print("PASS: OpenChemIndex catalog verified successfully!")
+    print("PASS: OpenChemIndex v2.0 multi-platform catalog verified successfully!")
     return 0
 
 

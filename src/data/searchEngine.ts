@@ -7,6 +7,7 @@ export const DEFAULT_FILTERS: FilterState = {
   q: '',
   domain: '',
   sub: '',
+  platform: '',
   preset: 'all',
   lang: '',
   stars: 'all',
@@ -32,6 +33,12 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
 
   const subIdx = filters.sub ? catalog.subIdxById[filters.sub] : undefined;
 
+  let platIdx: number | undefined;
+  if (filters.platform) {
+    platIdx = catalog.platformIdxById[filters.platform];
+    if (platIdx === undefined) return [];
+  }
+
   const srcIdx = filters.source ? catalog.sourceIdxById[filters.source] : undefined;
   const srcBit = srcIdx !== undefined ? 1 << srcIdx : 0;
 
@@ -48,12 +55,16 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
     if (filters.hideArchived && r.isArchived) continue;
     if (domBit && (r.domMask & domBit) === 0) continue;
     if (subIdx !== undefined && !r.subIdxs.includes(subIdx)) continue;
+    if (platIdx !== undefined && r.platformIdx !== platIdx) continue;
     if (srcBit && (r.srcMask & srcBit) === 0) continue;
     if (langFilter && r.langLower !== langFilter) continue;
     if (licFilter && r.licenseLower !== licFilter) continue;
 
     // Quick preset
     switch (filters.preset) {
+      case 'beyond-github':
+        if (!r.isNonGithub) continue;
+        break;
       case 'niche':
         if (!r.isNicheGem) continue;
         break;
@@ -197,19 +208,23 @@ export function findSimilarRepos(catalog: LoadedCatalog, target: RepoRecord, lim
 
 export function exportReposAsCsv(catalog: LoadedCatalog, repos: RepoRecord[]): string {
   const esc = (v: string) => `"${v.replace(/"/g, '""')}"`;
-  const lines = ['full_name,url,stars,forks,language,license,primary_domain,release_tag,pushed_days_ago,description'];
+  const lines = [
+    'full_name,platform,url,stars,forks,language,license,primary_domain,release_tag,install_cmd,pushed_days_ago,description',
+  ];
   for (const r of repos) {
     const dom = catalog.domainIdByIdx[r.primaryDomIdx] || '';
     lines.push(
       [
         esc(r.fullName),
-        esc(`https://github.com/${r.fullName}`),
+        esc(r.platformId),
+        esc(r.url),
         r.stars,
         r.forks,
         esc(r.language),
         esc(r.license),
         esc(dom),
         esc(r.releaseTag),
+        esc(r.installCmd),
         r.pushedDays,
         esc(r.desc),
       ].join(',')

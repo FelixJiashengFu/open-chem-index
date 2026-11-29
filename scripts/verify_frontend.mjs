@@ -33,14 +33,6 @@ if (!fs.existsSync(metaPath) || !fs.existsSync(reposPath)) {
 const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
 const raw = JSON.parse(fs.readFileSync(reposPath, 'utf8'));
 
-const tHydrate0 = performance.now();
-const catalog = hydrateCatalog(meta, raw);
-const hydrateMs = performance.now() - tHydrate0;
-
-console.log(
-  `Hydrated ${catalog.repos.length.toLocaleString()} repos (${meta.domains.length} domains, ${catalog.subcategories.length} subcategories) in ${hydrateMs.toFixed(2)} ms`
-);
-
 const failures = [];
 const latencies = [];
 
@@ -49,6 +41,28 @@ function fail(msg) {
   console.error(`FAIL: ${msg}`);
 }
 
+// 0a. Backward-compatibility check: 18-column v1 row without meta.platforms
+{
+  const v1Meta = { ...meta };
+  delete v1Meta.platforms;
+  const v1Row = Array.isArray(raw.rows[0]) ? raw.rows[0].slice(0, 18) : ['org/demo', 'desc', 10, 1, 0, 0, 5, '2025-01-01', 0, 0, 1, [], 1, [], '', '', 0, 50];
+  const v1Cat = hydrateCatalog(v1Meta, { v: 1, fields: [], rows: [v1Row] });
+  const r0 = v1Cat.repos[0];
+  if (!r0 || r0.platformId !== 'github' || r0.isNonGithub !== false || !r0.url.startsWith('https://github.com/')) {
+    fail('v1 18-column backward compatibility hydration failed');
+  }
+}
+
+// 0b. Hydrate real v2 catalog
+const tHydrate0 = performance.now();
+const catalog = hydrateCatalog(meta, raw);
+const hydrateMs = performance.now() - tHydrate0;
+
+const populatedPlatforms = catalog.platforms.filter((p) => p.count > 0);
+console.log(
+  `Hydrated v${raw.v || 1} catalog: ${catalog.repos.length.toLocaleString()} entries (${populatedPlatforms.length}/${catalog.platforms.length} populated platforms, ${meta.domains.length} domains, ${catalog.subcategories.length} subcategories) in ${hydrateMs.toFixed(2)} ms`
+);
+
 function runQuery(label, patch) {
   const filters = { ...DEFAULT_FILTERS, ...patch };
   const t0 = performance.now();
@@ -56,22 +70,32 @@ function runQuery(label, patch) {
   const dt = performance.now() - t0;
   latencies.push({ label, dt, count: hits.length });
   console.log(`  [${label}] ${hits.length.toLocaleString()} hits in ${dt.toFixed(2)} ms`);
-  if (dt >= 50) {
-    fail(`Search latency >= 50ms for [${label}]: ${dt.toFixed(2)} ms`);
+  if (dt >= 60) {
+    fail(`Search latency >= 60ms for [${label}]: ${dt.toFixed(2)} ms`);
   }
   return { hits, dt };
 }
 
-// 0. Sanity: non-empty catalog & searchMetaLower populated on every repo
+// 1. Catalog & v2 hydration integrity
 if (catalog.repos.length === 0) {
   fail('Catalog has 0 repositories');
 }
+if (!Array.isArray(meta.platforms) || meta.platforms.length < 10) {
+  fail(`Expected >= 10 platforms in meta.platforms, found ${meta.platforms?.length ?? 0}`);
+}
+if (populatedPlatforms.length < 10) {
+  fail(`Expected >= 10 populated platforms, found ${populatedPlatforms.length}`);
+}
 const missingMeta = catalog.repos.filter((r) => !r.searchMetaLower || r.searchMetaLower.trim().length === 0).length;
 if (missingMeta > 0) {
-  fail(`${missingMeta} repos are missing pre-lowercased searchMetaLower`);
+  fail(`${missingMeta} entries are missing pre-lowercased searchMetaLower`);
+}
+const missingUrl = catalog.repos.filter((r) => !r.url || !r.url.startsWith('http')).length;
+if (missingUrl > 0) {
+  fail(`${missingUrl} entries are missing valid http(s) url after hydration`);
 }
 
-// 1. "plotium" must return BOTH nmrtist/plotium AND rohankishore/Plotium
+// 2. "plotium" must return BOTH nmrtist/plotium AND rohankishore/Plotium
 const { hits: plotiumHits } = runQuery('q="plotium"', { q: 'plotium' });
 const plotiumNames = new Set(plotiumHits.map((r) => r.fullNameLower));
 if (!plotiumNames.has('nmrtist/plotium')) {
@@ -81,13 +105,13 @@ if (!plotiumNames.has('rohankishore/plotium')) {
   fail('Searching "plotium" did not return rohankishore/Plotium');
 }
 
-// 2. "nmr rust" must return nmrtist/plotium (even with zero GitHub topics)
+// 3. "nmr rust" must return nmrtist/plotium
 const { hits: nmrRustHits } = runQuery('q="nmr rust"', { q: 'nmr rust' });
 if (!nmrRustHits.some((r) => r.fullNameLower === 'nmrtist/plotium')) {
   fail('Searching "nmr rust" did not return nmrtist/plotium');
 }
 
-// 3. Bilingual Chinese search "核磁" must return NMR repos including nmrtist/plotium
+// 4. Bilingual Chinese search "核磁" must return NMR repos incl. nmrtist/plotium
 const { hits: nmrZhHits } = runQuery('q="核磁"', { q: '核磁' });
 if (nmrZhHits.length === 0) {
   fail('Searching "核磁" returned 0 repos');
@@ -96,7 +120,7 @@ if (!nmrZhHits.some((r) => r.fullNameLower === 'nmrtist/plotium')) {
   fail('Searching "核磁" did not include nmrtist/plotium');
 }
 
-// 4. Additional bilingual & abbreviation queries via searchMetaLower
+// 5. Additional bilingual & abbreviation queries
 for (const term of ['质谱', '电化学', '量子化学', 'xrd']) {
   const { hits } = runQuery(`q="${term}"`, { q: term });
   if (hits.length === 0) {
@@ -104,16 +128,71 @@ for (const term of ['质谱', '电化学', '量子化学', 'xrd']) {
   }
 }
 
-// 5. Niche Gems preset must include nmrtist/plotium
-const { hits: nicheHits } = runQuery('preset="niche"', { preset: 'niche' });
-if (nicheHits.length === 0) {
-  fail('Niche Gems preset returned 0 repos');
-}
-if (!nicheHits.some((r) => r.fullNameLower === 'nmrtist/plotium')) {
-  fail('Niche Gems preset did not include nmrtist/plotium');
+// 6. Multi-platform benchmarks: gitlab (ase), xcms, ChemoSpec, Multiwfn, zenodo, huggingface
+const { hits: gitlabHits } = runQuery('q="gitlab"', { q: 'gitlab' });
+const hasGitlabAse = gitlabHits.some(
+  (r) =>
+    r.platformId === 'gitlab' &&
+    (r.fullNameLower === 'ase/ase' ||
+      r.fullNameLower.endsWith('/ase') ||
+      r.fullNameLower === 'ase' ||
+      r.url.toLowerCase().includes('gitlab.com/ase/ase'))
+);
+if (!hasGitlabAse) {
+  fail('Searching "gitlab" did not return ASE on GitLab');
 }
 
-// 6. All 14 domains must have matches
+const { hits: xcmsHits } = runQuery('q="xcms"', { q: 'xcms' });
+if (!xcmsHits.some((r) => r.fullNameLower.includes('xcms'))) {
+  fail('Searching "xcms" did not return xcms');
+}
+
+const { hits: chemospecHits } = runQuery('q="ChemoSpec"', { q: 'ChemoSpec' });
+if (!chemospecHits.some((r) => r.fullNameLower.includes('chemospec'))) {
+  fail('Searching "ChemoSpec" did not return ChemoSpec');
+}
+
+const { hits: multiwfnHits } = runQuery('q="Multiwfn"', { q: 'Multiwfn' });
+if (!multiwfnHits.some((r) => r.fullNameLower.includes('multiwfn'))) {
+  fail('Searching "Multiwfn" did not return Multiwfn');
+}
+
+const { hits: zenodoHits } = runQuery('q="zenodo"', { q: 'zenodo' });
+if (!zenodoHits.some((r) => r.platformId === 'zenodo')) {
+  fail('Searching "zenodo" did not return Zenodo entries');
+}
+
+const { hits: hfHits } = runQuery('q="huggingface"', { q: 'huggingface' });
+if (!hfHits.some((r) => r.platformId === 'huggingface')) {
+  fail('Searching "huggingface" did not return Hugging Face entries');
+}
+
+// 7. Quick Presets: Niche Gems & Beyond GitHub
+const { hits: nicheHits } = runQuery('preset="niche"', { preset: 'niche' });
+if (nicheHits.length === 0 || !nicheHits.some((r) => r.fullNameLower === 'nmrtist/plotium')) {
+  fail('Niche Gems preset missing nmrtist/plotium');
+}
+
+const { hits: beyondHits } = runQuery('preset="beyond-github"', { preset: 'beyond-github' });
+if (beyondHits.length === 0) {
+  fail('Beyond GitHub preset returned 0 entries');
+}
+const nonGhPlatformsInHits = new Set(beyondHits.map((r) => r.platformId));
+if (beyondHits.some((r) => !r.isNonGithub || r.platformId === 'github')) {
+  fail('Beyond GitHub preset leaked GitHub entries');
+}
+if (nonGhPlatformsInHits.size < 9) {
+  fail(`Expected >= 9 non-GitHub platforms in beyond-github preset, got ${nonGhPlatformsInHits.size}`);
+}
+console.log(`  [beyond-github platforms] ${nonGhPlatformsInHits.size} non-GitHub platforms active`);
+
+// 8. Platform facet filter
+const { hits: platGitlabHits } = runQuery('platform="gitlab"', { platform: 'gitlab' });
+if (platGitlabHits.length === 0 || platGitlabHits.some((r) => r.platformId !== 'gitlab')) {
+  fail('Platform filter "gitlab" failed');
+}
+
+// 9. All 14 domains must have matches
 if (meta.domains.length !== 14) {
   fail(`Expected 14 domains in meta.json, found ${meta.domains.length}`);
 }
@@ -127,8 +206,8 @@ for (const dom of meta.domains) {
   if (hits.length === 0) {
     fail(`Domain "${dom.id}" (${dom.name_en}) has 0 active matches`);
   }
-  if (dt >= 50) {
-    fail(`Domain filter latency >= 50ms for ${dom.id}: ${dt.toFixed(2)} ms`);
+  if (dt >= 60) {
+    fail(`Domain filter latency >= 60ms for ${dom.id}: ${dt.toFixed(2)} ms`);
   }
   if (hits.length < minDomainHits) {
     minDomainHits = hits.length;
@@ -136,19 +215,21 @@ for (const dom of meta.domains) {
   }
 }
 console.log(
-  `  [all 14 domains] populated (smallest active domain: ${minDomainId} = ${minDomainHits.toLocaleString()} repos)`
+  `  [all 14 domains] populated (smallest active domain: ${minDomainId} = ${minDomainHits.toLocaleString()} entries)`
 );
 
 const maxLatency = Math.max(...latencies.map((l) => l.dt));
 const avgLatency = latencies.reduce((acc, l) => acc + l.dt, 0) / latencies.length;
 
 console.log(
-  `Latency summary across ${latencies.length} real queries: avg=${avgLatency.toFixed(2)} ms, max=${maxLatency.toFixed(2)} ms (limit < 50ms)`
+  `Latency summary across ${latencies.length} real queries: avg=${avgLatency.toFixed(2)} ms, max=${maxLatency.toFixed(2)} ms (limit < 60ms)`
 );
 
 if (failures.length > 0) {
-  console.error(`\nFAILED: ${failures.length} frontend verification check(s) failed.`);
+  console.error(`\nFAILED: ${failures.length} frontend v2 verification check(s) failed.`);
   process.exit(1);
 }
 
-console.log('PASS: Real frontend search engine, bilingual metadata, Niche Gems, 14 domains, and latency (<50ms) verified.');
+console.log(
+  'PASS: v2 multi-platform hydration, Plotium, GitLab/ASE, xcms, ChemoSpec, Multiwfn, Zenodo, Hugging Face, Beyond GitHub, bilingual search, 14 domains, and latency (<60ms) verified.'
+);

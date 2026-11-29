@@ -24,6 +24,22 @@
   --badge-gem-text: #92400e;
   --highlight-bg: #fde68a;
   --highlight-text: #16181d;
+  --plat-gitlab-bg: #ffedd5;
+  --plat-gitlab-text: #9a3412;
+  --plat-hf-bg: #fef3c7;
+  --plat-hf-text: #92400e;
+  --plat-zenodo-bg: #e0e7ff;
+  --plat-zenodo-text: #3730a3;
+  --plat-cran-bg: #d1fae5;
+  --plat-cran-text: #065f46;
+  --plat-conda-bg: #dcfce7;
+  --plat-conda-text: #166534;
+  --plat-dir-bg: #cffafe;
+  --plat-dir-text: #155e75;
+  --plat-journal-bg: #f3e8ff;
+  --plat-journal-text: #6b21a8;
+  --plat-other-bg: #ede9fe;
+  --plat-other-text: #5b21b6;
 }
 
 .dark {
@@ -50,6 +66,22 @@
   --badge-gem-text: #fde68a;
   --highlight-bg: rgba(251, 191, 36, 0.35);
   --highlight-text: #f9fafb;
+  --plat-gitlab-bg: rgba(251, 146, 60, 0.18);
+  --plat-gitlab-text: #fdba74;
+  --plat-hf-bg: rgba(251, 191, 36, 0.18);
+  --plat-hf-text: #fde68a;
+  --plat-zenodo-bg: rgba(129, 140, 248, 0.2);
+  --plat-zenodo-text: #c7d2fe;
+  --plat-cran-bg: rgba(52, 211, 153, 0.18);
+  --plat-cran-text: #6ee7b7;
+  --plat-conda-bg: rgba(74, 222, 128, 0.18);
+  --plat-conda-text: #86efac;
+  --plat-dir-bg: rgba(34, 211, 238, 0.18);
+  --plat-dir-text: #67e8f9;
+  --plat-journal-bg: rgba(192, 132, 252, 0.2);
+  --plat-journal-text: #e9d5ff;
+  --plat-other-bg: rgba(167, 139, 250, 0.2);
+  --plat-other-text: #ddd6fe;
 }
 
 html,
