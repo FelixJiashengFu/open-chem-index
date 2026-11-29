@@ -1,0 +1,221 @@
+import { ArrowUpRight, GitFork, Sparkles, Star, Tag } from 'lucide-react';
+import type { LoadedCatalog } from '../data/loadCatalog';
+import { t } from '../i18n/translations';
+import type { Lang, RepoRecord } from '../types/catalog';
+
+interface RepoRowProps {
+  repo: RepoRecord;
+  catalog: LoadedCatalog;
+  lang: Lang;
+  query: string;
+  onInspect: (repo: RepoRecord) => void;
+  onSelectDomain: (domId: string) => void;
+}
+
+export function highlightText(text: string, query: string): React.ReactNode {
+  const terms = query
+    .trim()
+    .split(/\s+/)
+    .filter((w) => w.length >= 2)
+    .slice(0, 8);
+  if (terms.length === 0 || !text) return text;
+  const escaped = terms.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const re = new RegExp(`(${escaped.join('|')})`, 'gi');
+  const parts = text.split(re);
+  return parts.map((part, idx) =>
+    idx % 2 === 1 ? (
+      <mark
+        key={idx}
+        className="px-0.5 rounded-sm"
+        style={{ backgroundColor: 'var(--highlight-bg)', color: 'var(--highlight-text)' }}
+      >
+        {part}
+      </mark>
+    ) : (
+      part
+    )
+  );
+}
+
+export function RepoRow({ repo, catalog, lang, query, onInspect, onSelectDomain }: RepoRowProps) {
+  const primaryDomain = catalog.meta.domains[repo.primaryDomIdx];
+  const pushedText =
+    repo.pushedDays === 0 ? t(lang, 'today') : `${repo.pushedDays}${t(lang, 'daysAgo')}`;
+
+  return (
+    <article
+      className="px-3.5 sm:px-4 py-3.5 rounded-xl border transition-colors hover:border-[var(--border-strong)] min-w-0"
+      style={{
+        backgroundColor: 'var(--bg-surface)',
+        borderColor: 'var(--border-default)',
+      }}
+    >
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 min-w-0">
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => onInspect(repo)}
+              className="font-mono-num text-sm font-semibold hover:underline text-left cursor-pointer break-all"
+              style={{ color: 'var(--accent-primary)' }}
+            >
+              {highlightText(repo.fullName, query)}
+            </button>
+
+            <a
+              href={`https://github.com/${repo.fullName}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open ${repo.fullName} on GitHub`}
+              className="p-0.5 rounded hover:opacity-75"
+              style={{ color: 'var(--text-muted)' }}
+            >
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+
+            {repo.releaseTag && (
+              <span
+                className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-mono-num border max-w-full truncate"
+                style={{
+                  borderColor: 'var(--border-default)',
+                  color: 'var(--text-secondary)',
+                  backgroundColor: 'var(--bg-canvas)',
+                }}
+              >
+                <Tag className="w-2.5 h-2.5 shrink-0" aria-hidden="true" />
+                {repo.releaseTag}
+              </span>
+            )}
+
+            {repo.isNew && (
+              <span
+                className="px-1.5 py-0.5 rounded text-[10px] font-semibold"
+                style={{ backgroundColor: 'var(--badge-new-bg)', color: 'var(--badge-new-text)' }}
+              >
+                {t(lang, 'newBadge')}
+              </span>
+            )}
+
+            {repo.isNicheGem && (
+              <span
+                className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-semibold"
+                style={{ backgroundColor: 'var(--badge-gem-bg)', color: 'var(--badge-gem-text)' }}
+              >
+                <Sparkles className="w-2.5 h-2.5" aria-hidden="true" />
+                {t(lang, 'gemBadge')}
+              </span>
+            )}
+
+            {repo.isJoss && (
+              <span
+                className="px-1.5 py-0.5 rounded text-[10px] font-semibold"
+                style={{ backgroundColor: 'var(--accent-teal-soft)', color: 'var(--accent-teal)' }}
+              >
+                {t(lang, 'jossBadge')}
+              </span>
+            )}
+
+            {repo.isArchived && (
+              <span
+                className="px-1.5 py-0.5 rounded text-[10px]"
+                style={{ backgroundColor: 'var(--bg-surface-alt)', color: 'var(--text-muted)' }}
+              >
+                {t(lang, 'archived')}
+              </span>
+            )}
+          </div>
+
+          <p
+            className="mt-1 text-xs sm:text-sm leading-relaxed break-words [overflow-wrap:anywhere]"
+            style={{ color: 'var(--text-secondary)' }}
+          >
+            {repo.desc ? highlightText(repo.desc, query) : <span className="italic opacity-60">No description</span>}
+          </p>
+
+          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+            {primaryDomain && (
+              <button
+                type="button"
+                aria-label={`${t(lang, 'filterByDomain')}: ${lang === 'zh' ? primaryDomain.name_zh : primaryDomain.name_en}`}
+                onClick={() => onSelectDomain(primaryDomain.id)}
+                className="px-2 py-0.5 rounded text-[11px] font-medium cursor-pointer hover:opacity-85 max-w-full truncate"
+                style={{
+                  backgroundColor: 'var(--accent-primary-soft)',
+                  color: 'var(--accent-primary)',
+                }}
+              >
+                {lang === 'zh' ? primaryDomain.name_zh : primaryDomain.name_en}
+              </button>
+            )}
+
+            {repo.subIdxs.slice(0, 2).map((si) => {
+              const sub = catalog.subcategories[si];
+              if (!sub) return null;
+              return (
+                <span
+                  key={sub.id}
+                  className="px-2 py-0.5 rounded text-[11px] max-w-full truncate"
+                  style={{
+                    backgroundColor: 'var(--bg-surface-alt)',
+                    color: 'var(--text-secondary)',
+                  }}
+                >
+                  {lang === 'zh' ? sub.name_zh : sub.name_en}
+                </span>
+              );
+            })}
+
+            {repo.topics.slice(0, 4).map((topic) => (
+              <span
+                key={topic}
+                className="px-1.5 py-0.5 rounded text-[10px] font-mono-num border max-w-full break-all"
+                style={{
+                  borderColor: 'var(--border-default)',
+                  color: 'var(--text-muted)',
+                }}
+              >
+                #{topic}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* Right Telemetry Column */}
+        <div
+          className="flex flex-wrap sm:flex-col items-center sm:items-end justify-between sm:justify-start gap-2 sm:gap-1 shrink-0 text-xs font-mono-num pt-1 sm:pt-0"
+          style={{ color: 'var(--text-secondary)' }}
+        >
+          <div className="flex items-center gap-3">
+            <span
+              aria-label={`${repo.stars.toLocaleString()} stars`}
+              className="inline-flex items-center gap-1 font-semibold"
+              style={{ color: 'var(--text-primary)' }}
+            >
+              <Star className="w-3.5 h-3.5" style={{ color: 'var(--accent-amber)' }} aria-hidden="true" />
+              {repo.stars.toLocaleString()}
+              {repo.starsDelta > 0 && (
+                <span className="text-[10px]" style={{ color: 'var(--accent-teal)' }}>
+                  +{repo.starsDelta}
+                </span>
+              )}
+            </span>
+            <span
+              aria-label={`${repo.forks.toLocaleString()} forks`}
+              className="inline-flex items-center gap-1"
+              style={{ color: 'var(--text-muted)' }}
+            >
+              <GitFork className="w-3 h-3" aria-hidden="true" />
+              {repo.forks.toLocaleString()}
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px]" style={{ color: 'var(--text-muted)' }}>
+            <span>{repo.language}</span>
+            {repo.license && <span>· {repo.license}</span>}
+            <span>· {pushedText}</span>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}

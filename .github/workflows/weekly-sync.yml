@@ -1,0 +1,94 @@
+name: Weekly Chemistry Catalog Sync & Pages Deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Every Monday at 03:00 UTC
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+    inputs:
+      crawl_mode:
+        description: 'Crawl mode (weekly incremental, full refresh, or build-only)'
+        required: false
+        default: 'weekly'
+        type: choice
+        options:
+          - weekly
+          - full
+          - build-only
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-and-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-and-build:
+    runs-on: ubuntu-latest
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Python
+        if: github.event_name != 'push' && inputs.crawl_mode != 'build-only'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run GitHub Chemistry Crawler
+        if: github.event_name != 'push' && inputs.crawl_mode != 'build-only'
+        env:
+          CRAWLER_TOKEN: ${{ secrets.CRAWLER_TOKEN || github.token }}
+        run: |
+          MODE="${{ inputs.crawl_mode || 'weekly' }}"
+          python -u scripts/crawl_github_chem.py --mode "$MODE"
+          python scripts/verify_catalog.py
+
+      - name: Commit and push updated catalog data
+        if: github.event_name != 'push' && inputs.crawl_mode != 'build-only'
+        run: |
+          git config user.name "openchemindex-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [[ -n "$(git status --porcelain public/data data/state)" ]]; then
+            git add public/data data/state
+            git commit -m "chore(data): weekly chemistry catalog sync [skip ci]"
+            git push origin HEAD:main
+          else
+            echo "No catalog changes detected."
+          fi
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies & build
+        run: |
+          npm ci
+          npm run build
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: sync-and-build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,39 @@
+name: Submit a Chemistry Repository
+description: Recommend an open-source chemistry library or tool on GitHub to be indexed in OpenChemIndex.
+title: "[Submit] owner/repo"
+labels: ["submission", "enhancement"]
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: GitHub Repository (owner/repo or URL)
+      description: Example: nmrtist/plotium or https://github.com/nmrtist/plotium
+      placeholder: owner/repo
+    validations:
+      required: true
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Primary Chemistry Domain
+      options:
+        - Quantum Chemistry & Electronic Structure
+        - Molecular Dynamics & Statistical Mechanics
+        - AI4Chem & ML Interatomic Potentials
+        - Cheminformatics & Molecular Representations
+        - Drug Discovery & Molecular Docking
+        - Spectroscopy & Analytical Chemistry (NMR/MS/XRD/Raman)
+        - Materials Science & Crystallography
+        - Electrochemistry, Batteries & Energy
+        - Organic Synthesis & Catalysis
+        - Chemical Engineering & Thermodynamics
+        - Lab Automation, Robotics & ELN
+        - Molecular Visualization & Chemical Plotting
+        - Biochemistry & Structural Biology
+        - Chemistry Education & Curated Lists
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Why is this repository useful? (Optional)
+      placeholder: Brief note on what the library/tool does (e.g., NMR/XRD figure preparation, force field parameterization, etc.)
