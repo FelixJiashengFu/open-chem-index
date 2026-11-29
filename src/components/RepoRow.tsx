@@ -1,4 +1,5 @@
 import { ArrowUpRight, GitFork, Sparkles, Star, Tag } from 'lucide-react';
+import { getBilingualDescription } from '../data/bilingualDesc';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { t } from '../i18n/translations';
 import type { Lang, RepoRecord } from '../types/catalog';
@@ -8,6 +9,7 @@ interface RepoRowProps {
   repo: RepoRecord;
   catalog: LoadedCatalog;
   lang: Lang;
+  bilingualDesc: boolean;
   query: string;
   onInspect: (repo: RepoRecord) => void;
   onSelectDomain: (domId: string) => void;
@@ -43,11 +45,23 @@ export function RepoRow({
   repo,
   catalog,
   lang,
+  bilingualDesc,
   query,
   onInspect,
   onSelectDomain,
   onSelectPlatform,
 }: RepoRowProps) {
+  const biDesc = getBilingualDescription(repo, catalog, catalog.descZhMap);
+  const primaryDesc = lang === 'zh' ? biDesc.zh : biDesc.en || biDesc.zh;
+  const secondaryDesc = bilingualDesc
+    ? lang === 'zh'
+      ? biDesc.en && biDesc.en !== biDesc.zh
+        ? { tag: 'EN', text: biDesc.en }
+        : null
+      : biDesc.zh && biDesc.zh !== biDesc.en
+      ? { tag: '中', text: biDesc.zh }
+      : null
+    : null;
   const primaryDomain = catalog.meta.domains[repo.primaryDomIdx];
   const platformLabel = lang === 'zh' ? repo.platformNameZh : repo.platformNameEn;
   const dateText =
@@ -158,10 +172,24 @@ export function RepoRow({
 
           <p
             className="mt-1 text-xs sm:text-sm leading-relaxed break-words [overflow-wrap:anywhere]"
-            style={{ color: 'var(--text-secondary)' }}
+            style={{ color: 'var(--text-primary)' }}
           >
-            {repo.desc ? highlightText(repo.desc, query) : <span className="italic opacity-60">No description</span>}
+            {primaryDesc ? highlightText(primaryDesc, query) : <span className="italic opacity-60">No description</span>}
           </p>
+          {secondaryDesc && (
+            <p
+              className="mt-0.5 text-[11px] sm:text-xs leading-relaxed break-words [overflow-wrap:anywhere] flex items-baseline gap-1.5"
+              style={{ color: 'var(--text-muted)' }}
+            >
+              <span
+                className="px-1 py-px rounded text-[9px] font-mono-num shrink-0 border"
+                style={{ borderColor: 'var(--border-default)', color: 'var(--text-muted)' }}
+              >
+                {secondaryDesc.tag}
+              </span>
+              <span>{highlightText(secondaryDesc.text, query)}</span>
+            </p>
+          )}
 
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
             {primaryDomain && (

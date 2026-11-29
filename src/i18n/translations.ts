@@ -123,6 +123,10 @@ export const UI_TEXT = {
     statsSummary: '图谱核心统计',
     homeLink: '返回 OpenChemIndex 首页',
     filterByDomain: '按学科筛选',
+    bilingualToggle: '双语简介',
+    descZhLabel: '中文简介',
+    descEnLabel: '英文原文',
+    siteIntro: '收录全球 13 大代码与科研平台的 31,500+ 开源化学工具（GitHub、GitLab、Zenodo、Hugging Face、CRAN/Bioconductor、Conda、bio.tools、NMRbox 等），覆盖 14 大化学学科与 55 个子方向，每周一自动同步。',
   },
   en: {
     brandSubtitle: 'Global Multi-Platform Open Chemistry Atlas · 13 Forges & Registries · Auto-Updated Weekly',
@@ -246,6 +250,10 @@ export const UI_TEXT = {
     statsSummary: 'Catalog statistics',
     homeLink: 'OpenChemIndex home',
     filterByDomain: 'Filter by domain',
+    bilingualToggle: 'Bilingual',
+    descZhLabel: 'Chinese Summary',
+    descEnLabel: 'Original Description',
+    siteIntro: 'Exhaustive atlas of 31,500+ open-source chemistry tools across 13 global platforms (GitHub, GitLab, Zenodo, Hugging Face, CRAN/Bioc, Conda, bio.tools, NMRbox, etc.), 14 domains, and 55 subcategories — auto-synced every Monday.',
   },
 } as const;
 

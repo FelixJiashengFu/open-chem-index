@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUpRight, Check, Copy, ExternalLink, GitFork, Star, Terminal, X } from 'lucide-react';
+import { getBilingualDescription } from '../data/bilingualDesc';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { findSimilarRepos } from '../data/searchEngine';
 import { SOURCE_LABELS, t } from '../i18n/translations';
@@ -147,12 +148,35 @@ export function RepoDrawer({
                 />
               )}
             </div>
-            <p
-              className="mt-1.5 text-sm leading-relaxed break-words [overflow-wrap:anywhere]"
-              style={{ color: 'var(--text-secondary)' }}
-            >
-              {repo.desc || 'No description'}
-            </p>
+            <div className="mt-2 space-y-1.5">
+              {(() => {
+                const bi = getBilingualDescription(repo, catalog, catalog.descZhMap);
+                return (
+                  <>
+                    <p
+                      className="text-sm leading-relaxed break-words [overflow-wrap:anywhere]"
+                      style={{ color: 'var(--text-primary)' }}
+                    >
+                      {bi.zh || bi.en || 'No description'}
+                    </p>
+                    {bi.en && bi.en !== bi.zh && (
+                      <p
+                        className="text-xs leading-relaxed break-words [overflow-wrap:anywhere] flex items-baseline gap-1.5"
+                        style={{ color: 'var(--text-muted)' }}
+                      >
+                        <span
+                          className="px-1 py-px rounded text-[9px] font-mono-num shrink-0 border"
+                          style={{ borderColor: 'var(--border-default)' }}
+                        >
+                          EN
+                        </span>
+                        <span>{bi.en}</span>
+                      </p>
+                    )}
+                  </>
+                );
+              })()}
+            </div>
           </div>
           <button
             ref={closeBtnRef}

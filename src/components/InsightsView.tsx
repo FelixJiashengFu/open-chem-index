@@ -1,11 +1,14 @@
 import { ArrowUpRight, Calendar, Sparkles, Star, Tag, TrendingUp } from 'lucide-react';
+import { getBilingualDescription } from '../data/bilingualDesc';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { SOURCE_LABELS, t } from '../i18n/translations';
 import type { DigestEntry, Lang, WeeklyChangelog } from '../types/catalog';
 
 interface WeeklyViewProps {
   changelog: WeeklyChangelog | null;
+  catalog: LoadedCatalog;
   lang: Lang;
+  bilingualDesc: boolean;
   onJumpToRepo: (fullName: string) => void;
 }
 
@@ -13,15 +16,22 @@ function DigestColumn({
   title,
   icon,
   items,
+  catalog,
+  lang,
+  bilingualDesc,
   emptyText,
   onJump,
 }: {
   title: string;
   icon: React.ReactNode;
   items: DigestEntry[];
+  catalog: LoadedCatalog;
+  lang: Lang;
+  bilingualDesc: boolean;
   emptyText: string;
   onJump: (name: string) => void;
 }) {
+  const repoByName = new Map(catalog.repos.map((r) => [r.fullNameLower, r]));
   return (
     <div
       className="rounded-xl border p-4 space-y-3 min-w-0"
@@ -63,12 +73,40 @@ function DigestColumn({
                   <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
               </div>
-              <p
-                className="mt-1 line-clamp-2 break-words [overflow-wrap:anywhere]"
-                style={{ color: 'var(--text-secondary)' }}
-              >
-                {item.desc || '—'}
-              </p>
+              {(() => {
+                const matched = repoByName.get(item.full_name.toLowerCase());
+                const bi = matched
+                  ? getBilingualDescription(matched, catalog, catalog.descZhMap)
+                  : { zh: item.desc || '—', en: '' };
+                const primary = lang === 'zh' ? bi.zh : bi.en || bi.zh;
+                const secondary = bilingualDesc
+                  ? lang === 'zh'
+                    ? bi.en && bi.en !== bi.zh
+                      ? bi.en
+                      : ''
+                    : bi.zh && bi.zh !== bi.en
+                    ? bi.zh
+                    : ''
+                  : '';
+                return (
+                  <div className="mt-1 space-y-0.5">
+                    <p
+                      className="line-clamp-2 break-words [overflow-wrap:anywhere]"
+                      style={{ color: 'var(--text-primary)' }}
+                    >
+                      {primary || '—'}
+                    </p>
+                    {secondary && (
+                      <p
+                        className="line-clamp-1 text-[11px] break-words [overflow-wrap:anywhere]"
+                        style={{ color: 'var(--text-muted)' }}
+                      >
+                        {secondary}
+                      </p>
+                    )}
+                  </div>
+                );
+              })()}
               <div
                 className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono-num text-[11px]"
                 style={{ color: 'var(--text-muted)' }}
@@ -99,7 +137,7 @@ function DigestColumn({
   );
 }
 
-export function WeeklyView({ changelog, lang, onJumpToRepo }: WeeklyViewProps) {
+export function WeeklyView({ changelog, catalog, lang, bilingualDesc, onJumpToRepo }: WeeklyViewProps) {
   if (!changelog) {
     return (
       <div className="max-w-[1440px] mx-auto px-3 sm:px-6 py-12 text-center text-sm" style={{ color: 'var(--text-muted)' }}>
@@ -122,6 +160,9 @@ export function WeeklyView({ changelog, lang, onJumpToRepo }: WeeklyViewProps) {
           title={t(lang, 'weeklyRisingSection')}
           icon={<TrendingUp className="w-4 h-4 shrink-0" style={{ color: 'var(--accent-teal)' }} aria-hidden="true" />}
           items={changelog.rising_repos}
+          catalog={catalog}
+          lang={lang}
+          bilingualDesc={bilingualDesc}
           emptyText={t(lang, 'noItemsThisWeek')}
           onJump={onJumpToRepo}
         />
@@ -129,6 +170,9 @@ export function WeeklyView({ changelog, lang, onJumpToRepo }: WeeklyViewProps) {
           title={t(lang, 'weeklyReleaseSection')}
           icon={<Tag className="w-4 h-4 shrink-0" style={{ color: 'var(--accent-primary)' }} aria-hidden="true" />}
           items={changelog.recent_releases}
+          catalog={catalog}
+          lang={lang}
+          bilingualDesc={bilingualDesc}
           emptyText={t(lang, 'noItemsThisWeek')}
           onJump={onJumpToRepo}
         />
@@ -136,6 +180,9 @@ export function WeeklyView({ changelog, lang, onJumpToRepo }: WeeklyViewProps) {
           title={t(lang, 'weeklyNicheSection')}
           icon={<Sparkles className="w-4 h-4 shrink-0" style={{ color: 'var(--accent-amber)' }} aria-hidden="true" />}
           items={changelog.niche_highlights}
+          catalog={catalog}
+          lang={lang}
+          bilingualDesc={bilingualDesc}
           emptyText={t(lang, 'noItemsThisWeek')}
           onJump={onJumpToRepo}
         />
@@ -143,6 +190,9 @@ export function WeeklyView({ changelog, lang, onJumpToRepo }: WeeklyViewProps) {
           title={t(lang, 'weeklyNewSection')}
           icon={<Star className="w-4 h-4 shrink-0" style={{ color: 'var(--accent-amber)' }} aria-hidden="true" />}
           items={changelog.new_repos}
+          catalog={catalog}
+          lang={lang}
+          bilingualDesc={bilingualDesc}
           emptyText={t(lang, 'noItemsThisWeek')}
           onJump={onJumpToRepo}
         />

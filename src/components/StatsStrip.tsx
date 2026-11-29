@@ -93,6 +93,12 @@ export function StatsStrip({
           <span className="hidden xl:inline shrink-0">· {t(lang, 'autoScheduleBadge')}</span>
         </div>
       </div>
+      <div
+        className="max-w-[1440px] mx-auto px-3 sm:px-6 pb-2 text-[11px] leading-relaxed"
+        style={{ color: 'var(--text-muted)' }}
+      >
+        <p className="truncate sm:whitespace-normal">{t(lang, 'siteIntro')}</p>
+      </div>
     </section>
   );
 }

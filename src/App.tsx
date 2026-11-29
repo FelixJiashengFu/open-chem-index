@@ -43,6 +43,23 @@ export function App() {
   });
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [inspectedRepo, setInspectedRepo] = useState<RepoRecord | null>(null);
+  const [bilingualDesc, setBilingualDesc] = useState<boolean>(() => {
+    try {
+      const saved = localStorage.getItem('oci_bilingual');
+      if (saved === '0') return false;
+    } catch {
+      // ignore
+    }
+    return true;
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('oci_bilingual', bilingualDesc ? '1' : '0');
+    } catch {
+      // ignore
+    }
+  }, [bilingualDesc]);
 
   useEffect(() => {
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
@@ -186,6 +203,8 @@ export function App() {
                     filters={filters}
                     catalog={catalog}
                     lang={lang}
+                    bilingualDesc={bilingualDesc}
+                    onToggleBilingualDesc={() => setBilingualDesc((v) => !v)}
                     mobileFiltersOpen={mobileFiltersOpen}
                     onUpdate={(patch, reset = true) => updateFilters(patch, reset)}
                     onOpenMobileFilters={() => setMobileFiltersOpen(true)}
@@ -203,6 +222,7 @@ export function App() {
                           repo={repo}
                           catalog={catalog}
                           lang={lang}
+                          bilingualDesc={bilingualDesc}
                           query={filters.q}
                           onInspect={setInspectedRepo}
                           onSelectDomain={(domId) => updateFilters({ domain: domId, sub: '' })}
@@ -218,6 +238,7 @@ export function App() {
                           repo={repo}
                           catalog={catalog}
                           lang={lang}
+                          bilingualDesc={bilingualDesc}
                           query={filters.q}
                           onInspect={setInspectedRepo}
                           onSelectDomain={(domId) => updateFilters({ domain: domId, sub: '' })}
@@ -245,7 +266,13 @@ export function App() {
 
           {activeTab === 'weekly' && (
             <main id="main-content" className="flex-1 min-w-0">
-              <WeeklyView changelog={changelog} lang={lang} onJumpToRepo={handleJumpToRepo} />
+              <WeeklyView
+                changelog={changelog}
+                catalog={catalog}
+                lang={lang}
+                bilingualDesc={bilingualDesc}
+                onJumpToRepo={handleJumpToRepo}
+              />
             </main>
           )}
 

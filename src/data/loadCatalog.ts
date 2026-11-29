@@ -9,6 +9,7 @@ import type {
 export interface LoadedCatalog {
   meta: CatalogMeta;
   repos: RepoRecord[];
+  descZhMap: Record<string, string>;
   platforms: PlatformMeta[];
   subcategories: (SubcategoryMeta & { domainId: string })[];
   domainIdByIdx: string[];
@@ -34,7 +35,11 @@ const DEFAULT_GITHUB_PLATFORM: PlatformMeta = {
 // Generic GitHub discovery channels excluded from keyword searchMetaLower to avoid noisy hits
 const GENERIC_SOURCES = new Set(['topic', 'readme', 'org', 'seed', 'awesome']);
 
-export function hydrateCatalog(meta: CatalogMeta, raw: RawReposJson): LoadedCatalog {
+export function hydrateCatalog(
+  meta: CatalogMeta,
+  raw: RawReposJson,
+  descZhMap: Record<string, string> = {}
+): LoadedCatalog {
   const domainIdByIdx = meta.domains.map((d) => d.id);
   const domainIdxById: Record<string, number> = {};
   const subcategories: (SubcategoryMeta & { domainId: string })[] = [];
@@ -175,6 +180,10 @@ export function hydrateCatalog(meta: CatalogMeta, raw: RawReposJson): LoadedCata
     if (langLower) {
       searchMetaLower = searchMetaLower ? `${searchMetaLower} ${langLower}` : langLower;
     }
+    const curatedZh = descZhMap[fullName.toLowerCase()];
+    if (curatedZh) {
+      searchMetaLower = searchMetaLower ? `${searchMetaLower} ${curatedZh.toLowerCase()}` : curatedZh.toLowerCase();
+    }
 
     return {
       id: idx,
@@ -222,6 +231,7 @@ export function hydrateCatalog(meta: CatalogMeta, raw: RawReposJson): LoadedCata
   return {
     meta,
     repos,
+    descZhMap,
     platforms,
     subcategories,
     domainIdByIdx,
@@ -236,24 +246,26 @@ export async function fetchCatalogData(): Promise<{
   catalog: LoadedCatalog;
   changelog: WeeklyChangelog | null;
 }> {
-  const [metaRes, reposRes, changelogRes] = await Promise.all([
+  const [metaRes, reposRes, changelogRes, descZhRes] = await Promise.all([
     fetch('./data/meta.json'),
     fetch('./data/repos.json'),
     fetch('./data/weekly_changelog.json').catch(() => null),
+    fetch('./data/desc_zh.json').catch(() => null),
   ]);
 
   if (!metaRes.ok || !reposRes.ok) {
     throw new Error(`HTTP ${metaRes.status} / ${reposRes.status}`);
   }
 
-  const [meta, rawRepos, changelog] = await Promise.all([
+  const [meta, rawRepos, changelog, descZhMap] = await Promise.all([
     metaRes.json() as Promise<CatalogMeta>,
     reposRes.json() as Promise<RawReposJson>,
     changelogRes && changelogRes.ok ? (changelogRes.json() as Promise<WeeklyChangelog>) : Promise.resolve(null),
+    descZhRes && descZhRes.ok ? (descZhRes.json() as Promise<Record<string, string>>) : Promise.resolve({}),
   ]);
 
   return {
-    catalog: hydrateCatalog(meta, rawRepos),
+    catalog: hydrateCatalog(meta, rawRepos, descZhMap),
     changelog,
   };
 }

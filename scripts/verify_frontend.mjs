@@ -21,17 +21,20 @@ async function importTsModule(relPath) {
 
 const { hydrateCatalog } = await importTsModule('src/data/loadCatalog.ts');
 const { DEFAULT_FILTERS, filterAndSortRepos } = await importTsModule('src/data/searchEngine.ts');
+const { getBilingualDescription } = await importTsModule('src/data/bilingualDesc.ts');
 
 const metaPath = path.join(root, 'public/data/meta.json');
 const reposPath = path.join(root, 'public/data/repos.json');
+const descZhPath = path.join(root, 'public/data/desc_zh.json');
 
-if (!fs.existsSync(metaPath) || !fs.existsSync(reposPath)) {
-  console.error('FAIL: public/data/meta.json or public/data/repos.json is missing.');
+if (!fs.existsSync(metaPath) || !fs.existsSync(reposPath) || !fs.existsSync(descZhPath)) {
+  console.error('FAIL: public/data/meta.json, repos.json, or desc_zh.json is missing.');
   process.exit(1);
 }
 
 const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
 const raw = JSON.parse(fs.readFileSync(reposPath, 'utf8'));
+const descZhMap = JSON.parse(fs.readFileSync(descZhPath, 'utf8'));
 
 const failures = [];
 const latencies = [];
@@ -53,9 +56,9 @@ function fail(msg) {
   }
 }
 
-// 0b. Hydrate real v2 catalog
+// 0b. Hydrate real v2 catalog with curated desc_zh.json
 const tHydrate0 = performance.now();
-const catalog = hydrateCatalog(meta, raw);
+const catalog = hydrateCatalog(meta, raw, descZhMap);
 const hydrateMs = performance.now() - tHydrate0;
 
 const populatedPlatforms = catalog.platforms.filter((p) => p.count > 0);
@@ -224,6 +227,29 @@ const avgLatency = latencies.reduce((acc, l) => acc + l.dt, 0) / latencies.lengt
 console.log(
   `Latency summary across ${latencies.length} real queries: avg=${avgLatency.toFixed(2)} ms, max=${maxLatency.toFixed(2)} ms (limit < 60ms)`
 );
+
+// 7. Bilingual description engine check (curated + synthesized long-tail)
+for (const slug of ['nmrtist/plotium', 'rohankishore/plotium', 'gitlab:ase/ase', 'academic:multiwfn']) {
+  const rec = catalog.repos.find((r) => r.fullNameLower === slug);
+  if (!rec) {
+    fail(`Missing bilingual check repo: ${slug}`);
+  } else {
+    const bi = getBilingualDescription(rec, catalog, catalog.descZhMap);
+    if (!/[\u4e00-\u9fff]/.test(bi.zh) || !bi.en) {
+      fail(`Bilingual description invalid for ${slug}: zh=${bi.zh}`);
+    }
+  }
+}
+const uncurated = catalog.repos.find((r) => !descZhMap[r.fullNameLower] && r.desc.length > 10);
+if (!uncurated) {
+  fail('Could not find uncurated long-tail repo for bilingual synthesis test');
+} else {
+  const biLong = getBilingualDescription(uncurated, catalog, catalog.descZhMap);
+  if (!/[\u4e00-\u9fff]/.test(biLong.zh)) {
+    fail(`Synthesized Chinese description failed for ${uncurated.fullName}`);
+  }
+  console.log(`  [bilingual sample] ${uncurated.fullName} -> ${biLong.zh}`);
+}
 
 if (failures.length > 0) {
   console.error(`\nFAILED: ${failures.length} frontend v2 verification check(s) failed.`);

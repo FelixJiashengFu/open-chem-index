@@ -8,6 +8,8 @@ interface RepoListToolbarProps {
   filters: FilterState;
   catalog: LoadedCatalog;
   lang: Lang;
+  bilingualDesc: boolean;
+  onToggleBilingualDesc: () => void;
   mobileFiltersOpen: boolean;
   onUpdate: (patch: Partial<FilterState>, resetPage?: boolean) => void;
   onOpenMobileFilters: () => void;
@@ -30,6 +32,8 @@ export function RepoListToolbar({
   filters,
   catalog,
   lang,
+  bilingualDesc,
+  onToggleBilingualDesc,
   mobileFiltersOpen,
   onUpdate,
   onOpenMobileFilters,
@@ -135,6 +139,20 @@ export function RepoListToolbar({
               <option value="name">{t(lang, 'sortName')}</option>
             </select>
           </label>
+
+          <button
+            type="button"
+            aria-pressed={bilingualDesc}
+            onClick={onToggleBilingualDesc}
+            className="px-2.5 py-1.5 rounded-md border text-[11px] font-medium cursor-pointer transition-colors"
+            style={{
+              backgroundColor: bilingualDesc ? 'var(--accent-primary-soft)' : 'var(--bg-canvas)',
+              borderColor: bilingualDesc ? 'var(--accent-primary)' : 'var(--border-default)',
+              color: bilingualDesc ? 'var(--accent-primary)' : 'var(--text-secondary)',
+            }}
+          >
+            {t(lang, 'bilingualToggle')}
+          </button>
 
           <div
             className="flex items-center p-0.5 rounded-md border shrink-0"
