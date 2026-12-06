@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { ArrowUpRight, Calendar, Sparkles, Star, Tag, TrendingUp } from 'lucide-react';
 import { getBilingualDescription } from '../data/bilingualDesc';
 import type { LoadedCatalog } from '../data/loadCatalog';
@@ -244,6 +245,7 @@ interface InsightsViewProps {
   onFilterDomain: (domId: string) => void;
   onFilterLang: (langName: string) => void;
   onFilterSource: (src: string) => void;
+  onFilterLicense?: (licName: string) => void;
 }
 
 export function InsightsView({
@@ -253,18 +255,90 @@ export function InsightsView({
   onFilterDomain,
   onFilterLang,
   onFilterSource,
+  onFilterLicense,
 }: InsightsViewProps) {
-  const { meta, platforms } = catalog;
+  const { meta, platforms, repos } = catalog;
   const activePlatforms = [...platforms].filter((p) => p.count > 0).sort((a, b) => b.count - a.count);
   const maxPlat = Math.max(1, ...activePlatforms.map((p) => p.count));
   const maxDom = Math.max(1, ...meta.domains.map((d) => d.count));
   const topLangs = meta.languages.slice(0, 15);
   const maxLang = Math.max(1, ...topLangs.map((l) => l.count));
+  const topLicenses = useMemo(() => meta.licenses.filter((l) => l.count > 0).slice(0, 10), [meta.licenses]);
+  const maxLic = Math.max(1, ...topLicenses.map((l) => l.count));
   const activeSources = [...meta.sources]
     .filter((s) => (meta.channel_stats?.[s] || 0) > 0)
     .sort((a, b) => (meta.channel_stats?.[b] || 0) - (meta.channel_stats?.[a] || 0))
     .slice(0, 15);
   const maxSrc = Math.max(1, ...activeSources.map((s) => meta.channel_stats?.[s] || 0));
+
+  const analytics = useMemo(() => {
+    const ghStars = repos
+      .filter((r) => !r.isNonGithub)
+      .map((r) => r.stars)
+      .sort((a, b) => a - b);
+    const nGh = ghStars.length;
+    const totalStars = ghStars.reduce((acc, s) => acc + s, 0);
+    let weightedSum = 0;
+    let nicheCount = 0;
+    for (let i = 0; i < nGh; i++) {
+      weightedSum += (2 * (i + 1) - nGh - 1) * ghStars[i];
+      if (ghStars[i] < 60) nicheCount++;
+    }
+    const gini = nGh > 0 && totalStars > 0 ? weightedSum / (nGh * totalStars) : 0;
+    const top1Count = Math.max(1, Math.floor(nGh * 0.01));
+    const top1Stars = ghStars.slice(nGh - top1Count).reduce((a, b) => a + b, 0);
+    const top1Share = totalStars > 0 ? (top1Stars / totalStars) * 100 : 0;
+    const nichePct = nGh > 0 ? (nicheCount / nGh) * 100 : 0;
+
+    // 25-point Lorenz curve
+    const lorenzPts: [number, number][] = [[0, 0]];
+    if (nGh > 0 && totalStars > 0) {
+      let running = 0;
+      const samples = 25;
+      let nextStep = 1;
+      for (let i = 0; i < nGh; i++) {
+        running += ghStars[i];
+        const fracX = (i + 1) / nGh;
+        if (fracX >= nextStep / samples || i === nGh - 1) {
+          lorenzPts.push([fracX, running / totalStars]);
+          nextStep++;
+        }
+      }
+    } else {
+      lorenzPts.push([1, 1]);
+    }
+
+    // 10-bin Quality Histogram [0,10)..[90,100]
+    const bins = new Array<number>(10).fill(0);
+    let qSum = 0;
+    const qSorted = repos.map((r) => {
+      qSum += r.quality;
+      const b = Math.min(9, Math.max(0, Math.floor(r.quality / 10)));
+      bins[b]++;
+      return r.quality;
+    });
+    qSorted.sort((a, b) => a - b);
+    const meanQ = repos.length > 0 ? qSum / repos.length : 0;
+    const medianQ = repos.length > 0 ? qSorted[Math.floor(repos.length / 2)] : 0;
+    const maxBin = Math.max(1, ...bins);
+
+    return { gini, top1Share, nichePct, lorenzPts, bins, maxBin, meanQ, medianQ };
+  }, [repos]);
+
+  // SVG coordinate helpers for Lorenz chart (viewBox 0 0 360 180)
+  const lorenzPath = useMemo(() => {
+    const x0 = 38;
+    const y0 = 148;
+    const w = 302;
+    const h = 126;
+    const coords = analytics.lorenzPts.map(([fx, fy]) => [
+      (x0 + fx * w).toFixed(1),
+      (y0 - fy * h).toFixed(1),
+    ]);
+    const lineD = coords.map((pt, idx) => `${idx === 0 ? 'M' : 'L'}${pt[0]},${pt[1]}`).join(' ');
+    const areaD = `${lineD} L${(x0 + w).toFixed(1)},${y0} L${x0},${y0} Z`;
+    return { lineD, areaD, x0, y0, w, h };
+  }, [analytics.lorenzPts]);
 
   return (
     <div className="max-w-[1440px] mx-auto px-3 sm:px-6 py-6 space-y-6">
@@ -440,6 +514,231 @@ export function InsightsView({
                 );
               })}
             </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Quantitative Ecosystem Analytics: Lorenz Curve, Quality Distribution & Licenses */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        {/* Lorenz Curve & Gini */}
+        <div
+          className="rounded-xl border p-4 space-y-3 min-w-0 atlas-panel"
+          style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
+        >
+          <div>
+            <h2 className="text-sm font-semibold">{t(lang, 'lorenzCardTitle')}</h2>
+            <p className="text-[11px] mt-0.5" style={{ color: 'var(--text-muted)' }}>
+              {t(lang, 'lorenzSubtitle')}
+            </p>
+          </div>
+          <div className="grid grid-cols-3 gap-2 text-center">
+            <div className="rounded-lg px-2 py-1.5" style={{ backgroundColor: 'var(--bg-surface-alt)' }}>
+              <div className="text-sm font-bold font-mono-num" style={{ color: 'var(--accent-primary)' }}>
+                {analytics.gini.toFixed(3)}
+              </div>
+              <div className="text-[10px]" style={{ color: 'var(--text-muted)' }}>
+                {t(lang, 'giniLabel')}
+              </div>
+            </div>
+            <div className="rounded-lg px-2 py-1.5" style={{ backgroundColor: 'var(--bg-surface-alt)' }}>
+              <div className="text-sm font-bold font-mono-num" style={{ color: 'var(--accent-amber)' }}>
+                {analytics.top1Share.toFixed(1)}%
+              </div>
+              <div className="text-[10px]" style={{ color: 'var(--text-muted)' }}>
+                {t(lang, 'top1PctLabel')}
+              </div>
+            </div>
+            <div className="rounded-lg px-2 py-1.5" style={{ backgroundColor: 'var(--bg-surface-alt)' }}>
+              <div className="text-sm font-bold font-mono-num" style={{ color: 'var(--accent-teal)' }}>
+                {analytics.nichePct.toFixed(1)}%
+              </div>
+              <div className="text-[10px]" style={{ color: 'var(--text-muted)' }}>
+                {t(lang, 'nicheShareLabel')}
+              </div>
+            </div>
+          </div>
+          <svg
+            viewBox="0 0 360 180"
+            className="w-full h-auto"
+            role="img"
+            aria-label={t(lang, 'lorenzCardTitle')}
+          >
+            <line
+              x1={lorenzPath.x0}
+              y1={lorenzPath.y0}
+              x2={lorenzPath.x0 + lorenzPath.w}
+              y2={lorenzPath.y0 - lorenzPath.h}
+              stroke="var(--border-strong)"
+              strokeDasharray="4 3"
+              strokeWidth="1.2"
+            />
+            <line
+              x1={lorenzPath.x0}
+              y1={lorenzPath.y0}
+              x2={lorenzPath.x0 + lorenzPath.w}
+              y2={lorenzPath.y0}
+              stroke="var(--border-default)"
+              strokeWidth="1"
+            />
+            <line
+              x1={lorenzPath.x0}
+              y1={lorenzPath.y0 - lorenzPath.h}
+              x2={lorenzPath.x0}
+              y2={lorenzPath.y0}
+              stroke="var(--border-default)"
+              strokeWidth="1"
+            />
+            <path d={lorenzPath.areaD} fill="var(--accent-teal)" fillOpacity="0.16" />
+            <path d={lorenzPath.lineD} fill="none" stroke="var(--accent-teal)" strokeWidth="2.4" />
+            <text x={lorenzPath.x0} y="164" fontSize="9.5" fill="var(--text-muted)">
+              0%
+            </text>
+            <text x={lorenzPath.x0 + lorenzPath.w - 18} y="164" fontSize="9.5" fill="var(--text-muted)">
+              100%
+            </text>
+            <text x="8" y={lorenzPath.y0 - lorenzPath.h + 8} fontSize="9.5" fill="var(--text-muted)">
+              100%
+            </text>
+            <text x="16" y={lorenzPath.y0} fontSize="9.5" fill="var(--text-muted)">
+              0%
+            </text>
+            <text x="140" y="54" fontSize="9.5" fill="var(--text-muted)">
+              {t(lang, 'equalityLine')}
+            </text>
+            <text x="176" y="136" fontSize="9.5" fontWeight="600" fill="var(--accent-teal)">
+              {t(lang, 'empiricalCurve')}
+            </text>
+          </svg>
+        </div>
+
+        {/* Quality Distribution Histogram */}
+        <div
+          className="rounded-xl border p-4 space-y-3 min-w-0 atlas-panel"
+          style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
+        >
+          <div>
+            <h2 className="text-sm font-semibold">{t(lang, 'qualityHistTitle')}</h2>
+            <p className="text-[11px] mt-0.5" style={{ color: 'var(--text-muted)' }}>
+              {t(lang, 'qualityHistSubtitle')}
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-2 text-center">
+            <div className="rounded-lg px-2 py-1.5" style={{ backgroundColor: 'var(--bg-surface-alt)' }}>
+              <div className="text-sm font-bold font-mono-num" style={{ color: 'var(--accent-primary)' }}>
+                {analytics.meanQ.toFixed(1)}
+              </div>
+              <div className="text-[10px]" style={{ color: 'var(--text-muted)' }}>
+                {t(lang, 'meanLabel')}
+              </div>
+            </div>
+            <div className="rounded-lg px-2 py-1.5" style={{ backgroundColor: 'var(--bg-surface-alt)' }}>
+              <div className="text-sm font-bold font-mono-num" style={{ color: 'var(--accent-teal)' }}>
+                {analytics.medianQ.toFixed(1)}
+              </div>
+              <div className="text-[10px]" style={{ color: 'var(--text-muted)' }}>
+                {t(lang, 'medianLabel')}
+              </div>
+            </div>
+          </div>
+          <svg
+            viewBox="0 0 360 180"
+            className="w-full h-auto"
+            role="img"
+            aria-label={t(lang, 'qualityHistTitle')}
+          >
+            {analytics.bins.map((cnt, idx) => {
+              const barW = 24;
+              const gap = 7;
+              const x = 24 + idx * (barW + gap);
+              const maxH = 122;
+              const barH = Math.max(2, (cnt / analytics.maxBin) * maxH);
+              const y = 148 - barH;
+              const fill = idx >= 7 ? 'var(--accent-teal)' : 'var(--accent-primary)';
+              return (
+                <g key={idx}>
+                  <rect x={x} y={y} width={barW} height={barH} rx="3" fill={fill} fillOpacity="0.88" />
+                  <text
+                    x={x + barW / 2}
+                    y="164"
+                    textAnchor="middle"
+                    fontSize="8.5"
+                    fill="var(--text-muted)"
+                  >
+                    {idx * 10}
+                  </text>
+                  {cnt > 0 && (
+                    <text
+                      x={x + barW / 2}
+                      y={y - 4}
+                      textAnchor="middle"
+                      fontSize="8"
+                      fill="var(--text-secondary)"
+                    >
+                      {cnt >= 1000 ? `${(cnt / 1000).toFixed(1)}k` : cnt}
+                    </text>
+                  )}
+                </g>
+              );
+            })}
+            <line x1="20" y1="148" x2="342" y2="148" stroke="var(--border-default)" strokeWidth="1" />
+          </svg>
+        </div>
+
+        {/* Open-Source Licenses */}
+        <div
+          className="rounded-xl border p-4 space-y-3 min-w-0 atlas-panel"
+          style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
+        >
+          <h2 className="text-sm font-semibold">{t(lang, 'licenseDistTitle')}</h2>
+          <div className="space-y-2">
+            {topLicenses.map((lic) => {
+              const isUnspecified = lic.name === 'Unspecified';
+              const rowContent = (
+                <>
+                  <div className="flex justify-between gap-2 text-xs mb-1">
+                    <span
+                      className={isUnspecified ? 'truncate' : 'group-hover:underline truncate'}
+                      style={{ color: isUnspecified ? 'var(--text-muted)' : 'var(--text-primary)' }}
+                    >
+                      {lic.name}
+                    </span>
+                    <span className="font-mono-num shrink-0" style={{ color: 'var(--text-muted)' }}>
+                      {lic.count.toLocaleString()}
+                    </span>
+                  </div>
+                  <div
+                    aria-hidden="true"
+                    className="h-2 rounded-full overflow-hidden"
+                    style={{ backgroundColor: 'var(--bg-surface-alt)' }}
+                  >
+                    <div
+                      className="h-full rounded-full"
+                      style={{
+                        width: `${Math.max(2, (lic.count / maxLic) * 100)}%`,
+                        backgroundColor: isUnspecified ? 'var(--border-strong)' : 'var(--accent-primary)',
+                      }}
+                    />
+                  </div>
+                </>
+              );
+              if (isUnspecified || !onFilterLicense) {
+                return (
+                  <div key={lic.name} className="w-full text-left">
+                    {rowContent}
+                  </div>
+                );
+              }
+              return (
+                <button
+                  key={lic.name}
+                  type="button"
+                  onClick={() => onFilterLicense(lic.name)}
+                  className="w-full text-left group cursor-pointer"
+                >
+                  {rowContent}
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>

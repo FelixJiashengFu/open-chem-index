@@ -297,6 +297,10 @@ export function App() {
                   setActiveTab('catalog');
                   updateFilters({ source });
                 }}
+                onFilterLicense={(license) => {
+                  setActiveTab('catalog');
+                  updateFilters({ license });
+                }}
               />
             </main>
           )}
@@ -320,17 +324,45 @@ export function App() {
       )}
 
       <footer
-        className="mt-auto border-t py-4 px-4 sm:px-6 text-center text-xs"
+        className="mt-auto border-t py-4 px-4 sm:px-6 text-center text-xs flex flex-wrap items-center justify-center gap-x-3 gap-y-1"
         style={{ borderColor: 'var(--border-default)', color: 'var(--text-muted)' }}
       >
-        OpenChemIndex · Global Multi-Platform Open-Source Chemistry Atlas ·{' '}
+        <span>
+          OpenChemIndex v2.1 ·{' '}
+          {catalog
+            ? `${catalog.meta.total_repos.toLocaleString()} ${lang === 'zh' ? '个化学开源工具' : 'chemistry tools'}`
+            : 'Global Multi-Platform Open Chemistry Atlas'}
+        </span>
+        <span aria-hidden="true">·</span>
         <a
           href="https://github.com/FelixJiashengFu/open-chem-index"
           target="_blank"
           rel="noopener noreferrer"
-          className="underline"
+          className="underline hover:opacity-80"
         >
           GitHub Repository
+        </a>
+        <span aria-hidden="true">·</span>
+        <a
+          href={
+            lang === 'zh'
+              ? 'https://github.com/FelixJiashengFu/open-chem-index/blob/main/docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md'
+              : 'https://github.com/FelixJiashengFu/open-chem-index/blob/main/docs/METHODOLOGY_AND_ARCHITECTURE.md'
+          }
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline hover:opacity-80"
+        >
+          {t(lang, 'methodologyLink')}
+        </a>
+        <span aria-hidden="true">·</span>
+        <a
+          href="https://github.com/FelixJiashengFu/open-chem-index/blob/main/LICENSE"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline hover:opacity-80"
+        >
+          MIT License
         </a>
       </footer>
     </div>
