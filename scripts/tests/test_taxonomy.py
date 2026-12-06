@@ -297,6 +297,38 @@ class TaxonomyTestCase(unittest.TestCase):
         ok, score, reason = score_chemistry_relevance(repo, {"openalex"})
         self.assertTrue(ok, f"Should not false-trigger trap:defi on 'well-defined': reason={reason}, score={score}")
 
+    def test_quality_bounds_and_archive_penalty(self):
+        repo = {
+            "full_name": "org/active-tool",
+            "platform": "github",
+            "description": "Density functional theory toolkit for molecular calculations",
+            "stars": 1000,
+            "license": "MIT",
+            "release_tag": "v1.2.0",
+            "is_archived": False,
+        }
+        q_active, f_active = compute_quality_and_flags(
+            repo, relevance_score=60, pushed_days_ago=0, created_days_ago=500, signals={"topic"}, is_awesome=False
+        )
+        repo_arch = {**repo, "is_archived": True}
+        q_arch, f_arch = compute_quality_and_flags(
+            repo_arch, relevance_score=60, pushed_days_ago=0, created_days_ago=500, signals={"topic"}, is_awesome=False
+        )
+        self.assertGreaterEqual(q_active, 1.0)
+        self.assertLessEqual(q_active, 100.0)
+        self.assertAlmostEqual(q_active - q_arch, 18.0, places=1)
+        self.assertFalse(bool(f_active & 1))
+        self.assertTrue(bool(f_arch & 1))
+
+    def test_extract_github_slug_and_license_normalization(self):
+        from merge_all_platforms import extract_github_slug, normalize_license
+
+        self.assertEqual(extract_github_slug("https://github.com/pyscf/pyscf.git"), "pyscf/pyscf")
+        self.assertEqual(extract_github_slug("https://www.github.com/RDKit/rdkit/releases"), "rdkit/rdkit")
+        self.assertIsNone(extract_github_slug("https://github.com/topics/chemistry"))
+        self.assertEqual(normalize_license("NOASSERTION"), "")
+        self.assertEqual(normalize_license("MIT"), "MIT")
+
 
 if __name__ == "__main__":
     unittest.main()

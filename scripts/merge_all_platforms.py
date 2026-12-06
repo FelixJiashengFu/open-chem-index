@@ -391,6 +391,30 @@ def merge_all_platforms(mode: str = "full") -> None:
             f"(totals: github={len(gh_records)}, prev_non_github={len(existing_non_gh)})"
         )
 
+    # Optional incremental GitHub refresh overlay (produced by scripts/sync_refresh.py)
+    gh_refresh_path = CACHE_DIR / "github_refresh.json"
+    if gh_refresh_path.exists():
+        try:
+            refreshed = json.loads(gh_refresh_path.read_text(encoding="utf-8"))
+            if isinstance(refreshed, list):
+                refreshed_keys: set[str] = set()
+                for rec in refreshed:
+                    if isinstance(rec, dict) and rec.get("full_name"):
+                        key = str(rec["full_name"]).lower()
+                        gh_records[key] = rec
+                        refreshed_keys.add(key)
+                # Reset stale weekly deltas/new-flags on unrefreshed carry-overs so weekly changelog stays accurate
+                for k, old_rec in gh_records.items():
+                    if k not in refreshed_keys:
+                        old_rec["stars_delta"] = 0
+                        c_date = str(old_rec.get("created_date") or "")
+                        if c_date:
+                            if days_since(c_date, now) > 14:
+                                old_rec["flags"] = int(old_rec.get("flags") or 0) & ~2
+                print(f"[Load] Applied {len(refreshed_keys)} refreshed/new GitHub entries from {gh_refresh_path.name}")
+        except Exception as e:
+            print(f"  [Warn] Failed reading {gh_refresh_path}: {e}")
+
     # Load GitHub seeds map (for seed signal verification)
     gh_seeds_list = _load_json_list(DATA_DIR / "seeds.json")
     gh_seeds_keys = {str(s.get("repo") or "").lower() for s in gh_seeds_list if s.get("repo")}
@@ -712,8 +736,7 @@ def merge_all_platforms(mode: str = "full") -> None:
         r["language"] = lang
         lang_counts[lang] = lang_counts.get(lang, 0) + 1
         lic = r["license"] or ""
-        if lic:
-            lic_counts[lic] = lic_counts.get(lic, 0) + 1
+        lic_counts[lic] = lic_counts.get(lic, 0) + 1
         for di in range(len(DOMAINS)):
             if r["dom_mask"] & (1 << di):
                 dom_counts[di] += 1
@@ -730,7 +753,8 @@ def merge_all_platforms(mode: str = "full") -> None:
     lang_list = [k for k, _ in sorted(lang_counts.items(), key=lambda kv: (-kv[1], kv[0]))]
     lang_idx_map = {k: i for i, k in enumerate(lang_list)}
 
-    lic_list = [""] + [k for k, _ in sorted(lic_counts.items(), key=lambda kv: (-kv[1], kv[0]))]
+    non_empty_lics = [k for k, _ in sorted(lic_counts.items(), key=lambda kv: (-kv[1], kv[0])) if k]
+    lic_list = [""] + non_empty_lics
     lic_idx_map = {k: i for i, k in enumerate(lic_list)}
 
     rows = []

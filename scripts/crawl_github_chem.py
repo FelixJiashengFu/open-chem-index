@@ -766,8 +766,7 @@ def build_outputs(
 
     for r in verified_records:
         lang_counts[r["language"]] = lang_counts.get(r["language"], 0) + 1
-        if r["license"]:
-            lic_counts[r["license"]] = lic_counts.get(r["license"], 0) + 1
+        lic_counts[r["license"]] = lic_counts.get(r["license"], 0) + 1
         for di in range(len(DOMAINS)):
             if r["dom_mask"] & (1 << di):
                 dom_counts[di] += 1
@@ -780,7 +779,8 @@ def build_outputs(
     lang_list = [k for k, _ in sorted(lang_counts.items(), key=lambda kv: (-kv[1], kv[0]))]
     lang_idx_map = {k: i for i, k in enumerate(lang_list)}
 
-    lic_list = [""] + [k for k, _ in sorted(lic_counts.items(), key=lambda kv: (-kv[1], kv[0]))]
+    non_empty_lics = [k for k, _ in sorted(lic_counts.items(), key=lambda kv: (-kv[1], kv[0])) if k]
+    lic_list = [""] + non_empty_lics
     lic_idx_map = {k: i for i, k in enumerate(lic_list)}
 
     rows = []

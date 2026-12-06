@@ -12,15 +12,31 @@
     "downloads": 0,
     "language": "Fortran",
     "license": "Academic-Free",
-    "topics": ["wavefunction-analysis", "quantum-chemistry", "qtaim", "nci", "esp", "dft", "spectroscopy"],
+    "topics": [
+      "wavefunction-analysis",
+      "quantum-chemistry",
+      "qtaim",
+      "nci",
+      "esp",
+      "dft",
+      "spectroscopy"
+    ],
     "homepage": "http://sobereva.com/multiwfn/",
     "release_tag": "3.8",
     "created_at": "2011-01-01",
     "pushed_at": "2026-06-01",
     "install_cmd": "Download binary from http://sobereva.com/multiwfn/",
     "is_peer_reviewed": true,
-    "domains": ["quantum-chemistry", "viz-plotting", "spectroscopy-analytical"],
-    "subcategories": ["wavefunction-abinitio", "qc-parsers-workflows", "3d-mol-viewers"]
+    "domains": [
+      "quantum-chemistry",
+      "viz-plotting",
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "wavefunction-abinitio",
+      "qc-parsers-workflows",
+      "3d-mol-viewers"
+    ]
   },
   {
     "id": "academic:orca",
@@ -35,15 +51,30 @@
     "downloads": 0,
     "language": "C++",
     "license": "Academic-Free",
-    "topics": ["orca", "quantum-chemistry", "dft", "coupled-cluster", "dlpno-ccsd", "spectroscopy", "epr", "nmr"],
+    "topics": [
+      "orca",
+      "quantum-chemistry",
+      "dft",
+      "coupled-cluster",
+      "dlpno-ccsd",
+      "spectroscopy",
+      "epr",
+      "nmr"
+    ],
     "homepage": "https://www.faccts.de/orca/",
     "release_tag": "6.0",
     "created_at": "1999-01-01",
     "pushed_at": "2026-04-01",
     "install_cmd": "Register & download at https://orcaforum.kofo.mpg.de/",
     "is_peer_reviewed": true,
-    "domains": ["quantum-chemistry", "spectroscopy-analytical"],
-    "subcategories": ["wavefunction-abinitio", "dft-electronic"]
+    "domains": [
+      "quantum-chemistry",
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "wavefunction-abinitio",
+      "dft-electronic"
+    ]
   },
   {
     "id": "academic:vmd",
@@ -58,15 +89,29 @@
     "downloads": 0,
     "language": "C++",
     "license": "UIUC-Open",
-    "topics": ["vmd", "molecular-visualization", "molecular-dynamics", "trajectory-analysis", "3d-viewer", "structural-biology"],
+    "topics": [
+      "vmd",
+      "molecular-visualization",
+      "molecular-dynamics",
+      "trajectory-analysis",
+      "3d-viewer",
+      "structural-biology"
+    ],
     "homepage": "https://www.ks.uiuc.edu/Research/vmd/",
     "release_tag": "1.9.4",
     "created_at": "1995-01-01",
     "pushed_at": "2025-11-01",
     "install_cmd": "Download installer from https://www.ks.uiuc.edu/Research/vmd/",
     "is_peer_reviewed": true,
-    "domains": ["viz-plotting", "molecular-dynamics", "biochem-structural"],
-    "subcategories": ["3d-mol-viewers", "trajectory-analysis"]
+    "domains": [
+      "viz-plotting",
+      "molecular-dynamics",
+      "biochem-structural"
+    ],
+    "subcategories": [
+      "3d-mol-viewers",
+      "trajectory-analysis"
+    ]
   },
   {
     "id": "academic:pymol-wiki",
@@ -81,15 +126,27 @@
     "downloads": 0,
     "language": "Python",
     "license": "BSD-like",
-    "topics": ["pymol", "molecular-visualization", "structural-biology", "protein-ligand", "3d-viewer"],
+    "topics": [
+      "pymol",
+      "molecular-visualization",
+      "structural-biology",
+      "protein-ligand",
+      "3d-viewer"
+    ],
     "homepage": "https://pymolwiki.org/",
     "release_tag": "",
     "created_at": "2005-01-01",
     "pushed_at": "2026-05-01",
     "install_cmd": "Browse scripts at https://pymolwiki.org/",
     "is_peer_reviewed": false,
-    "domains": ["viz-plotting", "biochem-structural"],
-    "subcategories": ["3d-mol-viewers", "protein-ligand-folding"]
+    "domains": [
+      "viz-plotting",
+      "biochem-structural"
+    ],
+    "subcategories": [
+      "3d-mol-viewers",
+      "protein-ligand-folding"
+    ]
   },
   {
     "id": "matlab:spinach",
@@ -104,15 +161,28 @@
     "downloads": 0,
     "language": "MATLAB",
     "license": "MIT",
-    "topics": ["nmr", "epr", "spin-dynamics", "nmr-spectroscopy", "dnp", "matlab", "magnetic-resonance"],
+    "topics": [
+      "nmr",
+      "epr",
+      "spin-dynamics",
+      "nmr-spectroscopy",
+      "dnp",
+      "matlab",
+      "magnetic-resonance"
+    ],
     "homepage": "https://spindynamics.org/",
     "release_tag": "2.9",
     "created_at": "2011-01-01",
     "pushed_at": "2026-03-01",
     "install_cmd": "Download MATLAB toolbox from https://spindynamics.org/",
     "is_peer_reviewed": true,
-    "domains": ["spectroscopy-analytical", "quantum-chemistry"],
-    "subcategories": ["nmr-spectroscopy"]
+    "domains": [
+      "spectroscopy-analytical",
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "nmr-spectroscopy"
+    ]
   },
   {
     "id": "matlab:easyspin",
@@ -127,15 +197,27 @@
     "downloads": 0,
     "language": "MATLAB",
     "license": "MIT",
-    "topics": ["epr", "esr", "spectroscopy", "magnetic-resonance", "matlab", "spin-dynamics"],
+    "topics": [
+      "epr",
+      "esr",
+      "spectroscopy",
+      "magnetic-resonance",
+      "matlab",
+      "spin-dynamics"
+    ],
     "homepage": "https://easyspin.org/",
     "release_tag": "6.0",
     "created_at": "2006-01-01",
     "pushed_at": "2026-02-01",
     "install_cmd": "Download MATLAB toolbox from https://easyspin.org/",
     "is_peer_reviewed": true,
-    "domains": ["spectroscopy-analytical"],
-    "subcategories": ["nmr-spectroscopy", "chemometrics-peaks"]
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "nmr-spectroscopy",
+      "chemometrics-peaks"
+    ]
   },
   {
     "id": "matlab:gnat",
@@ -150,15 +232,27 @@
     "downloads": 0,
     "language": "MATLAB",
     "license": "GPL-3.0",
-    "topics": ["nmr", "dosy", "nmr-spectroscopy", "diffusion-nmr", "chemometrics", "matlab"],
+    "topics": [
+      "nmr",
+      "dosy",
+      "nmr-spectroscopy",
+      "diffusion-nmr",
+      "chemometrics",
+      "matlab"
+    ],
     "homepage": "https://www.nmr.chemistry.manchester.ac.uk/?q=node/430",
     "release_tag": "1.3",
     "created_at": "2018-01-01",
     "pushed_at": "2025-10-01",
     "install_cmd": "Download GNAT for MATLAB from Manchester NMR Group",
     "is_peer_reviewed": true,
-    "domains": ["spectroscopy-analytical"],
-    "subcategories": ["nmr-spectroscopy", "chemometrics-peaks"]
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "nmr-spectroscopy",
+      "chemometrics-peaks"
+    ]
   },
   {
     "id": "matlab:zfit",
@@ -173,15 +267,28 @@
     "downloads": 0,
     "language": "MATLAB",
     "license": "BSD-2-Clause",
-    "topics": ["eis", "impedance-spectroscopy", "electrochemistry", "nyquist", "equivalent-circuit", "matlab"],
+    "topics": [
+      "eis",
+      "impedance-spectroscopy",
+      "electrochemistry",
+      "nyquist",
+      "equivalent-circuit",
+      "matlab"
+    ],
     "homepage": "https://www.mathworks.com/matlabcentral/fileexchange/19460-zfit",
     "release_tag": "",
     "created_at": "2008-04-01",
     "pushed_at": "2025-05-01",
     "install_cmd": "Install from MATLAB File Exchange #19460 (Zfit)",
     "is_peer_reviewed": false,
-    "domains": ["electrochemistry-energy", "spectroscopy-analytical"],
-    "subcategories": ["cv-eis", "chemometrics-peaks"]
+    "domains": [
+      "electrochemistry-energy",
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "cv-eis",
+      "chemometrics-peaks"
+    ]
   },
   {
     "id": "matlab:mcr-als-gui",
@@ -196,15 +303,27 @@
     "downloads": 0,
     "language": "MATLAB",
     "license": "Academic-Free",
-    "topics": ["mcr-als", "chemometrics", "spectroscopy", "chromatography", "hyperspectral", "matlab"],
+    "topics": [
+      "mcr-als",
+      "chemometrics",
+      "spectroscopy",
+      "chromatography",
+      "hyperspectral",
+      "matlab"
+    ],
     "homepage": "https://mcrals.wordpress.com/",
     "release_tag": "2.0",
     "created_at": "2014-01-01",
     "pushed_at": "2025-06-01",
     "install_cmd": "Download MCR-ALS 2.0 GUI from https://mcrals.wordpress.com/",
     "is_peer_reviewed": true,
-    "domains": ["spectroscopy-analytical"],
-    "subcategories": ["chemometrics-peaks", "chromatography-separation"]
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "chemometrics-peaks",
+      "chromatography-separation"
+    ]
   },
   {
     "id": "matlab:n-way-toolbox",
@@ -219,15 +338,26 @@
     "downloads": 0,
     "language": "MATLAB",
     "license": "MIT",
-    "topics": ["chemometrics", "parafac", "fluorescence", "spectroscopy", "matlab"],
+    "topics": [
+      "chemometrics",
+      "parafac",
+      "fluorescence",
+      "spectroscopy",
+      "matlab"
+    ],
     "homepage": "http://www.models.life.ku.dk/nwaytoolbox",
     "release_tag": "3.31",
     "created_at": "2000-01-01",
     "pushed_at": "2024-06-01",
     "install_cmd": "Download N-way Toolbox from http://www.models.life.ku.dk/nwaytoolbox",
     "is_peer_reviewed": true,
-    "domains": ["spectroscopy-analytical"],
-    "subcategories": ["chemometrics-peaks", "optical-spectroscopy"]
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "chemometrics-peaks",
+      "optical-spectroscopy"
+    ]
   },
   {
     "id": "matlab:drttools",
@@ -242,15 +372,27 @@
     "downloads": 0,
     "language": "MATLAB",
     "license": "MIT",
-    "topics": ["eis", "drt", "electrochemistry", "battery", "fuel-cell", "matlab"],
+    "topics": [
+      "eis",
+      "drt",
+      "electrochemistry",
+      "battery",
+      "fuel-cell",
+      "matlab"
+    ],
     "homepage": "https://sites.google.com/site/drttools/",
     "release_tag": "",
     "created_at": "2015-01-01",
     "pushed_at": "2025-02-01",
     "install_cmd": "Download DRTtools MATLAB app from https://sites.google.com/site/drttools/",
     "is_peer_reviewed": true,
-    "domains": ["electrochemistry-energy"],
-    "subcategories": ["cv-eis", "battery-modeling"]
+    "domains": [
+      "electrochemistry-energy"
+    ],
+    "subcategories": [
+      "cv-eis",
+      "battery-modeling"
+    ]
   },
   {
     "id": "matlab:mtex",
@@ -265,15 +407,28 @@
     "downloads": 0,
     "language": "MATLAB",
     "license": "GPL-2.0",
-    "topics": ["crystallography", "ebsd", "materials-science", "xrd", "texture-analysis", "matlab"],
+    "topics": [
+      "crystallography",
+      "ebsd",
+      "materials-science",
+      "xrd",
+      "texture-analysis",
+      "matlab"
+    ],
     "homepage": "https://mtex-toolbox.github.io/",
     "release_tag": "5.11",
     "created_at": "2008-01-01",
     "pushed_at": "2026-01-01",
     "install_cmd": "Download MTEX MATLAB toolbox from https://mtex-toolbox.github.io/",
     "is_peer_reviewed": true,
-    "domains": ["materials-crystallography", "spectroscopy-analytical"],
-    "subcategories": ["crystal-cif", "xray-diffraction"]
+    "domains": [
+      "materials-crystallography",
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "crystal-cif",
+      "xray-diffraction"
+    ]
   },
   {
     "id": "academic:gsas-ii",
@@ -288,15 +443,28 @@
     "downloads": 0,
     "language": "Python",
     "license": "BSD-like",
-    "topics": ["xrd", "rietveld", "powder-diffraction", "crystallography", "saxs", "neutron-diffraction"],
+    "topics": [
+      "xrd",
+      "rietveld",
+      "powder-diffraction",
+      "crystallography",
+      "saxs",
+      "neutron-diffraction"
+    ],
     "homepage": "https://advancedphotonsource.github.io/GSAS-II-tutorials/",
     "release_tag": "",
     "created_at": "2013-01-01",
     "pushed_at": "2026-05-01",
     "install_cmd": "conda install -c briantoby gsas2pkg",
     "is_peer_reviewed": true,
-    "domains": ["spectroscopy-analytical", "materials-crystallography"],
-    "subcategories": ["xray-diffraction", "crystal-cif"]
+    "domains": [
+      "spectroscopy-analytical",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "xray-diffraction",
+      "crystal-cif"
+    ]
   },
   {
     "id": "academic:fullprof",
@@ -311,15 +479,27 @@
     "downloads": 0,
     "language": "Fortran",
     "license": "Academic-Free",
-    "topics": ["rietveld", "xrd", "powder-diffraction", "crystallography", "neutron-diffraction"],
+    "topics": [
+      "rietveld",
+      "xrd",
+      "powder-diffraction",
+      "crystallography",
+      "neutron-diffraction"
+    ],
     "homepage": "https://www.ill.eu/sites/fullprof/",
     "release_tag": "",
     "created_at": "1993-01-01",
     "pushed_at": "2026-01-01",
     "install_cmd": "Download FullProf Suite from https://www.ill.eu/sites/fullprof/",
     "is_peer_reviewed": true,
-    "domains": ["spectroscopy-analytical", "materials-crystallography"],
-    "subcategories": ["xray-diffraction", "crystal-cif"]
+    "domains": [
+      "spectroscopy-analytical",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "xray-diffraction",
+      "crystal-cif"
+    ]
   },
   {
     "id": "academic:shelx",
@@ -334,15 +514,27 @@
     "downloads": 0,
     "language": "Fortran",
     "license": "Academic-Free",
-    "topics": ["crystallography", "xrd", "single-crystal", "cif", "structure-refinement"],
+    "topics": [
+      "crystallography",
+      "xrd",
+      "single-crystal",
+      "cif",
+      "structure-refinement"
+    ],
     "homepage": "https://shelx.uni-goettingen.de/",
     "release_tag": "2019",
     "created_at": "1976-01-01",
     "pushed_at": "2025-01-01",
     "install_cmd": "Register & download at https://shelx.uni-goettingen.de/",
     "is_peer_reviewed": true,
-    "domains": ["materials-crystallography", "spectroscopy-analytical"],
-    "subcategories": ["crystal-cif", "xray-diffraction"]
+    "domains": [
+      "materials-crystallography",
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "crystal-cif",
+      "xray-diffraction"
+    ]
   },
   {
     "id": "academic:olex2",
@@ -357,15 +549,27 @@
     "downloads": 0,
     "language": "C++",
     "license": "BSD-3-Clause",
-    "topics": ["crystallography", "cif", "xrd", "3d-viewer", "single-crystal"],
+    "topics": [
+      "crystallography",
+      "cif",
+      "xrd",
+      "3d-viewer",
+      "single-crystal"
+    ],
     "homepage": "https://www.olexsys.org/olex2/",
     "release_tag": "1.5",
     "created_at": "2009-01-01",
     "pushed_at": "2026-02-01",
     "install_cmd": "Download Olex2 from https://www.olexsys.org/olex2/",
     "is_peer_reviewed": true,
-    "domains": ["materials-crystallography", "viz-plotting"],
-    "subcategories": ["crystal-cif", "3d-mol-viewers"]
+    "domains": [
+      "materials-crystallography",
+      "viz-plotting"
+    ],
+    "subcategories": [
+      "crystal-cif",
+      "3d-mol-viewers"
+    ]
   },
   {
     "id": "academic:ccp4",
@@ -380,15 +584,27 @@
     "downloads": 0,
     "language": "C++",
     "license": "LGPL-3.0",
-    "topics": ["crystallography", "structural-biology", "xrd", "protein-ligand", "macromolecular"],
+    "topics": [
+      "crystallography",
+      "structural-biology",
+      "xrd",
+      "protein-ligand",
+      "macromolecular"
+    ],
     "homepage": "https://www.ccp4.ac.uk/",
     "release_tag": "9.0",
     "created_at": "1979-01-01",
     "pushed_at": "2026-03-01",
     "install_cmd": "Download CCP4 Suite from https://www.ccp4.ac.uk/",
     "is_peer_reviewed": true,
-    "domains": ["biochem-structural", "materials-crystallography"],
-    "subcategories": ["protein-ligand-folding", "crystal-cif"]
+    "domains": [
+      "biochem-structural",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "protein-ligand-folding",
+      "crystal-cif"
+    ]
   },
   {
     "id": "academic:iucr-cif-tools",
@@ -403,15 +619,25 @@
     "downloads": 0,
     "language": "Perl",
     "license": "Open-Source",
-    "topics": ["cif", "crystallography", "checkcif", "iucr", "crystal-structure"],
+    "topics": [
+      "cif",
+      "crystallography",
+      "checkcif",
+      "iucr",
+      "crystal-structure"
+    ],
     "homepage": "https://www.iucr.org/resources/cif/software",
     "release_tag": "",
     "created_at": "1991-01-01",
     "pushed_at": "2026-01-01",
     "install_cmd": "Access IUCr CIF Tools & checkCIF at https://www.iucr.org/resources/cif/software",
     "is_peer_reviewed": true,
-    "domains": ["materials-crystallography"],
-    "subcategories": ["crystal-cif"]
+    "domains": [
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "crystal-cif"
+    ]
   },
   {
     "id": "academic:vesta",
@@ -426,15 +652,29 @@
     "downloads": 0,
     "language": "C++",
     "license": "Academic-Free",
-    "topics": ["vesta", "crystallography", "materials-science", "molecular-visualization", "vasp", "cif", "xrd"],
+    "topics": [
+      "vesta",
+      "crystallography",
+      "materials-science",
+      "molecular-visualization",
+      "vasp",
+      "cif",
+      "xrd"
+    ],
     "homepage": "https://jp-minerals.org/vesta/en/",
     "release_tag": "3.5.8",
     "created_at": "2008-01-01",
     "pushed_at": "2025-08-01",
     "install_cmd": "Download VESTA from https://jp-minerals.org/vesta/en/",
     "is_peer_reviewed": true,
-    "domains": ["viz-plotting", "materials-crystallography"],
-    "subcategories": ["3d-mol-viewers", "crystal-cif"]
+    "domains": [
+      "viz-plotting",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "3d-mol-viewers",
+      "crystal-cif"
+    ]
   },
   {
     "id": "academic:mercury-ccdc",
@@ -449,15 +689,28 @@
     "downloads": 0,
     "language": "C++",
     "license": "Freeware",
-    "topics": ["crystallography", "cif", "ccdc", "crystal-packing", "molecular-visualization", "xrd"],
+    "topics": [
+      "crystallography",
+      "cif",
+      "ccdc",
+      "crystal-packing",
+      "molecular-visualization",
+      "xrd"
+    ],
     "homepage": "https://www.ccdc.cam.ac.uk/solutions/software/mercury/",
     "release_tag": "",
     "created_at": "2001-01-01",
     "pushed_at": "2026-04-01",
     "install_cmd": "Download free Mercury from https://www.ccdc.cam.ac.uk/solutions/software/mercury/",
     "is_peer_reviewed": true,
-    "domains": ["materials-crystallography", "viz-plotting"],
-    "subcategories": ["crystal-cif", "3d-mol-viewers"]
+    "domains": [
+      "materials-crystallography",
+      "viz-plotting"
+    ],
+    "subcategories": [
+      "crystal-cif",
+      "3d-mol-viewers"
+    ]
   },
   {
     "id": "academic:nist-webbook",
@@ -472,15 +725,31 @@
     "downloads": 0,
     "language": "",
     "license": "Public-Domain",
-    "topics": ["thermodynamics", "spectroscopy", "mass-spectrometry", "ftir", "uv-vis", "nist", "chemical-database"],
+    "topics": [
+      "thermodynamics",
+      "spectroscopy",
+      "mass-spectrometry",
+      "ftir",
+      "uv-vis",
+      "nist",
+      "chemical-database"
+    ],
     "homepage": "https://webbook.nist.gov/chemistry/",
     "release_tag": "SRD-69",
     "created_at": "1996-01-01",
     "pushed_at": "2026-01-01",
     "install_cmd": "Query online at https://webbook.nist.gov/chemistry/",
     "is_peer_reviewed": true,
-    "domains": ["chem-eng-thermo", "spectroscopy-analytical", "education-curated"],
-    "subcategories": ["eos-fluids", "optical-spectroscopy", "mass-spectrometry"]
+    "domains": [
+      "chem-eng-thermo",
+      "spectroscopy-analytical",
+      "education-curated"
+    ],
+    "subcategories": [
+      "eos-fluids",
+      "optical-spectroscopy",
+      "mass-spectrometry"
+    ]
   },
   {
     "id": "spectro:bruker-topspin",
@@ -495,15 +764,26 @@
     "downloads": 0,
     "language": "Python",
     "license": "Academic-Free",
-    "topics": ["topspin", "bruker", "nmr", "nmr-spectroscopy", "fid", "au-scripts"],
+    "topics": [
+      "topspin",
+      "bruker",
+      "nmr",
+      "nmr-spectroscopy",
+      "fid",
+      "au-scripts"
+    ],
     "homepage": "https://www.bruker.com/en/products-and-solutions/mr/nmr-software/topspin.html",
     "release_tag": "4.4",
     "created_at": "2004-01-01",
     "pushed_at": "2026-02-01",
     "install_cmd": "Free academic TopSpin license at bruker.com",
     "is_peer_reviewed": false,
-    "domains": ["spectroscopy-analytical"],
-    "subcategories": ["nmr-spectroscopy"]
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "nmr-spectroscopy"
+    ]
   },
   {
     "id": "spectro:mestrenova-scripts",
@@ -518,15 +798,27 @@
     "downloads": 0,
     "language": "JavaScript",
     "license": "Commercial-SDK",
-    "topics": ["mestrenova", "mnova", "nmr", "nmr-spectroscopy", "lc-ms", "analytical-chemistry"],
+    "topics": [
+      "mestrenova",
+      "mnova",
+      "nmr",
+      "nmr-spectroscopy",
+      "lc-ms",
+      "analytical-chemistry"
+    ],
     "homepage": "https://mestrelab.com/software/mnova-software/scripting/",
     "release_tag": "15",
     "created_at": "2006-01-01",
     "pushed_at": "2026-01-01",
     "install_cmd": "Mnova Scripting Engine documentation at mestrelab.com",
     "is_peer_reviewed": false,
-    "domains": ["spectroscopy-analytical"],
-    "subcategories": ["nmr-spectroscopy", "mass-spectrometry"]
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "nmr-spectroscopy",
+      "mass-spectrometry"
+    ]
   },
   {
     "id": "academic:knime-chem-extensions",
@@ -541,15 +833,28 @@
     "downloads": 0,
     "language": "Java",
     "license": "BSD-3-Clause",
-    "topics": ["knime", "rdkit", "indigo", "cheminformatics", "drug-discovery", "virtual-screening"],
+    "topics": [
+      "knime",
+      "rdkit",
+      "indigo",
+      "cheminformatics",
+      "drug-discovery",
+      "virtual-screening"
+    ],
     "homepage": "https://hub.knime.com/rdkit/extensions/org.rdkit.knime.feature/latest",
     "release_tag": "",
     "created_at": "2010-01-01",
     "pushed_at": "2026-04-01",
     "install_cmd": "Install via KNIME Community Extensions (RDKit / Vernalis / Indigo)",
     "is_peer_reviewed": true,
-    "domains": ["cheminformatics", "drug-discovery"],
-    "subcategories": ["core-toolkits", "virtual-screening"]
+    "domains": [
+      "cheminformatics",
+      "drug-discovery"
+    ],
+    "subcategories": [
+      "core-toolkits",
+      "virtual-screening"
+    ]
   },
   {
     "id": "spectro:materials-cloud-tools",
@@ -564,15 +869,30 @@
     "downloads": 0,
     "language": "Python",
     "license": "MIT",
-    "topics": ["materials-science", "aiida", "quantum-espresso", "phonons", "cif", "dft", "materials-informatics"],
+    "topics": [
+      "materials-science",
+      "aiida",
+      "quantum-espresso",
+      "phonons",
+      "cif",
+      "dft",
+      "materials-informatics"
+    ],
     "homepage": "https://www.materialscloud.org/work/tools",
     "release_tag": "",
     "created_at": "2018-01-01",
     "pushed_at": "2026-05-01",
     "install_cmd": "Launch online at https://www.materialscloud.org/work/tools",
     "is_peer_reviewed": true,
-    "domains": ["materials-crystallography", "quantum-chemistry"],
-    "subcategories": ["ht-materials-informatics", "crystal-cif", "solidstate-calphad"]
+    "domains": [
+      "materials-crystallography",
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "ht-materials-informatics",
+      "crystal-cif",
+      "solidstate-calphad"
+    ]
   },
   {
     "id": "sf:jmol",
@@ -587,15 +907,29 @@
     "downloads": 500000,
     "language": "Java",
     "license": "LGPL-2.1",
-    "topics": ["jmol", "jsmol", "molecular-visualization", "3d-viewer", "crystallography", "chemistry"],
+    "topics": [
+      "jmol",
+      "jsmol",
+      "molecular-visualization",
+      "3d-viewer",
+      "crystallography",
+      "chemistry"
+    ],
     "homepage": "http://www.jmol.org/",
     "release_tag": "16.3",
     "created_at": "2001-03-25",
     "pushed_at": "2026-04-01",
     "install_cmd": "Download Jmol/JSmol from https://sourceforge.net/projects/jmol/",
     "is_peer_reviewed": true,
-    "domains": ["viz-plotting", "materials-crystallography", "education-curated"],
-    "subcategories": ["3d-mol-viewers", "crystal-cif"]
+    "domains": [
+      "viz-plotting",
+      "materials-crystallography",
+      "education-curated"
+    ],
+    "subcategories": [
+      "3d-mol-viewers",
+      "crystal-cif"
+    ]
   },
   {
     "id": "sf:gabedit",
@@ -610,15 +944,28 @@
     "downloads": 80000,
     "language": "C",
     "license": "MIT",
-    "topics": ["gabedit", "quantum-chemistry", "molecular-visualization", "gaussian", "orca", "gamess"],
+    "topics": [
+      "gabedit",
+      "quantum-chemistry",
+      "molecular-visualization",
+      "gaussian",
+      "orca",
+      "gamess"
+    ],
     "homepage": "https://sites.google.com/site/allouchear/Home/gabedit",
     "release_tag": "2.5.1",
     "created_at": "2004-09-01",
     "pushed_at": "2024-06-01",
     "install_cmd": "Download Gabedit from https://sourceforge.net/projects/gabedit/",
     "is_peer_reviewed": true,
-    "domains": ["viz-plotting", "quantum-chemistry"],
-    "subcategories": ["3d-mol-viewers", "qc-parsers-workflows"]
+    "domains": [
+      "viz-plotting",
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "3d-mol-viewers",
+      "qc-parsers-workflows"
+    ]
   },
   {
     "id": "academic:bkchem",
@@ -633,15 +980,27 @@
     "downloads": 0,
     "language": "Python",
     "license": "GPL-2.0",
-    "topics": ["2d-structure", "chemical-editor", "chemdraw", "smiles", "inchi", "chemistry"],
+    "topics": [
+      "2d-structure",
+      "chemical-editor",
+      "chemdraw",
+      "smiles",
+      "inchi",
+      "chemistry"
+    ],
     "homepage": "https://bkchem.zirael.org/",
     "release_tag": "0.14.0",
     "created_at": "2003-01-01",
     "pushed_at": "2023-01-01",
     "install_cmd": "Download BKChem from https://bkchem.zirael.org/",
     "is_peer_reviewed": false,
-    "domains": ["viz-plotting", "cheminformatics"],
-    "subcategories": ["2d-editors-chemdraw"]
+    "domains": [
+      "viz-plotting",
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "2d-editors-chemdraw"
+    ]
   },
   {
     "id": "sf:xdrawchem",
@@ -656,15 +1015,27 @@
     "downloads": 120000,
     "language": "C++",
     "license": "GPL-2.0",
-    "topics": ["xdrawchem", "chemdraw", "2d-structure", "openbabel", "nmr", "chemical-editor"],
+    "topics": [
+      "xdrawchem",
+      "chemdraw",
+      "2d-structure",
+      "openbabel",
+      "nmr",
+      "chemical-editor"
+    ],
     "homepage": "https://sourceforge.net/projects/xdrawchem/",
     "release_tag": "1.11",
     "created_at": "2002-01-01",
     "pushed_at": "2024-03-01",
     "install_cmd": "Download XDrawChem from https://sourceforge.net/projects/xdrawchem/",
     "is_peer_reviewed": false,
-    "domains": ["viz-plotting", "cheminformatics"],
-    "subcategories": ["2d-editors-chemdraw"]
+    "domains": [
+      "viz-plotting",
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "2d-editors-chemdraw"
+    ]
   },
   {
     "id": "academic:molden",
@@ -679,15 +1050,27 @@
     "downloads": 0,
     "language": "Fortran",
     "license": "Academic-Free",
-    "topics": ["molden", "quantum-chemistry", "molecular-orbitals", "molecular-visualization", "gaussian"],
+    "topics": [
+      "molden",
+      "quantum-chemistry",
+      "molecular-orbitals",
+      "molecular-visualization",
+      "gaussian"
+    ],
     "homepage": "https://www.theochem.ru.nl/molden/",
     "release_tag": "7.3",
     "created_at": "1995-01-01",
     "pushed_at": "2025-04-01",
     "install_cmd": "Download Molden from https://www.theochem.ru.nl/molden/",
     "is_peer_reviewed": true,
-    "domains": ["viz-plotting", "quantum-chemistry"],
-    "subcategories": ["3d-mol-viewers", "qc-parsers-workflows"]
+    "domains": [
+      "viz-plotting",
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "3d-mol-viewers",
+      "qc-parsers-workflows"
+    ]
   },
   {
     "id": "academic:wxmacmolplt",
@@ -702,15 +1085,27 @@
     "downloads": 0,
     "language": "C++",
     "license": "GPL-2.0",
-    "topics": ["wxmacmolplt", "gamess", "quantum-chemistry", "molecular-visualization", "vibrational-modes"],
+    "topics": [
+      "wxmacmolplt",
+      "gamess",
+      "quantum-chemistry",
+      "molecular-visualization",
+      "vibrational-modes"
+    ],
     "homepage": "https://brettbode.github.io/wxmacmolplt/",
     "release_tag": "7.7.3",
     "created_at": "1998-01-01",
     "pushed_at": "2025-01-01",
     "install_cmd": "Download wxMacMolPlt from https://brettbode.github.io/wxmacmolplt/",
     "is_peer_reviewed": true,
-    "domains": ["viz-plotting", "quantum-chemistry"],
-    "subcategories": ["3d-mol-viewers", "qc-parsers-workflows"]
+    "domains": [
+      "viz-plotting",
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "3d-mol-viewers",
+      "qc-parsers-workflows"
+    ]
   },
   {
     "id": "julia:clapeyron",
@@ -725,15 +1120,26 @@
     "downloads": 0,
     "language": "Julia",
     "license": "MIT",
-    "topics": ["thermodynamics", "equation-of-state", "saft", "vle", "chemical-engineering", "julia"],
+    "topics": [
+      "thermodynamics",
+      "equation-of-state",
+      "saft",
+      "vle",
+      "chemical-engineering",
+      "julia"
+    ],
     "homepage": "https://clapeyronthermo.github.io/Clapeyron.jl/stable/",
     "release_tag": "",
     "created_at": "2021-02-01",
     "pushed_at": "2026-06-01",
     "install_cmd": "using Pkg; Pkg.add(\"Clapeyron\")",
     "is_peer_reviewed": true,
-    "domains": ["chem-eng-thermo"],
-    "subcategories": ["eos-fluids"]
+    "domains": [
+      "chem-eng-thermo"
+    ],
+    "subcategories": [
+      "eos-fluids"
+    ]
   },
   {
     "id": "julia:dftk",
@@ -748,15 +1154,27 @@
     "downloads": 0,
     "language": "Julia",
     "license": "MIT",
-    "topics": ["dft", "density-functional-theory", "electronic-structure", "plane-wave", "materials-science", "julia"],
+    "topics": [
+      "dft",
+      "density-functional-theory",
+      "electronic-structure",
+      "plane-wave",
+      "materials-science",
+      "julia"
+    ],
     "homepage": "https://dftk.org/",
     "release_tag": "",
     "created_at": "2019-06-01",
     "pushed_at": "2026-06-01",
     "install_cmd": "using Pkg; Pkg.add(\"DFTK\")",
     "is_peer_reviewed": true,
-    "domains": ["quantum-chemistry", "materials-crystallography"],
-    "subcategories": ["dft-electronic"]
+    "domains": [
+      "quantum-chemistry",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "dft-electronic"
+    ]
   },
   {
     "id": "julia:molly",
@@ -771,15 +1189,27 @@
     "downloads": 0,
     "language": "Julia",
     "license": "MIT",
-    "topics": ["molecular-dynamics", "differentiable-simulation", "force-fields", "julia", "gpu"],
+    "topics": [
+      "molecular-dynamics",
+      "differentiable-simulation",
+      "force-fields",
+      "julia",
+      "gpu"
+    ],
     "homepage": "https://juliamolsim.github.io/Molly.jl/stable/",
     "release_tag": "",
     "created_at": "2019-04-01",
     "pushed_at": "2026-05-01",
     "install_cmd": "using Pkg; Pkg.add(\"Molly\")",
     "is_peer_reviewed": true,
-    "domains": ["molecular-dynamics", "ml-ai-chemistry"],
-    "subcategories": ["md-engines", "force-fields"]
+    "domains": [
+      "molecular-dynamics",
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "md-engines",
+      "force-fields"
+    ]
   },
   {
     "id": "julia:catalyst",
@@ -794,15 +1224,28 @@
     "downloads": 0,
     "language": "Julia",
     "license": "MIT",
-    "topics": ["chemical-kinetics", "reaction-network", "catalysis", "microkinetics", "sciml", "julia"],
+    "topics": [
+      "chemical-kinetics",
+      "reaction-network",
+      "catalysis",
+      "microkinetics",
+      "sciml",
+      "julia"
+    ],
     "homepage": "https://docs.sciml.ai/Catalyst/stable/",
     "release_tag": "",
     "created_at": "2020-05-01",
     "pushed_at": "2026-06-01",
     "install_cmd": "using Pkg; Pkg.add(\"Catalyst\")",
     "is_peer_reviewed": true,
-    "domains": ["chem-eng-thermo", "synthesis-catalysis"],
-    "subcategories": ["kinetics-combustion", "catalysis-microkinetics"]
+    "domains": [
+      "chem-eng-thermo",
+      "synthesis-catalysis"
+    ],
+    "subcategories": [
+      "kinetics-combustion",
+      "catalysis-microkinetics"
+    ]
   },
   {
     "id": "julia:nmrtools",
@@ -817,15 +1260,28 @@
     "downloads": 0,
     "language": "Julia",
     "license": "MIT",
-    "topics": ["nmr", "nmr-spectroscopy", "bruker", "nmrpipe", "spectroscopy", "julia"],
+    "topics": [
+      "nmr",
+      "nmr-spectroscopy",
+      "bruker",
+      "nmrpipe",
+      "spectroscopy",
+      "julia"
+    ],
     "homepage": "https://waudbylab.org/NMRTools.jl/stable/",
     "release_tag": "",
     "created_at": "2021-01-01",
     "pushed_at": "2026-05-01",
     "install_cmd": "using Pkg; Pkg.add(\"NMRTools\")",
     "is_peer_reviewed": true,
-    "domains": ["spectroscopy-analytical", "viz-plotting"],
-    "subcategories": ["nmr-spectroscopy", "scientific-plotting"]
+    "domains": [
+      "spectroscopy-analytical",
+      "viz-plotting"
+    ],
+    "subcategories": [
+      "nmr-spectroscopy",
+      "scientific-plotting"
+    ]
   },
   {
     "id": "julia:moleculargraph",
@@ -840,15 +1296,29 @@
     "downloads": 0,
     "language": "Julia",
     "license": "MIT",
-    "topics": ["cheminformatics", "smiles", "smarts", "sdf", "molecular-graph", "julia"],
+    "topics": [
+      "cheminformatics",
+      "smiles",
+      "smarts",
+      "sdf",
+      "molecular-graph",
+      "julia"
+    ],
     "homepage": "https://mojaie.github.io/MolecularGraph.jl/stable/",
     "release_tag": "",
     "created_at": "2018-09-01",
     "pushed_at": "2026-04-01",
     "install_cmd": "using Pkg; Pkg.add(\"MolecularGraph\")",
     "is_peer_reviewed": false,
-    "domains": ["cheminformatics", "viz-plotting"],
-    "subcategories": ["core-toolkits", "smiles-inchi-selfies", "2d-editors-chemdraw"]
+    "domains": [
+      "cheminformatics",
+      "viz-plotting"
+    ],
+    "subcategories": [
+      "core-toolkits",
+      "smiles-inchi-selfies",
+      "2d-editors-chemdraw"
+    ]
   },
   {
     "id": "julia:atomsbase",
@@ -863,15 +1333,27 @@
     "downloads": 0,
     "language": "Julia",
     "license": "MIT",
-    "topics": ["atomistic-simulation", "materials-science", "crystallography", "computational-chemistry", "julia"],
+    "topics": [
+      "atomistic-simulation",
+      "materials-science",
+      "crystallography",
+      "computational-chemistry",
+      "julia"
+    ],
     "homepage": "https://juliamolsim.github.io/AtomsBase.jl/stable/",
     "release_tag": "",
     "created_at": "2021-06-01",
     "pushed_at": "2026-05-01",
     "install_cmd": "using Pkg; Pkg.add(\"AtomsBase\")",
     "is_peer_reviewed": false,
-    "domains": ["materials-crystallography", "quantum-chemistry"],
-    "subcategories": ["crystal-cif", "qc-parsers-workflows"]
+    "domains": [
+      "materials-crystallography",
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "crystal-cif",
+      "qc-parsers-workflows"
+    ]
   },
   {
     "id": "julia:periodictable",
@@ -886,15 +1368,26 @@
     "downloads": 0,
     "language": "Julia",
     "license": "MIT",
-    "topics": ["periodic-table", "chemistry", "elements", "stoichiometry", "julia"],
+    "topics": [
+      "periodic-table",
+      "chemistry",
+      "elements",
+      "stoichiometry",
+      "julia"
+    ],
     "homepage": "https://juliahub.com/ui/Packages/General/PeriodicTable",
     "release_tag": "",
     "created_at": "2018-08-01",
     "pushed_at": "2025-11-01",
     "install_cmd": "using Pkg; Pkg.add(\"PeriodicTable\")",
     "is_peer_reviewed": false,
-    "domains": ["education-curated", "cheminformatics"],
-    "subcategories": ["periodic-stoichiometry"]
+    "domains": [
+      "education-curated",
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "periodic-stoichiometry"
+    ]
   },
   {
     "id": "julia:acepotentials",
@@ -909,15 +1402,26 @@
     "downloads": 0,
     "language": "Julia",
     "license": "MIT",
-    "topics": ["mlip", "interatomic-potentials", "machine-learning-potentials", "materials-science", "julia"],
+    "topics": [
+      "mlip",
+      "interatomic-potentials",
+      "machine-learning-potentials",
+      "materials-science",
+      "julia"
+    ],
     "homepage": "https://acesuit.github.io/ACEpotentials.jl/dev/",
     "release_tag": "",
     "created_at": "2022-03-01",
     "pushed_at": "2026-05-01",
     "install_cmd": "using Pkg; Pkg.add(\"ACEpotentials\")",
     "is_peer_reviewed": true,
-    "domains": ["ml-ai-chemistry", "materials-crystallography"],
-    "subcategories": ["mlip-potentials"]
+    "domains": [
+      "ml-ai-chemistry",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "mlip-potentials"
+    ]
   },
   {
     "id": "julia:fermi",
@@ -932,15 +1436,26 @@
     "downloads": 0,
     "language": "Julia",
     "license": "MIT",
-    "topics": ["quantum-chemistry", "ab-initio", "hartree-fock", "coupled-cluster", "ccsd", "julia"],
+    "topics": [
+      "quantum-chemistry",
+      "ab-initio",
+      "hartree-fock",
+      "coupled-cluster",
+      "ccsd",
+      "julia"
+    ],
     "homepage": "https://fermiqc.github.io/Fermi.jl/stable/",
     "release_tag": "",
     "created_at": "2020-01-01",
     "pushed_at": "2025-10-01",
     "install_cmd": "using Pkg; Pkg.add(\"Fermi\")",
     "is_peer_reviewed": true,
-    "domains": ["quantum-chemistry"],
-    "subcategories": ["wavefunction-abinitio"]
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "wavefunction-abinitio"
+    ]
   },
   {
     "id": "julia:quantumchemistry",
@@ -955,15 +1470,25 @@
     "downloads": 0,
     "language": "Julia",
     "license": "MIT",
-    "topics": ["quantum-chemistry", "electronic-structure", "basis-sets", "ab-initio", "julia"],
+    "topics": [
+      "quantum-chemistry",
+      "electronic-structure",
+      "basis-sets",
+      "ab-initio",
+      "julia"
+    ],
     "homepage": "https://juliahub.com/ui/Packages/General/QuantumChemistry",
     "release_tag": "",
     "created_at": "2019-01-01",
     "pushed_at": "2025-05-01",
     "install_cmd": "using Pkg; Pkg.add(\"QuantumChemistry\")",
     "is_peer_reviewed": false,
-    "domains": ["quantum-chemistry"],
-    "subcategories": ["wavefunction-abinitio"]
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "wavefunction-abinitio"
+    ]
   },
   {
     "id": "julia:xtals",
@@ -978,15 +1503,27 @@
     "downloads": 0,
     "language": "Julia",
     "license": "MIT",
-    "topics": ["mof", "metal-organic-frameworks", "crystallography", "cif", "porosity", "julia"],
+    "topics": [
+      "mof",
+      "metal-organic-frameworks",
+      "crystallography",
+      "cif",
+      "porosity",
+      "julia"
+    ],
     "homepage": "https://simonensemble.github.io/Xtals.jl/stable/",
     "release_tag": "",
     "created_at": "2020-04-01",
     "pushed_at": "2025-12-01",
     "install_cmd": "using Pkg; Pkg.add(\"Xtals\")",
     "is_peer_reviewed": true,
-    "domains": ["materials-crystallography"],
-    "subcategories": ["mofs-zeolites", "crystal-cif"]
+    "domains": [
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "mofs-zeolites",
+      "crystal-cif"
+    ]
   },
   {
     "id": "gitlab:ase/ase",
@@ -1001,15 +1538,30 @@
     "downloads": 0,
     "language": "Python",
     "license": "LGPL-2.1",
-    "topics": ["ase", "atomistic-simulations", "chemistry", "materials-science", "dft", "computational-chemistry"],
+    "topics": [
+      "ase",
+      "atomistic-simulations",
+      "chemistry",
+      "materials-science",
+      "dft",
+      "computational-chemistry"
+    ],
     "homepage": "https://ase-lib.org/",
     "release_tag": "",
     "created_at": "2015-09-17",
     "pushed_at": "2026-11-28",
     "install_cmd": "pip install ase",
     "is_peer_reviewed": true,
-    "domains": ["quantum-chemistry", "materials-crystallography", "synthesis-catalysis"],
-    "subcategories": ["qc-parsers-workflows", "ht-materials-informatics", "catalysis-microkinetics"]
+    "domains": [
+      "quantum-chemistry",
+      "materials-crystallography",
+      "synthesis-catalysis"
+    ],
+    "subcategories": [
+      "qc-parsers-workflows",
+      "ht-materials-informatics",
+      "catalysis-microkinetics"
+    ]
   },
   {
     "id": "gitlab:gpaw/gpaw",
@@ -1024,15 +1576,27 @@
     "downloads": 0,
     "language": "Python",
     "license": "GPL-3.0",
-    "topics": ["gpaw", "dft", "density-functional-theory", "electronic-structure", "ase", "materials-science"],
+    "topics": [
+      "gpaw",
+      "dft",
+      "density-functional-theory",
+      "electronic-structure",
+      "ase",
+      "materials-science"
+    ],
     "homepage": "https://gpaw.readthedocs.io/",
     "release_tag": "",
     "created_at": "2015-09-17",
     "pushed_at": "2026-11-20",
     "install_cmd": "conda install -c conda-forge gpaw",
     "is_peer_reviewed": true,
-    "domains": ["quantum-chemistry", "materials-crystallography"],
-    "subcategories": ["dft-electronic"]
+    "domains": [
+      "quantum-chemistry",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "dft-electronic"
+    ]
   },
   {
     "id": "gitlab:gromacs/gromacs",
@@ -1047,15 +1611,26 @@
     "downloads": 0,
     "language": "C++",
     "license": "LGPL-2.1",
-    "topics": ["gromacs", "molecular-dynamics", "biophysics", "gpu", "simulation"],
+    "topics": [
+      "gromacs",
+      "molecular-dynamics",
+      "biophysics",
+      "gpu",
+      "simulation"
+    ],
     "homepage": "https://www.gromacs.org/",
     "release_tag": "",
     "created_at": "2019-10-01",
     "pushed_at": "2026-11-25",
     "install_cmd": "git clone https://gitlab.com/gromacs/gromacs.git",
     "is_peer_reviewed": true,
-    "domains": ["molecular-dynamics", "biochem-structural"],
-    "subcategories": ["md-engines"]
+    "domains": [
+      "molecular-dynamics",
+      "biochem-structural"
+    ],
+    "subcategories": [
+      "md-engines"
+    ]
   },
   {
     "id": "gitlab:Molcas/OpenMolcas",
@@ -1070,15 +1645,26 @@
     "downloads": 0,
     "language": "Fortran",
     "license": "LGPL-2.1",
-    "topics": ["openmolcas", "quantum-chemistry", "casscf", "caspt2", "multireference", "photochemistry"],
+    "topics": [
+      "openmolcas",
+      "quantum-chemistry",
+      "casscf",
+      "caspt2",
+      "multireference",
+      "photochemistry"
+    ],
     "homepage": "https://molcas.gitlab.io/OpenMolcas/",
     "release_tag": "",
     "created_at": "2017-01-01",
     "pushed_at": "2026-11-20",
     "install_cmd": "git clone https://gitlab.com/Molcas/OpenMolcas.git",
     "is_peer_reviewed": true,
-    "domains": ["quantum-chemistry"],
-    "subcategories": ["wavefunction-abinitio"]
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "wavefunction-abinitio"
+    ]
   },
   {
     "id": "gitlab:octopus-code/octopus",
@@ -1093,15 +1679,28 @@
     "downloads": 0,
     "language": "Fortran",
     "license": "GPL-2.0",
-    "topics": ["octopus", "tddft", "dft", "quantum-chemistry", "spectroscopy", "real-space"],
+    "topics": [
+      "octopus",
+      "tddft",
+      "dft",
+      "quantum-chemistry",
+      "spectroscopy",
+      "real-space"
+    ],
     "homepage": "https://octopus-code.org/",
     "release_tag": "",
     "created_at": "2017-06-01",
     "pushed_at": "2026-11-20",
     "install_cmd": "git clone https://gitlab.com/octopus-code/octopus.git",
     "is_peer_reviewed": true,
-    "domains": ["quantum-chemistry", "spectroscopy-analytical"],
-    "subcategories": ["dft-electronic", "optical-spectroscopy"]
+    "domains": [
+      "quantum-chemistry",
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "dft-electronic",
+      "optical-spectroscopy"
+    ]
   },
   {
     "id": "gitlab:siesta-project/siesta",
@@ -1116,15 +1715,26 @@
     "downloads": 0,
     "language": "Fortran",
     "license": "GPL-3.0",
-    "topics": ["siesta", "dft", "electronic-structure", "materials-science", "ab-initio-md"],
+    "topics": [
+      "siesta",
+      "dft",
+      "electronic-structure",
+      "materials-science",
+      "ab-initio-md"
+    ],
     "homepage": "https://siesta-project.org/",
     "release_tag": "",
     "created_at": "2018-01-01",
     "pushed_at": "2026-11-20",
     "install_cmd": "git clone https://gitlab.com/siesta-project/siesta.git",
     "is_peer_reviewed": true,
-    "domains": ["quantum-chemistry", "materials-crystallography"],
-    "subcategories": ["dft-electronic"]
+    "domains": [
+      "quantum-chemistry",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "dft-electronic"
+    ]
   },
   {
     "id": "gitlab:QEF/q-e",
@@ -1139,15 +1749,28 @@
     "downloads": 0,
     "language": "Fortran",
     "license": "GPL-2.0",
-    "topics": ["quantum-espresso", "dft", "plane-wave", "materials-science", "phonons", "electronic-structure"],
+    "topics": [
+      "quantum-espresso",
+      "dft",
+      "plane-wave",
+      "materials-science",
+      "phonons",
+      "electronic-structure"
+    ],
     "homepage": "https://www.quantum-espresso.org/",
     "release_tag": "",
     "created_at": "2017-01-01",
     "pushed_at": "2026-11-25",
     "install_cmd": "git clone https://gitlab.com/QEF/q-e.git",
     "is_peer_reviewed": true,
-    "domains": ["quantum-chemistry", "materials-crystallography"],
-    "subcategories": ["dft-electronic", "solidstate-calphad"]
+    "domains": [
+      "quantum-chemistry",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "dft-electronic",
+      "solidstate-calphad"
+    ]
   },
   {
     "id": "gitlab:dalton/dalton",
@@ -1162,15 +1785,28 @@
     "downloads": 0,
     "language": "Fortran",
     "license": "LGPL-2.1",
-    "topics": ["dalton", "quantum-chemistry", "response-theory", "nmr", "spectroscopy", "mcscf"],
+    "topics": [
+      "dalton",
+      "quantum-chemistry",
+      "response-theory",
+      "nmr",
+      "spectroscopy",
+      "mcscf"
+    ],
     "homepage": "https://daltonprogram.org/",
     "release_tag": "",
     "created_at": "2017-01-01",
     "pushed_at": "2026-06-01",
     "install_cmd": "git clone https://gitlab.com/dalton/dalton.git",
     "is_peer_reviewed": true,
-    "domains": ["quantum-chemistry", "spectroscopy-analytical"],
-    "subcategories": ["wavefunction-abinitio", "nmr-spectroscopy"]
+    "domains": [
+      "quantum-chemistry",
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "wavefunction-abinitio",
+      "nmr-spectroscopy"
+    ]
   },
   {
     "id": "gitlab:dirac/dirac",
@@ -1185,15 +1821,25 @@
     "downloads": 0,
     "language": "Fortran",
     "license": "LGPL-2.1",
-    "topics": ["dirac", "relativistic-quantum-chemistry", "quantum-chemistry", "ab-initio", "heavy-elements"],
+    "topics": [
+      "dirac",
+      "relativistic-quantum-chemistry",
+      "quantum-chemistry",
+      "ab-initio",
+      "heavy-elements"
+    ],
     "homepage": "https://www.diracprogram.org/",
     "release_tag": "",
     "created_at": "2017-01-01",
     "pushed_at": "2026-06-01",
     "install_cmd": "git clone https://gitlab.com/dirac/dirac.git",
     "is_peer_reviewed": true,
-    "domains": ["quantum-chemistry"],
-    "subcategories": ["wavefunction-abinitio"]
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "wavefunction-abinitio"
+    ]
   },
   {
     "id": "gitlab:l_sim/bigdft-suite",
@@ -1208,15 +1854,26 @@
     "downloads": 0,
     "language": "Fortran",
     "license": "GPL-2.0",
-    "topics": ["bigdft", "dft", "wavelets", "electronic-structure", "quantum-chemistry"],
+    "topics": [
+      "bigdft",
+      "dft",
+      "wavelets",
+      "electronic-structure",
+      "quantum-chemistry"
+    ],
     "homepage": "https://bigdft.org/",
     "release_tag": "",
     "created_at": "2018-01-01",
     "pushed_at": "2026-05-01",
     "install_cmd": "git clone https://gitlab.com/l_sim/bigdft-suite.git",
     "is_peer_reviewed": true,
-    "domains": ["quantum-chemistry", "materials-crystallography"],
-    "subcategories": ["dft-electronic"]
+    "domains": [
+      "quantum-chemistry",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "dft-electronic"
+    ]
   },
   {
     "id": "academic:exciting",
@@ -1231,15 +1888,28 @@
     "downloads": 0,
     "language": "Fortran",
     "license": "GPL-3.0",
-    "topics": ["exciting", "dft", "lapw", "gw", "bse", "xas", "materials-science"],
+    "topics": [
+      "exciting",
+      "dft",
+      "lapw",
+      "gw",
+      "bse",
+      "xas",
+      "materials-science"
+    ],
     "homepage": "https://exciting-code.org/",
     "release_tag": "",
     "created_at": "2008-01-01",
     "pushed_at": "2026-04-01",
     "install_cmd": "Download exciting from https://exciting-code.org/",
     "is_peer_reviewed": true,
-    "domains": ["quantum-chemistry", "materials-crystallography"],
-    "subcategories": ["dft-electronic"]
+    "domains": [
+      "quantum-chemistry",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "dft-electronic"
+    ]
   },
   {
     "id": "academic:mrchem",
@@ -1254,15 +1924,26 @@
     "downloads": 0,
     "language": "C++",
     "license": "LGPL-3.0",
-    "topics": ["mrchem", "multiwavelets", "quantum-chemistry", "dft", "nmr"],
+    "topics": [
+      "mrchem",
+      "multiwavelets",
+      "quantum-chemistry",
+      "dft",
+      "nmr"
+    ],
     "homepage": "https://mrchem.readthedocs.io/",
     "release_tag": "1.1",
     "created_at": "2018-01-01",
     "pushed_at": "2026-02-01",
     "install_cmd": "conda install -c conda-forge mrchem",
     "is_peer_reviewed": true,
-    "domains": ["quantum-chemistry"],
-    "subcategories": ["dft-electronic", "wavefunction-abinitio"]
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "dft-electronic",
+      "wavefunction-abinitio"
+    ]
   },
   {
     "id": "gitlab-mpcdf:nomad-lab/nomad-FAIR",
@@ -1277,15 +1958,28 @@
     "downloads": 0,
     "language": "Python",
     "license": "Apache-2.0",
-    "topics": ["nomad", "materials-informatics", "fair-data", "dft", "eln", "computational-materials-science"],
+    "topics": [
+      "nomad",
+      "materials-informatics",
+      "fair-data",
+      "dft",
+      "eln",
+      "computational-materials-science"
+    ],
     "homepage": "https://nomad-lab.eu/",
     "release_tag": "",
     "created_at": "2018-01-01",
     "pushed_at": "2026-11-25",
     "install_cmd": "pip install nomad-lab",
     "is_peer_reviewed": true,
-    "domains": ["materials-crystallography", "lab-automation-eln"],
-    "subcategories": ["ht-materials-informatics", "eln-lims-mining"]
+    "domains": [
+      "materials-crystallography",
+      "lab-automation-eln"
+    ],
+    "subcategories": [
+      "ht-materials-informatics",
+      "eln-lims-mining"
+    ]
   },
   {
     "id": "gitlab:libxc/libxc",
@@ -1300,15 +1994,25 @@
     "downloads": 0,
     "language": "C",
     "license": "MPL-2.0",
-    "topics": ["libxc", "dft", "exchange-correlation", "quantum-chemistry", "electronic-structure"],
+    "topics": [
+      "libxc",
+      "dft",
+      "exchange-correlation",
+      "quantum-chemistry",
+      "electronic-structure"
+    ],
     "homepage": "https://libxc.gitlab.io/",
     "release_tag": "7.0.0",
     "created_at": "2017-01-01",
     "pushed_at": "2026-08-01",
     "install_cmd": "conda install -c conda-forge libxc",
     "is_peer_reviewed": true,
-    "domains": ["quantum-chemistry"],
-    "subcategories": ["dft-electronic"]
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "dft-electronic"
+    ]
   },
   {
     "id": "gitlab:eT-program/eT",
@@ -1323,15 +2027,25 @@
     "downloads": 0,
     "language": "Fortran",
     "license": "GPL-3.0",
-    "topics": ["coupled-cluster", "quantum-chemistry", "ab-initio", "xas", "excited-states"],
+    "topics": [
+      "coupled-cluster",
+      "quantum-chemistry",
+      "ab-initio",
+      "xas",
+      "excited-states"
+    ],
     "homepage": "https://etprogram.org/",
     "release_tag": "1.9",
     "created_at": "2019-01-01",
     "pushed_at": "2026-06-01",
     "install_cmd": "git clone https://gitlab.com/eT-program/eT.git",
     "is_peer_reviewed": true,
-    "domains": ["quantum-chemistry"],
-    "subcategories": ["wavefunction-abinitio"]
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "wavefunction-abinitio"
+    ]
   },
   {
     "id": "gitlab:columbus-program-system/columbus",
@@ -1346,15 +2060,26 @@
     "downloads": 0,
     "language": "Fortran",
     "license": "LGPL-3.0",
-    "topics": ["columbus", "mrci", "mcscf", "quantum-chemistry", "photochemistry", "ab-initio"],
+    "topics": [
+      "columbus",
+      "mrci",
+      "mcscf",
+      "quantum-chemistry",
+      "photochemistry",
+      "ab-initio"
+    ],
     "homepage": "https://columbus-program-system.gitlab.io/columbus/",
     "release_tag": "7.2",
     "created_at": "2020-01-01",
     "pushed_at": "2026-03-01",
     "install_cmd": "git clone https://gitlab.com/columbus-program-system/columbus.git",
     "is_peer_reviewed": true,
-    "domains": ["quantum-chemistry"],
-    "subcategories": ["wavefunction-abinitio"]
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "wavefunction-abinitio"
+    ]
   },
   {
     "id": "gitlab:materials-modeling/icet",
@@ -1369,15 +2094,27 @@
     "downloads": 0,
     "language": "Python",
     "license": "MPL-2.0",
-    "topics": ["cluster-expansion", "materials-science", "alloys", "monte-carlo", "calphad"],
+    "topics": [
+      "cluster-expansion",
+      "materials-science",
+      "alloys",
+      "monte-carlo",
+      "calphad"
+    ],
     "homepage": "https://icet.materialsmodeling.org/",
     "release_tag": "3.0",
     "created_at": "2018-01-01",
     "pushed_at": "2026-05-01",
     "install_cmd": "pip install icet",
     "is_peer_reviewed": true,
-    "domains": ["materials-crystallography", "molecular-dynamics"],
-    "subcategories": ["solidstate-calphad", "coarse-grained-mc"]
+    "domains": [
+      "materials-crystallography",
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "solidstate-calphad",
+      "coarse-grained-mc"
+    ]
   },
   {
     "id": "gitlab:materials-modeling/hiphive",
@@ -1392,15 +2129,25 @@
     "downloads": 0,
     "language": "Python",
     "license": "MIT",
-    "topics": ["phonons", "force-constants", "materials-science", "dft", "thermal-conductivity"],
+    "topics": [
+      "phonons",
+      "force-constants",
+      "materials-science",
+      "dft",
+      "thermal-conductivity"
+    ],
     "homepage": "https://hiphive.materialsmodeling.org/",
     "release_tag": "1.4",
     "created_at": "2018-01-01",
     "pushed_at": "2026-03-01",
     "install_cmd": "pip install hiphive",
     "is_peer_reviewed": true,
-    "domains": ["materials-crystallography"],
-    "subcategories": ["solidstate-calphad"]
+    "domains": [
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "solidstate-calphad"
+    ]
   },
   {
     "id": "bitbucket:cmelab/morphct",
@@ -1415,15 +2162,27 @@
     "downloads": 0,
     "language": "Python",
     "license": "GPL-3.0",
-    "topics": ["molecular-dynamics", "quantum-chemistry", "organic-electronics", "kinetic-monte-carlo", "bitbucket"],
+    "topics": [
+      "molecular-dynamics",
+      "quantum-chemistry",
+      "organic-electronics",
+      "kinetic-monte-carlo",
+      "bitbucket"
+    ],
     "homepage": "https://bitbucket.org/cmelab/morphct",
     "release_tag": "",
     "created_at": "2015-01-01",
     "pushed_at": "2023-06-01",
     "install_cmd": "git clone https://bitbucket.org/cmelab/morphct.git",
     "is_peer_reviewed": true,
-    "domains": ["molecular-dynamics", "materials-crystallography"],
-    "subcategories": ["coarse-grained-mc", "polymers-softmatter"]
+    "domains": [
+      "molecular-dynamics",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "coarse-grained-mc",
+      "polymers-softmatter"
+    ]
   },
   {
     "id": "bitbucket:sergiinichenko/amody",
@@ -1438,15 +2197,27 @@
     "downloads": 0,
     "language": "C++",
     "license": "GPL-3.0",
-    "topics": ["molecular-dynamics", "transport-properties", "molten-salts", "green-kubo", "bitbucket"],
+    "topics": [
+      "molecular-dynamics",
+      "transport-properties",
+      "molten-salts",
+      "green-kubo",
+      "bitbucket"
+    ],
     "homepage": "https://bitbucket.org/sergiinichenko/amody",
     "release_tag": "",
     "created_at": "2016-01-01",
     "pushed_at": "2023-01-01",
     "install_cmd": "git clone https://bitbucket.org/sergiinichenko/amody.git",
     "is_peer_reviewed": false,
-    "domains": ["molecular-dynamics", "chem-eng-thermo"],
-    "subcategories": ["md-engines", "eos-fluids"]
+    "domains": [
+      "molecular-dynamics",
+      "chem-eng-thermo"
+    ],
+    "subcategories": [
+      "md-engines",
+      "eos-fluids"
+    ]
   },
   {
     "id": "bitbucket:asmunder/raasaft",
@@ -1461,15 +2232,29 @@
     "downloads": 0,
     "language": "Python",
     "license": "MIT",
-    "topics": ["saft", "coarse-grained", "molecular-dynamics", "force-fields", "thermodynamics", "bitbucket"],
+    "topics": [
+      "saft",
+      "coarse-grained",
+      "molecular-dynamics",
+      "force-fields",
+      "thermodynamics",
+      "bitbucket"
+    ],
     "homepage": "https://bitbucket.org/asmunder/raasaft",
     "release_tag": "",
     "created_at": "2015-01-01",
     "pushed_at": "2022-01-01",
     "install_cmd": "git clone https://bitbucket.org/asmunder/raasaft.git",
     "is_peer_reviewed": true,
-    "domains": ["molecular-dynamics", "chem-eng-thermo"],
-    "subcategories": ["coarse-grained-mc", "force-fields", "eos-fluids"]
+    "domains": [
+      "molecular-dynamics",
+      "chem-eng-thermo"
+    ],
+    "subcategories": [
+      "coarse-grained-mc",
+      "force-fields",
+      "eos-fluids"
+    ]
   },
   {
     "id": "bitbucket:pmarchan/chemistry",
@@ -1484,15 +2269,25 @@
     "downloads": 0,
     "language": "Fortran",
     "license": "MIT",
-    "topics": ["astrochemistry", "chemical-kinetics", "chemical-equilibrium", "chemistry", "bitbucket"],
+    "topics": [
+      "astrochemistry",
+      "chemical-kinetics",
+      "chemical-equilibrium",
+      "chemistry",
+      "bitbucket"
+    ],
     "homepage": "https://bitbucket.org/pmarchan/chemistry",
     "release_tag": "",
     "created_at": "2016-01-01",
     "pushed_at": "2023-01-01",
     "install_cmd": "git clone https://bitbucket.org/pmarchan/chemistry.git",
     "is_peer_reviewed": true,
-    "domains": ["chem-eng-thermo"],
-    "subcategories": ["kinetics-combustion"]
+    "domains": [
+      "chem-eng-thermo"
+    ],
+    "subcategories": [
+      "kinetics-combustion"
+    ]
   },
   {
     "id": "bitbucket:gazalk/pdb_parser",
@@ -1507,15 +2302,27 @@
     "downloads": 0,
     "language": "C++",
     "license": "GPL-3.0",
-    "topics": ["pdb", "molecular-dynamics", "trajectory-analysis", "structural-biology", "bitbucket"],
+    "topics": [
+      "pdb",
+      "molecular-dynamics",
+      "trajectory-analysis",
+      "structural-biology",
+      "bitbucket"
+    ],
     "homepage": "https://bitbucket.org/gazalk/pdb_parser",
     "release_tag": "",
     "created_at": "2017-01-01",
     "pushed_at": "2022-06-01",
     "install_cmd": "git clone https://bitbucket.org/gazalk/pdb_parser.git",
     "is_peer_reviewed": false,
-    "domains": ["biochem-structural", "molecular-dynamics"],
-    "subcategories": ["protein-ligand-folding", "trajectory-analysis"]
+    "domains": [
+      "biochem-structural",
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "protein-ligand-folding",
+      "trajectory-analysis"
+    ]
   },
   {
     "id": "sf:elk",
@@ -1530,15 +2337,28 @@
     "downloads": 50000,
     "language": "Fortran",
     "license": "GPL-3.0",
-    "topics": ["elk", "dft", "fp-lapw", "materials-science", "electronic-structure", "magnetism"],
+    "topics": [
+      "elk",
+      "dft",
+      "fp-lapw",
+      "materials-science",
+      "electronic-structure",
+      "magnetism"
+    ],
     "homepage": "https://elk.sourceforge.io/",
     "release_tag": "10.0",
     "created_at": "2004-01-01",
     "pushed_at": "2026-04-01",
     "install_cmd": "Download Elk from https://sourceforge.net/projects/elk/",
     "is_peer_reviewed": true,
-    "domains": ["quantum-chemistry", "materials-crystallography"],
-    "subcategories": ["dft-electronic", "solidstate-calphad"]
+    "domains": [
+      "quantum-chemistry",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "dft-electronic",
+      "solidstate-calphad"
+    ]
   },
   {
     "id": "sf:mpqc",
@@ -1553,15 +2373,25 @@
     "downloads": 25000,
     "language": "C++",
     "license": "GPL-2.0",
-    "topics": ["mpqc", "quantum-chemistry", "ab-initio", "coupled-cluster", "parallel-computing"],
+    "topics": [
+      "mpqc",
+      "quantum-chemistry",
+      "ab-initio",
+      "coupled-cluster",
+      "parallel-computing"
+    ],
     "homepage": "https://sourceforge.net/projects/mpqc/",
     "release_tag": "",
     "created_at": "2001-01-01",
     "pushed_at": "2023-01-01",
     "install_cmd": "Download MPQC from https://sourceforge.net/projects/mpqc/",
     "is_peer_reviewed": true,
-    "domains": ["quantum-chemistry"],
-    "subcategories": ["wavefunction-abinitio"]
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "wavefunction-abinitio"
+    ]
   },
   {
     "id": "academic:gamess-us",
@@ -1576,15 +2406,26 @@
     "downloads": 0,
     "language": "Fortran",
     "license": "Academic-Free",
-    "topics": ["gamess", "quantum-chemistry", "ab-initio", "fmo", "mcscf", "dft"],
+    "topics": [
+      "gamess",
+      "quantum-chemistry",
+      "ab-initio",
+      "fmo",
+      "mcscf",
+      "dft"
+    ],
     "homepage": "https://www.msg.chem.iastate.edu/gamess/",
     "release_tag": "2024-R2",
     "created_at": "1981-01-01",
     "pushed_at": "2025-09-01",
     "install_cmd": "Request academic license at https://www.msg.chem.iastate.edu/gamess/",
     "is_peer_reviewed": true,
-    "domains": ["quantum-chemistry"],
-    "subcategories": ["wavefunction-abinitio"]
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "wavefunction-abinitio"
+    ]
   },
   {
     "id": "academic:cfour",
@@ -1599,15 +2440,26 @@
     "downloads": 0,
     "language": "Fortran",
     "license": "Academic-Free",
-    "topics": ["cfour", "coupled-cluster", "quantum-chemistry", "ab-initio", "spectroscopy", "nmr"],
+    "topics": [
+      "cfour",
+      "coupled-cluster",
+      "quantum-chemistry",
+      "ab-initio",
+      "spectroscopy",
+      "nmr"
+    ],
     "homepage": "https://cfour.uni-mainz.de/",
     "release_tag": "2.1",
     "created_at": "2005-01-01",
     "pushed_at": "2025-06-01",
     "install_cmd": "Download CFOUR at https://cfour.uni-mainz.de/",
     "is_peer_reviewed": true,
-    "domains": ["quantum-chemistry"],
-    "subcategories": ["wavefunction-abinitio"]
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "wavefunction-abinitio"
+    ]
   },
   {
     "id": "academic:molpro",
@@ -1622,15 +2474,26 @@
     "downloads": 0,
     "language": "Fortran",
     "license": "Commercial-Academic",
-    "topics": ["molpro", "quantum-chemistry", "coupled-cluster", "mrci", "caspt2", "ab-initio"],
+    "topics": [
+      "molpro",
+      "quantum-chemistry",
+      "coupled-cluster",
+      "mrci",
+      "caspt2",
+      "ab-initio"
+    ],
     "homepage": "https://www.molpro.net/",
     "release_tag": "2024",
     "created_at": "1992-01-01",
     "pushed_at": "2025-11-01",
     "install_cmd": "License & download at https://www.molpro.net/",
     "is_peer_reviewed": true,
-    "domains": ["quantum-chemistry"],
-    "subcategories": ["wavefunction-abinitio"]
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "wavefunction-abinitio"
+    ]
   },
   {
     "id": "academic:vasp",
@@ -1645,15 +2508,28 @@
     "downloads": 0,
     "language": "Fortran",
     "license": "Commercial-Academic",
-    "topics": ["vasp", "dft", "plane-wave", "materials-science", "catalysis", "electronic-structure"],
+    "topics": [
+      "vasp",
+      "dft",
+      "plane-wave",
+      "materials-science",
+      "catalysis",
+      "electronic-structure"
+    ],
     "homepage": "https://www.vasp.at/",
     "release_tag": "6.5",
     "created_at": "1993-01-01",
     "pushed_at": "2026-03-01",
     "install_cmd": "Academic license at https://www.vasp.at/",
     "is_peer_reviewed": true,
-    "domains": ["quantum-chemistry", "materials-crystallography"],
-    "subcategories": ["dft-electronic", "ht-materials-informatics"]
+    "domains": [
+      "quantum-chemistry",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "dft-electronic",
+      "ht-materials-informatics"
+    ]
   },
   {
     "id": "academic:wien2k",
@@ -1668,15 +2544,27 @@
     "downloads": 0,
     "language": "Fortran",
     "license": "Academic",
-    "topics": ["wien2k", "dft", "fp-lapw", "solid-state", "xas", "materials-science"],
+    "topics": [
+      "wien2k",
+      "dft",
+      "fp-lapw",
+      "solid-state",
+      "xas",
+      "materials-science"
+    ],
     "homepage": "http://susi.theochem.tuwien.ac.at/",
     "release_tag": "24.1",
     "created_at": "1990-01-01",
     "pushed_at": "2025-10-01",
     "install_cmd": "Academic license at http://susi.theochem.tuwien.ac.at/",
     "is_peer_reviewed": true,
-    "domains": ["quantum-chemistry", "materials-crystallography"],
-    "subcategories": ["dft-electronic"]
+    "domains": [
+      "quantum-chemistry",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "dft-electronic"
+    ]
   },
   {
     "id": "academic:fhi-aims",
@@ -1691,15 +2579,26 @@
     "downloads": 0,
     "language": "Fortran",
     "license": "Academic",
-    "topics": ["fhi-aims", "dft", "electronic-structure", "materials-science", "quantum-chemistry"],
+    "topics": [
+      "fhi-aims",
+      "dft",
+      "electronic-structure",
+      "materials-science",
+      "quantum-chemistry"
+    ],
     "homepage": "https://fhi-aims.org/",
     "release_tag": "240920",
     "created_at": "2009-01-01",
     "pushed_at": "2026-04-01",
     "install_cmd": "Register at https://fhi-aims.org/",
     "is_peer_reviewed": true,
-    "domains": ["quantum-chemistry", "materials-crystallography"],
-    "subcategories": ["dft-electronic"]
+    "domains": [
+      "quantum-chemistry",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "dft-electronic"
+    ]
   },
   {
     "id": "academic:abinit",
@@ -1714,15 +2613,28 @@
     "downloads": 0,
     "language": "Fortran",
     "license": "GPL-3.0",
-    "topics": ["abinit", "dft", "phonons", "gw", "materials-science", "electronic-structure"],
+    "topics": [
+      "abinit",
+      "dft",
+      "phonons",
+      "gw",
+      "materials-science",
+      "electronic-structure"
+    ],
     "homepage": "https://www.abinit.org/",
     "release_tag": "10.2",
     "created_at": "1997-01-01",
     "pushed_at": "2026-04-01",
     "install_cmd": "conda install -c conda-forge abinit",
     "is_peer_reviewed": true,
-    "domains": ["quantum-chemistry", "materials-crystallography"],
-    "subcategories": ["dft-electronic", "solidstate-calphad"]
+    "domains": [
+      "quantum-chemistry",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "dft-electronic",
+      "solidstate-calphad"
+    ]
   },
   {
     "id": "academic:mrcc",
@@ -1737,15 +2649,25 @@
     "downloads": 0,
     "language": "Fortran",
     "license": "Academic-Free",
-    "topics": ["mrcc", "coupled-cluster", "quantum-chemistry", "ab-initio", "local-correlation"],
+    "topics": [
+      "mrcc",
+      "coupled-cluster",
+      "quantum-chemistry",
+      "ab-initio",
+      "local-correlation"
+    ],
     "homepage": "https://www.mrcc.hu/",
     "release_tag": "2025",
     "created_at": "2001-01-01",
     "pushed_at": "2025-10-01",
     "install_cmd": "Download MRCC at https://www.mrcc.hu/",
     "is_peer_reviewed": true,
-    "domains": ["quantum-chemistry"],
-    "subcategories": ["wavefunction-abinitio"]
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "wavefunction-abinitio"
+    ]
   },
   {
     "id": "academic:namd",
@@ -1760,15 +2682,28 @@
     "downloads": 0,
     "language": "C++",
     "license": "UIUC-Open",
-    "topics": ["namd", "molecular-dynamics", "fep", "free-energy", "biophysics", "gpu"],
+    "topics": [
+      "namd",
+      "molecular-dynamics",
+      "fep",
+      "free-energy",
+      "biophysics",
+      "gpu"
+    ],
     "homepage": "https://www.ks.uiuc.edu/Research/namd/",
     "release_tag": "3.0",
     "created_at": "1995-01-01",
     "pushed_at": "2026-01-01",
     "install_cmd": "Download NAMD from https://www.ks.uiuc.edu/Research/namd/",
     "is_peer_reviewed": true,
-    "domains": ["molecular-dynamics", "biochem-structural"],
-    "subcategories": ["md-engines", "enhanced-sampling-fe"]
+    "domains": [
+      "molecular-dynamics",
+      "biochem-structural"
+    ],
+    "subcategories": [
+      "md-engines",
+      "enhanced-sampling-fe"
+    ]
   },
   {
     "id": "academic:chimerax",
@@ -1783,15 +2718,27 @@
     "downloads": 0,
     "language": "Python",
     "license": "Academic-Free",
-    "topics": ["chimerax", "molecular-visualization", "cryo-em", "structural-biology", "protein-ligand"],
+    "topics": [
+      "chimerax",
+      "molecular-visualization",
+      "cryo-em",
+      "structural-biology",
+      "protein-ligand"
+    ],
     "homepage": "https://www.cgl.ucsf.edu/chimerax/",
     "release_tag": "1.9",
     "created_at": "2016-01-01",
     "pushed_at": "2026-04-01",
     "install_cmd": "Download ChimeraX from https://www.cgl.ucsf.edu/chimerax/",
     "is_peer_reviewed": true,
-    "domains": ["viz-plotting", "biochem-structural"],
-    "subcategories": ["3d-mol-viewers", "protein-ligand-folding"]
+    "domains": [
+      "viz-plotting",
+      "biochem-structural"
+    ],
+    "subcategories": [
+      "3d-mol-viewers",
+      "protein-ligand-folding"
+    ]
   },
   {
     "id": "academic:charmm-gui",
@@ -1806,15 +2753,28 @@
     "downloads": 0,
     "language": "Python",
     "license": "Academic-Free",
-    "topics": ["charmm-gui", "molecular-dynamics", "force-fields", "membrane", "gromacs", "openmm"],
+    "topics": [
+      "charmm-gui",
+      "molecular-dynamics",
+      "force-fields",
+      "membrane",
+      "gromacs",
+      "openmm"
+    ],
     "homepage": "https://www.charmm-gui.org/",
     "release_tag": "",
     "created_at": "2006-01-01",
     "pushed_at": "2026-05-01",
     "install_cmd": "Use web portal at https://www.charmm-gui.org/",
     "is_peer_reviewed": true,
-    "domains": ["molecular-dynamics", "biochem-structural"],
-    "subcategories": ["force-fields", "md-engines"]
+    "domains": [
+      "molecular-dynamics",
+      "biochem-structural"
+    ],
+    "subcategories": [
+      "force-fields",
+      "md-engines"
+    ]
   },
   {
     "id": "conda:ambertools",
@@ -1829,15 +2789,28 @@
     "downloads": 400000,
     "language": "C++",
     "license": "GPL-3.0",
-    "topics": ["ambertools", "force-fields", "antechamber", "cpptraj", "molecular-dynamics", "gaff"],
+    "topics": [
+      "ambertools",
+      "force-fields",
+      "antechamber",
+      "cpptraj",
+      "molecular-dynamics",
+      "gaff"
+    ],
     "homepage": "https://ambermd.org/AmberTools.php",
     "release_tag": "24.0",
     "created_at": "2008-01-01",
     "pushed_at": "2026-03-01",
     "install_cmd": "conda install -c conda-forge ambertools",
     "is_peer_reviewed": true,
-    "domains": ["molecular-dynamics", "drug-discovery"],
-    "subcategories": ["force-fields", "trajectory-analysis"]
+    "domains": [
+      "molecular-dynamics",
+      "drug-discovery"
+    ],
+    "subcategories": [
+      "force-fields",
+      "trajectory-analysis"
+    ]
   },
   {
     "id": "conda:dftbplus",
@@ -1852,15 +2825,26 @@
     "downloads": 120000,
     "language": "Fortran",
     "license": "LGPL-3.0",
-    "topics": ["dftb", "tight-binding", "semiempirical", "quantum-chemistry", "materials-science"],
+    "topics": [
+      "dftb",
+      "tight-binding",
+      "semiempirical",
+      "quantum-chemistry",
+      "materials-science"
+    ],
     "homepage": "https://dftbplus.org/",
     "release_tag": "24.1",
     "created_at": "2007-01-01",
     "pushed_at": "2026-02-01",
     "install_cmd": "conda install -c conda-forge dftbplus",
     "is_peer_reviewed": true,
-    "domains": ["quantum-chemistry", "materials-crystallography"],
-    "subcategories": ["semiempirical-xtb"]
+    "domains": [
+      "quantum-chemistry",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "semiempirical-xtb"
+    ]
   },
   {
     "id": "academic:tinker",
@@ -1875,15 +2859,26 @@
     "downloads": 0,
     "language": "Fortran",
     "license": "BSD-like",
-    "topics": ["tinker", "amoeba", "polarizable-force-field", "force-fields", "molecular-dynamics"],
+    "topics": [
+      "tinker",
+      "amoeba",
+      "polarizable-force-field",
+      "force-fields",
+      "molecular-dynamics"
+    ],
     "homepage": "https://dasher.wustl.edu/tinker/",
     "release_tag": "8.11",
     "created_at": "1990-01-01",
     "pushed_at": "2025-12-01",
     "install_cmd": "Download Tinker from https://dasher.wustl.edu/tinker/",
     "is_peer_reviewed": true,
-    "domains": ["molecular-dynamics"],
-    "subcategories": ["force-fields", "md-engines"]
+    "domains": [
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "force-fields",
+      "md-engines"
+    ]
   },
   {
     "id": "academic:chemcraft",
@@ -1898,15 +2893,27 @@
     "downloads": 0,
     "language": "Pascal",
     "license": "Commercial-Trial",
-    "topics": ["chemcraft", "quantum-chemistry", "gaussian", "orca", "molecular-visualization"],
+    "topics": [
+      "chemcraft",
+      "quantum-chemistry",
+      "gaussian",
+      "orca",
+      "molecular-visualization"
+    ],
     "homepage": "https://www.chemcraftprog.com/",
     "release_tag": "1.8",
     "created_at": "2004-01-01",
     "pushed_at": "2025-11-01",
     "install_cmd": "Download Chemcraft from https://www.chemcraftprog.com/",
     "is_peer_reviewed": false,
-    "domains": ["viz-plotting", "quantum-chemistry"],
-    "subcategories": ["3d-mol-viewers", "qc-parsers-workflows"]
+    "domains": [
+      "viz-plotting",
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "3d-mol-viewers",
+      "qc-parsers-workflows"
+    ]
   },
   {
     "id": "academic:bilbao-cryst",
@@ -1921,15 +2928,27 @@
     "downloads": 0,
     "language": "",
     "license": "Academic-Free",
-    "topics": ["crystallography", "space-group", "wyckoff", "symmetry", "phonons", "materials-science"],
+    "topics": [
+      "crystallography",
+      "space-group",
+      "wyckoff",
+      "symmetry",
+      "phonons",
+      "materials-science"
+    ],
     "homepage": "https://www.cryst.ehu.es/",
     "release_tag": "",
     "created_at": "1997-01-01",
     "pushed_at": "2026-01-01",
     "install_cmd": "Access tools online at https://www.cryst.ehu.es/",
     "is_peer_reviewed": true,
-    "domains": ["materials-crystallography"],
-    "subcategories": ["crystal-cif", "solidstate-calphad"]
+    "domains": [
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "crystal-cif",
+      "solidstate-calphad"
+    ]
   },
   {
     "id": "academic:aflow",
@@ -1944,15 +2963,27 @@
     "downloads": 0,
     "language": "C++",
     "license": "GPL-3.0",
-    "topics": ["aflow", "materials-informatics", "high-throughput", "dft", "crystallography", "phase-diagram"],
+    "topics": [
+      "aflow",
+      "materials-informatics",
+      "high-throughput",
+      "dft",
+      "crystallography",
+      "phase-diagram"
+    ],
     "homepage": "https://aflow.org/",
     "release_tag": "3.2",
     "created_at": "2012-01-01",
     "pushed_at": "2026-03-01",
     "install_cmd": "Download AFLOW from https://aflow.org/install-aflow/",
     "is_peer_reviewed": true,
-    "domains": ["materials-crystallography"],
-    "subcategories": ["ht-materials-informatics", "crystal-cif"]
+    "domains": [
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "ht-materials-informatics",
+      "crystal-cif"
+    ]
   },
   {
     "id": "spectro:ssnake",
@@ -1967,15 +2998,26 @@
     "downloads": 0,
     "language": "Python",
     "license": "GPL-3.0",
-    "topics": ["ssnake", "nmr", "solid-state-nmr", "nmr-spectroscopy", "spectral-fitting"],
+    "topics": [
+      "ssnake",
+      "nmr",
+      "solid-state-nmr",
+      "nmr-spectroscopy",
+      "spectral-fitting"
+    ],
     "homepage": "https://www.ru.nl/science/magnetic-resonance-research-center/mrrc/software/ssnake/",
     "release_tag": "1.4",
     "created_at": "2019-01-01",
     "pushed_at": "2025-11-01",
     "install_cmd": "Download ssNake from Radboud MRRC",
     "is_peer_reviewed": true,
-    "domains": ["spectroscopy-analytical"],
-    "subcategories": ["nmr-spectroscopy", "chemometrics-peaks"]
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "nmr-spectroscopy",
+      "chemometrics-peaks"
+    ]
   },
   {
     "id": "spectro:dmfit",
@@ -1990,15 +3032,26 @@
     "downloads": 0,
     "language": "C++",
     "license": "Academic-Free",
-    "topics": ["dmfit", "nmr", "solid-state-nmr", "nmr-spectroscopy", "deconvolution"],
+    "topics": [
+      "dmfit",
+      "nmr",
+      "solid-state-nmr",
+      "nmr-spectroscopy",
+      "deconvolution"
+    ],
     "homepage": "https://nmr.cemhti.cnrs-orleans.fr/dmfit/",
     "release_tag": "",
     "created_at": "2002-01-01",
     "pushed_at": "2025-06-01",
     "install_cmd": "Download dmfit from https://nmr.cemhti.cnrs-orleans.fr/dmfit/",
     "is_peer_reviewed": true,
-    "domains": ["spectroscopy-analytical"],
-    "subcategories": ["nmr-spectroscopy", "chemometrics-peaks"]
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "nmr-spectroscopy",
+      "chemometrics-peaks"
+    ]
   },
   {
     "id": "spectro:simpson",
@@ -2013,15 +3066,25 @@
     "downloads": 0,
     "language": "C",
     "license": "GPL-2.0",
-    "topics": ["simpson", "nmr", "solid-state-nmr", "spin-dynamics", "nmr-spectroscopy"],
+    "topics": [
+      "simpson",
+      "nmr",
+      "solid-state-nmr",
+      "spin-dynamics",
+      "nmr-spectroscopy"
+    ],
     "homepage": "https://inano.au.dk/about/research-centers-and-projects/nmr/software/simpson",
     "release_tag": "4.2",
     "created_at": "2000-01-01",
     "pushed_at": "2024-06-01",
     "install_cmd": "Download SIMPSON from Aarhus University iNANO",
     "is_peer_reviewed": true,
-    "domains": ["spectroscopy-analytical"],
-    "subcategories": ["nmr-spectroscopy"]
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "nmr-spectroscopy"
+    ]
   },
   {
     "id": "spectro:sirius-ms",
@@ -2036,15 +3099,27 @@
     "downloads": 0,
     "language": "Java",
     "license": "Academic-Free",
-    "topics": ["sirius", "mass-spectrometry", "msms", "metabolomics", "cheminformatics", "fragmentation"],
+    "topics": [
+      "sirius",
+      "mass-spectrometry",
+      "msms",
+      "metabolomics",
+      "cheminformatics",
+      "fragmentation"
+    ],
     "homepage": "https://bio.informatik.uni-jena.de/software/sirius/",
     "release_tag": "6.0",
     "created_at": "2015-01-01",
     "pushed_at": "2026-04-01",
     "install_cmd": "Download SIRIUS from https://bio.informatik.uni-jena.de/software/sirius/",
     "is_peer_reviewed": true,
-    "domains": ["spectroscopy-analytical", "ml-ai-chemistry"],
-    "subcategories": ["mass-spectrometry"]
+    "domains": [
+      "spectroscopy-analytical",
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "mass-spectrometry"
+    ]
   },
   {
     "id": "spectro:gnps",
@@ -2059,15 +3134,26 @@
     "downloads": 0,
     "language": "Python",
     "license": "Open-Source",
-    "topics": ["gnps", "mass-spectrometry", "msms", "metabolomics", "molecular-networking"],
+    "topics": [
+      "gnps",
+      "mass-spectrometry",
+      "msms",
+      "metabolomics",
+      "molecular-networking"
+    ],
     "homepage": "https://gnps.ucsd.edu/",
     "release_tag": "GNPS2",
     "created_at": "2016-01-01",
     "pushed_at": "2026-05-01",
     "install_cmd": "Access GNPS online at https://gnps.ucsd.edu/",
     "is_peer_reviewed": true,
-    "domains": ["spectroscopy-analytical", "cheminformatics"],
-    "subcategories": ["mass-spectrometry"]
+    "domains": [
+      "spectroscopy-analytical",
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "mass-spectrometry"
+    ]
   },
   {
     "id": "academic:crystal-unito",
@@ -2082,15 +3168,28 @@
     "downloads": 0,
     "language": "Fortran",
     "license": "Academic",
-    "topics": ["crystal", "dft", "quantum-chemistry", "solid-state", "raman", "ftir"],
+    "topics": [
+      "crystal",
+      "dft",
+      "quantum-chemistry",
+      "solid-state",
+      "raman",
+      "ftir"
+    ],
     "homepage": "https://www.crystal.unito.it/",
     "release_tag": "CRYSTAL23",
     "created_at": "1988-01-01",
     "pushed_at": "2025-11-01",
     "install_cmd": "Academic license at https://www.crystal.unito.it/",
     "is_peer_reviewed": true,
-    "domains": ["quantum-chemistry", "materials-crystallography"],
-    "subcategories": ["dft-electronic", "optical-spectroscopy"]
+    "domains": [
+      "quantum-chemistry",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "dft-electronic",
+      "optical-spectroscopy"
+    ]
   },
   {
     "id": "academic:castep",
@@ -2105,15 +3204,29 @@
     "downloads": 0,
     "language": "Fortran",
     "license": "Academic-Free",
-    "topics": ["castep", "dft", "gipaw", "nmr", "phonons", "materials-science"],
+    "topics": [
+      "castep",
+      "dft",
+      "gipaw",
+      "nmr",
+      "phonons",
+      "materials-science"
+    ],
     "homepage": "http://www.castep.org/",
     "release_tag": "24.1",
     "created_at": "1992-01-01",
     "pushed_at": "2025-12-01",
     "install_cmd": "Free academic download at http://www.castep.org/",
     "is_peer_reviewed": true,
-    "domains": ["quantum-chemistry", "materials-crystallography", "spectroscopy-analytical"],
-    "subcategories": ["dft-electronic", "nmr-spectroscopy"]
+    "domains": [
+      "quantum-chemistry",
+      "materials-crystallography",
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "dft-electronic",
+      "nmr-spectroscopy"
+    ]
   },
   {
     "id": "academic:turbomole",
@@ -2128,15 +3241,27 @@
     "downloads": 0,
     "language": "Fortran",
     "license": "Commercial-Academic",
-    "topics": ["turbomole", "quantum-chemistry", "dft", "ri-mp2", "gw", "excited-states"],
+    "topics": [
+      "turbomole",
+      "quantum-chemistry",
+      "dft",
+      "ri-mp2",
+      "gw",
+      "excited-states"
+    ],
     "homepage": "https://www.turbomole.org/",
     "release_tag": "7.8",
     "created_at": "1989-01-01",
     "pushed_at": "2025-10-01",
     "install_cmd": "License & download at https://www.turbomole.org/",
     "is_peer_reviewed": true,
-    "domains": ["quantum-chemistry"],
-    "subcategories": ["dft-electronic", "wavefunction-abinitio"]
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "dft-electronic",
+      "wavefunction-abinitio"
+    ]
   },
   {
     "id": "sf:scidavis",
@@ -2151,15 +3276,27 @@
     "downloads": 300000,
     "language": "C++",
     "license": "GPL-2.0",
-    "topics": ["scientific-plotting", "peak-fitting", "chemometrics", "curve-fitting", "spectroscopy"],
+    "topics": [
+      "scientific-plotting",
+      "peak-fitting",
+      "chemometrics",
+      "curve-fitting",
+      "spectroscopy"
+    ],
     "homepage": "https://scidavis.sourceforge.net/",
     "release_tag": "2.9",
     "created_at": "2007-01-01",
     "pushed_at": "2025-05-01",
     "install_cmd": "Download SciDAVis from https://sourceforge.net/projects/scidavis/",
     "is_peer_reviewed": false,
-    "domains": ["viz-plotting", "spectroscopy-analytical"],
-    "subcategories": ["scientific-plotting", "chemometrics-peaks"]
+    "domains": [
+      "viz-plotting",
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "scientific-plotting",
+      "chemometrics-peaks"
+    ]
   },
   {
     "id": "academic:qtiplot",
@@ -2174,15 +3311,27 @@
     "downloads": 0,
     "language": "C++",
     "license": "GPL-2.0",
-    "topics": ["qtiplot", "scientific-plotting", "peak-fitting", "spectroscopy", "curve-fitting"],
+    "topics": [
+      "qtiplot",
+      "scientific-plotting",
+      "peak-fitting",
+      "spectroscopy",
+      "curve-fitting"
+    ],
     "homepage": "https://www.qtiplot.com/",
     "release_tag": "1.0",
     "created_at": "2004-01-01",
     "pushed_at": "2025-01-01",
     "install_cmd": "Download QtiPlot from https://www.qtiplot.com/",
     "is_peer_reviewed": false,
-    "domains": ["viz-plotting", "spectroscopy-analytical"],
-    "subcategories": ["scientific-plotting", "chemometrics-peaks"]
+    "domains": [
+      "viz-plotting",
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "scientific-plotting",
+      "chemometrics-peaks"
+    ]
   },
   {
     "id": "academic:gchempaint",
@@ -2197,15 +3346,28 @@
     "downloads": 0,
     "language": "C++",
     "license": "GPL-3.0",
-    "topics": ["gchempaint", "2d-structure", "chemical-editor", "jcamp", "periodic-table", "chemistry"],
+    "topics": [
+      "gchempaint",
+      "2d-structure",
+      "chemical-editor",
+      "jcamp",
+      "periodic-table",
+      "chemistry"
+    ],
     "homepage": "https://www.nongnu.org/gchemutils/",
     "release_tag": "0.14",
     "created_at": "2002-01-01",
     "pushed_at": "2023-01-01",
     "install_cmd": "apt install gchempaint (GNOME Chemistry Utils)",
     "is_peer_reviewed": false,
-    "domains": ["viz-plotting", "education-curated"],
-    "subcategories": ["2d-editors-chemdraw", "periodic-stoichiometry"]
+    "domains": [
+      "viz-plotting",
+      "education-curated"
+    ],
+    "subcategories": [
+      "2d-editors-chemdraw",
+      "periodic-stoichiometry"
+    ]
   },
   {
     "id": "academic:chemtool",
@@ -2220,15 +3382,26 @@
     "downloads": 0,
     "language": "C",
     "license": "GPL-2.0",
-    "topics": ["chemtool", "2d-structure", "chemical-editor", "organic-chemistry", "openbabel"],
+    "topics": [
+      "chemtool",
+      "2d-structure",
+      "chemical-editor",
+      "organic-chemistry",
+      "openbabel"
+    ],
     "homepage": "http://ruby.chemie.uni-freiburg.de/~martin/chemtool/",
     "release_tag": "1.6.14",
     "created_at": "1998-01-01",
     "pushed_at": "2022-01-01",
     "install_cmd": "apt install chemtool",
     "is_peer_reviewed": false,
-    "domains": ["viz-plotting", "cheminformatics"],
-    "subcategories": ["2d-editors-chemdraw"]
+    "domains": [
+      "viz-plotting",
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "2d-editors-chemdraw"
+    ]
   },
   {
     "id": "academic:casaxps",
@@ -2243,15 +3416,28 @@
     "downloads": 0,
     "language": "C++",
     "license": "Commercial-Academic",
-    "topics": ["xps", "surface-chemistry", "spectroscopy", "peak-fitting", "deconvolution", "materials-science"],
+    "topics": [
+      "xps",
+      "surface-chemistry",
+      "spectroscopy",
+      "peak-fitting",
+      "deconvolution",
+      "materials-science"
+    ],
     "homepage": "http://www.casaxps.com/",
     "release_tag": "2.3.26",
     "created_at": "1999-01-01",
     "pushed_at": "2025-11-01",
     "install_cmd": "Download CasaXPS from http://www.casaxps.com/",
     "is_peer_reviewed": true,
-    "domains": ["spectroscopy-analytical", "materials-crystallography"],
-    "subcategories": ["xray-diffraction", "chemometrics-peaks"]
+    "domains": [
+      "spectroscopy-analytical",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "xray-diffraction",
+      "chemometrics-peaks"
+    ]
   },
   {
     "id": "academic:chemaxon-marvin",
@@ -2266,15 +3452,29 @@
     "downloads": 0,
     "language": "Java",
     "license": "Academic-Free",
-    "topics": ["marvinsketch", "cheminformatics", "2d-structure", "pka", "admet", "drug-discovery"],
+    "topics": [
+      "marvinsketch",
+      "cheminformatics",
+      "2d-structure",
+      "pka",
+      "admet",
+      "drug-discovery"
+    ],
     "homepage": "https://chemaxon.com/marvin",
     "release_tag": "",
     "created_at": "1998-01-01",
     "pushed_at": "2026-04-01",
     "install_cmd": "Free academic license at https://chemaxon.com/academic-license",
     "is_peer_reviewed": false,
-    "domains": ["viz-plotting", "cheminformatics", "drug-discovery"],
-    "subcategories": ["2d-editors-chemdraw", "qsar-admet"]
+    "domains": [
+      "viz-plotting",
+      "cheminformatics",
+      "drug-discovery"
+    ],
+    "subcategories": [
+      "2d-editors-chemdraw",
+      "qsar-admet"
+    ]
   },
   {
     "id": "academic:openchrom-site",
@@ -2289,15 +3489,27 @@
     "downloads": 0,
     "language": "Java",
     "license": "EPL-2.0",
-    "topics": ["openchrom", "chemclipse", "chromatography", "gc-ms", "hplc", "mass-spectrometry"],
+    "topics": [
+      "openchrom",
+      "chemclipse",
+      "chromatography",
+      "gc-ms",
+      "hplc",
+      "mass-spectrometry"
+    ],
     "homepage": "https://www.openchrom.net/",
     "release_tag": "1.5",
     "created_at": "2010-01-01",
     "pushed_at": "2026-03-01",
     "install_cmd": "Download OpenChrom Community Edition from https://www.openchrom.net/",
     "is_peer_reviewed": true,
-    "domains": ["spectroscopy-analytical"],
-    "subcategories": ["chromatography-separation", "mass-spectrometry"]
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "chromatography-separation",
+      "mass-spectrometry"
+    ]
   },
   {
     "id": "conda:packmol",
@@ -2312,15 +3524,26 @@
     "downloads": 180000,
     "language": "Fortran",
     "license": "MIT",
-    "topics": ["packmol", "molecular-dynamics", "solvation", "electrolyte", "simulation"],
+    "topics": [
+      "packmol",
+      "molecular-dynamics",
+      "solvation",
+      "electrolyte",
+      "simulation"
+    ],
     "homepage": "https://m3g.github.io/packmol/",
     "release_tag": "20.15",
     "created_at": "2009-01-01",
     "pushed_at": "2026-02-01",
     "install_cmd": "conda install -c conda-forge packmol",
     "is_peer_reviewed": true,
-    "domains": ["molecular-dynamics"],
-    "subcategories": ["md-engines", "force-fields"]
+    "domains": [
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "md-engines",
+      "force-fields"
+    ]
   },
   {
     "id": "academic:ccdc-csd-python-api",
@@ -2335,15 +3558,28 @@
     "downloads": 0,
     "language": "Python",
     "license": "Commercial-Academic",
-    "topics": ["crystallography", "csd", "ccdc", "cif", "cheminformatics", "drug-discovery"],
+    "topics": [
+      "crystallography",
+      "csd",
+      "ccdc",
+      "cif",
+      "cheminformatics",
+      "drug-discovery"
+    ],
     "homepage": "https://www.ccdc.cam.ac.uk/solutions/software/csd-python-api/",
     "release_tag": "3.2",
     "created_at": "2015-01-01",
     "pushed_at": "2026-03-01",
     "install_cmd": "Install via CCDC CSD Portfolio conda channel",
     "is_peer_reviewed": true,
-    "domains": ["materials-crystallography", "cheminformatics"],
-    "subcategories": ["crystal-cif", "conformer-3d"]
+    "domains": [
+      "materials-crystallography",
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "crystal-cif",
+      "conformer-3d"
+    ]
   },
   {
     "id": "academic:openeye-toolkits",
@@ -2358,15 +3594,29 @@
     "downloads": 0,
     "language": "C++",
     "license": "Academic-Free",
-    "topics": ["oechem", "cheminformatics", "conformer", "virtual-screening", "docking", "drug-discovery"],
+    "topics": [
+      "oechem",
+      "cheminformatics",
+      "conformer",
+      "virtual-screening",
+      "docking",
+      "drug-discovery"
+    ],
     "homepage": "https://www.eyesopen.com/oechem-tk",
     "release_tag": "",
     "created_at": "1998-01-01",
     "pushed_at": "2026-02-01",
     "install_cmd": "pip install -i https://pypi.anaconda.org/openeye/simple openeye-toolkits",
     "is_peer_reviewed": true,
-    "domains": ["cheminformatics", "drug-discovery"],
-    "subcategories": ["core-toolkits", "conformer-3d", "virtual-screening"]
+    "domains": [
+      "cheminformatics",
+      "drug-discovery"
+    ],
+    "subcategories": [
+      "core-toolkits",
+      "conformer-3d",
+      "virtual-screening"
+    ]
   },
   {
     "id": "academic:aspen-capec-thermo",
@@ -2381,15 +3631,25 @@
     "downloads": 0,
     "language": "Fortran",
     "license": "Commercial-NIST",
-    "topics": ["refprop", "thermodynamics", "equation-of-state", "fluid-properties", "chemical-engineering"],
+    "topics": [
+      "refprop",
+      "thermodynamics",
+      "equation-of-state",
+      "fluid-properties",
+      "chemical-engineering"
+    ],
     "homepage": "https://www.nist.gov/srd/refprop",
     "release_tag": "10.0",
     "created_at": "1989-01-01",
     "pushed_at": "2025-06-01",
     "install_cmd": "Install ctREFPROP wrapper with NIST REFPROP library",
     "is_peer_reviewed": true,
-    "domains": ["chem-eng-thermo"],
-    "subcategories": ["eos-fluids"]
+    "domains": [
+      "chem-eng-thermo"
+    ],
+    "subcategories": [
+      "eos-fluids"
+    ]
   },
   {
     "id": "academic:thermo-calc-open",
@@ -2404,15 +3664,27 @@
     "downloads": 0,
     "language": "Fortran",
     "license": "GPL-3.0",
-    "topics": ["calphad", "phase-diagram", "thermodynamics", "materials-science", "alloys"],
+    "topics": [
+      "calphad",
+      "phase-diagram",
+      "thermodynamics",
+      "materials-science",
+      "alloys"
+    ],
     "homepage": "https://www.opencalphad.org/",
     "release_tag": "6.0",
     "created_at": "2014-01-01",
     "pushed_at": "2026-01-01",
     "install_cmd": "Download OpenCalphad from https://www.opencalphad.org/",
     "is_peer_reviewed": true,
-    "domains": ["materials-crystallography", "chem-eng-thermo"],
-    "subcategories": ["solidstate-calphad", "eos-fluids"]
+    "domains": [
+      "materials-crystallography",
+      "chem-eng-thermo"
+    ],
+    "subcategories": [
+      "solidstate-calphad",
+      "eos-fluids"
+    ]
   },
   {
     "id": "academic:jmol-jspecview",
@@ -2427,15 +3699,29 @@
     "downloads": 0,
     "language": "Java",
     "license": "LGPL-2.1",
-    "topics": ["jcamp", "jcamp-dx", "spectroscopy", "nmr", "ftir", "raman", "jmol"],
+    "topics": [
+      "jcamp",
+      "jcamp-dx",
+      "spectroscopy",
+      "nmr",
+      "ftir",
+      "raman",
+      "jmol"
+    ],
     "homepage": "http://jspecview.sourceforge.net/",
     "release_tag": "",
     "created_at": "2006-01-01",
     "pushed_at": "2025-01-01",
     "install_cmd": "Bundled with Jmol/JSmol (jspecview.sourceforge.net)",
     "is_peer_reviewed": true,
-    "domains": ["spectroscopy-analytical", "viz-plotting"],
-    "subcategories": ["chemometrics-peaks", "scientific-plotting"]
+    "domains": [
+      "spectroscopy-analytical",
+      "viz-plotting"
+    ],
+    "subcategories": [
+      "chemometrics-peaks",
+      "scientific-plotting"
+    ]
   },
   {
     "id": "julia:julip",
@@ -2450,15 +3736,26 @@
     "downloads": 0,
     "language": "Julia",
     "license": "MIT",
-    "topics": ["interatomic-potentials", "mlip", "materials-science", "atomistic-simulations", "julia"],
+    "topics": [
+      "interatomic-potentials",
+      "mlip",
+      "materials-science",
+      "atomistic-simulations",
+      "julia"
+    ],
     "homepage": "https://github.com/JuliaMolSim/JuLIP.jl",
     "release_tag": "",
     "created_at": "2016-01-01",
     "pushed_at": "2025-10-01",
     "install_cmd": "using Pkg; Pkg.add(\"JuLIP\")",
     "is_peer_reviewed": false,
-    "domains": ["ml-ai-chemistry", "materials-crystallography"],
-    "subcategories": ["mlip-potentials"]
+    "domains": [
+      "ml-ai-chemistry",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "mlip-potentials"
+    ]
   },
   {
     "id": "gitlab:materials-modeling/dynasor",
@@ -2473,15 +3770,27 @@
     "downloads": 0,
     "language": "Python",
     "license": "MIT",
-    "topics": ["molecular-dynamics", "scattering", "trajectory-analysis", "materials-science", "phonons"],
+    "topics": [
+      "molecular-dynamics",
+      "scattering",
+      "trajectory-analysis",
+      "materials-science",
+      "phonons"
+    ],
     "homepage": "https://dynasor.materialsmodeling.org/",
     "release_tag": "2.0",
     "created_at": "2019-01-01",
     "pushed_at": "2026-04-01",
     "install_cmd": "pip install dynasor",
     "is_peer_reviewed": true,
-    "domains": ["molecular-dynamics", "materials-crystallography"],
-    "subcategories": ["trajectory-analysis", "solidstate-calphad"]
+    "domains": [
+      "molecular-dynamics",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "trajectory-analysis",
+      "solidstate-calphad"
+    ]
   },
   {
     "id": "academic:xpspeak",
@@ -2496,15 +3805,27 @@
     "downloads": 0,
     "language": "Python",
     "license": "BSD-2-Clause",
-    "topics": ["xas", "xanes", "exafs", "xrf", "synchrotron", "xrd", "spectroscopy"],
+    "topics": [
+      "xas",
+      "xanes",
+      "exafs",
+      "xrf",
+      "synchrotron",
+      "xrd",
+      "spectroscopy"
+    ],
     "homepage": "https://xraypy.github.io/xraylarch/",
     "release_tag": "0.9.80",
     "created_at": "2013-01-01",
     "pushed_at": "2026-04-01",
     "install_cmd": "conda install -c conda-forge xraylarch",
     "is_peer_reviewed": true,
-    "domains": ["spectroscopy-analytical"],
-    "subcategories": ["xray-diffraction"]
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "xray-diffraction"
+    ]
   },
   {
     "id": "academic:cpmd",
@@ -2519,15 +3840,27 @@
     "downloads": 0,
     "language": "Fortran",
     "license": "Academic-Free",
-    "topics": ["cpmd", "ab-initio-md", "dft", "molecular-dynamics", "quantum-chemistry"],
+    "topics": [
+      "cpmd",
+      "ab-initio-md",
+      "dft",
+      "molecular-dynamics",
+      "quantum-chemistry"
+    ],
     "homepage": "https://www.cpmd.org/",
     "release_tag": "4.3",
     "created_at": "1995-01-01",
     "pushed_at": "2024-06-01",
     "install_cmd": "Free academic registration at https://www.cpmd.org/",
     "is_peer_reviewed": true,
-    "domains": ["quantum-chemistry", "molecular-dynamics"],
-    "subcategories": ["dft-electronic", "md-engines"]
+    "domains": [
+      "quantum-chemistry",
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "dft-electronic",
+      "md-engines"
+    ]
   },
   {
     "id": "academic:qbox",
@@ -2542,15 +3875,27 @@
     "downloads": 0,
     "language": "C++",
     "license": "GPL-2.0",
-    "topics": ["qbox", "fpmd", "dft", "molecular-dynamics", "quantum-chemistry"],
+    "topics": [
+      "qbox",
+      "fpmd",
+      "dft",
+      "molecular-dynamics",
+      "quantum-chemistry"
+    ],
     "homepage": "http://qboxcode.org/",
     "release_tag": "1.77",
     "created_at": "2006-01-01",
     "pushed_at": "2025-11-01",
     "install_cmd": "Download Qbox from http://qboxcode.org/",
     "is_peer_reviewed": true,
-    "domains": ["quantum-chemistry", "molecular-dynamics"],
-    "subcategories": ["dft-electronic", "md-engines"]
+    "domains": [
+      "quantum-chemistry",
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "dft-electronic",
+      "md-engines"
+    ]
   },
   {
     "id": "academic:gromos",
@@ -2565,15 +3910,27 @@
     "downloads": 0,
     "language": "C++",
     "license": "GPL-2.0",
-    "topics": ["gromos", "molecular-dynamics", "force-fields", "free-energy", "biophysics"],
+    "topics": [
+      "gromos",
+      "molecular-dynamics",
+      "force-fields",
+      "free-energy",
+      "biophysics"
+    ],
     "homepage": "https://www.gromos.net/",
     "release_tag": "1.6",
     "created_at": "1996-01-01",
     "pushed_at": "2025-09-01",
     "install_cmd": "Download GROMOS from https://www.gromos.net/",
     "is_peer_reviewed": true,
-    "domains": ["molecular-dynamics"],
-    "subcategories": ["md-engines", "force-fields", "enhanced-sampling-fe"]
+    "domains": [
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "md-engines",
+      "force-fields",
+      "enhanced-sampling-fe"
+    ]
   },
   {
     "id": "academic:chemspider-pubchem",
@@ -2588,15 +3945,28 @@
     "downloads": 0,
     "language": "",
     "license": "Public-Domain",
-    "topics": ["pubchem", "cheminformatics", "smiles", "inchi", "bioactivity", "chemical-database"],
+    "topics": [
+      "pubchem",
+      "cheminformatics",
+      "smiles",
+      "inchi",
+      "bioactivity",
+      "chemical-database"
+    ],
     "homepage": "https://pubchem.ncbi.nlm.nih.gov/",
     "release_tag": "",
     "created_at": "2004-01-01",
     "pushed_at": "2026-06-01",
     "install_cmd": "REST API at https://pubchem.ncbi.nlm.nih.gov/rest/pug/",
     "is_peer_reviewed": true,
-    "domains": ["drug-discovery", "cheminformatics"],
-    "subcategories": ["bioactivity-clients", "smiles-inchi-selfies"]
+    "domains": [
+      "drug-discovery",
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "bioactivity-clients",
+      "smiles-inchi-selfies"
+    ]
   },
   {
     "id": "academic:chembl-api",
@@ -2611,15 +3981,28 @@
     "downloads": 0,
     "language": "Python",
     "license": "CC-BY-SA-3.0",
-    "topics": ["chembl", "drug-discovery", "bioactivity", "qsar", "admet", "cheminformatics"],
+    "topics": [
+      "chembl",
+      "drug-discovery",
+      "bioactivity",
+      "qsar",
+      "admet",
+      "cheminformatics"
+    ],
     "homepage": "https://www.ebi.ac.uk/chembl/",
     "release_tag": "ChEMBL-35",
     "created_at": "2009-01-01",
     "pushed_at": "2026-04-01",
     "install_cmd": "pip install chembl_webresource_client",
     "is_peer_reviewed": true,
-    "domains": ["drug-discovery", "cheminformatics"],
-    "subcategories": ["bioactivity-clients", "qsar-admet"]
+    "domains": [
+      "drug-discovery",
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "bioactivity-clients",
+      "qsar-admet"
+    ]
   },
   {
     "id": "academic:zinc20",
@@ -2634,15 +4017,26 @@
     "downloads": 0,
     "language": "",
     "license": "Public-Domain",
-    "topics": ["zinc", "virtual-screening", "docking", "drug-discovery", "cheminformatics"],
+    "topics": [
+      "zinc",
+      "virtual-screening",
+      "docking",
+      "drug-discovery",
+      "cheminformatics"
+    ],
     "homepage": "https://zinc20.docking.org/",
     "release_tag": "ZINC22",
     "created_at": "2005-01-01",
     "pushed_at": "2026-03-01",
     "install_cmd": "Download tranches from https://zinc20.docking.org/",
     "is_peer_reviewed": true,
-    "domains": ["drug-discovery"],
-    "subcategories": ["virtual-screening", "bioactivity-clients"]
+    "domains": [
+      "drug-discovery"
+    ],
+    "subcategories": [
+      "virtual-screening",
+      "bioactivity-clients"
+    ]
   },
   {
     "id": "academic:bmrb",
@@ -2657,15 +4051,27 @@
     "downloads": 0,
     "language": "Python",
     "license": "CC0-1.0",
-    "topics": ["bmrb", "nmr", "nmr-spectroscopy", "chemical-shift", "metabolomics", "structural-biology"],
+    "topics": [
+      "bmrb",
+      "nmr",
+      "nmr-spectroscopy",
+      "chemical-shift",
+      "metabolomics",
+      "structural-biology"
+    ],
     "homepage": "https://bmrb.io/",
     "release_tag": "",
     "created_at": "1995-01-01",
     "pushed_at": "2026-05-01",
     "install_cmd": "pip install pynmrstar",
     "is_peer_reviewed": true,
-    "domains": ["spectroscopy-analytical", "biochem-structural"],
-    "subcategories": ["nmr-spectroscopy"]
+    "domains": [
+      "spectroscopy-analytical",
+      "biochem-structural"
+    ],
+    "subcategories": [
+      "nmr-spectroscopy"
+    ]
   },
   {
     "id": "academic:cod-crystallography",
@@ -2680,15 +4086,26 @@
     "downloads": 0,
     "language": "Perl",
     "license": "CC0-1.0",
-    "topics": ["cod", "crystallography", "cif", "crystal-structure", "materials-science", "xrd"],
+    "topics": [
+      "cod",
+      "crystallography",
+      "cif",
+      "crystal-structure",
+      "materials-science",
+      "xrd"
+    ],
     "homepage": "https://www.crystallography.net/cod/",
     "release_tag": "",
     "created_at": "2003-01-01",
     "pushed_at": "2026-06-01",
     "install_cmd": "apt install cod-tools (or query https://www.crystallography.net/cod/)",
     "is_peer_reviewed": true,
-    "domains": ["materials-crystallography"],
-    "subcategories": ["crystal-cif"]
+    "domains": [
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "crystal-cif"
+    ]
   },
   {
     "id": "academic:materials-project-api",
@@ -2703,15 +4120,28 @@
     "downloads": 0,
     "language": "Python",
     "license": "CC-BY-4.0",
-    "topics": ["materials-project", "materials-informatics", "dft", "battery", "crystallography", "xas"],
+    "topics": [
+      "materials-project",
+      "materials-informatics",
+      "dft",
+      "battery",
+      "crystallography",
+      "xas"
+    ],
     "homepage": "https://next-gen.materialsproject.org/",
     "release_tag": "",
     "created_at": "2011-01-01",
     "pushed_at": "2026-06-01",
     "install_cmd": "pip install mp-api",
     "is_peer_reviewed": true,
-    "domains": ["materials-crystallography", "electrochemistry-energy"],
-    "subcategories": ["ht-materials-informatics", "battery-modeling"]
+    "domains": [
+      "materials-crystallography",
+      "electrochemistry-energy"
+    ],
+    "subcategories": [
+      "ht-materials-informatics",
+      "battery-modeling"
+    ]
   },
   {
     "id": "academic:open-quantum-materials-db",
@@ -2726,15 +4156,27 @@
     "downloads": 0,
     "language": "Python",
     "license": "MIT",
-    "topics": ["oqmd", "materials-informatics", "dft", "phase-diagram", "crystallography", "optimade"],
+    "topics": [
+      "oqmd",
+      "materials-informatics",
+      "dft",
+      "phase-diagram",
+      "crystallography",
+      "optimade"
+    ],
     "homepage": "https://oqmd.org/",
     "release_tag": "1.6",
     "created_at": "2013-01-01",
     "pushed_at": "2025-12-01",
     "install_cmd": "pip install qmpy",
     "is_peer_reviewed": true,
-    "domains": ["materials-crystallography"],
-    "subcategories": ["ht-materials-informatics", "solidstate-calphad"]
+    "domains": [
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "ht-materials-informatics",
+      "solidstate-calphad"
+    ]
   },
   {
     "id": "academic:swissadme-swissdrug",
@@ -2749,15 +4191,28 @@
     "downloads": 0,
     "language": "",
     "license": "Academic-Free",
-    "topics": ["swissadme", "admet", "qsar", "docking", "drug-discovery", "medicinal-chemistry"],
+    "topics": [
+      "swissadme",
+      "admet",
+      "qsar",
+      "docking",
+      "drug-discovery",
+      "medicinal-chemistry"
+    ],
     "homepage": "https://www.swissadme.ch/",
     "release_tag": "",
     "created_at": "2017-01-01",
     "pushed_at": "2026-01-01",
     "install_cmd": "Access online at https://www.swissadme.ch/",
     "is_peer_reviewed": true,
-    "domains": ["drug-discovery", "cheminformatics"],
-    "subcategories": ["qsar-admet", "docking-scoring"]
+    "domains": [
+      "drug-discovery",
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "qsar-admet",
+      "docking-scoring"
+    ]
   },
   {
     "id": "academic:cclib-chem-portal",
@@ -2772,14 +4227,374 @@
     "downloads": 0,
     "language": "Python",
     "license": "BSD-3-Clause",
-    "topics": ["basis-sets", "quantum-chemistry", "molssi", "gaussian", "orca", "pyscf", "psi4"],
+    "topics": [
+      "basis-sets",
+      "quantum-chemistry",
+      "molssi",
+      "gaussian",
+      "orca",
+      "pyscf",
+      "psi4"
+    ],
     "homepage": "https://www.basissetexchange.org/",
     "release_tag": "0.10",
     "created_at": "2018-01-01",
     "pushed_at": "2026-05-01",
     "install_cmd": "pip install basis-set-exchange",
     "is_peer_reviewed": true,
-    "domains": ["quantum-chemistry"],
-    "subcategories": ["qc-parsers-workflows", "wavefunction-abinitio"]
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "qc-parsers-workflows",
+      "wavefunction-abinitio"
+    ]
+  },
+  {
+    "id": "julia:chemfiles",
+    "full_name": "Julia:Chemfiles.jl",
+    "platform": "julia-matlab",
+    "source": "julia",
+    "url": "https://juliahub.com/ui/Packages/General/Chemfiles",
+    "github_url": "https://github.com/chemfiles/Chemfiles.jl",
+    "description": "Julia bindings to libchemfiles for reading and writing molecular dynamics trajectories and topologies (DCD, XTC, TRR, PDB, XYZ, Amber NetCDF).",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Julia",
+    "license": "MIT",
+    "topics": [
+      "julia",
+      "molecular-dynamics",
+      "trajectory",
+      "format-converter"
+    ],
+    "homepage": "https://chemfiles.org/",
+    "release_tag": "",
+    "created_at": "2016-01-01",
+    "pushed_at": "2026-04-01",
+    "install_cmd": "julia -e 'using Pkg; Pkg.add(\"Chemfiles\")'",
+    "is_peer_reviewed": true,
+    "domains": [
+      "molecular-dynamics",
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "trajectory-analysis",
+      "format-converters"
+    ]
+  },
+  {
+    "id": "julia:atomscalculators",
+    "full_name": "Julia:AtomsCalculators.jl",
+    "platform": "julia-matlab",
+    "source": "julia",
+    "url": "https://juliahub.com/ui/Packages/General/AtomsCalculators",
+    "github_url": "https://github.com/JuliaMolSim/AtomsCalculators.jl",
+    "description": "Unified Julia interface for atomistic calculators computing potential energy, forces, virials, and Hessian matrices across DFT and MLIPs.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Julia",
+    "license": "MIT",
+    "topics": [
+      "julia",
+      "dft",
+      "mlip",
+      "atomsbase",
+      "interatomic-potentials"
+    ],
+    "homepage": "https://juliamolsim.github.io/AtomsCalculators.jl/",
+    "release_tag": "",
+    "created_at": "2023-01-01",
+    "pushed_at": "2026-05-01",
+    "install_cmd": "julia -e 'using Pkg; Pkg.add(\"AtomsCalculators\")'",
+    "is_peer_reviewed": false,
+    "domains": [
+      "quantum-chemistry",
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "qc-parsers-workflows",
+      "mlip-potentials"
+    ]
+  },
+  {
+    "id": "julia:porousmaterials",
+    "full_name": "Julia:PorousMaterials.jl",
+    "platform": "julia-matlab",
+    "source": "julia",
+    "url": "https://juliahub.com/ui/Packages/General/PorousMaterials",
+    "github_url": "https://github.com/SimonEnsemble/PorousMaterials.jl",
+    "description": "Julia toolkit for grand canonical Monte Carlo gas adsorption, Henry coefficients, and crystal analysis in MOFs, COFs, and zeolites.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Julia",
+    "license": "MIT",
+    "topics": [
+      "julia",
+      "mof",
+      "zeolites",
+      "adsorption",
+      "monte-carlo"
+    ],
+    "homepage": "https://simonensemble.github.io/PorousMaterials.jl/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-02-01",
+    "install_cmd": "julia -e 'using Pkg; Pkg.add(\"PorousMaterials\")'",
+    "is_peer_reviewed": true,
+    "domains": [
+      "materials-crystallography",
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "mofs-zeolites",
+      "coarse-grained-mc"
+    ]
+  },
+  {
+    "id": "julia:celllistmap",
+    "full_name": "Julia:CellListMap.jl",
+    "platform": "julia-matlab",
+    "source": "julia",
+    "url": "https://juliahub.com/ui/Packages/General/CellListMap",
+    "github_url": "https://github.com/m3g/CellListMap.jl",
+    "description": "Flexible, parallel O(N) cell-list spatial neighbor-search package in Julia for pairwise particle potentials and periodic MD trajectories.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Julia",
+    "license": "MIT",
+    "topics": [
+      "julia",
+      "molecular-dynamics",
+      "neighbor-list",
+      "periodic-boundary"
+    ],
+    "homepage": "https://m3g.github.io/CellListMap.jl/",
+    "release_tag": "",
+    "created_at": "2021-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "julia -e 'using Pkg; Pkg.add(\"CellListMap\")'",
+    "is_peer_reviewed": true,
+    "domains": [
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "md-engines",
+      "trajectory-analysis"
+    ]
+  },
+  {
+    "id": "julia:biostructures",
+    "full_name": "Julia:BioStructures.jl",
+    "platform": "julia-matlab",
+    "source": "julia",
+    "url": "https://juliahub.com/ui/Packages/General/BioStructures",
+    "github_url": "https://github.com/BioJulia/BioStructures.jl",
+    "description": "Julia package to read, write, manipulate, and analyze PDB, mmCIF, and MMTF biomolecular and protein-ligand structures.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Julia",
+    "license": "MIT",
+    "topics": [
+      "julia",
+      "pdb",
+      "mmcif",
+      "structural-biology",
+      "protein"
+    ],
+    "homepage": "https://biojulia.dev/BioStructures.jl/",
+    "release_tag": "",
+    "created_at": "2016-01-01",
+    "pushed_at": "2026-05-01",
+    "install_cmd": "julia -e 'using Pkg; Pkg.add(\"BioStructures\")'",
+    "is_peer_reviewed": true,
+    "domains": [
+      "biochem-structural",
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "protein-ligand-folding",
+      "format-converters"
+    ]
+  },
+  {
+    "id": "julia:reactionmechanismsimulator",
+    "full_name": "Julia:ReactionMechanismSimulator.jl",
+    "platform": "julia-matlab",
+    "source": "julia",
+    "url": "https://juliahub.com/ui/Packages/General/ReactionMechanismSimulator",
+    "github_url": "https://github.com/ReactionMechanismGenerator/ReactionMechanismSimulator.jl",
+    "description": "High-performance differential-algebraic chemical kinetics and reactor simulator with automatic differentiation developed by the RMG team.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Julia",
+    "license": "MIT",
+    "topics": [
+      "julia",
+      "kinetics",
+      "combustion",
+      "catalysis",
+      "rmg",
+      "reactor"
+    ],
+    "homepage": "https://reactionmechanismgenerator.github.io/ReactionMechanismSimulator.jl/",
+    "release_tag": "",
+    "created_at": "2019-01-01",
+    "pushed_at": "2026-04-01",
+    "install_cmd": "julia -e 'using Pkg; Pkg.add(\"ReactionMechanismSimulator\")'",
+    "is_peer_reviewed": true,
+    "domains": [
+      "chem-eng-thermo",
+      "synthesis-catalysis"
+    ],
+    "subcategories": [
+      "kinetics-combustion",
+      "catalysis-microkinetics"
+    ]
+  },
+  {
+    "id": "academic:crest-xtb",
+    "full_name": "academic:CREST-xTB-Docs",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://crest-lab.github.io/crest-docs/",
+    "github_url": "",
+    "description": "Official user portal and workflow guide for CREST (Conformer-Rotamer Ensemble Sampling Tool) and GFN-xTB/GFN-FF thermochemical exploration.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Fortran",
+    "license": "LGPL-3.0",
+    "topics": [
+      "crest",
+      "xtb",
+      "conformer",
+      "semiempirical",
+      "quantum-chemistry"
+    ],
+    "homepage": "https://crest-lab.github.io/crest-docs/",
+    "release_tag": "3.0",
+    "created_at": "2019-01-01",
+    "pushed_at": "2026-05-01",
+    "install_cmd": "conda install -c conda-forge crest",
+    "is_peer_reviewed": true,
+    "domains": [
+      "quantum-chemistry",
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "semiempirical-xtb",
+      "conformer-3d"
+    ]
+  },
+  {
+    "id": "academic:pyscf-docs",
+    "full_name": "academic:PySCF-Portal",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://pyscf.org/",
+    "github_url": "",
+    "description": "Official documentation, user guide, and method reference for PySCF (Hartree-Fock, DFT, CCSD(T), DMRG, periodic solids, and GPU4PySCF).",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "topics": [
+      "pyscf",
+      "quantum-chemistry",
+      "dft",
+      "coupled-cluster"
+    ],
+    "homepage": "https://pyscf.org/",
+    "release_tag": "2.7",
+    "created_at": "2014-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "pip install pyscf",
+    "is_peer_reviewed": true,
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "wavefunction-abinitio",
+      "dft-electronic"
+    ]
+  },
+  {
+    "id": "academic:gpaw-docs",
+    "full_name": "academic:GPAW-Portal",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://gpaw.readthedocs.io/",
+    "github_url": "",
+    "description": "Official documentation and tutorials for GPAW projector-augmented wave (PAW) DFT code built tightly with ASE for periodic and molecular systems.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "GPL-3.0",
+    "topics": [
+      "gpaw",
+      "dft",
+      "ase",
+      "paw",
+      "quantum-chemistry",
+      "materials-science"
+    ],
+    "homepage": "https://gpaw.readthedocs.io/",
+    "release_tag": "25.1",
+    "created_at": "2008-01-01",
+    "pushed_at": "2026-05-01",
+    "install_cmd": "pip install gpaw",
+    "is_peer_reviewed": true,
+    "domains": [
+      "quantum-chemistry",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "dft-electronic",
+      "ht-materials-informatics"
+    ]
+  },
+  {
+    "id": "academic:ccdc-webcsd",
+    "full_name": "academic:CCDC-WebCSD",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://www.ccdc.cam.ac.uk/structures/",
+    "github_url": "",
+    "description": "Cambridge Structural Database (CSD) WebCSD access portal for searching 1.3M+ experimentally determined small-molecule and MOF crystal structures.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Other",
+    "license": "Academic-Free",
+    "topics": [
+      "csd",
+      "crystallography",
+      "cif",
+      "mof",
+      "xray-diffraction"
+    ],
+    "homepage": "https://www.ccdc.cam.ac.uk/structures/",
+    "release_tag": "",
+    "created_at": "2000-01-01",
+    "pushed_at": "2026-04-01",
+    "install_cmd": "Search structures at https://www.ccdc.cam.ac.uk/structures/",
+    "is_peer_reviewed": true,
+    "domains": [
+      "materials-crystallography",
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "crystal-cif",
+      "xray-diffraction"
+    ]
   }
 ]
