@@ -1,67 +1,237 @@
-# OpenChemIndex · 全球多平台开源化学工具图谱
+<div align="center">
 
-> **中文简介**：覆盖全球 **13 大代码与科研平台、27 条发现通道、14 大化学学科与 55 个子方向** 的开源化学工具全景图谱，每周一自动全网同步更新。不仅收录 GitHub 26,000+ 化学库（含像 `nmrtist/plotium`、`rohankishore/Plotium` 这样零标签或低星标的小众宝藏），更直接打通 GitLab、Zenodo、Hugging Face、CRAN/Bioconductor、Conda、bio.tools、NMRbox、ms-utils、AiiDA/Materials Cloud、学术软件期刊及 Multiwfn/ORCA/VMD/Spinach 等独立官网工具。
->
-> **English**: Exhaustive, weekly-updated multi-platform atlas of open-source chemistry, cheminformatics, quantum chemistry, spectroscopy, materials science, electrochemistry, chemical engineering, AI4Chem, and lab-automation software across **13 global code forges, package registries, AI hubs, and scientific directories**.
+<img src="docs/assets/logo.svg" width="96" alt="OpenChemIndex logo">
 
-🌐 **在线访问 / Live Atlas**: [https://felixjiashengfu.github.io/open-chem-index/](https://felixjiashengfu.github.io/open-chem-index/)
+<h1>OpenChemIndex</h1>
+
+<p><b>Exhaustive, weekly-updated multi-platform atlas of open-source chemistry, spectroscopy, quantum chemistry, materials, electrochemistry &amp; AI4Chem</b><br>
+34,281 verified tools · 13 global platforms · 27 discovery channels · 14 domains · 62 subcategories · Sub-60ms bilingual ZH+EN search</p>
+
+<p>
+  <a href="https://felixjiashengfu.github.io/open-chem-index/"><img alt="Live Web Atlas" src="https://img.shields.io/badge/live%20atlas-34%2C281%20tools-0284c7?style=flat-square"></a>
+  <a href="#ecosystem-panorama-13-platforms"><img alt="13 platforms 27 channels" src="https://img.shields.io/badge/platforms-13%20%C2%B7%2027%20channels-0f766e?style=flat-square"></a>
+  <a href="#14-chemistry-domains-coverage"><img alt="14 domains 62 subcategories" src="https://img.shields.io/badge/domains-14%20%C2%B7%2062%20subs-ea580c?style=flat-square"></a>
+  <a href="docs/METHODOLOGY_AND_ARCHITECTURE.md"><img alt="20 methodology checks" src="https://img.shields.io/badge/methodology-20%20checks-15803d?style=flat-square"></a>
+  <a href=".github/workflows/ci.yml"><img alt="CI python math frontend" src="https://img.shields.io/badge/CI-python%20%2B%20math%20%2B%20vite-2563eb?style=flat-square"></a>
+  <a href="LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-4f46e5?style=flat-square"></a>
+</p>
+
+<p><b>English</b> · <a href="README.zh-CN.md">简体中文</a></p>
+
+<p>
+  <a href="https://felixjiashengfu.github.io/open-chem-index/"><strong>▶ Live Web Atlas</strong></a> ·
+  <a href="#what-this-is">What This Is</a> ·
+  <a href="#ecosystem-panorama-13-platforms">Ecosystem (13)</a> ·
+  <a href="#14-chemistry-domains-coverage">Domains (14)</a> ·
+  <a href="#mathematical--algorithmic-foundations">Methodology &amp; Math</a> ·
+  <a href="#architecture--weekly-automation">Architecture</a> ·
+  <a href="#quick-start--programmatic-usage">Quick Start</a> ·
+  <a href="#verification-ci--license">Verification &amp; License</a>
+</p>
+
+<img src="docs/assets/hero-preview.svg" width="920" alt="OpenChemIndex overview: 14 chemistry domains scale, 5 live catalog KPIs, sub-60ms bilingual search showcase, and core mathematical invariants">
+
+<sub>Left: live distribution across all 14 chemistry domains and 62 subcategories synced <code>2026-12-06</code>. Right: sub-60ms bilingual retrieval (4.2 ms avg) across 13 integrated platforms and verified scoring/concentration invariants from <a href="scripts/verify_methodology.py"><code>scripts/verify_methodology.py</code></a>.</sub>
+
+</div>
 
 ---
 
-## 为什么做 OpenChemIndex v2.0？ / Why OpenChemIndex v2.0?
+## What This Is
 
-化学界的大量核心工具并不全在 GitHub 的 `chemistry` 标签下：欧洲量子化学与分子模拟巨头（`ase/ase`、`GPAW`、`OpenMolcas`、`SIESTA`、`Octopus`、`GROMACS`）主仓在 GitLab；R 生态质谱与化学计量学宝库（`xcms`、`ChemoSpec`、`PepsNMR`）在 CRAN/Bioconductor；论文随附代码与实验作图脚本常归档在 Zenodo；化学大模型与交互式 Demo 托管在 Hugging Face；波谱与晶体学名录散落在 NMRbox、ms-utils.org、SourceForge（`Jmol`）以及课题组官网（`Multiwfn`、`ORCA`、`VMD`、`Spinach`、`GSAS-II`）；同时还有像 [`nmrtist/plotium`](https://github.com/nmrtist/plotium) 这类无主题标签、低星标的科研作图精品。
+Core chemistry software does not live solely under GitHub's `chemistry` topic. European electronic-structure and simulation titans (`ASE`, `GPAW`, `OpenMolcas`, `SIESTA`, `Octopus`, `GROMACS`) live on GitLab; R metabolomics and chemometrics packages (`xcms`, `ChemoSpec`, `PepsNMR`) live on CRAN and Bioconductor; archival paper scripts and datasets carry DOIs on Zenodo; ML potentials and co-folding demos live on Hugging Face; spectroscopy catalogs live on NMRbox and ms-utils.org; flagship academic executables (`Multiwfn`, `ORCA`, `VMD`, `GSAS-II`, `Spinach`) live on standalone group websites; and specialized GitHub tools (such as zero-topic, low-star [`nmrtist/plotium`](https://github.com/nmrtist/plotium) and [`rohankishore/Plotium`](https://github.com/rohankishore/Plotium)) stay invisible to naive star-sorted lists.
 
-OpenChemIndex v2.0 将它们统一收拢到一个支持 **中英双语介绍、毫秒级检索、跨平台去重与每周自动更新** 的图谱中。
+**`OpenChemIndex`** unifies all of them into a single, deduplicated, weekly-synced atlas with **bilingual (ZH + EN) descriptions**, **client-side bitwise retrieval (`4.2 ms` avg)**, and **verified mathematical ranking**.
 
-### 13 大集成平台 / 13 Integrated Platforms
-| # | Platform ID | 覆盖内容 / Coverage |
+<table>
+  <tr>
+    <td align="center" width="25%"><h3>34,281</h3><sub>Verified Chemistry Tools<br>28,363 GitHub · 5,918 Beyond-GitHub</sub></td>
+    <td align="center" width="25%"><h3>13 × 27</h3><sub>Integrated Global Platforms<br>Across 27 Discovery Channels</sub></td>
+    <td align="center" width="25%"><h3>16,502</h3><sub>Active Niche Gems (&lt;60★)<br>Surfaced From G = 0.9695 Long Tail</sub></td>
+    <td align="center" width="25%"><h3>4.21 ms</h3><sub>Mean Search Latency (30 Queries)<br>9.94 MB Columnar Index (1.74×)</sub></td>
+  </tr>
+</table>
+
+| What you want to do | Entry point | What it gives you |
 |---|---|---|
-| 0 | `github` | GitHub 仓库（160+ 分片 Topic、130+ 化学组织、30+ Awesome 列表、55+ README 深度扫描、JOSS、crates.io、npm） |
-| 1 | `gitlab` | GitLab.com 与欧洲科研机构自建 GitLab（MPCDF 马普所、FZJ 于利希、INRIA — 如 `ase/ase`） |
-| 2 | `huggingface` | Hugging Face 化学大模型、分子数据集与交互式 Spaces |
-| 3 | `zenodo` | Zenodo 带 DOI 科研软件归档与 Figshare 化学代码 |
-| 4 | `cran-bioc` | R CRAN ChemPhys Task View（`ChemoSpec`）与 Bioconductor 质谱/代谢组包（`xcms`） |
-| 5 | `conda-pypi` | Conda-Forge 与 Bioconda 化学/生信科学二进制包 |
-| 6 | `biotools-rsd` | ELIXIR `bio.tools`、Research Software Directory (RSD)、AiiDA 插件与 Galaxy ToolShed |
-| 7 | `spectro-dir` | 波谱专业目录：`NMRbox` 核磁名录与 `ms-utils.org` 质谱名录 |
-| 8 | `journals` | 同行评审软件论文（OpenAlex：`SoftwareX`、`CPC`、`J. Cheminformatics`、`JOSS`） |
-| 9 | `sourceforge` | SourceForge 经典开源化学软件（`Jmol`、`Gabedit`、`XDrawChem` 等） |
-| 10 | `julia-matlab` | Julia 化学包（`Clapeyron.jl`、`DFTK.jl`）与 MATLAB 化学/波谱工具箱（`Spinach`、`EasySpin`、`GNAT`） |
-| 11 | `maven` | Maven Central Java 化学信息学与光谱依赖库（`CDK`、`OpenChemLib`、`OPSIN`） |
-| 12 | `academic-web` | 课题组独立官网经典化学软件（`Multiwfn`、`ORCA`、`VMD`、`GSAS-II`、`FullProf`、`VESTA` 等） |
+| **Explore & filter all 34,281 tools interactively** | [**Live Web Atlas**](https://felixjiashengfu.github.io/open-chem-index/) (`src/`) | Sub-60ms search in ZH/EN, 14 domains, 13 platforms, Lorenz & quality analytics, CSV/JSON export |
+| **Read the 8-chapter math & architecture monograph** | [`docs/METHODOLOGY_AND_ARCHITECTURE.md`](docs/METHODOLOGY_AND_ARCHITECTURE.md) | Derivations from 27-bit provenance & Gini $`G=0.9695`$ to $`s^\star=2{,}153\star`$ saturation + 20 checks |
+| **Query the compact index programmatically** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21-column dictionary/bitmask schema (`1.74×` compression) + 340 curated [`desc_zh.json`](public/data/desc_zh.json) summaries |
+| **Submit a missing chemistry tool or run local sync** | [Submit Issue](https://github.com/FelixJiashengFu/open-chem-index/issues/new?template=submit-repo.yml) · [`scripts/sync_refresh.py`](scripts/sync_refresh.py) | Multi-platform submission across all 13 forges/registries + batched GraphQL live refresh |
+
+Three strict engineering guarantees:
+
+1. **Zero silent trap leaks**: Every candidate passes [`score_chemistry_relevance`](scripts/taxonomy.py#L435) with negative boundary guards (`polymer` webcomponents, `NMR` Numeraire crypto, OS `battery` widgets, audio `DFT`/`FFT`, `Flask`, `Ansible Molecule`), verified by unit tests and catalog gates.
+2. **Cross-platform deduplication homomorphism**: When Conda, CRAN, Zenodo, bio.tools, or OpenAlex records reference an existing GitHub slug, `merge_all_platforms.py` folds their provenance bits, install commands, and peer-review tags directly into the canonical card—yielding **zero duplicate `full_name` keys** across all 34,281 entries.
+3. **Full conservation & determinism**: Platform, language, and license partitions sum strictly to $`34{,}281`$; `scripts/gen_visuals.py` emits byte-identical XML-verified SVG figures on every run.
 
 ---
 
-## 核心特性 / Key Features
+## Ecosystem Panorama (13 Platforms)
 
-- **全库中英双语简介 / Bilingual Descriptions**：所有列表、卡片、详情抽屉与每周动态均支持中英双语对照（含 120+ 核心库精编中文介绍 + 全库化学术语双语摘要引擎），支持一键切换「双语 / 单语」。
-- **跨平台去重与增强 / Smart Cross-Platform Dedup**：若 Conda、Zenodo、bio.tools 或学术期刊条目指向已收录的 GitHub 仓库，自动将其召回来源与安装命令合并至主卡片，绝不重复建卡。
-- **毫秒级双语全量检索 / Instant Bilingual Search**：支持搜中文学科词（`核磁`、`质谱`、`电化学`、`量子化学`）或英文关键词（`plotium`、`nmr rust`、`Multiwfn`、`xcms`），31,500+ 条目响应低于 15 ms。
-- **每周一自动多平台同步 / Automated Weekly Sync**：`.github/workflows/weekly-sync.yml` 每周一 `03:00 UTC` 自动运行全部采集器、去重合并与门禁校验，自动提交数据并重新部署 GitHub Pages。
+<div align="center">
+<img src="docs/assets/ecosystem-panorama.svg" width="920" alt="OpenChemIndex ecosystem panorama: all 13 integrated platforms on log10 scale, top 10 programming languages, and open-source license distribution">
+</div>
+
+| # | Platform ID | Integrated Sources & Coverage | Tools | Share |
+|---:|---|---|---:|---:|
+| 0 | `github` | 155 strict topics, 55 README scans, 145 chem orgs, 25 awesome lists, JOSS, crates.io, npm, 139 curated seeds | **28,363** | 82.7% |
+| 1 | `biotools-rsd` | ELIXIR `bio.tools`, Research Software Directory (RSD), Galaxy ToolShed & cheminf/proteomics registries | **1,888** | 5.5% |
+| 2 | `huggingface` | Hugging Face chemistry foundation models, reaction/property datasets & interactive Gradio/Streamlit Spaces | **601** | 1.8% |
+| 3 | `zenodo` | DOI-minted research software archives on Zenodo and Figshare | **584** | 1.7% |
+| 4 | `cran-bioc` | R CRAN ChemPhys Task View (`ChemoSpec`, `hyperSpec`, `PepsNMR`) & Bioconductor (`xcms`, `ChemmineR`, `Spectra`) | **581** | 1.7% |
+| 5 | `spectro-dir` | Vertical scientific directories: `NMRbox`, `ms-utils.org`, `AiiDA` / Materials Cloud plugins | **509** | 1.5% |
+| 6 | `gitlab` | `GitLab.com`, institutional forges (MPCDF, FZJ, INRIA) & Bitbucket (`ase/ase`, `OpenMolcas`, `SIESTA`, `Octopus`) | **484** | 1.4% |
+| 7 | `journals` | Peer-reviewed software papers indexed via OpenAlex (`SoftwareX`, `CPC`, `J. Cheminformatics`, `JOSS`) | **444** | 1.3% |
+| 8 | `sourceforge` | Classic open-source chemistry desktop & HPC tools (`Jmol`, `Gabedit`, `XDrawChem`, `Elk`, `MPQC`, `SciDAVis`) | **276** | 0.8% |
+| 9 | `maven` | Maven Central Java cheminformatics & spectroscopy artifacts (`CDK`, `OpenChemLib`, `OPSIN`) | **275** | 0.8% |
+| 10 | `conda-pypi` | Conda-Forge & Bioconda chemistry/structural-biology binary distributions (`ambertools`, `dftbplus`, `packmol`) | **184** | 0.5% |
+| 11 | `academic-web` | Standalone academic/lab portals (`Multiwfn`, `ORCA`, `VMD`, `GSAS-II`, `FullProf`, `Olex2`, `VESTA`, `Basis Set Exchange`) | **65** | 0.2% |
+| 12 | `julia-matlab` | JuliaHub (`Clapeyron.jl`, `DFTK.jl`, `Molly.jl`, `ACEpotentials.jl`) & MATLAB (`Spinach`, `EasySpin`, `GNAT`, `DRTtools`) | **27** | 0.1% |
 
 ---
 
-## 本地开发与校验 / Local Development & Verification
+## 14 Chemistry Domains Coverage
 
-```bash
-# 1. 运行分类与消歧单元测试 / Run taxonomy unit tests
-python -m unittest discover -s scripts/tests -v
+Every entry carries a 14-bit domain bitmask (`domMask`) and 62-subcategory index list (`subIdxs`). Across the live catalog of 34,281 entries, total domain assignments sum to **49,959** (**1.457 domains per tool**, Shannon entropy $`H = 3.340\text{ bits}`$ = **87.7%** of $`\log_2 14`$):
 
-# 2. 全平台采集、合并与校验 / Full multi-platform crawl & merge
-python scripts/crawl_github_chem.py --mode full
-python scripts/crawl_forges_pkgs.py --mode full
-python scripts/crawl_science_ai.py --mode full
-python scripts/merge_all_platforms.py --mode full
-python scripts/verify_catalog.py
+| # | Domain ID | English & Chinese Scope | Subcategories | Indexed Tools | Representative Flagships |
+|---:|---|---|---:|---:|---|
+| 1 | `quantum-chemistry` | Quantum Chemistry & Electronic Structure · 量子化学与电子结构 | 5 | **10,418** | `pyscf`, `gpu4pyscf`, `psi4`, `cp2k`, `q-e`, `xtb`, `ORCA`, `Multiwfn` |
+| 2 | `cheminformatics` | Cheminformatics & Representations · 化学信息学与分子表征 | 5 | **8,393** | `rdkit`, `openbabel`, `cdk`, `Indigo`, `datamol`, `chem-rs`, `rdkit-js` |
+| 3 | `spectroscopy-analytical` | Spectroscopy & Analytical Chemistry · 波谱光谱与分析化学 | 6 | **7,321** | `nmrtist/plotium`, `NMR-READ`, `spectrochempy`, `OpenMS`, `mzmine`, `xcms` |
+| 4 | `materials-crystallography` | Materials Science & Crystallography · 材料化学与晶体学 | 5 | **4,604** | `pymatgen`, `atomate2`, `aiida-core`, `gemmi`, `phonopy`, `pycalphad`, `GSAS-II` |
+| 5 | `electrochemistry-energy` | Electrochemistry, Batteries & Energy · 电化学、电池与能源 | 4 | **4,071** | `PyBaMM`, `impedance.py`, `ixdat`, `pyEQL`, `DRTtools`, `Zfit` |
+| 6 | `molecular-dynamics` | Molecular Dynamics & StatMech · 分子动力学与统计力学 | 5 | **3,349** | `lammps`, `gromacs`, `openmm`, `MDAnalysis`, `plumed2`, `jax-md`, `espaloma` |
+| 7 | `drug-discovery` | Drug Discovery & Molecular Docking · 药物发现与分子对接 | 5 | **3,238** | `AutoDock-Vina`, `gnina`, `TDC`, `REINVENT4`, `openfe`, `oddt` |
+| 8 | `chem-eng-thermo` | Chemical Engineering & Thermodynamics · 化工、热力学与动力学 | 4 | **2,060** | `cantera`, `RMG-Py`, `idaes-pse`, `CoolProp`, `thermo`, `feos`, `thermokin-rs` |
+| 9 | `ml-ai-chemistry` | AI4Chem & ML Potentials · 化学 AI 与机器学习势 | 5 | **1,710** | `mace`, `mattergen`, `mattersim`, `orb-models`, `deepmd-kit`, `chemprop` |
+| 10 | `education-curated` | Education, Calculators & Curated Lists · 化学教学、计算与导航 | 3 | **1,223** | `mendeleev`, `awesome-python-chemistry`, `psi4numpy`, `Organic-Chemistry-Graph` |
+| 11 | `viz-plotting` | Molecular Visualization & Plotting · 分子可视化与化学绘图 | 4 | **1,090** | `molstar`, `3Dmol.js`, `ketcher`, `avogadrolibs`, `pymatviz`, `VMD` |
+| 12 | `biochem-structural` | Biochemistry & Structural Biology · 生化与结构生物学交叉 | 3 | **931** | `alphafold3`, `boltz`, `Protenix`, `chai-lab`, `biotite`, `bio-rs` |
+| 13 | `synthesis-catalysis` | Organic Synthesis & Catalysis · 有机合成、反应与催化 | 4 | **840** | `ord-schema`, `rxnmapper`, `AiZynthFinder`, `chemcrow-public` |
+| 14 | `lab-automation-eln` | Lab Automation, Robotics & ELN · 实验室自动化与数据管理 | 4 | **715** | `opentrons`, `pylabrobot`, `chemotion_ELN`, `elabftw`, `datalab`, `olympus` |
 
-# 3. 前端编译与检索验证 / Build & verify frontend
-npm install
-npx tsc --noEmit
-npm run build
-node scripts/verify_frontend.mjs
+---
+
+## Mathematical & Algorithmic Foundations
+
+> **Full 8-Chapter Technical Monograph**: [**`docs/METHODOLOGY_AND_ARCHITECTURE.md`**](docs/METHODOLOGY_AND_ARCHITECTURE.md) ([简体中文版](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md)) derives every ranking equation, trap guard, deduplication homomorphism, and client retrieval complexity bound—backed by **20 automated checks** in [`scripts/verify_methodology.py`](scripts/verify_methodology.py).
+
+<div align="center">
+<img src="docs/assets/analytics-math-panels.svg" width="920" alt="Three-panel computed empirical analytics: GitHub star Lorenz curve (G=0.9695), multi-platform impact saturation and exponential recency decay, and 27-channel capture overlap">
+</div>
+
+### 1. Multi-Platform Normalized Quality Score (`compute_quality_and_flags`)
+
+Heterogeneous popularity signals across 13 platforms are mapped onto a bounded scalar score $`Q(r) \in [1.0, 100.0]`$ combining platform-calibrated impact $`I_p`$, exponential maintenance recency $`R(\Delta t)`$, engineering hygiene $`H_{\mathrm{hyg}} \in [0, 20]`$, provenance $`P_{\mathrm{prov}} \in [0, 13]`$, and an explicit `-18` archive penalty:
+
+```math
+Q(r) = \operatorname{clip}_{[1,100]}\!\Bigl(I_p(s, d) + 22\,e^{-\Delta t/365} + H_{\mathrm{hyg}}(r) + \min\!\bigl(13, \tfrac{1}{10}S_{\mathrm{rel}}\bigr) - 18\,\mathbf{1}_{\mathrm{arch}}\Bigr),
 ```
 
-## 推荐收录 / Contributing
+where GitHub impact saturates cleanly at $`s^{\star} = 10^{45/13.5} - 1 \approx 2{,}153.43`$ stars ($`I_{\mathrm{GH}}(s) = \min(45,\, 13.5\log_{10}(s+1))`$) and recency halves every $`t_{1/2} = 365\ln 2 \approx 253.00`$ days.
 
-发现漏掉的 GitHub 或其他平台化学软件？欢迎通过 [Issue 模板](https://github.com/FelixJiashengFu/open-chem-index/issues/new?template=submit-repo.yml) 提交推荐！
+### 2. Empirical Star Concentration ($`G = 0.9695`$) & Niche-Gem Detection
+
+Across all $`N = 28{,}363`$ GitHub chemistry repositories ordered by stars, the empirical Gini coefficient reveals extreme skew:
+
+```math
+G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = 0.9695 \qquad (\text{top }1\% = 77.4\%\text{ of stars},\;\; s < 60\text{ accounts for }86.1\%).
+```
+
+Naive star sorting hides specialized tools like `nmrtist/plotium` or `rohankishore/Plotium`. OpenChemIndex surfaces **16,502 active Niche Gems** (`48.1%` of the catalog) via:
+
+```math
+\mathrm{IsNicheGem}(r) \iff \neg\mathrm{archived} \;\land\; s < 60 \;\land\; (\Delta t \le 365 \lor \mathrm{has\_release}) \;\land\; S_{\mathrm{rel}} \ge 35.
+```
+
+### 3. Capture–Recapture Multi-Channel Complementarity
+
+Every record packs a 27-bit source mask $`\sigma_i`$: **30,469 entries (`88.9%`)** are recalled by one specialized channel alone ($`\operatorname{popcount}(\sigma_i)=1`$), while **3,812 entries (`11.1%`)** are cross-verified across 2–6 independent channels (`3,247` 2-channel, `436` 3-channel, `129` 4+ channel).
+
+---
+
+## Architecture & Weekly Automation
+
+<div align="center">
+<img src="docs/assets/architecture-pipeline.svg" width="920" alt="OpenChemIndex 4-stage automated discovery, deduplication, mathematical scoring, and sub-60ms web delivery architecture">
+</div>
+
+| Path | Role & Contents |
+|---|---|
+| [`scripts/taxonomy.py`](scripts/taxonomy.py) | 14 domains, 62 subcategories, 13 platforms, 27 sources, trap guards & quality scoring |
+| [`scripts/crawl_*.py`](scripts/) · [`sync_refresh.py`](scripts/sync_refresh.py) | GitHub 7-channel crawler, GitLab/forges/pkg crawlers, science/AI hub crawlers & fast GraphQL live refresh |
+| [`scripts/merge_all_platforms.py`](scripts/merge_all_platforms.py) | Cross-platform deduplication homomorphism, partition aggregation & 21-column JSON builder |
+| [`scripts/verify_catalog.py`](scripts/verify_catalog.py) · [`verify_methodology.py`](scripts/verify_methodology.py) | Strict schema/benchmark gate + 20-check mathematical, conservation & empirical verification suite |
+| [`scripts/gen_visuals.py`](scripts/gen_visuals.py) · [`check_math.mjs`](scripts/check_math.mjs) | Pure-Python deterministic EN/ZH SVG figure generator (`docs/assets/`) & MathJax/link linter |
+| [`data/`](data/) · [`public/data/`](public/data/) | 139 GitHub seeds, 131 non-GitHub seeds, 155 strict topics, `repos.json` (`9.94 MB`), `meta.json`, `desc_zh.json` (`340` curated ZH) |
+| [`src/`](src/) | React 19 + TypeScript + Tailwind v4 web atlas (`InsightsView` Lorenz/Quality/License analytics, bilingual search `<15 ms`) |
+| [`.github/workflows/`](.github/workflows/) | [`ci.yml`](.github/workflows/ci.yml) (Python/MathJax/SVG/Vite verification) & [`weekly-sync.yml`](.github/workflows/weekly-sync.yml) (Monday `03:00 UTC` auto-sync + Pages deploy) |
+
+---
+
+## Quick Start & Programmatic Usage
+
+### Run the Web Atlas Locally
+
+```bash
+git clone https://github.com/FelixJiashengFu/open-chem-index.git
+cd open-chem-index
+npm ci
+npm run dev      # local Vite dev server
+npm run build    # production bundle -> dist/
+```
+
+### Fast Incremental Live Refresh (Requires `gh auth login` or `GITHUB_TOKEN`)
+
+```bash
+python3 -u scripts/sync_refresh.py --top-n 600 --lookback-days 8
+python3 -u scripts/merge_all_platforms.py --mode weekly
+python3 scripts/verify_catalog.py
+python3 scripts/verify_methodology.py
+python3 scripts/gen_visuals.py
+```
+
+### Query `public/data/repos.json` Directly in Python
+
+```python
+import json
+
+meta = json.load(open("public/data/meta.json", encoding="utf-8"))
+raw = json.load(open("public/data/repos.json", encoding="utf-8"))
+fields = raw["fields"]  # 21 compact columns
+
+nmr_bit = 1 << next(i for i, d in enumerate(meta["domains"]) if d["id"] == "spectroscopy-analytical")
+nmr_tools = [
+    dict(zip(fields, row))
+    for row in raw["rows"]
+    if (row[10] & nmr_bit) and ("nmr" in row[0].lower() or "nmr" in " ".join(row[13]).lower())
+]
+print(f"Found {len(nmr_tools)} NMR/spectroscopy tools; top-1: {nmr_tools[0]['fullName']} (Q={nmr_tools[0]['quality']})")
+```
+
+---
+
+## Verification, CI & License
+
+```bash
+# 1. Python taxonomy, trap-guard & deduplication unit tests (11 tests)
+python3 -m unittest discover -s scripts/tests -v
+
+# 2. Catalog integrity & cross-platform benchmark gate
+python3 scripts/verify_catalog.py
+
+# 3. 20-check mathematical, conservation, Gini & seed recall verification
+python3 scripts/verify_methodology.py
+
+# 4. Deterministic SVG generation & MathJax/link validation
+python3 scripts/gen_visuals.py
+(cd scripts && npm ci) && node scripts/check_math.mjs README.md README.zh-CN.md docs/METHODOLOGY_AND_ARCHITECTURE.md docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md
+
+# 5. TypeScript build & 30-query client latency benchmark (< 60 ms)
+npm run build && node scripts/verify_frontend.mjs
+```
+
+* **License**: [`MIT License`](LICENSE).
+* **Author & Sister Projects**: **Fe** ([@FelixJiashengFu](https://github.com/FelixJiashengFu)) · [chem-rs](https://github.com/FelixJiashengFu/chem-rs) · [thermokin-rs](https://github.com/FelixJiashengFu/thermokin-rs) · [NMR-READ](https://github.com/FelixJiashengFu/NMR-READ) · [bio-rs](https://github.com/FelixJiashengFu/bio-rs) · [sno-rs](https://github.com/FelixJiashengFu/sno-rs) · [chem-research-molastria](https://github.com/FelixJiashengFu/chem-research-molastria) · [Organic-Chemistry-Graph](https://github.com/FelixJiashengFu/Organic-Chemistry-Graph) · [nmr-walkthrough](https://github.com/FelixJiashengFu/nmr-walkthrough).

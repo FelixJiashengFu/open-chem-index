@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  catalog-and-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Python taxonomy & merge unit tests
+        run: python -m unittest discover -s scripts/tests -v
+
+      - name: Run v2 multi-platform catalog verification gate
+        run: python scripts/verify_catalog.py
+
+      - name: Run 20-check methodology, conservation & empirical suite
+        run: python scripts/verify_methodology.py
+
+      - name: Verify deterministic SVG figure generation & XML validity
+        run: |
+          python scripts/gen_visuals.py
+          sha256sum docs/assets/*.svg > /tmp/svg_hashes_1.txt
+          python scripts/gen_visuals.py
+          sha256sum docs/assets/*.svg > /tmp/svg_hashes_2.txt
+          diff -u /tmp/svg_hashes_1.txt /tmp/svg_hashes_2.txt
+          python -c "import glob, xml.etree.ElementTree as ET; [ET.parse(p) for p in sorted(glob.glob('docs/assets/*.svg'))]"
+          git diff --exit-code docs/assets/
+
+      - name: Setup Node.js for MathJax doc linter
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: scripts/package-lock.json
+
+      - name: Install MathJax linter dependencies
+        working-directory: scripts
+        run: npm ci
+
+      - name: Validate MathJax syntax, table pipes, widths & links
+        run: node scripts/check_math.mjs README.md README.zh-CN.md docs/METHODOLOGY_AND_ARCHITECTURE.md docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md
+
+  frontend-build-and-perf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies & build TypeScript + Vite bundle
+        run: |
+          npm ci
+          npm run build
+
+      - name: Verify frontend catalog hydration, search accuracy & <60ms latency
+        run: node scripts/verify_frontend.mjs

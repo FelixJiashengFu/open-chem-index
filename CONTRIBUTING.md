@@ -1,0 +1,41 @@
+# Contributing to OpenChemIndex
+
+Thank you for helping make **OpenChemIndex** the most complete, accurate, and accessible open-source chemistry atlas across all 13 global platforms!
+
+## Ways to Contribute
+
+### 1. Recommend a Chemistry Tool or Repository (No Code Required)
+- Use the [**Submit a Chemistry Tool**](https://github.com/FelixJiashengFu/open-chem-index/issues/new?template=submit-repo.yml) issue template.
+- Supports all **13 platforms**: GitHub, GitLab, Hugging Face, Zenodo/Figshare, CRAN/Bioconductor, Conda/PyPI, bio.tools/RSD, NMRbox/ms-utils/AiiDA, Peer-Reviewed Journals, SourceForge, Julia/MATLAB, Maven Central, and Academic Standalone Sites.
+
+### 2. Submit Curated Seeds or Bilingual Descriptions via Pull Request
+- **GitHub seeds**: edit [`data/seeds.json`](data/seeds.json) using valid domain and subcategory IDs defined in [`scripts/taxonomy.py`](scripts/taxonomy.py).
+- **Non-GitHub seeds**: edit [`data/non_github_seeds.json`](data/non_github_seeds.json) with a verified live canonical URL and metadata.
+- **Curated Chinese summaries**: add lowercase `full_name` keys (`owner/repo` or `platform:tool`) to [`public/data/desc_zh.json`](public/data/desc_zh.json).
+
+### 3. Local Development & Verification Checklist
+
+Before opening a pull request, run the full local verification suite:
+
+```bash
+# 1. Python taxonomy, scoring, and deduplication unit tests
+python3 -m unittest discover -s scripts/tests -v
+
+# 2. Catalog schema, platform, domain, and trap-guard verification
+python3 scripts/verify_catalog.py
+
+# 3. 20-check mathematical, conservation, and coverage verification
+python3 scripts/verify_methodology.py
+
+# 4. Deterministic SVG figure generation & XML validation
+python3 scripts/gen_visuals.py
+
+# 5. MathJax & Markdown link integrity check
+node scripts/check_math.mjs README.md README.zh-CN.md docs/METHODOLOGY_AND_ARCHITECTURE.md docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md
+
+# 6. TypeScript build & sub-60ms search latency verification
+npm ci && npm run build
+node scripts/verify_frontend.mjs
+```
+
+All PRs are automatically validated by [`.github/workflows/ci.yml`](.github/workflows/ci.yml).

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Live OpenChemIndex Web Atlas
+    url: https://felixjiashengfu.github.io/open-chem-index/
+    about: Search 34,000+ chemistry tools across 13 platforms before submitting a new entry.

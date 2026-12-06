@@ -1,0 +1,29 @@
+name: Bug Report / Classification Issue
+description: Report a UI bug, search issue, false-positive non-chemistry trap, or domain misclassification.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Area
+      options:
+        - Web Atlas UI / Search / Bilingual Display
+        - False-Positive Trap (non-chemistry item in catalog)
+        - Domain / Subcategory Misclassification
+        - Cross-Platform Deduplication / Broken URL
+        - Crawler / GitHub Actions Workflow
+    validations:
+      required: true
+  - type: input
+    id: item
+    attributes:
+      label: Affected Repository / Entry (if applicable)
+      placeholder: owner/repo or platform:name
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened & expected behavior
+      placeholder: Describe the issue, browser/OS (if UI), or why the classification/entry should be corrected.
+    validations:
+      required: true

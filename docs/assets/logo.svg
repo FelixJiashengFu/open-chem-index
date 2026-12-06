@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="OpenChemIndex">
+  <title>OpenChemIndex</title>
+  <defs>
+    <linearGradient id="oci-tile" x1="0" y1="0" x2="0.22" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#111c33"/>
+      <stop offset="100%" stop-color="#070d19"/>
+    </linearGradient>
+    <radialGradient id="oci-glow-cyan" cx="0.24" cy="0.22" r="0.68">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#0284c7" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#070d19" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="oci-glow-teal" cx="0.78" cy="0.78" r="0.68">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.30"/>
+      <stop offset="60%" stop-color="#0f766e" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#070d19" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="oci-glow-amber" cx="0.80" cy="0.22" r="0.48">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#070d19" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="oci-hex-stroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <linearGradient id="oci-hex-fill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="oci-sweep" x1="259" y1="765" x2="844" y2="378" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="55%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded squircle tile matching the *-rs / FelixJiashengFu flagship aesthetic -->
+  <rect x="48" y="48" width="928" height="928" rx="212" fill="url(#oci-tile)"/>
+  <rect x="48" y="48" width="928" height="928" rx="212" fill="url(#oci-glow-cyan)"/>
+  <rect x="48" y="48" width="928" height="928" rx="212" fill="url(#oci-glow-teal)"/>
+  <rect x="48" y="48" width="928" height="928" rx="212" fill="url(#oci-glow-amber)"/>
+  <rect x="52" y="52" width="920" height="920" rx="208" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="5"/>
+
+  <!-- Global Atlas meridians & orbital reference circle (r = 358) -->
+  <circle cx="512" cy="512" r="358" fill="none" stroke="#38bdf8" stroke-opacity="0.15" stroke-width="12" stroke-dasharray="20 22"/>
+  <ellipse cx="512" cy="512" rx="188" ry="358" fill="none" stroke="#38bdf8" stroke-opacity="0.12" stroke-width="9"/>
+  <ellipse cx="512" cy="512" rx="358" ry="152" fill="none" stroke="#2dd4bf" stroke-opacity="0.12" stroke-width="9"/>
+
+  <!-- Centered regular aromatic benzene ring (radius 224 around 512,512) -->
+  <!-- Vertices at 30, 90, 150, 210, 270, 330 deg from +x axis:
+       (512, 288), (706.0, 400.0), (706.0, 624.0), (512, 736), (318.0, 624.0), (318.0, 400.0) -->
+  <polygon points="512,288 706,400 706,624 512,736 318,624 318,400"
+           fill="url(#oci-hex-fill)" stroke="url(#oci-hex-stroke)" stroke-width="32" stroke-linejoin="round"/>
+
+  <!-- Inner delocalized aromatic pi-ring + central atlas core -->
+  <circle cx="512" cy="512" r="126" fill="none" stroke="#7dd3fc" stroke-opacity="0.72" stroke-width="18" stroke-dasharray="28 18" stroke-linecap="round"/>
+  <circle cx="512" cy="512" r="46" fill="#38bdf8" fill-opacity="0.22"/>
+  <circle cx="512" cy="512" r="22" fill="#f8fafc" stroke="#2dd4bf" stroke-width="10"/>
+
+  <!-- Six aromatic vertex atom beacons -->
+  <circle cx="512" cy="288" r="24" fill="#0f172a" stroke="#f8fafc" stroke-width="12"/>
+  <circle cx="706" cy="400" r="24" fill="#0f172a" stroke="#38bdf8" stroke-width="12"/>
+  <circle cx="706" cy="624" r="24" fill="#0f172a" stroke="#2dd4bf" stroke-width="12"/>
+  <circle cx="512" cy="736" r="24" fill="#0f172a" stroke="#f8fafc" stroke-width="12"/>
+  <circle cx="318" cy="624" r="24" fill="#0f172a" stroke="#2dd4bf" stroke-width="12"/>
+  <circle cx="318" cy="400" r="24" fill="#0f172a" stroke="#38bdf8" stroke-width="12"/>
+
+  <!-- Multi-platform discovery sweep arc (135 deg CCW to -22 deg, matching concentric r=358 family arc) -->
+  <path d="M 258.9 765.1 A 358 358 0 0 0 843.9 377.9"
+        fill="none" stroke="url(#oci-sweep)" stroke-width="32" stroke-linecap="round"/>
+  <!-- Satellite platform beacon at arc tip (-22 deg) and bottom-left origin (135 deg) -->
+  <circle cx="843.9" cy="377.9" r="36" fill="#fbbf24" fill-opacity="0.26"/>
+  <circle cx="843.9" cy="377.9" r="19" fill="#fef3c7" stroke="#f59e0b" stroke-width="10"/>
+  <circle cx="258.9" cy="765.1" r="18" fill="#0f172a" stroke="#38bdf8" stroke-width="10"/>
+</svg>

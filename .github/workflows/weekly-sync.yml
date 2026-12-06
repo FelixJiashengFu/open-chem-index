@@ -65,17 +65,19 @@ jobs:
           # 3. Science archives, AI Hub, bio.tools, vertical directories & journals (fault-tolerant)
           python -u scripts/crawl_science_ai.py --mode "$MODE" || echo "::warning::crawl_science_ai.py exited non-zero; continuing with previous snapshot & remaining connectors"
 
-          # 4. Smart cross-platform merge & v2 catalog build + strict verification gate
+          # 4. Smart cross-platform merge & v2 catalog build + strict verification gates & visual refresh
           python -u scripts/merge_all_platforms.py --mode "$MODE"
           python scripts/verify_catalog.py
+          python scripts/verify_methodology.py
+          python scripts/gen_visuals.py
 
       - name: Commit and push updated catalog data
         if: github.event_name != 'push' && inputs.crawl_mode != 'build-only'
         run: |
           git config user.name "openchemindex-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if [[ -n "$(git status --porcelain public/data data/state)" ]]; then
-            git add public/data data/state
+          if [[ -n "$(git status --porcelain public/data data/state docs/assets)" ]]; then
+            git add public/data data/state docs/assets
             git commit -m "chore(data): weekly multi-platform chemistry catalog sync [skip ci]"
             git push origin HEAD:main
           else
