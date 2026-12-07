@@ -42,90 +42,90 @@
     <text x="106" y="55" fill="#f1f5f9" font-size="13" font-weight="700">13 Integrated Platforms &amp; Scientific Directories (log₁₀ scale)</text>
     <rect x="558" y="39" width="120" height="22" rx="6" fill="#0c4a6e" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1"/>
     <text x="618.0" y="53.5" text-anchor="middle" fill="#e0f2fe" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2" font-weight="700">13 / 13 Active</text>
-    <text x="48" y="94" fill="#94a3b8" font-size="11">34,281 verified tools · GitHub (28,363) + Beyond-GitHub (5,918) deduplicated</text>
-    <line x1="324.4" y1="116" x2="324.4" y2="594" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 3"/>
-    <text x="324.4" y="112" text-anchor="middle" fill="#64748b" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.5">10</text>
-    <line x1="382.8" y1="116" x2="382.8" y2="594" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 3"/>
-    <text x="382.8" y="112" text-anchor="middle" fill="#64748b" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.5">100</text>
-    <line x1="441.2" y1="116" x2="441.2" y2="594" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 3"/>
-    <text x="441.2" y="112" text-anchor="middle" fill="#64748b" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.5">1k</text>
-    <line x1="499.6" y1="116" x2="499.6" y2="594" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 3"/>
-    <text x="499.6" y="112" text-anchor="middle" fill="#64748b" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.5">10k</text>
+    <text x="48" y="94" fill="#94a3b8" font-size="11">36,683 verified tools · GitHub (30,685) + Beyond-GitHub (5,998) deduplicated</text>
+    <line x1="323.9" y1="116" x2="323.9" y2="594" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="323.9" y="112" text-anchor="middle" fill="#64748b" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.5">10</text>
+    <line x1="381.9" y1="116" x2="381.9" y2="594" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="381.9" y="112" text-anchor="middle" fill="#64748b" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.5">100</text>
+    <line x1="439.8" y1="116" x2="439.8" y2="594" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="439.8" y="112" text-anchor="middle" fill="#64748b" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.5">1k</text>
+    <line x1="497.8" y1="116" x2="497.8" y2="594" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="497.8" y="112" text-anchor="middle" fill="#64748b" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.5">10k</text>
     <text x="46" y="143.0" fill="#e2e8f0" font-size="11.3" font-weight="500">GitHub</text>
     <rect x="266" y="131.0" width="260" height="16" rx="4" fill="#1e293b" fill-opacity="0.5"/>
     <rect x="266" y="131.0" width="260.0" height="16" rx="4" fill="url(#bar-sapphire)"/>
-    <text x="536" y="143.0" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600">28,363</text>
+    <text x="536" y="143.0" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600">30,685</text>
     <rect x="614" y="129.0" width="62" height="19" rx="5.5" fill="#0c4a6e" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="1"/>
-    <text x="645" y="142.2" text-anchor="middle" fill="#bae6fd" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700">82.7%</text>
+    <text x="645" y="142.2" text-anchor="middle" fill="#bae6fd" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700">83.6%</text>
     <text x="46" y="179.2" fill="#e2e8f0" font-size="11.3" font-weight="500">bio.tools &amp; RSD</text>
     <rect x="266" y="167.2" width="260" height="16" rx="4" fill="#1e293b" fill-opacity="0.5"/>
-    <rect x="266" y="167.2" width="191.3" height="16" rx="4" fill="url(#bar-teal)"/>
-    <text x="536" y="179.2" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600">1,888</text>
+    <rect x="266" y="167.2" width="189.9" height="16" rx="4" fill="url(#bar-teal)"/>
+    <text x="536" y="179.2" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600">1,889</text>
     <rect x="614" y="165.2" width="62" height="19" rx="5.5" fill="#064e3b" stroke="#2dd4bf" stroke-opacity="0.6" stroke-width="1"/>
-    <text x="645" y="178.4" text-anchor="middle" fill="#99f6e4" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700">5.5%</text>
-    <text x="46" y="215.4" fill="#e2e8f0" font-size="11.3" font-weight="500">Hugging Face Hub</text>
+    <text x="645" y="178.4" text-anchor="middle" fill="#99f6e4" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700">5.1%</text>
+    <text x="46" y="215.4" fill="#e2e8f0" font-size="11.3" font-weight="500">Zenodo &amp; Figshare</text>
     <rect x="266" y="203.4" width="260" height="16" rx="4" fill="#1e293b" fill-opacity="0.5"/>
-    <rect x="266" y="203.4" width="162.3" height="16" rx="4" fill="url(#bar-teal)"/>
-    <text x="536" y="215.4" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600">601</text>
+    <rect x="266" y="203.4" width="161.4" height="16" rx="4" fill="url(#bar-teal)"/>
+    <text x="536" y="215.4" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600">608</text>
     <rect x="614" y="201.4" width="62" height="19" rx="5.5" fill="#064e3b" stroke="#2dd4bf" stroke-opacity="0.6" stroke-width="1"/>
-    <text x="645" y="214.6" text-anchor="middle" fill="#99f6e4" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700">1.8%</text>
-    <text x="46" y="251.6" fill="#e2e8f0" font-size="11.3" font-weight="500">Zenodo &amp; Figshare</text>
+    <text x="645" y="214.6" text-anchor="middle" fill="#99f6e4" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700">1.7%</text>
+    <text x="46" y="251.6" fill="#e2e8f0" font-size="11.3" font-weight="500">Hugging Face Hub</text>
     <rect x="266" y="239.6" width="260" height="16" rx="4" fill="#1e293b" fill-opacity="0.5"/>
-    <rect x="266" y="239.6" width="161.6" height="16" rx="4" fill="url(#bar-teal)"/>
-    <text x="536" y="251.6" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600">584</text>
+    <rect x="266" y="239.6" width="161.3" height="16" rx="4" fill="url(#bar-teal)"/>
+    <text x="536" y="251.6" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600">606</text>
     <rect x="614" y="237.6" width="62" height="19" rx="5.5" fill="#064e3b" stroke="#2dd4bf" stroke-opacity="0.6" stroke-width="1"/>
     <text x="645" y="250.8" text-anchor="middle" fill="#99f6e4" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700">1.7%</text>
     <text x="46" y="287.8" fill="#e2e8f0" font-size="11.3" font-weight="500">CRAN &amp; Bioconductor</text>
     <rect x="266" y="275.8" width="260" height="16" rx="4" fill="#1e293b" fill-opacity="0.5"/>
-    <rect x="266" y="275.8" width="161.4" height="16" rx="4" fill="url(#bar-teal)"/>
+    <rect x="266" y="275.8" width="160.2" height="16" rx="4" fill="url(#bar-teal)"/>
     <text x="536" y="287.8" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600">581</text>
     <rect x="614" y="273.8" width="62" height="19" rx="5.5" fill="#064e3b" stroke="#2dd4bf" stroke-opacity="0.6" stroke-width="1"/>
-    <text x="645" y="287.0" text-anchor="middle" fill="#99f6e4" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700">1.7%</text>
-    <text x="46" y="324.0" fill="#e2e8f0" font-size="11.3" font-weight="500">NMRbox / ms-utils / AiiDA</text>
+    <text x="645" y="287.0" text-anchor="middle" fill="#99f6e4" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700">1.6%</text>
+    <text x="46" y="324.0" fill="#e2e8f0" font-size="11.3" font-weight="500">GitLab &amp; Institutional</text>
     <rect x="266" y="312.0" width="260" height="16" rx="4" fill="#1e293b" fill-opacity="0.5"/>
-    <rect x="266" y="312.0" width="158.1" height="16" rx="4" fill="url(#bar-amber)"/>
-    <text x="536" y="324.0" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600">509</text>
-    <rect x="614" y="310.0" width="62" height="19" rx="5.5" fill="#431407" stroke="#f59e0b" stroke-opacity="0.6" stroke-width="1"/>
-    <text x="645" y="323.2" text-anchor="middle" fill="#fde68a" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700">1.5%</text>
-    <text x="46" y="360.2" fill="#e2e8f0" font-size="11.3" font-weight="500">GitLab &amp; Institutional</text>
+    <rect x="266" y="312.0" width="157.3" height="16" rx="4" fill="url(#bar-teal)"/>
+    <text x="536" y="324.0" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600">518</text>
+    <rect x="614" y="310.0" width="62" height="19" rx="5.5" fill="#064e3b" stroke="#2dd4bf" stroke-opacity="0.6" stroke-width="1"/>
+    <text x="645" y="323.2" text-anchor="middle" fill="#99f6e4" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700">1.4%</text>
+    <text x="46" y="360.2" fill="#e2e8f0" font-size="11.3" font-weight="500">NMRbox / ms-utils / AiiDA</text>
     <rect x="266" y="348.2" width="260" height="16" rx="4" fill="#1e293b" fill-opacity="0.5"/>
-    <rect x="266" y="348.2" width="156.8" height="16" rx="4" fill="url(#bar-teal)"/>
-    <text x="536" y="360.2" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600">484</text>
-    <rect x="614" y="346.2" width="62" height="19" rx="5.5" fill="#064e3b" stroke="#2dd4bf" stroke-opacity="0.6" stroke-width="1"/>
-    <text x="645" y="359.4" text-anchor="middle" fill="#99f6e4" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700">1.4%</text>
+    <rect x="266" y="348.2" width="156.9" height="16" rx="4" fill="url(#bar-amber)"/>
+    <text x="536" y="360.2" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600">509</text>
+    <rect x="614" y="346.2" width="62" height="19" rx="5.5" fill="#431407" stroke="#f59e0b" stroke-opacity="0.6" stroke-width="1"/>
+    <text x="645" y="359.4" text-anchor="middle" fill="#fde68a" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700">1.4%</text>
     <text x="46" y="396.4" fill="#e2e8f0" font-size="11.3" font-weight="500">Peer-Reviewed Journals</text>
     <rect x="266" y="384.4" width="260" height="16" rx="4" fill="#1e293b" fill-opacity="0.5"/>
-    <rect x="266" y="384.4" width="154.6" height="16" rx="4" fill="url(#bar-amber)"/>
-    <text x="536" y="396.4" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600">444</text>
+    <rect x="266" y="384.4" width="154.3" height="16" rx="4" fill="url(#bar-amber)"/>
+    <text x="536" y="396.4" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600">459</text>
     <rect x="614" y="382.4" width="62" height="19" rx="5.5" fill="#431407" stroke="#f59e0b" stroke-opacity="0.6" stroke-width="1"/>
     <text x="645" y="395.6" text-anchor="middle" fill="#fde68a" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700">1.3%</text>
-    <text x="46" y="432.6" fill="#e2e8f0" font-size="11.3" font-weight="500">SourceForge</text>
+    <text x="46" y="432.6" fill="#e2e8f0" font-size="11.3" font-weight="500">Maven Central</text>
     <rect x="266" y="420.6" width="260" height="16" rx="4" fill="#1e293b" fill-opacity="0.5"/>
-    <rect x="266" y="420.6" width="142.6" height="16" rx="4" fill="url(#bar-amber)"/>
+    <rect x="266" y="420.6" width="141.5" height="16" rx="4" fill="url(#bar-amber)"/>
     <text x="536" y="432.6" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600">276</text>
     <rect x="614" y="418.6" width="62" height="19" rx="5.5" fill="#431407" stroke="#f59e0b" stroke-opacity="0.6" stroke-width="1"/>
     <text x="645" y="431.8" text-anchor="middle" fill="#fde68a" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700">0.8%</text>
-    <text x="46" y="468.8" fill="#e2e8f0" font-size="11.3" font-weight="500">Maven Central</text>
+    <text x="46" y="468.8" fill="#e2e8f0" font-size="11.3" font-weight="500">SourceForge</text>
     <rect x="266" y="456.8" width="260" height="16" rx="4" fill="#1e293b" fill-opacity="0.5"/>
-    <rect x="266" y="456.8" width="142.5" height="16" rx="4" fill="url(#bar-amber)"/>
-    <text x="536" y="468.8" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600">275</text>
+    <rect x="266" y="456.8" width="141.5" height="16" rx="4" fill="url(#bar-amber)"/>
+    <text x="536" y="468.8" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600">276</text>
     <rect x="614" y="454.8" width="62" height="19" rx="5.5" fill="#431407" stroke="#f59e0b" stroke-opacity="0.6" stroke-width="1"/>
     <text x="645" y="468.0" text-anchor="middle" fill="#fde68a" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700">0.8%</text>
     <text x="46" y="505.0" fill="#e2e8f0" font-size="11.3" font-weight="500">Conda &amp; PyPI</text>
     <rect x="266" y="493.0" width="260" height="16" rx="4" fill="#1e293b" fill-opacity="0.5"/>
-    <rect x="266" y="493.0" width="132.4" height="16" rx="4" fill="url(#bar-amber)"/>
+    <rect x="266" y="493.0" width="131.4" height="16" rx="4" fill="url(#bar-amber)"/>
     <text x="536" y="505.0" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600">184</text>
     <rect x="614" y="491.0" width="62" height="19" rx="5.5" fill="#431407" stroke="#f59e0b" stroke-opacity="0.6" stroke-width="1"/>
     <text x="645" y="504.2" text-anchor="middle" fill="#fde68a" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700">0.5%</text>
     <text x="46" y="541.2" fill="#e2e8f0" font-size="11.3" font-weight="500">Academic &amp; Standalone</text>
     <rect x="266" y="529.2" width="260" height="16" rx="4" fill="#1e293b" fill-opacity="0.5"/>
-    <rect x="266" y="529.2" width="106.2" height="16" rx="4" fill="url(#bar-amber)"/>
+    <rect x="266" y="529.2" width="105.4" height="16" rx="4" fill="url(#bar-amber)"/>
     <text x="536" y="541.2" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600">65</text>
     <rect x="614" y="527.2" width="62" height="19" rx="5.5" fill="#431407" stroke="#f59e0b" stroke-opacity="0.6" stroke-width="1"/>
     <text x="645" y="540.4" text-anchor="middle" fill="#fde68a" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700">0.2%</text>
     <text x="46" y="577.4" fill="#e2e8f0" font-size="11.3" font-weight="500">Julia &amp; MATLAB</text>
     <rect x="266" y="565.4" width="260" height="16" rx="4" fill="#1e293b" fill-opacity="0.5"/>
-    <rect x="266" y="565.4" width="84.5" height="16" rx="4" fill="url(#bar-amber)"/>
+    <rect x="266" y="565.4" width="83.9" height="16" rx="4" fill="url(#bar-amber)"/>
     <text x="536" y="577.4" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600">27</text>
     <rect x="614" y="563.4" width="62" height="19" rx="5.5" fill="#431407" stroke="#f59e0b" stroke-opacity="0.6" stroke-width="1"/>
     <text x="645" y="576.6" text-anchor="middle" fill="#fde68a" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700">&lt;0.1%</text>
@@ -134,88 +134,88 @@
     <line x1="710" y1="72" x2="1132" y2="72" stroke="#1e293b" stroke-width="1"/>
     <text x="730" y="55" fill="#f1f5f9" font-size="13" font-weight="700">Top 10 Programming Languages</text>
     <rect x="1033" y="39" width="85" height="22" rx="6" fill="#0c4a6e" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1"/>
-    <text x="1075.5" y="53.5" text-anchor="middle" fill="#e0f2fe" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2" font-weight="700">217 langs</text>
+    <text x="1075.5" y="53.5" text-anchor="middle" fill="#e0f2fe" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2" font-weight="700">220 langs</text>
     <text x="728" y="97.0" fill="#e2e8f0" font-size="10.8">Python</text>
     <rect x="858" y="87.0" width="185" height="12" rx="3" fill="#1e293b" fill-opacity="0.55"/>
     <rect x="858" y="87.0" width="185.0" height="12" rx="3" fill="url(#bar-teal)"/>
-    <text x="1116" y="97.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">14,178</text>
+    <text x="1116" y="97.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">15,430</text>
     <text x="728" y="121.0" fill="#e2e8f0" font-size="10.8">Other</text>
     <rect x="858" y="111.0" width="185" height="12" rx="3" fill="#1e293b" fill-opacity="0.55"/>
-    <rect x="858" y="111.0" width="58.9" height="12" rx="3" fill="url(#bar-teal)"/>
-    <text x="1116" y="121.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">4,517</text>
+    <rect x="858" y="111.0" width="56.8" height="12" rx="3" fill="url(#bar-teal)"/>
+    <text x="1116" y="121.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">4,737</text>
     <text x="728" y="145.0" fill="#e2e8f0" font-size="10.8">Jupyter Notebook</text>
     <rect x="858" y="135.0" width="185" height="12" rx="3" fill="#1e293b" fill-opacity="0.55"/>
-    <rect x="858" y="135.0" width="41.7" height="12" rx="3" fill="url(#bar-teal)"/>
-    <text x="1116" y="145.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">3,196</text>
+    <rect x="858" y="135.0" width="40.3" height="12" rx="3" fill="url(#bar-teal)"/>
+    <text x="1116" y="145.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">3,361</text>
     <text x="728" y="169.0" fill="#e2e8f0" font-size="10.8">R</text>
     <rect x="858" y="159.0" width="185" height="12" rx="3" fill="#1e293b" fill-opacity="0.55"/>
-    <rect x="858" y="159.0" width="21.9" height="12" rx="3" fill="url(#bar-teal)"/>
-    <text x="1116" y="169.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">1,675</text>
+    <rect x="858" y="159.0" width="20.4" height="12" rx="3" fill="url(#bar-teal)"/>
+    <text x="1116" y="169.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">1,701</text>
     <text x="728" y="193.0" fill="#e2e8f0" font-size="10.8">JavaScript</text>
     <rect x="858" y="183.0" width="185" height="12" rx="3" fill="#1e293b" fill-opacity="0.55"/>
-    <rect x="858" y="183.0" width="17.6" height="12" rx="3" fill="url(#bar-teal)"/>
-    <text x="1116" y="193.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">1,350</text>
+    <rect x="858" y="183.0" width="17.3" height="12" rx="3" fill="url(#bar-teal)"/>
+    <text x="1116" y="193.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">1,445</text>
     <text x="728" y="217.0" fill="#e2e8f0" font-size="10.8">C++</text>
     <rect x="858" y="207.0" width="185" height="12" rx="3" fill="#1e293b" fill-opacity="0.55"/>
-    <rect x="858" y="207.0" width="17.5" height="12" rx="3" fill="url(#bar-teal)"/>
-    <text x="1116" y="217.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">1,339</text>
+    <rect x="858" y="207.0" width="17.0" height="12" rx="3" fill="url(#bar-teal)"/>
+    <text x="1116" y="217.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">1,419</text>
     <text x="728" y="241.0" fill="#e2e8f0" font-size="10.8">HTML</text>
     <rect x="858" y="231.0" width="185" height="12" rx="3" fill="#1e293b" fill-opacity="0.55"/>
-    <rect x="858" y="231.0" width="16.9" height="12" rx="3" fill="url(#bar-teal)"/>
-    <text x="1116" y="241.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">1,295</text>
+    <rect x="858" y="231.0" width="16.5" height="12" rx="3" fill="url(#bar-teal)"/>
+    <text x="1116" y="241.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">1,375</text>
     <text x="728" y="265.0" fill="#e2e8f0" font-size="10.8">TypeScript</text>
     <rect x="858" y="255.0" width="185" height="12" rx="3" fill="#1e293b" fill-opacity="0.55"/>
-    <rect x="858" y="255.0" width="12.7" height="12" rx="3" fill="url(#bar-teal)"/>
-    <text x="1116" y="265.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">973</text>
+    <rect x="858" y="255.0" width="12.8" height="12" rx="3" fill="url(#bar-teal)"/>
+    <text x="1116" y="265.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">1,064</text>
     <text x="728" y="289.0" fill="#e2e8f0" font-size="10.8">Java</text>
     <rect x="858" y="279.0" width="185" height="12" rx="3" fill="#1e293b" fill-opacity="0.55"/>
-    <rect x="858" y="279.0" width="11.2" height="12" rx="3" fill="url(#bar-teal)"/>
-    <text x="1116" y="289.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">859</text>
-    <text x="728" y="313.0" fill="#e2e8f0" font-size="10.8">Fortran</text>
+    <rect x="858" y="279.0" width="10.6" height="12" rx="3" fill="url(#bar-teal)"/>
+    <text x="1116" y="289.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">888</text>
+    <text x="728" y="313.0" fill="#e2e8f0" font-size="10.8">Rust</text>
     <rect x="858" y="303.0" width="185" height="12" rx="3" fill="#1e293b" fill-opacity="0.55"/>
     <rect x="858" y="303.0" width="6.4" height="12" rx="3" fill="url(#bar-teal)"/>
-    <text x="1116" y="313.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">494</text>
+    <text x="1116" y="313.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">537</text>
     <rect x="710" y="348" width="422" height="304" rx="16" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
     <path d="M710 364 a16 16 0 0 1 16 -16 h390 a16 16 0 0 1 16 16 v28 h-422 z" fill="#162033"/>
     <line x1="710" y1="392" x2="1132" y2="392" stroke="#1e293b" stroke-width="1"/>
     <text x="730" y="375" fill="#f1f5f9" font-size="13" font-weight="700">Open-Source License Distribution</text>
     <rect x="1026" y="359" width="92" height="22" rx="6" fill="#431407" stroke="#f59e0b" stroke-opacity="0.7" stroke-width="1"/>
-    <text x="1072.0" y="373.5" text-anchor="middle" fill="#e0f2fe" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2" font-weight="700">34,281 sum</text>
+    <text x="1072.0" y="373.5" text-anchor="middle" fill="#e0f2fe" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2" font-weight="700">36,683 sum</text>
     <text x="728" y="417.0" fill="#94a3b8" font-size="10.8">Unspecified</text>
     <rect x="858" y="407.0" width="185" height="12" rx="3" fill="#1e293b" fill-opacity="0.55"/>
     <rect x="858" y="407.0" width="185.0" height="12" rx="3" fill="#475569"/>
-    <text x="1116" y="417.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">14,158</text>
+    <text x="1116" y="417.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">15,044</text>
     <text x="728" y="441.0" fill="#e2e8f0" font-size="10.8">MIT</text>
     <rect x="858" y="431.0" width="185" height="12" rx="3" fill="#1e293b" fill-opacity="0.55"/>
-    <rect x="858" y="431.0" width="141.5" height="12" rx="3" fill="url(#bar-amber)"/>
-    <text x="1116" y="441.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">10,832</text>
-    <text x="728" y="465.0" fill="#e2e8f0" font-size="10.8">GPL-3.0</text>
+    <rect x="858" y="431.0" width="140.4" height="12" rx="3" fill="url(#bar-amber)"/>
+    <text x="1116" y="441.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">11,415</text>
+    <text x="728" y="465.0" fill="#e2e8f0" font-size="10.8">Apache-2.0</text>
     <rect x="858" y="455.0" width="185" height="12" rx="3" fill="#1e293b" fill-opacity="0.55"/>
-    <rect x="858" y="455.0" width="36.7" height="12" rx="3" fill="url(#bar-amber)"/>
-    <text x="1116" y="465.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">2,812</text>
-    <text x="728" y="489.0" fill="#e2e8f0" font-size="10.8">Apache-2.0</text>
+    <rect x="858" y="455.0" width="38.3" height="12" rx="3" fill="url(#bar-amber)"/>
+    <text x="1116" y="465.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">3,116</text>
+    <text x="728" y="489.0" fill="#e2e8f0" font-size="10.8">GPL-3.0</text>
     <rect x="858" y="479.0" width="185" height="12" rx="3" fill="#1e293b" fill-opacity="0.55"/>
-    <rect x="858" y="479.0" width="31.5" height="12" rx="3" fill="url(#bar-amber)"/>
-    <text x="1116" y="489.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">2,414</text>
+    <rect x="858" y="479.0" width="35.4" height="12" rx="3" fill="url(#bar-amber)"/>
+    <text x="1116" y="489.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">2,881</text>
     <text x="728" y="513.0" fill="#e2e8f0" font-size="10.8">BSD-3-Clause</text>
     <rect x="858" y="503.0" width="185" height="12" rx="3" fill="#1e293b" fill-opacity="0.55"/>
-    <rect x="858" y="503.0" width="14.8" height="12" rx="3" fill="url(#bar-amber)"/>
-    <text x="1116" y="513.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">1,133</text>
+    <rect x="858" y="503.0" width="14.5" height="12" rx="3" fill="url(#bar-amber)"/>
+    <text x="1116" y="513.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">1,181</text>
     <text x="728" y="537.0" fill="#e2e8f0" font-size="10.8">GPL-2.0</text>
     <rect x="858" y="527.0" width="185" height="12" rx="3" fill="#1e293b" fill-opacity="0.55"/>
-    <rect x="858" y="527.0" width="7.7" height="12" rx="3" fill="url(#bar-amber)"/>
-    <text x="1116" y="537.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">592</text>
+    <rect x="858" y="527.0" width="7.6" height="12" rx="3" fill="url(#bar-amber)"/>
+    <text x="1116" y="537.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">614</text>
     <text x="728" y="561.0" fill="#e2e8f0" font-size="10.8">CC-BY-4.0</text>
     <rect x="858" y="551.0" width="185" height="12" rx="3" fill="#1e293b" fill-opacity="0.55"/>
     <rect x="858" y="551.0" width="6.0" height="12" rx="3" fill="url(#bar-amber)"/>
-    <text x="1116" y="561.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">430</text>
+    <text x="1116" y="561.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">456</text>
     <text x="728" y="585.0" fill="#e2e8f0" font-size="10.8">AGPL-3.0</text>
     <rect x="858" y="575.0" width="185" height="12" rx="3" fill="#1e293b" fill-opacity="0.55"/>
     <rect x="858" y="575.0" width="6.0" height="12" rx="3" fill="url(#bar-amber)"/>
-    <text x="1116" y="585.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">351</text>
+    <text x="1116" y="585.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">374</text>
     <text x="728" y="609.0" fill="#e2e8f0" font-size="10.8">LGPL-3.0</text>
     <rect x="858" y="599.0" width="185" height="12" rx="3" fill="#1e293b" fill-opacity="0.55"/>
     <rect x="858" y="599.0" width="6.0" height="12" rx="3" fill="url(#bar-amber)"/>
-    <text x="1116" y="609.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">276</text>
+    <text x="1116" y="609.0" text-anchor="end" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">288</text>
   </g>
 </svg>
