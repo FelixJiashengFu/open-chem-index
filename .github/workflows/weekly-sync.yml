@@ -70,14 +70,16 @@ jobs:
           python scripts/verify_catalog.py
           python scripts/verify_methodology.py
           python scripts/gen_visuals.py
+          # 5. Re-render README & methodology numbers from the fresh catalog
+          python scripts/render_docs.py
 
       - name: Commit and push updated catalog data
         if: github.event_name != 'push' && inputs.crawl_mode != 'build-only'
         run: |
           git config user.name "openchemindex-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if [[ -n "$(git status --porcelain public/data data/state docs/assets)" ]]; then
-            git add public/data data/state docs/assets
+          if [[ -n "$(git status --porcelain public/data data/state docs README.md README.zh-CN.md)" ]]; then
+            git add public/data data/state docs README.md README.zh-CN.md
             git commit -m "chore(data): weekly multi-platform chemistry catalog sync [skip ci]"
             git push origin HEAD:main
           else

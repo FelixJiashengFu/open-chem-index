@@ -1,3 +1,5 @@
+<!-- GENERATED FILE: edit docs/templates/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md.tpl and run `python scripts/render_docs.py`. Numbers are recomputed from public/data on every weekly sync. -->
+
 # 方法论、数理原理与系统架构白皮书
 
 [English](METHODOLOGY_AND_ARCHITECTURE.md) · **简体中文** · [← 返回 README](../README.zh-CN.md)
@@ -33,9 +35,9 @@
 c_i = \operatorname{popcount}(\sigma_i) \ge 1.
 ```
 
-在当前 **34,281** 条已核验记录（GitHub **28,363** + 非 GitHub **5,918**）中，捕获-再捕获重数 $`c_i`$ 定量证明了多通道互补的必要性：
-- **30,469 个项目（`88.9%`）** 仅由单一专用通道命中（$`c_i = 1`$），说明若缺少对无标签库（如 `nmrtist/plotium`）或机构 GitLab（如 `ase/ase`、`OpenMolcas`）的专项通道，大量核心工具将被遗漏；
-- **3,812 个项目（`11.1%`）** 获得两个及以上独立通道交叉印证（其中 3,247 个命中 2 条通道、436 个命中 3 条通道、129 个命中 $`\ge 4`$ 条通道）。
+在当前 **36,683** 条已核验记录（GitHub **30,685** + 非 GitHub **5,998**）中，捕获-再捕获重数 $`c_i`$ 定量证明了多通道互补的必要性：
+- **32,732 个项目（`89.2%`）** 仅由单一专用通道命中（$`c_i = 1`$），说明若缺少对无标签库（如 `nmrtist/plotium`）或机构 GitLab（如 `ase/ase`、`OpenMolcas`）的专项通道，大量核心工具将被遗漏；
+- **3,951 个项目（`10.8%`）** 获得两个及以上独立通道交叉印证（其中 3,352 个命中 2 条通道、461 个命中 3 条通道、138 个命中 $`\ge 4`$ 条通道）。
 
 ---
 
@@ -63,15 +65,15 @@ m_i^{\mathrm{dom}} = \sum_{d \in D_i} 2^d \neq 0,
 \bigl(m_i^{\mathrm{dom}} \mathbin{\&} 2^{d_i^\star}\bigr) \neq 0.
 ```
 
-全库 34,281 个项目在 14 个学科与 **62 个子方向**上共产生 $`\sum_{d=0}^{13} N_d = 49{,}959`$ 次归属映射，平均每个工具横跨 **1.457 个化学学科**。由归一化学科占比 $`p_d = N_d / \sum_{k=0}^{13} N_k`$ 算得学科分布 Shannon 信息熵：
+全库 36,683 个项目在 14 个学科与 **62 个子方向**上共产生 $`\sum_{d=0}^{13} N_d = 52{,}711`$ 次归属映射，平均每个工具横跨 **1.437 个化学学科**。由归一化学科占比 $`p_d = N_d / \sum_{k=0}^{13} N_k`$ 算得学科分布 Shannon 信息熵：
 
 ```math
-H(D) = -\sum_{d=0}^{13} p_d \log_2 p_d = 3.340\text{ bits}
+H(D) = -\sum_{d=0}^{13} p_d \log_2 p_d = 3.326\text{ bits}
 \qquad
-\left(\frac{H(D)}{\log_2 14} = 87.7\%\text{ 均衡度}\right).
+\left(\frac{H(D)}{\log_2 14} = 87.4\%\text{ 均衡度}\right).
 ```
 
-高达 `87.7%` 的归一化熵表明图谱在量化、化学信息学、波谱分析、材料晶体、电化学、分子动力学、AI4Chem、药物设计、化工热力学、合成催化、可视化、实验室自动化、生化交叉与教学导航之间保持了高度均衡的覆盖。
+高达 `87.4%` 的归一化熵表明图谱在量化、化学信息学、波谱分析、材料晶体、电化学、分子动力学、AI4Chem、药物设计、化工热力学、合成催化、可视化、实验室自动化、生化交叉与教学导航之间保持了高度均衡的覆盖。
 
 ---
 
@@ -113,25 +115,25 @@ R(365) = \frac{22}{e} \approx 8.093.
 - **多通道溯源分 $`P_{\mathrm{prov}} \in [0, 13]`$**：$`\min(13.0, S_{\mathrm{rel}} / 10.0)`$。
 - **归档惩罚**：已归档（Archived）项目统一扣除 `18.0` 分（第 4 项数值校验精确吻合）。
 
-全库 `34,281` 个条目的质量分布范围为 $`[1.0, 99.6]`$，中位数为 **39.2**，均值为 **40.48**。
+全库 `36,683` 个条目的质量分布范围为 $`[1.0, 100.0]`$，中位数为 **39.0**，均值为 **40.36**。
 
 ---
 
 ## 5. 长尾星标浓度（Lorenz 曲线与 Gini 系数）与「小众宝藏」发现引擎
 
-将全部 $`N = 28{,}363`$ 个 GitHub 化学库按星标数非降序排列 $`s_{(1)} \le \dots \le s_{(N)}`$，实证 Gini 集中度系数为：
+将全部 $`N = 30{,}685`$ 个 GitHub 化学库按星标数非降序排列 $`s_{(1)} \le \dots \le s_{(N)}`$，实证 Gini 集中度系数为：
 
 ```math
-G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.9695.
+G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.9665.
 ```
 
-这一极端的长尾偏态分布（**前 1% 头部仓库占据全库 77.4% 的总星标，而 86.1% 的 GitHub 化学工具星标低于 60**）从数学上证明了按 Star 排序会系统性埋没一线科研精品。为此，OpenChemIndex 设计了专门的「小众宝藏」判别式（`flags & 4`）：
+这一极端的长尾偏态分布（**前 1% 头部仓库占据全库 74.8% 的总星标，而 84.7% 的 GitHub 化学工具星标低于 60**）从数学上证明了按 Star 排序会系统性埋没一线科研精品。为此，OpenChemIndex 设计了专门的「小众宝藏」判别式（`flags & 4`）：
 
 ```math
 \mathrm{IsNicheGem}(r) \iff \neg \mathrm{archived} \;\land\; s < 60 \;\land\; \bigl(\Delta t \le 365 \lor \mathrm{has\_release}\bigr) \;\land\; S_{\mathrm{rel}} \ge 35.
 ```
 
-对于非 GitHub 平台，活跃阈值放宽至 $`\Delta t \le 540`$ 天且下载量 $`d < 50{,}000`$。全库当前共检出 **16,502 个活跃小众宝藏工具（占总库 `48.1%`）**，成功发掘如 `nmrtist/plotium`、`rohankishore/Plotium`、`cheminfo/nmr-parser` 等零标签高价值科研软件。
+对于非 GitHub 平台，活跃阈值放宽至 $`\Delta t \le 540`$ 天且下载量 $`d < 50{,}000`$。全库当前共检出 **17,283 个活跃小众宝藏工具（占总库 `47.1%`）**，成功发掘如 `nmrtist/plotium`、`rohankishore/Plotium`、`cheminfo/nmr-parser` 等零标签高价值科研软件。
 
 ---
 
@@ -140,14 +142,14 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.96
 [`merge_all_platforms.py`](../scripts/merge_all_platforms.py) 通过双层规范化等价映射将 13 大平台数据无重复融合：
 
 1. **GitHub Slug 规范同态**：[`extract_github_slug`](../scripts/merge_all_platforms.py#L76) 将任意形式的 GitHub URL 归一为小写 `owner/repo`，并剔除非仓库路由（`topics`、`orgs`、`marketplace`）。当 Conda、CRAN、Zenodo、bio.tools 或 OpenAlex 记录附带指向已收录 GitHub 仓库的链接时，其召回通道位掩码 (`src_mask`)、最优安装命令 (`prefer_install_cmd`)、主页链接与同行评议标志 (`flags & 8`) 自动并入主卡片，绝不重复建卡。
-2. **非 GitHub URL 与平台键等价**：对独立跨平台条目同步按规范化 `https://host/path` 与 `(platform, id)` 去重，保证全库 **34,281** 个条目的 `full_name` 零重复（第 15 项校验）。
+2. **非 GitHub URL 与平台键等价**：对独立跨平台条目同步按规范化 `https://host/path` 与 `(platform, id)` 去重，保证全库 **36,683** 个条目的 `full_name` 零重复（第 15 项校验）。
 
 ---
 
 ## 7. 21 列紧凑编码与客户端亚 60 ms 检索引擎（`loadCatalog.ts`, `searchEngine.ts`）
 
-为在零后端服务器上实现全库 3.4 万条记录的浏览器端秒开与毫秒级多面检索，[`public/data/repos.json`](../public/data/repos.json) 采用 **21 元组列式压缩编码**（字典映射语言/协议索引 + 整数位掩码）：
-- **存储压缩**：`9.94 MB`（对比等价带键名 JSON 对象数组约 `17.3 MB`，**压缩比 1.74×**，体积直降 **42.4%**，Gzip 后仅约 `1 MB`）；
+为在零后端服务器上实现全库 36,683 条记录的浏览器端秒开与毫秒级多面检索，[`public/data/repos.json`](../public/data/repos.json) 采用 **21 元组列式压缩编码**（字典映射语言/协议索引 + 整数位掩码）：
+- **存储压缩**：`10.46 MB`（对比等价带键名 JSON 对象数组约 `18.2 MB`，**压缩比 1.75×**，体积直降 **42.8%**，Gzip 后约 `3.7 MB`）；
 - **前端加载解析**（[`hydrateCatalog`](../src/data/loadCatalog.ts#L38)）：预构建小写检索索引字符串、缓存掩码展开表并融入 `340` 条 [`desc_zh.json`](../public/data/desc_zh.json) 精编中文摘要，全库水合仅需 **`35.1 ms`**；
 - **位运算检索延迟**（[`filterAndSortRepos`](../src/data/searchEngine.ts#L24)）：30 组双语与跨平台查询实测 **平均 `4.21 ms`、峰值 `13.74 ms`**（严格低于 `60 ms` 门禁）。
 
@@ -164,7 +166,7 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.96
 | 多标签学科位掩码 | $`m_i^{\mathrm{dom}} \neq 0`$, $`(m_i^{\mathrm{dom}} \mathbin{\&} 2^{d_i^\star}) \neq 0`$ | [`taxonomy.py`](../scripts/taxonomy.py#L671) | [`verify_methodology.py`](../scripts/verify_methodology.py) #9, #17 |
 | 对数影响力饱和拐点 | $`I_{\mathrm{GH}} = \min(45, 13.5\log_{10}(s+1))`$ ($`s^\star = 2{,}153`$) | [`taxonomy.py`](../scripts/taxonomy.py#L790) | [`verify_methodology.py`](../scripts/verify_methodology.py) #1, #3 |
 | 指数活跃度半衰期 | $`R(\Delta t) = 22 e^{-\Delta t/365}`$ ($`t_{1/2} = 253\text{ 天}`$) | [`taxonomy.py`](../scripts/taxonomy.py#L816) | [`verify_methodology.py`](../scripts/verify_methodology.py) #2, #4 |
-| 星标 Lorenz 与 Gini | $`G = \frac{\sum (2i-N-1)s_{(i)}}{N\sum s_{(i)}} = 0.9695`$ | [`InsightsView.tsx`](../src/components/InsightsView.tsx) | [`verify_methodology.py`](../scripts/verify_methodology.py) #11, #12 |
-| 全库分区守恒律 | 平台数和 = 语言数和 = 协议数和 = $`34{,}281`$ | [`merge_all_platforms.py`](../scripts/merge_all_platforms.py#L702) | [`verify_methodology.py`](../scripts/verify_methodology.py) #5–#7, #15 |
+| 星标 Lorenz 与 Gini | $`G = \frac{\sum (2i-N-1)s_{(i)}}{N\sum s_{(i)}} = 0.9665`$ | [`InsightsView.tsx`](../src/components/InsightsView.tsx) | [`verify_methodology.py`](../scripts/verify_methodology.py) #11, #12 |
+| 全库分区守恒律 | 平台数和 = 语言数和 = 协议数和 = $`36{,}683`$ | [`merge_all_platforms.py`](../scripts/merge_all_platforms.py#L702) | [`verify_methodology.py`](../scripts/verify_methodology.py) #5–#7, #15 |
 | 跨平台规范去重 | `extract_github_slug` + URL 规范映射 | [`merge_all_platforms.py`](../scripts/merge_all_platforms.py#L76) | [`test_taxonomy.py`](../scripts/tests/test_taxonomy.py), #13 |
-| 列式编码与亚 60ms 检索 | 21 列数组 (`1.74×`) + 位掩码过滤 (`4.2 ms`) | [`loadCatalog.ts`](../src/data/loadCatalog.ts), [`searchEngine.ts`](../src/data/searchEngine.ts) | [`verify_frontend.mjs`](../scripts/verify_frontend.mjs), #19 |
+| 列式编码与亚 60ms 检索 | 21 列数组 (`1.75×`) + 位掩码过滤 (`4.2 ms`) | [`loadCatalog.ts`](../src/data/loadCatalog.ts), [`searchEngine.ts`](../src/data/searchEngine.ts) | [`verify_frontend.mjs`](../scripts/verify_frontend.mjs), #19 |

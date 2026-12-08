@@ -38,6 +38,36 @@ def esc(text: Any) -> str:
     return html.escape(str(text), quote=True)
 
 
+GENERIC_SOURCES = {"topic", "readme", "org", "seed", "awesome"}
+
+
+def count_query_hits(meta: dict[str, Any], rows: list[list[Any]], desc_zh: dict[str, str], query: str) -> int:
+    """Count what the web atlas returns for `query` with default filters (mirrors src/data/loadCatalog.ts + searchEngine.ts)."""
+    terms = [t for t in query.strip().lower().split() if t]
+    subs = [s for d in meta["domains"] for s in d["subcategories"]]
+    dom_str = [f"{d['id']} {d['name_zh']} {d['name_en']}".lower() for d in meta["domains"]]
+    sub_str = [f"{s['id']} {s['name_zh']} {s['name_en']}".lower() for s in subs]
+    plat_str = [f"{p['id']} {p['name_zh']} {p['name_en']}".lower() for p in meta["platforms"]]
+    src_ids = [s.lower() for s in meta["sources"]]
+    langs = [l["name"].lower() for l in meta["languages"]]
+    hits = 0
+    for r in rows:
+        if int(r[8]) & 1:  # archived rows are hidden by default
+            continue
+        mask = int(r[10]) or (1 << int(r[9]))
+        parts = [dom_str[i] for i in range(len(dom_str)) if mask & (1 << i)]
+        parts += [sub_str[i] for i in r[11] if 0 <= i < len(sub_str)]
+        plat_idx = int(r[18]) if len(r) > 18 else 0
+        parts.append(plat_str[plat_idx] if 0 <= plat_idx < len(plat_str) else "")
+        parts += [src_ids[i] for i in range(len(src_ids)) if src_ids[i] not in GENERIC_SOURCES and int(r[12]) & (1 << i)]
+        parts.append(langs[int(r[4])] if 0 <= int(r[4]) < len(langs) else "other")
+        parts.append(desc_zh.get(str(r[0]).lower(), "").lower())
+        hay = " ".join([str(r[0]).lower(), str(r[1]).lower(), " ".join(r[13]).lower(), " ".join(parts)])
+        if all(t in hay for t in terms):
+            hits += 1
+    return hits
+
+
 def load_live_stats() -> dict[str, Any]:
     meta = json.loads((PUBLIC_DATA / "meta.json").read_text(encoding="utf-8"))
     raw = json.loads((PUBLIC_DATA / "repos.json").read_text(encoding="utf-8"))
@@ -81,7 +111,14 @@ def load_live_stats() -> dict[str, Any]:
     qualities = [float(r[17]) for r in rows]
     mean_q = sum(qualities) / max(1, len(qualities))
 
+    pkg = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+    version = str(pkg.get("version", "0.0.0"))
+
     return {
+        "version": version,
+        "version_short": "v" + ".".join(version.split(".")[:2]),
+        "repos_mb": (PUBLIC_DATA / "repos.json").stat().st_size / (1024 * 1024),
+        "nmr_zh_hits": count_query_hits(meta, rows, desc_zh, "核磁"),
         "meta": meta,
         "rows": rows,
         "total": total,
@@ -179,7 +216,7 @@ def build_hero_svg(lang: str, stats: dict[str, Any]) -> str:
 
     title_l = "14 大化学学科分布 · 实时全库规模" if zh else "14 Chemistry Domains · Live Catalog Scale"
     sub_l = f"多标签分类同步截至 {sync_date} · 共 {total:,} 个跨平台化学开源工具 · 62 个子方向" if zh else f"Multi-label taxonomy synced {sync_date} · {total:,} verified chemistry tools · 62 subcategories"
-    badge_l = f"v2.1 · {sync_date}"
+    badge_l = f"{stats['version_short']} · {sync_date}"
 
     lines: list[str] = [
         _panel(28, 28, 686, 604, title_l, badge=badge_l, dots=True),
@@ -252,7 +289,7 @@ def build_hero_svg(lang: str, stats: dict[str, Any]) -> str:
     lines.append('    <rect x="748" y="84" width="368" height="168" rx="10" fill="#020617" stroke="#1e293b" stroke-width="1"/>')
 
     code_rows = [
-        ("#38bdf8", 'q="核磁" | "nmr"', "#94a3b8", "1,462 hits · 6.6 ms" if not zh else "1,462 命中 · 6.6 ms"),
+        ("#38bdf8", 'q="核磁" | "nmr"', "#94a3b8", f"{stats['nmr_zh_hits']:,} hits" if not zh else f"{stats['nmr_zh_hits']:,} 命中"),
         ("#2dd4bf", 'q="boltz" | "alphafold3"', "#94a3b8", "AI4Chem co-folding" if not zh else "生物分子协同折叠"),
         ("#fbbf24", 'platform="gitlab"', "#94a3b8", f"{next(p['count'] for p in meta['platforms'] if p['id']=='gitlab'):,} tools · 1.1 ms"),
         ("#a78bfa", 'q="Multiwfn" | "ORCA"', "#94a3b8", "Academic standalone" if not zh else "课题组官网精品"),
@@ -268,7 +305,7 @@ def build_hero_svg(lang: str, stats: dict[str, Any]) -> str:
         )
 
     pills_rt = [
-        ("21-Col 9.94 MB" if not zh else "21 列 9.94 MB"),
+        (f"{len(stats['rows'][0])}-Col {stats['repos_mb']:.2f} MB" if not zh else f"{len(stats['rows'][0])} 列 {stats['repos_mb']:.2f} MB"),
         (f"{stats['desc_zh_count']} ZH Curated" if not zh else f"{stats['desc_zh_count']} 精编中文"),
         ("Mon 03:00 Sync" if not zh else "周一自动同步"),
     ]
@@ -603,7 +640,7 @@ def build_architecture_svg(lang: str, stats: dict[str, Any]) -> str:
             "title": "4. 双语图谱与 CI" if zh else "4. Web Atlas & CI/CD",
             "sub": "React 19 + GitHub Pages",
             "items": [
-                ("21-Col JSON", f"{total:,} rows · 9.94 MB (1.74×)"),
+                (f"{len(stats['rows'][0])}-Col JSON", f"{total:,} rows · {stats['repos_mb']:.2f} MB"),
                 ("Bilingual Engine" if not zh else "双语摘要引擎", f"{stats['desc_zh_count']} ZH + 62-Term Glossary"),
                 ("Sub-60ms Client" if not zh else "毫秒级客户端检索", "avg 4.2 ms · Lorenz & Hist"),
                 ("Weekly Auto-Sync" if not zh else "周一自动同步", "Actions + Verify + SVG Gen"),

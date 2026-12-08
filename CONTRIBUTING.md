@@ -13,7 +13,12 @@ Thank you for helping make **OpenChemIndex** the most complete, accurate, and ac
 - **Non-GitHub seeds**: edit [`data/non_github_seeds.json`](data/non_github_seeds.json) with a verified live canonical URL and metadata.
 - **Curated Chinese summaries**: add lowercase `full_name` keys (`owner/repo` or `platform:tool`) to [`public/data/desc_zh.json`](public/data/desc_zh.json).
 
-### 3. Local Development & Verification Checklist
+### 3. Editing the README or the Methodology Monograph
+- `README.md`, `README.zh-CN.md` and `docs/METHODOLOGY_AND_ARCHITECTURE*.md` are **generated**. Edit their sources in [`docs/templates/`](docs/templates/) instead.
+- Write live catalog numbers as placeholders (`{{total}}`, `{{gini}}`, `{{plat_gitlab}}` …); `python3 scripts/render_docs.py --print-stats` lists every key. The weekly sync re-renders them, so the docs never drift from `public/data/`.
+- Wrap a table in `<!-- oci:sort-rows col=N -->` … `<!-- /oci:sort-rows -->` to keep its rows ordered by column `N`.
+
+### 4. Local Development & Verification Checklist
 
 Before opening a pull request, run the full local verification suite:
 
@@ -29,6 +34,10 @@ python3 scripts/verify_methodology.py
 
 # 4. Deterministic SVG figure generation & XML validation
 python3 scripts/gen_visuals.py
+
+# 4b. README / methodology numbers are generated: edit docs/templates/*.tpl, then
+python3 scripts/render_docs.py          # rewrite README*.md and docs/METHODOLOGY*.md
+python3 scripts/render_docs.py --check  # what CI runs
 
 # 5. MathJax & Markdown link integrity check
 node scripts/check_math.mjs README.md README.zh-CN.md docs/METHODOLOGY_AND_ARCHITECTURE.md docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md

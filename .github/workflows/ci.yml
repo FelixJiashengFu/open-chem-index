@@ -26,6 +26,9 @@ jobs:
       - name: Run 20-check methodology, conservation & empirical suite
         run: python scripts/verify_methodology.py
 
+      - name: Verify README & methodology numbers match the live catalog
+        run: python scripts/render_docs.py --check
+
       - name: Verify deterministic SVG figure generation & XML validity
         run: |
           python scripts/gen_visuals.py

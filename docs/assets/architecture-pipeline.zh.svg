@@ -115,7 +115,7 @@
     <rect x="862" y="160" width="218" height="48" rx="8" fill="#0b1120" stroke="#1e293b" stroke-width="1"/>
     <rect x="862" y="160" width="3.5" height="48" rx="1.5" fill="#a78bfa"/>
     <text x="874" y="179" fill="#e2e8f0" font-size="10.8" font-weight="600">21-Col JSON</text>
-    <text x="874" y="197" fill="#94a3b8" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.3">36,683 rows · 9.94 MB (1.74×)</text>
+    <text x="874" y="197" fill="#94a3b8" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.3">36,683 rows · 10.46 MB</text>
     <rect x="862" y="220" width="218" height="48" rx="8" fill="#0b1120" stroke="#1e293b" stroke-width="1"/>
     <rect x="862" y="220" width="3.5" height="48" rx="1.5" fill="#a78bfa"/>
     <text x="874" y="239" fill="#e2e8f0" font-size="10.8" font-weight="600">双语摘要引擎</text>
