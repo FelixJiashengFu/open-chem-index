@@ -2,6 +2,23 @@
 
 All notable releases and catalog milestones of **OpenChemIndex** are documented here.
 
+## [v2.2.0] — 2026-12-08
+
+### Liquid Glass redesign of the web atlas
+- New monochrome design: Geist / Cal Sans type, page rails with rivets, pill controls, rounded cards, a centred hero with five live "Fig" figures, and a docs-style filter sidebar with a "What's new" link.
+- Installed [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass) (MIT) with its pinned shadcn CLI (`button`, `tabs`, `input`; `@ui-sdk/core` and `@ui-sdk/react` pinned to `0.1.0-beta.13`): a WebGL2 glass search field over a flat element-tile mosaic, a glass lens for the Catalog / Weekly / Insights switch and for list/grid, and a tinted glass "Open on …" button in the detail drawer. Files are vendored verbatim; notice in `THIRD_PARTY_NOTICES.md`.
+- Theme now follows the system until the visitor picks one (no flash on load). Numbered pagination (1 … 4 5 6 … N). `/` or ⌘K focuses search from anywhere.
+
+### Fixes
+- **Stale numbers everywhere after each weekly sync**: README, README.zh-CN and both methodology monographs still said 34,281 tools, G = 0.9695, 16,502 gems, 9.94 MB while the live catalog had 36,683. They are now generated from `docs/templates/*.tpl` by `scripts/render_docs.py` (live stats, rows re-sorted by count); CI fails on drift (`--check`) and the weekly bot re-renders them.
+- Site intro ("34,200+"), footer version ("v2.1") and the `index.html` description/OG text are computed from `meta.json` and `package.json` (now `2.2.0`) at runtime/build time.
+- SVG figures: the version badge, `repos.json` size and the "核磁" hit count are live (the hit count matches the web search exactly: 1,496).
+- CSV export: UTF-8 BOM so Excel shows Chinese correctly, and a `'` prefix on cells starting with `= + - @` (formula-injection guard for crawled text); the download URL is no longer revoked before Safari/Firefox start the download.
+- Detail drawer showed the Chinese summary first in the English UI; it now follows the interface language.
+- Links built from crawled metadata only render as `http(s)` hrefs.
+- Weekly digest built a 36k-entry lookup map four times per render; the catalog now keeps one name index.
+- Untranslated strings (sync-history table headers, "No description", link labels) are now bilingual; the loading text no longer claims "~1 MB".
+
 ## [v2.1.0] — 2026-12-06
 
 ### Catalog & Data Refresh

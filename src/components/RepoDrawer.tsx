@@ -2,10 +2,13 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUpRight, Check, Copy, ExternalLink, GitFork, Star, Terminal, X } from 'lucide-react';
 import { getBilingualDescription } from '../data/bilingualDesc';
 import type { LoadedCatalog } from '../data/loadCatalog';
+import { GlassButton } from '@/components/liquid-glass/glass-button';
+import { safeHttpUrl } from '../data/safeUrl';
 import { findSimilarRepos } from '../data/searchEngine';
 import { SOURCE_LABELS, t } from '../i18n/translations';
 import type { Lang, RepoRecord } from '../types/catalog';
 import { PlatformBadge } from './PlatformBadge';
+import { RepoName } from './RepoRow';
 
 interface RepoDrawerProps {
   repo: RepoRecord | null;
@@ -107,29 +110,30 @@ export function RepoDrawer({
 
   const matchedDomains = catalog.meta.domains.filter((_, i) => (repo.domMask & (1 << i)) !== 0);
   const matchedSources = catalog.meta.sources.filter((_, i) => (repo.srcMask & (1 << i)) !== 0);
-  const homepageHref = repo.homepage
-    ? repo.homepage.startsWith('http')
-      ? repo.homepage
-      : `https://${repo.homepage}`
-    : '';
-  const showHomepage = Boolean(homepageHref) && homepageHref.replace(/\/$/, '') !== repo.url.replace(/\/$/, '');
+  const repoHref = safeHttpUrl(repo.url);
+  const homepageHref = safeHttpUrl(repo.homepage);
+  const showHomepage = Boolean(homepageHref) && homepageHref.replace(/\/$/, '') !== repoHref.replace(/\/$/, '');
+  const bi = getBilingualDescription(repo, catalog, catalog.descZhMap);
+  const primaryDesc = lang === 'zh' ? bi.zh || bi.en : bi.en || bi.zh;
+  const secondaryDesc = lang === 'zh' ? (bi.en && bi.en !== primaryDesc ? bi.en : '') : bi.zh && bi.zh !== primaryDesc ? bi.zh : '';
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label={repo.fullName}>
-      <div className="fixed inset-0 bg-black/50" onClick={onClose} aria-hidden="true" />
+      <div className="fixed inset-0 bg-black/40 backdrop-blur-[2px]" onClick={onClose} aria-hidden="true" />
       <div
         ref={panelRef}
-        className="relative z-10 w-full max-w-xl h-full overflow-y-auto border-l p-4 sm:p-6 space-y-5"
+        className="relative z-10 w-full max-w-xl h-full overflow-y-auto border-l p-5 sm:p-7 space-y-6 sm:rounded-l-3xl"
         style={{
           backgroundColor: 'var(--bg-surface)',
           borderColor: 'var(--border-default)',
+          boxShadow: 'var(--shadow-pop)',
         }}
       >
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="font-mono-num text-lg font-bold break-all" style={{ color: 'var(--accent-primary)' }}>
-                {repo.fullName}
+              <h2 className="font-display text-2xl break-all">
+                <RepoName fullName={repo.fullName} query="" />
               </h2>
               {repo.isNonGithub && (
                 <PlatformBadge
@@ -149,33 +153,20 @@ export function RepoDrawer({
               )}
             </div>
             <div className="mt-2 space-y-1.5">
-              {(() => {
-                const bi = getBilingualDescription(repo, catalog, catalog.descZhMap);
-                return (
-                  <>
-                    <p
-                      className="text-sm leading-relaxed break-words [overflow-wrap:anywhere]"
-                      style={{ color: 'var(--text-primary)' }}
-                    >
-                      {bi.zh || bi.en || 'No description'}
-                    </p>
-                    {bi.en && bi.en !== bi.zh && (
-                      <p
-                        className="text-xs leading-relaxed break-words [overflow-wrap:anywhere] flex items-baseline gap-1.5"
-                        style={{ color: 'var(--text-muted)' }}
-                      >
-                        <span
-                          className="px-1 py-px rounded text-[9px] font-mono-num shrink-0 border"
-                          style={{ borderColor: 'var(--border-default)' }}
-                        >
-                          EN
-                        </span>
-                        <span>{bi.en}</span>
-                      </p>
-                    )}
-                  </>
-                );
-              })()}
+              <p className="text-sm leading-relaxed break-words [overflow-wrap:anywhere]" style={{ color: 'var(--text-primary)' }}>
+                {primaryDesc || t(lang, 'noDescription')}
+              </p>
+              {secondaryDesc && (
+                <p
+                  className="text-xs leading-relaxed break-words [overflow-wrap:anywhere] flex items-baseline gap-1.5"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  <span className="px-1 py-px rounded text-[9px] font-mono-num shrink-0 border" style={{ borderColor: 'var(--border-default)' }}>
+                    {lang === 'zh' ? 'EN' : '中'}
+                  </span>
+                  <span>{secondaryDesc}</span>
+                </p>
+              )}
             </div>
           </div>
           <button
@@ -183,7 +174,7 @@ export function RepoDrawer({
             type="button"
             onClick={onClose}
             aria-label={t(lang, 'close')}
-            className="p-2 rounded-lg border shrink-0 cursor-pointer"
+            className="press p-2 rounded-full border shrink-0 cursor-pointer hover:bg-[var(--accent-primary-soft)]"
             style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)' }}
           >
             <X className="w-4 h-4" aria-hidden="true" />
@@ -191,18 +182,19 @@ export function RepoDrawer({
         </div>
 
         {/* Actions */}
-        <div className="flex flex-wrap gap-2">
-          {repo.url && (
-            <a
-              href={repo.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-opacity hover:opacity-90"
-              style={{ backgroundColor: 'var(--accent-primary)', color: 'var(--accent-primary-fg)' }}
+        <div className="flex flex-wrap items-center gap-2">
+          {repoHref && (
+            <GlassButton
+              asChild
+              size="md"
+              material="tinted"
+              icon={<ArrowUpRight aria-hidden="true" />}
+              className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900"
             >
-              <span>{openPlatformLabel}</span>
-              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </a>
+              <a href={repoHref} target="_blank" rel="noopener noreferrer">
+                {openPlatformLabel}
+              </a>
+            </GlassButton>
           )}
 
           {showHomepage && (
@@ -210,7 +202,7 @@ export function RepoDrawer({
               href={homepageHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border"
+              className="press inline-flex items-center gap-1.5 h-10 px-4 rounded-full text-[13px] font-semibold border hover:bg-[var(--accent-primary-soft)]"
               style={{ borderColor: 'var(--border-default)', color: 'var(--text-primary)' }}
             >
               <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -221,7 +213,7 @@ export function RepoDrawer({
 
         {/* Metrics */}
         <div
-          className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-3 rounded-xl border text-xs font-mono-num"
+          className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-2xl border text-xs font-mono-num"
           style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--border-default)' }}
         >
           {!repo.isNonGithub ? (
@@ -283,13 +275,13 @@ export function RepoDrawer({
         {/* Clone / Install Commands */}
         {commands.length > 0 && (
           <div className="space-y-2">
-            <h3 className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+            <h3 className="eyebrow">
               {repo.isNonGithub ? t(lang, 'installCommand') : t(lang, 'cloneRepo')}
             </h3>
             {commands.map((item) => (
               <div
                 key={item.kind}
-                className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg border text-xs font-mono-num"
+                className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border text-xs font-mono-num"
                 style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--border-default)' }}
               >
                 <div className="flex items-center gap-2 min-w-0">
@@ -300,7 +292,7 @@ export function RepoDrawer({
                   type="button"
                   aria-label={`${t(lang, 'copy')}: ${item.cmd}`}
                   onClick={() => copy(item.cmd, item.kind)}
-                  className="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded border text-[11px] cursor-pointer"
+                  className="press shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] cursor-pointer hover:bg-[var(--accent-primary-soft)]"
                   style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)' }}
                 >
                   {copiedCmd === item.kind ? (
@@ -317,7 +309,7 @@ export function RepoDrawer({
 
         {/* Domains & Subcategories */}
         <div>
-          <h3 className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: 'var(--text-muted)' }}>
+          <h3 className="eyebrow mb-2.5">
             {t(lang, 'allDomainsLabel')}
           </h3>
           <div className="flex flex-wrap gap-1.5">
@@ -329,8 +321,8 @@ export function RepoDrawer({
                   onSelectDomain(d.id);
                   onClose();
                 }}
-                className="px-2.5 py-1 rounded-md text-xs font-medium cursor-pointer"
-                style={{ backgroundColor: 'var(--accent-primary-soft)', color: 'var(--accent-primary)' }}
+                className="press px-3 py-1 rounded-full text-xs font-medium cursor-pointer"
+                style={{ backgroundColor: 'var(--accent-primary)', color: 'var(--accent-primary-fg)' }}
               >
                 {lang === 'zh' ? d.name_zh : d.name_en}
               </button>
@@ -341,8 +333,8 @@ export function RepoDrawer({
               return (
                 <span
                   key={s.id}
-                  className="px-2.5 py-1 rounded-md text-xs"
-                  style={{ backgroundColor: 'var(--bg-surface-alt)', color: 'var(--text-secondary)' }}
+                  className="px-3 py-1 rounded-full text-xs border"
+                  style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)' }}
                 >
                   {lang === 'zh' ? s.name_zh : s.name_en}
                 </span>
@@ -353,14 +345,14 @@ export function RepoDrawer({
 
         {/* Discovery Provenance */}
         <div>
-          <h3 className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: 'var(--text-muted)' }}>
+          <h3 className="eyebrow mb-2.5">
             {t(lang, 'discoveryChannels')}
           </h3>
           <div className="flex flex-wrap gap-1.5">
             {matchedSources.map((src) => (
               <span
                 key={src}
-                className="px-2 py-0.5 rounded text-xs font-medium"
+                className="px-2.5 py-0.5 rounded-full text-xs font-medium"
                 style={{ backgroundColor: 'var(--accent-teal-soft)', color: 'var(--accent-teal)' }}
               >
                 {SOURCE_LABELS[src]?.[lang] || src}
@@ -372,14 +364,14 @@ export function RepoDrawer({
         {/* Topics */}
         {repo.topics.length > 0 && (
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: 'var(--text-muted)' }}>
+            <h3 className="eyebrow mb-2.5">
               {t(lang, 'allTopics')}
             </h3>
             <div className="flex flex-wrap gap-1.5">
               {repo.topics.map((tp) => (
                 <span
                   key={tp}
-                  className="px-2 py-0.5 rounded text-xs font-mono-num border"
+                  className="px-2 py-0.5 rounded-full text-xs font-mono-num border"
                   style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)' }}
                 >
                   #{tp}
@@ -392,7 +384,7 @@ export function RepoDrawer({
         {/* Similar Repos */}
         {similar.length > 0 && (
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: 'var(--text-muted)' }}>
+            <h3 className="eyebrow mb-2.5">
               {t(lang, 'similarRepos')}
             </h3>
             <div className="space-y-2">
@@ -401,12 +393,12 @@ export function RepoDrawer({
                   key={sim.fullName}
                   type="button"
                   onClick={() => onInspect(sim)}
-                  className="w-full text-left p-2.5 rounded-lg border hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+                  className="press w-full text-left p-3 rounded-xl border hover:border-[var(--border-strong)] cursor-pointer"
                   style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--border-default)' }}
                 >
                   <div className="flex items-center justify-between gap-2 min-w-0">
-                    <span className="font-mono-num text-xs font-semibold truncate" style={{ color: 'var(--accent-primary)' }}>
-                      {sim.fullName}
+                    <span className="text-[13px] font-semibold truncate">
+                      <RepoName fullName={sim.fullName} query="" />
                     </span>
                     <span className="font-mono-num text-[11px] shrink-0" style={{ color: 'var(--text-muted)' }}>
                       {!sim.isNonGithub || sim.stars > 0

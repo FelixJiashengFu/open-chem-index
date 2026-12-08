@@ -3,7 +3,7 @@ import type { Lang } from '../types/catalog';
 export const UI_TEXT = {
   zh: {
     brandSubtitle: '全球多平台开源化学图谱 · 13 大代码与科研平台 · 每周一自动更新',
-    searchPlaceholder: '搜索化学库、NMR、plotium、GitLab、Zenodo、CRAN、Multiwfn... (/ 聚焦)',
+    searchPlaceholder: '搜索工具、NMR、plotium、GitLab、Zenodo、CRAN…',
     tabCatalog: '全景库',
     tabWeekly: '本周更新',
     tabInsights: '生态洞察',
@@ -63,7 +63,7 @@ export const UI_TEXT = {
     emptyTitle: '没有找到匹配的化学开源库',
     emptyDesc: '尝试放宽星标/语言条件，或清除部分关键词。',
     loadingTitle: '正在加载全球开源化学图谱...',
-    loadingDesc: '首次加载约 1 MB 压缩索引，解析后即可毫秒级检索。',
+    loadingDesc: '首次加载数 MB 压缩索引，解析后即可毫秒级检索。',
     errorTitle: '索引数据加载失败',
     retry: '重试',
     daysAgo: '天前',
@@ -139,11 +139,40 @@ export const UI_TEXT = {
     bilingualToggle: '双语简介',
     descZhLabel: '中文简介',
     descEnLabel: '英文原文',
-    siteIntro: '收录全球 13 大代码与科研平台的 34,200+ 开源化学工具（GitHub、GitLab、Zenodo、Hugging Face、CRAN/Bioconductor、Conda、bio.tools、NMRbox 等），覆盖 14 大化学学科与 62 个子方向，每周一自动同步。',
+    siteIntro: '收录 {platforms} 大代码与科研平台上的 {total} 个开源化学工具（GitHub、GitLab、Zenodo、Hugging Face、CRAN/Bioconductor、Conda、bio.tools、NMRbox 等），覆盖 {domains} 大化学学科与 {subs} 个子方向，每周一自动同步。',
+    heroEyebrow: 'OpenChemIndex · 开源化学图谱',
+    heroTitle: '全球开源化学工具，一张图谱。',
+    heroSearchLabel: '搜索化学工具',
+    viewSwitchLabel: '切换视图',
+    navAtlas: '图谱',
+    navMethodology: '方法论',
+    navChangelog: '更新日志',
+    navData: '数据',
+    kpiTools: '已收录工具',
+    kpiPlatforms: '托管平台',
+    kpiDomains: '学科 · 子方向',
+    kpiGems: '小众宝藏',
+    kpiSync: '最近同步',
+    whatsNew: '更新内容',
+    openSearch: '搜索 (/)',
+    footerTagline: '全球多平台开源化学工具图谱。数据每周一自动同步，文档数字由同一份数据生成。',
+    footerExplore: '浏览',
+    footerProject: '项目',
+    footerData: '数据',
+    footerLicense: 'MIT 开源协议',
+    footerBuiltBy: '由 Fe 构建与维护',
+    syncDate: '日期',
+    syncMode: '模式',
+    syncTotal: '收录总数',
+    syncNew: '新增',
+    syncRising: '飙升',
+    noDescription: '暂无简介',
+    exportCapped: '最多导出前 5,000 条匹配结果',
+    pageLabel: '第 {n} 页',
   },
   en: {
     brandSubtitle: 'Global Multi-Platform Open Chemistry Atlas · 13 Forges & Registries · Auto-Updated Weekly',
-    searchPlaceholder: 'Search libraries, NMR, plotium, GitLab, Zenodo, CRAN, Multiwfn... (/ to focus)',
+    searchPlaceholder: 'Search tools, NMR, plotium, GitLab, Zenodo, CRAN…',
     tabCatalog: 'Catalog',
     tabWeekly: 'Weekly Digest',
     tabInsights: 'Insights',
@@ -203,7 +232,7 @@ export const UI_TEXT = {
     emptyTitle: 'No matching chemistry repositories',
     emptyDesc: 'Try relaxing your star/language filters or clearing some search terms.',
     loadingTitle: 'Loading OpenChemIndex catalog...',
-    loadingDesc: 'Fetching compact ~1 MB index for instant client-side filtering.',
+    loadingDesc: 'Fetching the compressed index (a few MB) once; every search after that runs in your browser.',
     errorTitle: 'Failed to load catalog data',
     retry: 'Retry',
     daysAgo: 'd ago',
@@ -279,7 +308,36 @@ export const UI_TEXT = {
     bilingualToggle: 'Bilingual',
     descZhLabel: 'Chinese Summary',
     descEnLabel: 'Original Description',
-    siteIntro: 'Exhaustive atlas of 34,200+ open-source chemistry tools across 13 global platforms (GitHub, GitLab, Zenodo, Hugging Face, CRAN/Bioc, Conda, bio.tools, NMRbox, etc.), 14 domains, and 62 subcategories — auto-synced every Monday.',
+    siteIntro: '{total} open-source chemistry tools from {platforms} platforms (GitHub, GitLab, Zenodo, Hugging Face, CRAN/Bioc, Conda, bio.tools, NMRbox and more), sorted into {domains} domains and {subs} subcategories, synced every Monday.',
+    heroEyebrow: 'OpenChemIndex · Open chemistry atlas',
+    heroTitle: 'Every open chemistry tool, one atlas.',
+    heroSearchLabel: 'Search chemistry tools',
+    viewSwitchLabel: 'Switch view',
+    navAtlas: 'Atlas',
+    navMethodology: 'Methodology',
+    navChangelog: 'Changelog',
+    navData: 'Data',
+    kpiTools: 'Indexed tools',
+    kpiPlatforms: 'Platforms',
+    kpiDomains: 'Domains · Subcategories',
+    kpiGems: 'Niche gems',
+    kpiSync: 'Last sync',
+    whatsNew: "What's new",
+    openSearch: 'Search (/)',
+    footerTagline: 'A multi-platform atlas of open chemistry software. The data syncs every Monday and the docs are rendered from the same data.',
+    footerExplore: 'Explore',
+    footerProject: 'Project',
+    footerData: 'Data',
+    footerLicense: 'MIT licensed',
+    footerBuiltBy: 'Built and maintained by Fe',
+    syncDate: 'Date',
+    syncMode: 'Mode',
+    syncTotal: 'Total',
+    syncNew: 'New',
+    syncRising: 'Rising',
+    noDescription: 'No description',
+    exportCapped: 'Exports the first 5,000 matches',
+    pageLabel: 'Page {n}',
   },
 } as const;
 
@@ -313,6 +371,14 @@ export const SOURCE_LABELS: Record<string, { zh: string; en: string }> = {
   academic: { zh: '高校/独立科研软件', en: 'Academic Standalone' },
 };
 
-export function t(lang: Lang, key: keyof typeof UI_TEXT['zh']): string {
-  return UI_TEXT[lang][key];
+export type TextKey = keyof typeof UI_TEXT['zh'];
+
+export function t(lang: Lang, key: TextKey, vars?: Record<string, string | number>): string {
+  let text: string = UI_TEXT[lang][key];
+  if (vars) {
+    for (const [k, v] of Object.entries(vars)) {
+      text = text.replaceAll(`{${k}}`, typeof v === 'number' ? v.toLocaleString(lang === 'zh' ? 'zh-CN' : 'en-US') : v);
+    }
+  }
+  return text;
 }

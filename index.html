@@ -4,24 +4,27 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#0f4c81" />
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title>OpenChemIndex · 全球多平台开源化学工具图谱 | Global Chemistry Atlas</title>
-    <meta name="description" content="Exhaustive, weekly-updated multi-platform directory of open-source chemistry, cheminformatics, quantum chemistry, spectroscopy, materials, and lab-automation software across GitHub, GitLab, Hugging Face, Zenodo, CRAN, Bioconductor, Conda, bio.tools, and academic registries." />
+    <meta name="description" content="Weekly-updated directory of %OCI_TOTAL% open-source chemistry tools across %OCI_PLATFORMS% platforms (GitHub, GitLab, Hugging Face, Zenodo, CRAN, Bioconductor, Conda, bio.tools and academic registries) and %OCI_DOMAINS% chemistry domains, with bilingual ZH/EN search." />
     <meta property="og:title" content="OpenChemIndex · Global Multi-Platform Open Chemistry Atlas" />
-    <meta property="og:description" content="34,000+ open-source chemistry tools across 13 global platforms, 14 chemistry domains, and 27 discovery channels with bilingual ZH/EN search." />
+    <meta property="og:description" content="%OCI_TOTAL% open-source chemistry tools across %OCI_PLATFORMS% platforms and %OCI_DOMAINS% chemistry domains, synced every Monday, with bilingual ZH/EN search." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://felixjiashengfu.github.io/open-chem-index/" />
+    <meta name="generator" content="OpenChemIndex v%OCI_VERSION%" />
     <script>
+      // Apply the saved theme (or the system's) before first paint, so there is no flash.
       try {
-        if (localStorage.getItem('oci_theme') === 'dark') {
-          document.documentElement.classList.add('dark');
-        }
+        var saved = localStorage.getItem('oci_theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.classList.add('dark');
       } catch (e) {}
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>

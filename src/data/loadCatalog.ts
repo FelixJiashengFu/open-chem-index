@@ -9,6 +9,8 @@ import type {
 export interface LoadedCatalog {
   meta: CatalogMeta;
   repos: RepoRecord[];
+  /** Lower-cased full_name -> record, built once at hydration (weekly digest jumps, deep links). */
+  repoByNameLower: Map<string, RepoRecord>;
   descZhMap: Record<string, string>;
   platforms: PlatformMeta[];
   subcategories: (SubcategoryMeta & { domainId: string })[];
@@ -228,9 +230,13 @@ export function hydrateCatalog(
     };
   });
 
+  const repoByNameLower = new Map<string, RepoRecord>();
+  for (const r of repos) repoByNameLower.set(r.fullNameLower, r);
+
   return {
     meta,
     repos,
+    repoByNameLower,
     descZhMap,
     platforms,
     subcategories,

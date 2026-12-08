@@ -1,132 +1,288 @@
 @import "tailwindcss";
 
+/* Liquid Glass kit: its classes live in src/components/liquid-glass (installed via the shadcn CLI). */
+@source "./components/liquid-glass";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design language: one quiet neutral, ink for emphasis, colour only where data needs it
+ * (the hero mosaic the glass bends, chart accents, platform dots). Rails frame the page column,
+ * a rivet sits only where a rail meets a full-bleed divider.
+ */
 :root {
-  --bg-canvas: #f8f7f4;
+  color-scheme: light;
+  --bg-canvas: #fafafa;
   --bg-surface: #ffffff;
-  --bg-surface-alt: #f2efe9;
+  --bg-surface-alt: #f4f4f5;
   --bg-elevated: #ffffff;
-  --border-default: #e4e0d8;
-  --border-strong: #cec8bc;
-  --text-primary: #16181d;
-  --text-secondary: #434955;
-  --text-muted: #5c6370;
-  --accent-primary: #0f4c81;
-  --accent-primary-hover: #0b3a63;
+  --bg-stage: #f4f4f5;
+  --border-default: #e7e7ea;
+  --border-strong: #d4d4d8;
+  --rail: #e7e7ea;
+  --text-primary: #0a0a0a;
+  --text-secondary: #3f3f46;
+  --text-muted: #6b6b73;
+  --accent-primary: #0a0a0a;
+  --accent-primary-hover: #27272a;
   --accent-primary-fg: #ffffff;
-  --accent-primary-soft: #e9f1f8;
-  --accent-teal: #0b6e64;
-  --accent-teal-soft: #e6f4f2;
+  --accent-primary-soft: #f0f0f2;
+  --accent-link: #0a66d8;
+  --accent-teal: #0f766e;
+  --accent-teal-soft: #e7f5f3;
   --accent-amber: #b45309;
-  --accent-amber-soft: #fef3c7;
-  --badge-new-bg: #dcfce7;
+  --accent-amber-soft: #fdf3e1;
+  --accent-green: #16a34a;
+  --badge-new-bg: #e8f7ee;
   --badge-new-text: #166534;
-  --badge-gem-bg: #fef3c7;
-  --badge-gem-text: #92400e;
+  --badge-gem-bg: #fdf3e1;
+  --badge-gem-text: #8a4b0b;
   --highlight-bg: #fde68a;
-  --highlight-text: #16181d;
-  --plat-gitlab-bg: #ffedd5;
+  --highlight-text: #0a0a0a;
+  --plat-gitlab-bg: #fff1e6;
   --plat-gitlab-text: #9a3412;
-  --plat-hf-bg: #fef3c7;
-  --plat-hf-text: #92400e;
-  --plat-zenodo-bg: #e0e7ff;
+  --plat-hf-bg: #fef6d8;
+  --plat-hf-text: #854d0e;
+  --plat-zenodo-bg: #eceefe;
   --plat-zenodo-text: #3730a3;
-  --plat-cran-bg: #d1fae5;
+  --plat-cran-bg: #e6f6ef;
   --plat-cran-text: #065f46;
-  --plat-conda-bg: #dcfce7;
+  --plat-conda-bg: #e8f7ee;
   --plat-conda-text: #166534;
-  --plat-dir-bg: #cffafe;
+  --plat-dir-bg: #e3f5f9;
   --plat-dir-text: #155e75;
-  --plat-journal-bg: #f3e8ff;
+  --plat-journal-bg: #f4ecfd;
   --plat-journal-text: #6b21a8;
-  --plat-other-bg: #ede9fe;
+  --plat-other-bg: #f0edfd;
   --plat-other-text: #5b21b6;
+  --shadow-card: 0 1px 2px rgba(10, 10, 10, 0.04);
+  --shadow-pop: 0 1px 2px rgba(10, 10, 10, 0.04), 0 12px 32px -12px rgba(10, 10, 10, 0.18);
 }
 
 .dark {
-  --bg-canvas: #0f1217;
-  --bg-surface: #161b22;
-  --bg-surface-alt: #1d242e;
-  --bg-elevated: #1b212b;
-  --border-default: #262d38;
-  --border-strong: #374151;
-  --text-primary: #e8ecf2;
-  --text-secondary: #b8c1cf;
-  --text-muted: #94a0b2;
-  --accent-primary: #58a6ff;
-  --accent-primary-hover: #79b8ff;
-  --accent-primary-fg: #0b1220;
-  --accent-primary-soft: rgba(88, 166, 255, 0.16);
-  --accent-teal: #34d399;
-  --accent-teal-soft: rgba(52, 211, 153, 0.16);
+  color-scheme: dark;
+  --bg-canvas: #0a0a0b;
+  --bg-surface: #111113;
+  --bg-surface-alt: #18181b;
+  --bg-elevated: #141416;
+  --bg-stage: #141416;
+  --border-default: #222226;
+  --border-strong: #34343a;
+  --rail: #1d1d21;
+  --text-primary: #fafafa;
+  --text-secondary: #d4d4d8;
+  --text-muted: #a1a1aa;
+  --accent-primary: #fafafa;
+  --accent-primary-hover: #e4e4e7;
+  --accent-primary-fg: #0a0a0b;
+  --accent-primary-soft: rgba(255, 255, 255, 0.08);
+  --accent-link: #5aa2ff;
+  --accent-teal: #2dd4bf;
+  --accent-teal-soft: rgba(45, 212, 191, 0.12);
   --accent-amber: #fbbf24;
-  --accent-amber-soft: rgba(251, 191, 36, 0.16);
-  --badge-new-bg: rgba(34, 197, 94, 0.18);
+  --accent-amber-soft: rgba(251, 191, 36, 0.13);
+  --accent-green: #4ade80;
+  --badge-new-bg: rgba(74, 222, 128, 0.14);
   --badge-new-text: #86efac;
-  --badge-gem-bg: rgba(251, 191, 36, 0.18);
-  --badge-gem-text: #fde68a;
-  --highlight-bg: rgba(251, 191, 36, 0.35);
-  --highlight-text: #f9fafb;
-  --plat-gitlab-bg: rgba(251, 146, 60, 0.18);
+  --badge-gem-bg: rgba(251, 191, 36, 0.14);
+  --badge-gem-text: #fcd34d;
+  --highlight-bg: rgba(251, 191, 36, 0.32);
+  --highlight-text: #fafafa;
+  --plat-gitlab-bg: rgba(251, 146, 60, 0.14);
   --plat-gitlab-text: #fdba74;
-  --plat-hf-bg: rgba(251, 191, 36, 0.18);
+  --plat-hf-bg: rgba(250, 204, 21, 0.13);
   --plat-hf-text: #fde68a;
-  --plat-zenodo-bg: rgba(129, 140, 248, 0.2);
+  --plat-zenodo-bg: rgba(129, 140, 248, 0.16);
   --plat-zenodo-text: #c7d2fe;
-  --plat-cran-bg: rgba(52, 211, 153, 0.18);
+  --plat-cran-bg: rgba(52, 211, 153, 0.14);
   --plat-cran-text: #6ee7b7;
-  --plat-conda-bg: rgba(74, 222, 128, 0.18);
+  --plat-conda-bg: rgba(74, 222, 128, 0.14);
   --plat-conda-text: #86efac;
-  --plat-dir-bg: rgba(34, 211, 238, 0.18);
+  --plat-dir-bg: rgba(34, 211, 238, 0.14);
   --plat-dir-text: #67e8f9;
-  --plat-journal-bg: rgba(192, 132, 252, 0.2);
+  --plat-journal-bg: rgba(192, 132, 252, 0.16);
   --plat-journal-text: #e9d5ff;
-  --plat-other-bg: rgba(167, 139, 250, 0.2);
+  --plat-other-bg: rgba(167, 139, 250, 0.16);
   --plat-other-text: #ddd6fe;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-pop: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px -16px rgba(0, 0, 0, 0.7);
 }
 
 html,
 body {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
-  font-family: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "Geist", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
+  font-feature-settings: "ss01", "cv11";
 }
 
+::selection {
+  background: color-mix(in srgb, var(--accent-link) 22%, transparent);
+}
+
+/* Display headings: one weight, tight tracking (Cal Sans), CJK falls back to a heavy sans. */
+.font-display {
+  font-family: "Cal Sans", "Geist", "Noto Sans SC", "PingFang SC", sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
 .font-editorial {
-  font-family: "Instrument Serif", "Noto Serif SC", Georgia, serif;
+  font-family: "Cal Sans", "Geist", "Noto Sans SC", "PingFang SC", sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .font-mono-num {
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-variant-numeric: tabular-nums;
 }
 
-/* Accessible focus ring */
+/* Mono eyebrow label: "Fig 0.1", "Get started" */
+.eyebrow {
+  font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+}
+
+/* One focus ring for the whole site */
 :focus-visible {
-  outline: 2px solid var(--accent-primary);
+  outline: 2px solid var(--accent-link);
   outline-offset: 2px;
+}
+
+/* Glass fields draw the ring on their pill, not a box around the bare input */
+[data-glass-host] input:focus-visible {
+  outline: none;
+}
+[data-glass-host]:has(input:focus-visible) {
+  outline: 2px solid var(--accent-link);
+  outline-offset: 3px;
+}
+
+/* Pressable things shrink a touch */
+.press {
+  transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 160ms, color 160ms, border-color 160ms, opacity 160ms;
+}
+.press:active {
+  transform: scale(0.96);
+}
+@media (prefers-reduced-motion: reduce) {
+  .press:active {
+    transform: none;
+  }
+}
+
+/* Page column rails + rivets */
+.rails {
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: min(100%, 1360px);
+  transform: translateX(-50%);
+  border-inline: 1px solid var(--rail);
+  pointer-events: none;
+  z-index: 0;
+}
+.divider {
+  position: relative;
+  border-top: 1px solid var(--rail);
+}
+.divider > .divider-col {
+  position: relative;
+  margin-inline: auto;
+  width: min(100%, 1360px);
+  height: 0;
+}
+.rivet {
+  position: absolute;
+  top: -4.5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-canvas);
+}
+.rivet.l {
+  left: -4.5px;
+}
+.rivet.r {
+  right: -4.5px;
+}
+@media (max-width: 1023px) {
+  .rails,
+  .rivet {
+    display: none;
+  }
+}
+
+/* Entrance, once */
+@keyframes oci-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+.enter {
+  animation: oci-enter 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .enter {
+    animation: none;
+  }
 }
 
 /* Subtle custom scrollbars */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
   background: var(--border-strong);
-  border-radius: 4px;
+  border-radius: 9999px;
+  border: 2px solid var(--bg-canvas);
 }
 
-/* Crisp subtle surface elevation on interactive atlas cards */
+/* Cards and panels */
 .atlas-panel {
   background-color: var(--bg-surface);
   border-color: var(--border-default);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  box-shadow: var(--shadow-card);
 }
-.dark .atlas-panel {
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+.repo-card {
+  background-color: var(--bg-surface);
+  border-color: var(--border-default);
+  box-shadow: var(--shadow-card);
+  transition: border-color 160ms, box-shadow 200ms, transform 200ms;
+}
+.repo-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-pop);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .repo-card:hover {
+    transform: translateY(-1px);
+  }
+}
+
+/* Native select styled as a pill */
+.pill-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2371717a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.7rem center;
+  padding-right: 2rem !important;
 }

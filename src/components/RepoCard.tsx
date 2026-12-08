@@ -1,10 +1,11 @@
 import { ArrowUpRight, GitFork, Sparkles, Star } from 'lucide-react';
 import { getBilingualDescription } from '../data/bilingualDesc';
 import type { LoadedCatalog } from '../data/loadCatalog';
+import { safeHttpUrl } from '../data/safeUrl';
 import { t } from '../i18n/translations';
 import type { Lang, RepoRecord } from '../types/catalog';
 import { PlatformBadge } from './PlatformBadge';
-import { highlightText } from './RepoRow';
+import { highlightText, RepoName } from './RepoRow';
 
 interface RepoCardProps {
   repo: RepoRecord;
@@ -40,6 +41,8 @@ export function RepoCard({
     : null;
   const primaryDomain = catalog.meta.domains[repo.primaryDomIdx];
   const platformLabel = lang === 'zh' ? repo.platformNameZh : repo.platformNameEn;
+  const href = safeHttpUrl(repo.url);
+  const openLabel = `${t(lang, 'openOnPlatformPrefix')}${platformLabel}${t(lang, 'openOnPlatformSuffix')}: ${repo.fullName}`;
   const dateText =
     repo.pushedDays < 9000
       ? repo.pushedDays === 0
@@ -52,29 +55,23 @@ export function RepoCard({
   const hasJossSource = jossIdx !== undefined && (repo.srcMask & (1 << jossIdx)) !== 0;
 
   return (
-    <article
-      className="p-4 rounded-xl border flex flex-col justify-between gap-3 transition-colors hover:border-[var(--border-strong)] min-w-0"
-      style={{
-        backgroundColor: 'var(--bg-surface)',
-        borderColor: 'var(--border-default)',
-      }}
-    >
+    <article className="repo-card p-5 rounded-2xl border flex flex-col justify-between gap-3 min-w-0">
       <div className="min-w-0">
         <div className="flex items-start justify-between gap-2">
           <button
             type="button"
             onClick={() => onInspect(repo)}
-            className="font-mono-num text-sm font-semibold hover:underline text-left cursor-pointer break-all"
-            style={{ color: 'var(--accent-primary)' }}
+            className="text-[15px] font-semibold tracking-tight hover:underline underline-offset-4 text-left cursor-pointer break-all"
           >
-            {highlightText(repo.fullName, query)}
+            <RepoName fullName={repo.fullName} query={query} />
           </button>
-          {repo.url && (
+          {href && (
             <a
-              href={repo.url}
+              href={href}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Open ${repo.fullName} on ${platformLabel}`}
+              aria-label={openLabel}
+              title={openLabel}
               className="p-0.5 rounded hover:opacity-75 shrink-0"
               style={{ color: 'var(--text-muted)' }}
             >
@@ -95,7 +92,7 @@ export function RepoCard({
           )}
           {repo.isNicheGem && (
             <span
-              className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-semibold"
+              className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[10.5px] font-semibold"
               style={{ backgroundColor: 'var(--badge-gem-bg)', color: 'var(--badge-gem-text)' }}
             >
               <Sparkles className="w-2.5 h-2.5" aria-hidden="true" />
@@ -104,7 +101,7 @@ export function RepoCard({
           )}
           {repo.isNew && (
             <span
-              className="px-1.5 py-0.5 rounded text-[10px] font-semibold"
+              className="px-2 py-0.5 rounded-full text-[10.5px] font-semibold"
               style={{ backgroundColor: 'var(--badge-new-bg)', color: 'var(--badge-new-text)' }}
             >
               {t(lang, 'newBadge')}
@@ -112,7 +109,7 @@ export function RepoCard({
           )}
           {repo.isJoss && (
             <span
-              className="px-1.5 py-0.5 rounded text-[10px] font-semibold"
+              className="px-2 py-0.5 rounded-full text-[10.5px] font-semibold"
               style={{ backgroundColor: 'var(--accent-teal-soft)', color: 'var(--accent-teal)' }}
             >
               {hasJossSource || !repo.isNonGithub ? t(lang, 'jossBadge') : t(lang, 'paperBadge')}
@@ -120,7 +117,7 @@ export function RepoCard({
           )}
           {repo.isArchived && (
             <span
-              className="px-1.5 py-0.5 rounded text-[10px]"
+              className="px-2 py-0.5 rounded-full text-[10.5px]"
               style={{ backgroundColor: 'var(--bg-surface-alt)', color: 'var(--text-muted)' }}
             >
               {t(lang, 'archived')}
@@ -128,7 +125,7 @@ export function RepoCard({
           )}
           {repo.releaseTag && (
             <span
-              className="px-1.5 py-0.5 rounded text-[10px] font-mono-num border max-w-full truncate"
+              className="px-2 py-0.5 rounded-full text-[10.5px] font-mono-num border max-w-full truncate"
               style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)' }}
             >
               {repo.releaseTag}
@@ -137,10 +134,10 @@ export function RepoCard({
         </div>
 
         <p
-          className="mt-2 text-xs leading-relaxed line-clamp-2 break-words [overflow-wrap:anywhere]"
+          className="mt-2 text-[13px] leading-relaxed line-clamp-3 break-words [overflow-wrap:anywhere]"
           style={{ color: 'var(--text-primary)' }}
         >
-          {primaryDesc ? highlightText(primaryDesc, query) : <span className="italic opacity-60">No description</span>}
+          {primaryDesc ? highlightText(primaryDesc, query) : <span className="italic opacity-60">{t(lang, 'noDescription')}</span>}
         </p>
         {secondaryDesc && (
           <p
@@ -165,8 +162,8 @@ export function RepoCard({
               type="button"
               aria-label={`${t(lang, 'filterByDomain')}: ${lang === 'zh' ? primaryDomain.name_zh : primaryDomain.name_en}`}
               onClick={() => onSelectDomain(primaryDomain.id)}
-              className="px-2 py-0.5 rounded text-[11px] font-medium cursor-pointer max-w-full truncate"
-              style={{ backgroundColor: 'var(--accent-primary-soft)', color: 'var(--accent-primary)' }}
+              className="press px-2.5 py-0.5 rounded-full text-[11.5px] font-medium cursor-pointer max-w-full truncate"
+              style={{ backgroundColor: 'var(--accent-primary-soft)', color: 'var(--text-primary)' }}
             >
               {lang === 'zh' ? primaryDomain.name_zh : primaryDomain.name_en}
             </button>

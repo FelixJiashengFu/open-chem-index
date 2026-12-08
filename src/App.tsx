@@ -1,14 +1,17 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { createInputController } from '@ui-sdk/react/input';
 import { DomainAtlas } from './components/DomainAtlas';
 import { FilterSidebar } from './components/FilterSidebar';
+import { Divider, Rails } from './components/Frame';
 import { Header } from './components/Header';
+import { Hero } from './components/Hero';
 import { InsightsView, WeeklyView } from './components/InsightsView';
 import { Pagination } from './components/Pagination';
 import { RepoCard } from './components/RepoCard';
 import { RepoDrawer } from './components/RepoDrawer';
 import { RepoListToolbar } from './components/RepoListToolbar';
 import { RepoRow } from './components/RepoRow';
-import { StatsStrip } from './components/StatsStrip';
+import { SiteFooter } from './components/SiteFooter';
 import { EmptyView, ErrorView, LoadingView } from './components/StatusViews';
 import { exportReposAsCsv, filterAndSortRepos } from './data/searchEngine';
 import { useCatalog } from './hooks/useCatalog';
@@ -17,14 +20,20 @@ import { useUrlFilters } from './hooks/useUrlFilters';
 import { t } from './i18n/translations';
 import type { Lang, RepoRecord } from './types/catalog';
 
+const APP_VERSION = __APP_VERSION__;
+const EXPORT_LIMIT = 5000;
+
 function triggerDownload(content: string, filename: string, mime: string) {
   const blob = new Blob([content], { type: mime });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
   a.download = filename;
+  document.body.appendChild(a);
   a.click();
-  URL.revokeObjectURL(url);
+  a.remove();
+  // Revoking in the same tick can cancel the download in Safari/Firefox.
+  setTimeout(() => URL.revokeObjectURL(url), 30_000);
 }
 
 export function App() {
@@ -42,6 +51,27 @@ export function App() {
     return 'zh';
   });
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [searchController] = useState(createInputController);
+  const searchAnchorRef = useRef<HTMLDivElement>(null);
+
+  const openSearch = () => {
+    searchAnchorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    searchController.focus();
+  };
+
+  // "/" or Ctrl/Cmd+K focuses the hero search from anywhere
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const el = document.activeElement as HTMLElement | null;
+      const editable = el?.tagName === 'INPUT' || el?.tagName === 'TEXTAREA' || el?.tagName === 'SELECT' || el?.isContentEditable;
+      if (!editable && (e.key === '/' || (e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey)))) {
+        e.preventDefault();
+        openSearch();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
   const [inspectedRepo, setInspectedRepo] = useState<RepoRecord | null>(null);
   const [bilingualDesc, setBilingualDesc] = useState<boolean>(() => {
     try {
@@ -91,11 +121,11 @@ export function App() {
 
   const handleExportCsv = () => {
     if (!catalog) return;
-    triggerDownload(exportReposAsCsv(catalog, filteredRepos.slice(0, 5000)), 'openchemindex-filtered.csv', 'text/csv;charset=utf-8');
+    triggerDownload(exportReposAsCsv(catalog, filteredRepos.slice(0, EXPORT_LIMIT)), 'openchemindex-filtered.csv', 'text/csv;charset=utf-8');
   };
 
   const handleExportJson = () => {
-    const payload = filteredRepos.slice(0, 5000).map((r) => ({
+    const payload = filteredRepos.slice(0, EXPORT_LIMIT).map((r) => ({
       full_name: r.fullName,
       platform: r.platformId,
       url: r.url,
@@ -113,7 +143,7 @@ export function App() {
   };
 
   const handleJumpToRepo = (fullName: string) => {
-    const found = catalog?.repos.find((r) => r.fullNameLower === fullName.toLowerCase());
+    const found = catalog?.repoByNameLower.get(fullName.toLowerCase());
     if (found) {
       setInspectedRepo(found);
     } else {
@@ -122,11 +152,18 @@ export function App() {
     }
   };
 
+  const goHome = () => {
+    setActiveTab('catalog');
+    resetFilters();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
-    <div className="min-h-screen flex flex-col overflow-x-clip">
+    <div className="relative min-h-screen flex flex-col overflow-x-clip">
+      <Rails />
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-2 focus:rounded-lg focus:text-xs focus:font-semibold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-2 focus:rounded-full focus:text-xs focus:font-semibold"
         style={{ backgroundColor: 'var(--accent-primary)', color: 'var(--accent-primary-fg)' }}
       >
         {t(lang, 'skipToContent')}
@@ -139,27 +176,34 @@ export function App() {
         onToggleTheme={toggleTheme}
         activeTab={activeTab}
         onChangeTab={setActiveTab}
-        query={filters.q}
-        onQueryChange={(q) => updateFilters({ q })}
+        onHome={goHome}
+        onOpenSearch={openSearch}
       />
 
       {loading && (
-        <main id="main-content" className="flex-1">
+        <main id="main-content" className="relative flex-1">
           <LoadingView lang={lang} />
         </main>
       )}
       {!loading && error && (
-        <main id="main-content" className="flex-1">
+        <main id="main-content" className="relative flex-1">
           <ErrorView lang={lang} message={error} onRetry={reload} />
         </main>
       )}
 
       {!loading && !error && catalog && (
         <>
-          <StatsStrip
+          <Hero
+            lang={lang}
             meta={catalog.meta}
             platforms={catalog.platforms}
-            lang={lang}
+            version={APP_VERSION}
+            activeTab={activeTab}
+            onChangeTab={setActiveTab}
+            query={filters.q}
+            onQueryChange={(q) => updateFilters({ q })}
+            searchController={searchController}
+            searchAnchorRef={searchAnchorRef}
             onSelectNiche={() => {
               setActiveTab('catalog');
               updateFilters({ preset: 'niche' });
@@ -169,6 +213,7 @@ export function App() {
               updateFilters({ preset: 'beyond-github', platform: '' });
             }}
           />
+          <Divider />
 
           {activeTab === 'catalog' && (
             <>
@@ -184,13 +229,14 @@ export function App() {
 
               <main
                 id="main-content"
-                className="max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-4 flex gap-5 flex-1 min-w-0"
+                className="relative max-w-[1360px] w-full mx-auto px-4 sm:px-8 py-6 flex gap-8 flex-1 min-w-0"
               >
                 <FilterSidebar
                   meta={catalog.meta}
                   platforms={catalog.platforms}
                   filters={filters}
                   lang={lang}
+                  version={APP_VERSION}
                   onUpdate={(patch) => updateFilters(patch)}
                   onReset={resetFilters}
                   mobileOpen={mobileFiltersOpen}
@@ -200,6 +246,7 @@ export function App() {
                 <div className="flex-1 min-w-0">
                   <RepoListToolbar
                     totalMatches={filteredRepos.length}
+                    exportLimit={EXPORT_LIMIT}
                     filters={filters}
                     catalog={catalog}
                     lang={lang}
@@ -215,7 +262,7 @@ export function App() {
                   {pageSlice.length === 0 ? (
                     <EmptyView lang={lang} onReset={resetFilters} />
                   ) : filters.viewMode === 'list' ? (
-                    <div className="space-y-2.5">
+                    <div className="space-y-3">
                       {pageSlice.map((repo) => (
                         <RepoRow
                           key={repo.id}
@@ -255,7 +302,7 @@ export function App() {
                     lang={lang}
                     onPageChange={(page) => {
                       updateFilters({ page }, false);
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                      document.getElementById('main-content')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     }}
                     onPageSizeChange={(pageSize) => updateFilters({ pageSize })}
                   />
@@ -265,7 +312,7 @@ export function App() {
           )}
 
           {activeTab === 'weekly' && (
-            <main id="main-content" className="flex-1 min-w-0">
+            <main id="main-content" className="relative flex-1 min-w-0">
               <WeeklyView
                 changelog={changelog}
                 catalog={catalog}
@@ -277,7 +324,7 @@ export function App() {
           )}
 
           {activeTab === 'insights' && (
-            <main id="main-content" className="flex-1 min-w-0">
+            <main id="main-content" className="relative flex-1 min-w-0">
               <InsightsView
                 catalog={catalog}
                 lang={lang}
@@ -323,48 +370,13 @@ export function App() {
         </>
       )}
 
-      <footer
-        className="mt-auto border-t py-4 px-4 sm:px-6 text-center text-xs flex flex-wrap items-center justify-center gap-x-3 gap-y-1"
-        style={{ borderColor: 'var(--border-default)', color: 'var(--text-muted)' }}
-      >
-        <span>
-          OpenChemIndex v2.1 ·{' '}
-          {catalog
-            ? `${catalog.meta.total_repos.toLocaleString()} ${lang === 'zh' ? '个化学开源工具' : 'chemistry tools'}`
-            : 'Global Multi-Platform Open Chemistry Atlas'}
-        </span>
-        <span aria-hidden="true">·</span>
-        <a
-          href="https://github.com/FelixJiashengFu/open-chem-index"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline hover:opacity-80"
-        >
-          GitHub Repository
-        </a>
-        <span aria-hidden="true">·</span>
-        <a
-          href={
-            lang === 'zh'
-              ? 'https://github.com/FelixJiashengFu/open-chem-index/blob/main/docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md'
-              : 'https://github.com/FelixJiashengFu/open-chem-index/blob/main/docs/METHODOLOGY_AND_ARCHITECTURE.md'
-          }
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline hover:opacity-80"
-        >
-          {t(lang, 'methodologyLink')}
-        </a>
-        <span aria-hidden="true">·</span>
-        <a
-          href="https://github.com/FelixJiashengFu/open-chem-index/blob/main/LICENSE"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline hover:opacity-80"
-        >
-          MIT License
-        </a>
-      </footer>
+      <SiteFooter
+        lang={lang}
+        version={APP_VERSION}
+        meta={catalog?.meta ?? null}
+        onChangeTab={setActiveTab}
+        onToggleLang={() => setLang((l) => (l === 'zh' ? 'en' : 'zh'))}
+      />
     </div>
   );
 }

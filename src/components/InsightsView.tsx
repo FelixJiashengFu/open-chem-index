@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { ArrowUpRight, Calendar, Sparkles, Star, Tag, TrendingUp } from 'lucide-react';
 import { getBilingualDescription } from '../data/bilingualDesc';
 import type { LoadedCatalog } from '../data/loadCatalog';
+import { safeHttpUrl } from '../data/safeUrl';
 import { SOURCE_LABELS, t } from '../i18n/translations';
 import type { DigestEntry, Lang, WeeklyChangelog } from '../types/catalog';
 
@@ -32,10 +33,10 @@ function DigestColumn({
   emptyText: string;
   onJump: (name: string) => void;
 }) {
-  const repoByName = new Map(catalog.repos.map((r) => [r.fullNameLower, r]));
+  const repoByName = catalog.repoByNameLower;
   return (
     <div
-      className="rounded-xl border p-4 space-y-3 min-w-0"
+      className="rounded-3xl border p-5 sm:p-6 space-y-4 min-w-0 atlas-panel"
       style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
     >
       <h2 className="text-sm font-semibold flex items-center gap-2">
@@ -51,20 +52,20 @@ function DigestColumn({
           {items.slice(0, 25).map((item) => (
             <div
               key={item.full_name}
-              className="p-2.5 rounded-lg border text-xs min-w-0"
+              className="p-3 rounded-2xl border text-xs min-w-0"
               style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--border-default)' }}
             >
               <div className="flex items-center justify-between gap-2 min-w-0">
                 <button
                   type="button"
                   onClick={() => onJump(item.full_name)}
-                  className="font-mono-num font-semibold hover:underline text-left truncate cursor-pointer"
-                  style={{ color: 'var(--accent-primary)' }}
+                  className="font-semibold hover:underline underline-offset-4 text-left truncate cursor-pointer"
+                  style={{ color: 'var(--text-primary)' }}
                 >
                   {item.full_name}
                 </button>
                 <a
-                  href={item.url || `https://github.com/${item.full_name}`}
+                  href={safeHttpUrl(item.url) || `https://github.com/${item.full_name}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Open ${item.full_name}`}
@@ -141,16 +142,17 @@ function DigestColumn({
 export function WeeklyView({ changelog, catalog, lang, bilingualDesc, onJumpToRepo }: WeeklyViewProps) {
   if (!changelog) {
     return (
-      <div className="max-w-[1440px] mx-auto px-3 sm:px-6 py-12 text-center text-sm" style={{ color: 'var(--text-muted)' }}>
+      <div className="relative max-w-[1360px] mx-auto px-4 sm:px-8 py-12 text-center text-sm" style={{ color: 'var(--text-muted)' }}>
         {t(lang, 'weeklyUnavailable')}
       </div>
     );
   }
 
   return (
-    <div className="max-w-[1440px] mx-auto px-3 sm:px-6 py-6 space-y-6">
+    <div className="relative max-w-[1360px] mx-auto px-4 sm:px-8 py-10 space-y-6">
       <div>
-        <h1 className="font-editorial text-2xl sm:text-3xl font-bold">{t(lang, 'weeklyTitle')}</h1>
+        <p className="eyebrow">Weekly · {changelog.generated_at?.slice(0, 10)}</p>
+        <h1 className="font-display mt-2 text-3xl sm:text-[2.75rem] leading-tight">{t(lang, 'weeklyTitle')}</h1>
         <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
           {t(lang, 'weeklySubtitle')}
         </p>
@@ -201,7 +203,7 @@ export function WeeklyView({ changelog, catalog, lang, bilingualDesc, onJumpToRe
 
       {changelog.sync_history?.length > 0 && (
         <div
-          className="rounded-xl border p-4"
+          className="rounded-3xl border p-5 sm:p-6 atlas-panel"
           style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
         >
           <h2 className="text-sm font-semibold mb-3 flex items-center gap-2">
@@ -212,11 +214,11 @@ export function WeeklyView({ changelog, catalog, lang, bilingualDesc, onJumpToRe
             <table className="w-full text-xs text-left font-mono-num">
               <thead>
                 <tr className="border-b" style={{ borderColor: 'var(--border-default)', color: 'var(--text-muted)' }}>
-                  <th className="py-2 pr-4">Date</th>
-                  <th className="py-2 pr-4">Mode</th>
-                  <th className="py-2 pr-4">Total Repos</th>
-                  <th className="py-2 pr-4">New</th>
-                  <th className="py-2">Rising</th>
+                  <th className="py-2 pr-4 font-medium">{t(lang, 'syncDate')}</th>
+                  <th className="py-2 pr-4 font-medium">{t(lang, 'syncMode')}</th>
+                  <th className="py-2 pr-4 font-medium">{t(lang, 'syncTotal')}</th>
+                  <th className="py-2 pr-4 font-medium">{t(lang, 'syncNew')}</th>
+                  <th className="py-2 font-medium">{t(lang, 'syncRising')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -341,9 +343,10 @@ export function InsightsView({
   }, [analytics.lorenzPts]);
 
   return (
-    <div className="max-w-[1440px] mx-auto px-3 sm:px-6 py-6 space-y-6">
+    <div className="relative max-w-[1360px] mx-auto px-4 sm:px-8 py-10 space-y-6">
       <div>
-        <h1 className="font-editorial text-2xl sm:text-3xl font-bold">{t(lang, 'insightsTitle')}</h1>
+        <p className="eyebrow">Insights · {meta.generated_at?.slice(0, 10)}</p>
+        <h1 className="font-display mt-2 text-3xl sm:text-[2.75rem] leading-tight">{t(lang, 'insightsTitle')}</h1>
         <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
           {t(lang, 'insightsSubtitle')}
         </p>
@@ -352,7 +355,7 @@ export function InsightsView({
       {/* Multi-Platform Distribution */}
       {activePlatforms.length > 0 && (
         <div
-          className="rounded-xl border p-4 space-y-3 min-w-0"
+          className="rounded-3xl border p-5 sm:p-6 space-y-4 min-w-0 atlas-panel"
           style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
         >
           <h2 className="text-sm font-semibold">{t(lang, 'platformDistTitle')}</h2>
@@ -398,7 +401,7 @@ export function InsightsView({
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {/* Domain Distribution */}
         <div
-          className="rounded-xl border p-4 space-y-3 min-w-0"
+          className="rounded-3xl border p-5 sm:p-6 space-y-4 min-w-0 atlas-panel"
           style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
         >
           <h2 className="text-sm font-semibold">{t(lang, 'domainDistTitle')}</h2>
@@ -439,7 +442,7 @@ export function InsightsView({
         <div className="space-y-5 min-w-0">
           {/* Languages */}
           <div
-            className="rounded-xl border p-4 space-y-3 min-w-0"
+            className="rounded-3xl border p-5 sm:p-6 space-y-4 min-w-0 atlas-panel"
             style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
           >
             <h2 className="text-sm font-semibold">{t(lang, 'langDistTitle')}</h2>
@@ -477,7 +480,7 @@ export function InsightsView({
 
           {/* Multi-Channel Coverage */}
           <div
-            className="rounded-xl border p-4 space-y-3 min-w-0"
+            className="rounded-3xl border p-5 sm:p-6 space-y-4 min-w-0 atlas-panel"
             style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
           >
             <h2 className="text-sm font-semibold">{t(lang, 'channelDistTitle')}</h2>
@@ -522,7 +525,7 @@ export function InsightsView({
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* Lorenz Curve & Gini */}
         <div
-          className="rounded-xl border p-4 space-y-3 min-w-0 atlas-panel"
+          className="rounded-3xl border p-5 sm:p-6 space-y-4 min-w-0 atlas-panel"
           style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
         >
           <div>
@@ -532,7 +535,7 @@ export function InsightsView({
             </p>
           </div>
           <div className="grid grid-cols-3 gap-2 text-center">
-            <div className="rounded-lg px-2 py-1.5" style={{ backgroundColor: 'var(--bg-surface-alt)' }}>
+            <div className="rounded-2xl px-2 py-2.5" style={{ backgroundColor: 'var(--bg-surface-alt)' }}>
               <div className="text-sm font-bold font-mono-num" style={{ color: 'var(--accent-primary)' }}>
                 {analytics.gini.toFixed(3)}
               </div>
@@ -540,7 +543,7 @@ export function InsightsView({
                 {t(lang, 'giniLabel')}
               </div>
             </div>
-            <div className="rounded-lg px-2 py-1.5" style={{ backgroundColor: 'var(--bg-surface-alt)' }}>
+            <div className="rounded-2xl px-2 py-2.5" style={{ backgroundColor: 'var(--bg-surface-alt)' }}>
               <div className="text-sm font-bold font-mono-num" style={{ color: 'var(--accent-amber)' }}>
                 {analytics.top1Share.toFixed(1)}%
               </div>
@@ -548,7 +551,7 @@ export function InsightsView({
                 {t(lang, 'top1PctLabel')}
               </div>
             </div>
-            <div className="rounded-lg px-2 py-1.5" style={{ backgroundColor: 'var(--bg-surface-alt)' }}>
+            <div className="rounded-2xl px-2 py-2.5" style={{ backgroundColor: 'var(--bg-surface-alt)' }}>
               <div className="text-sm font-bold font-mono-num" style={{ color: 'var(--accent-teal)' }}>
                 {analytics.nichePct.toFixed(1)}%
               </div>
@@ -613,7 +616,7 @@ export function InsightsView({
 
         {/* Quality Distribution Histogram */}
         <div
-          className="rounded-xl border p-4 space-y-3 min-w-0 atlas-panel"
+          className="rounded-3xl border p-5 sm:p-6 space-y-4 min-w-0 atlas-panel"
           style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
         >
           <div>
@@ -623,7 +626,7 @@ export function InsightsView({
             </p>
           </div>
           <div className="grid grid-cols-2 gap-2 text-center">
-            <div className="rounded-lg px-2 py-1.5" style={{ backgroundColor: 'var(--bg-surface-alt)' }}>
+            <div className="rounded-2xl px-2 py-2.5" style={{ backgroundColor: 'var(--bg-surface-alt)' }}>
               <div className="text-sm font-bold font-mono-num" style={{ color: 'var(--accent-primary)' }}>
                 {analytics.meanQ.toFixed(1)}
               </div>
@@ -631,7 +634,7 @@ export function InsightsView({
                 {t(lang, 'meanLabel')}
               </div>
             </div>
-            <div className="rounded-lg px-2 py-1.5" style={{ backgroundColor: 'var(--bg-surface-alt)' }}>
+            <div className="rounded-2xl px-2 py-2.5" style={{ backgroundColor: 'var(--bg-surface-alt)' }}>
               <div className="text-sm font-bold font-mono-num" style={{ color: 'var(--accent-teal)' }}>
                 {analytics.medianQ.toFixed(1)}
               </div>
@@ -686,7 +689,7 @@ export function InsightsView({
 
         {/* Open-Source Licenses */}
         <div
-          className="rounded-xl border p-4 space-y-3 min-w-0 atlas-panel"
+          className="rounded-3xl border p-5 sm:p-6 space-y-4 min-w-0 atlas-panel"
           style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
         >
           <h2 className="text-sm font-semibold">{t(lang, 'licenseDistTitle')}</h2>

@@ -34,7 +34,7 @@ export function PlatformBadge({ platformId, nameZh, nameEn, lang, onClick }: Pla
       <button
         type="button"
         onClick={onClick}
-        className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-semibold cursor-pointer hover:opacity-85 max-w-full truncate"
+        className="press inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-semibold cursor-pointer max-w-full truncate"
         style={{ backgroundColor: style.bg, color: style.text }}
       >
         <Globe className="w-2.5 h-2.5 shrink-0" aria-hidden="true" />
@@ -45,7 +45,7 @@ export function PlatformBadge({ platformId, nameZh, nameEn, lang, onClick }: Pla
 
   return (
     <span
-      className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-semibold max-w-full truncate"
+      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-semibold max-w-full truncate"
       style={{ backgroundColor: style.bg, color: style.text }}
     >
       <Globe className="w-2.5 h-2.5 shrink-0" aria-hidden="true" />

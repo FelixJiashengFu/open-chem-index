@@ -206,8 +206,16 @@ export function findSimilarRepos(catalog: LoadedCatalog, target: RepoRecord, lim
   return scored.slice(0, limit).map((x) => x.repo);
 }
 
+/**
+ * CSV for spreadsheets. Descriptions and names are crawled third-party text, so a cell that starts
+ * with = + - @ (or a tab/CR) is prefixed with ' to stop Excel/Sheets from running it as a formula.
+ * A UTF-8 BOM makes Excel read Chinese and other non-ASCII text correctly.
+ */
 export function exportReposAsCsv(catalog: LoadedCatalog, repos: RepoRecord[]): string {
-  const esc = (v: string) => `"${v.replace(/"/g, '""')}"`;
+  const esc = (raw: string) => {
+    const v = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+    return `"${v.replace(/"/g, '""')}"`;
+  };
   const lines = [
     'full_name,platform,url,stars,forks,language,license,primary_domain,release_tag,install_cmd,pushed_days_ago,description',
   ];
@@ -230,5 +238,5 @@ export function exportReposAsCsv(catalog: LoadedCatalog, repos: RepoRecord[]): s
       ].join(',')
     );
   }
-  return lines.join('\n');
+  return '\uFEFF' + lines.join('\r\n');
 }
