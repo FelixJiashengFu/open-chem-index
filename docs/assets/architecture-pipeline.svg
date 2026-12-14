@@ -105,7 +105,7 @@
     <rect x="596" y="340" width="218" height="48" rx="8" fill="#0b1120" stroke="#1e293b" stroke-width="1"/>
     <rect x="596" y="340" width="3.5" height="48" rx="1.5" fill="#f59e0b"/>
     <text x="608" y="359" fill="#e2e8f0" font-size="10.8" font-weight="600">Quality [1..100]</text>
-    <text x="608" y="377" fill="#94a3b8" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.3">I_p + R(Δt) + Hygiene · 17,283 Gems</text>
+    <text x="608" y="377" fill="#94a3b8" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.3">I_p + R(Δt) + Hygiene · 18,029 Gems</text>
     <line x1="828" y1="254" x2="840" y2="254" stroke="#38bdf8" stroke-width="2.2"/>
     <polygon points="846,254 838,249 838,259" fill="#38bdf8"/>
     <rect x="850" y="94" width="242" height="320" rx="12" fill="#162033" stroke="#a78bfa" stroke-opacity="0.45" stroke-width="1.3"/>
@@ -115,7 +115,7 @@
     <rect x="862" y="160" width="218" height="48" rx="8" fill="#0b1120" stroke="#1e293b" stroke-width="1"/>
     <rect x="862" y="160" width="3.5" height="48" rx="1.5" fill="#a78bfa"/>
     <text x="874" y="179" fill="#e2e8f0" font-size="10.8" font-weight="600">21-Col JSON</text>
-    <text x="874" y="197" fill="#94a3b8" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.3">36,683 rows · 10.46 MB</text>
+    <text x="874" y="197" fill="#94a3b8" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.3">37,830 rows · 10.83 MB</text>
     <rect x="862" y="220" width="218" height="48" rx="8" fill="#0b1120" stroke="#1e293b" stroke-width="1"/>
     <rect x="862" y="220" width="3.5" height="48" rx="1.5" fill="#a78bfa"/>
     <text x="874" y="239" fill="#e2e8f0" font-size="10.8" font-weight="600">Bilingual Engine</text>

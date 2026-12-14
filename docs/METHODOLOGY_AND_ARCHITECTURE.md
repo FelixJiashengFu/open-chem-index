@@ -35,9 +35,9 @@ Each verified record $`r_i \in \mathcal{C}`$ carries a 27-bit provenance bitmask
 c_i = \operatorname{popcount}(\sigma_i) \ge 1.
 ```
 
-Across the live catalog of **36,683** verified tools (**30,685** GitHub + **5,998** non-GitHub), capture–recapture multiplicity $`c_i`$ measures channel complementarity:
-- **32,732 tools (`89.2%`)** are recalled by a single specialized channel ($`c_i = 1`$), proving why 27 distinct channels are essential to avoid blind spots (such as zero-topic repositories like `nmrtist/plotium` or European institutional GitLab codes like `ase/ase` and `OpenMolcas`).
-- **3,951 tools (`10.8%`)** are independently cross-verified by two or more channels (3,352 with $`c_i=2`$, 461 with $`c_i=3`$, and 138 with $`c_i \ge 4`$).
+Across the live catalog of **37,830** verified tools (**31,749** GitHub + **6,081** non-GitHub), capture–recapture multiplicity $`c_i`$ measures channel complementarity:
+- **33,805 tools (`89.4%`)** are recalled by a single specialized channel ($`c_i = 1`$), proving why 27 distinct channels are essential to avoid blind spots (such as zero-topic repositories like `nmrtist/plotium` or European institutional GitLab codes like `ase/ase` and `OpenMolcas`).
+- **4,025 tools (`10.6%`)** are independently cross-verified by two or more channels (3,415 with $`c_i=2`$, 470 with $`c_i=3`$, and 140 with $`c_i \ge 4`$).
 
 ---
 
@@ -65,7 +65,7 @@ m_i^{\mathrm{dom}} = \sum_{d \in D_i} 2^d \neq 0,
 \bigl(m_i^{\mathrm{dom}} \mathbin{\&} 2^{d_i^\star}\bigr) \neq 0.
 ```
 
-Across all **36,683** entries and **62 subcategories**, total domain assignments sum to $`\sum_{d=0}^{13} N_d = 52{,}711`$, yielding a multi-label density of **1.437 domains per tool**. Defining normalized empirical domain proportions $`p_d = N_d / \sum_{k=0}^{13} N_k`$, the Shannon diversity entropy is:
+Across all **37,830** entries and **62 subcategories**, total domain assignments sum to $`\sum_{d=0}^{13} N_d = 54{,}392`$, yielding a multi-label density of **1.438 domains per tool**. Defining normalized empirical domain proportions $`p_d = N_d / \sum_{k=0}^{13} N_k`$, the Shannon diversity entropy is:
 
 ```math
 H(D) = -\sum_{d=0}^{13} p_d \log_2 p_d = 3.326\text{ bits}
@@ -115,25 +115,25 @@ R(365) = \frac{22}{e} \approx 8.093.
 - **Provenance $`P_{\mathrm{prov}} \in [0, 13]`$**: $`\min(13.0, S_{\mathrm{rel}} / 10.0)`$.
 - **Archive Penalty**: `-18.0` pts when `is_archived` is true (verified exact in Check #4).
 
-Across all 36,683 records, the empirical quality distribution spans $`[1.0, 100.0]`$ with median **39.0** and mean **40.36**.
+Across all 37,830 records, the empirical quality distribution spans $`[1.0, 100.0]`$ with median **39.1** and mean **40.43**.
 
 ---
 
 ## 5. Long-Tail Star Concentration (Lorenz Curve, Gini Coefficient) & Niche-Gem Detection
 
-Ordering GitHub repositories by non-decreasing stars $`s_{(1)} \le s_{(2)} \le \dots \le s_{(N)}`$ ($`N = 30{,}685`$), the empirical Gini concentration coefficient is:
+Ordering GitHub repositories by non-decreasing stars $`s_{(1)} \le s_{(2)} \le \dots \le s_{(N)}`$ ($`N = 31{,}749`$), the empirical Gini concentration coefficient is:
 
 ```math
-G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.9665.
+G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.9671.
 ```
 
-This extreme skewness ($`G = 0.9665`$, where the **top 1% of repositories hold 74.8% of all stars** while **84.7% of GitHub chemistry repositories have fewer than 60 stars**) mathematically motivates OpenChemIndex's **Niche Gem** detector (`flags & 4`):
+This extreme skewness ($`G = 0.9671`$, where the **top 1% of repositories hold 75.1% of all stars** while **85.1% of GitHub chemistry repositories have fewer than 60 stars**) mathematically motivates OpenChemIndex's **Niche Gem** detector (`flags & 4`):
 
 ```math
 \mathrm{IsNicheGem}(r) \iff \neg \mathrm{archived} \;\land\; s < 60 \;\land\; \bigl(\Delta t \le 365 \lor \mathrm{has\_release}\bigr) \;\land\; S_{\mathrm{rel}} \ge 35.
 ```
 
-For non-GitHub repositories, the activity horizon extends to $`\Delta t \le 540`$ days with an upper download cap ($`d < 50{,}000`$). Across the live catalog, **17,283 tools (`47.1%`)** qualify as active Niche Gems—surfacing specialized tools such as `nmrtist/plotium`, `rohankishore/Plotium`, and `cheminfo/nmr-parser`.
+For non-GitHub repositories, the activity horizon extends to $`\Delta t \le 540`$ days with an upper download cap ($`d < 50{,}000`$). Across the live catalog, **18,029 tools (`47.7%`)** qualify as active Niche Gems—surfacing specialized tools such as `nmrtist/plotium`, `rohankishore/Plotium`, and `cheminfo/nmr-parser`.
 
 ---
 
@@ -142,14 +142,14 @@ For non-GitHub repositories, the activity horizon extends to $`\Delta t \le 540`
 [`merge_all_platforms.py`](../scripts/merge_all_platforms.py) merges upstream crawls and seeds without creating duplicate cards via a two-tier canonical equivalence relation:
 
 1. **GitHub Slug Homomorphism**: [`extract_github_slug`](../scripts/merge_all_platforms.py#L76) maps arbitrary GitHub URLs (`https://www.github.com/RDKit/rdkit.git`, `/releases/...`) into lowercase canonical `owner/repo` keys while filtering non-repository routes (`topics`, `orgs`, `marketplace`). Whenever a Conda, CRAN, Zenodo, bio.tools, or OpenAlex record references an existing GitHub slug, its channel bitmask (`src_mask`), executable install command (`prefer_install_cmd`), homepage, and peer-review bit (`flags & 8`) fold directly into the canonical GitHub record.
-2. **Non-GitHub URL & Platform-ID Equivalence**: Standalone external items normalize URLs (`https://host/path`, stripping `.git` and `www.`) and `(platform, id)` pairs, guaranteeing **zero duplicate `full_name` keys** across all $`36{,}683`$ records (Check #15).
+2. **Non-GitHub URL & Platform-ID Equivalence**: Standalone external items normalize URLs (`https://host/path`, stripping `.git` and `www.`) and `(platform, id)` pairs, guaranteeing **zero duplicate `full_name` keys** across all $`37{,}830`$ records (Check #15).
 
 ---
 
 ## 7. Columnar Bitmask Encoding & Sub-60ms Client-Side Retrieval (`loadCatalog.ts`, `searchEngine.ts`)
 
-To deliver instant filtering across 36,683 entries in the browser with zero backend servers, `public/data/repos.json` packs each record into a compact **21-element columnar tuple** with dictionary-encoded language (`langIdx`) and license (`licIdx`) indices plus integer bitmasks (`flags`, `domMask`, `srcMask`). Measured across the entire live catalog:
-- Columnar `repos.json`: **`10.46 MB`** vs equivalent keyed object JSON (**`18.2 MB`**) — a **1.75× compression ratio** (**42.8% payload reduction**, ~`3.7 MB` over gzip).
+To deliver instant filtering across 37,830 entries in the browser with zero backend servers, `public/data/repos.json` packs each record into a compact **21-element columnar tuple** with dictionary-encoded language (`langIdx`) and license (`licIdx`) indices plus integer bitmasks (`flags`, `domMask`, `srcMask`). Measured across the entire live catalog:
+- Columnar `repos.json`: **`10.83 MB`** vs equivalent keyed object JSON (**`18.8 MB`**) — a **1.75× compression ratio** (**42.7% payload reduction**, ~`3.8 MB` over gzip).
 - Client hydration ([`hydrateCatalog`](../src/data/loadCatalog.ts#L38)): pre-lowers strings, caches mask-to-metadata expansion maps (`domMetaCache`, `srcMetaCache`), and merges `public/data/desc_zh.json` (`340` curated entries) in **`35.1 ms`**.
 - Query execution ([`filterAndSortRepos`](../src/data/searchEngine.ts#L24)): executes bitwise `AND` predicates (`domMask & domBit`, `srcMask & srcBit`) and linear pre-lowered substring scans in **`4.21 ms` average (`13.74 ms` max)** across 30 benchmark queries (Check gate: `< 60 ms`).
 
@@ -166,7 +166,7 @@ Every Monday at `03:00 UTC`, [`.github/workflows/weekly-sync.yml`](../.github/wo
 | Multi-Label Bitmask | $`m_i^{\mathrm{dom}} \neq 0`$, $`(m_i^{\mathrm{dom}} \mathbin{\&} 2^{d_i^\star}) \neq 0`$ | [`taxonomy.py`](../scripts/taxonomy.py#L671) | [`verify_methodology.py`](../scripts/verify_methodology.py) #9, #17 |
 | Impact Saturation Knee | $`I_{\mathrm{GH}} = \min(45, 13.5\log_{10}(s+1))`$ ($`s^\star = 2{,}153`$) | [`taxonomy.py`](../scripts/taxonomy.py#L790) | [`verify_methodology.py`](../scripts/verify_methodology.py) #1, #3 |
 | Recency Half-Life | $`R(\Delta t) = 22 e^{-\Delta t/365}`$ ($`t_{1/2} = 253\text{ d}`$) | [`taxonomy.py`](../scripts/taxonomy.py#L816) | [`verify_methodology.py`](../scripts/verify_methodology.py) #2, #4 |
-| Star Lorenz & Gini | $`G = \frac{\sum (2i-N-1)s_{(i)}}{N\sum s_{(i)}} = 0.9665`$ | [`InsightsView.tsx`](../src/components/InsightsView.tsx) | [`verify_methodology.py`](../scripts/verify_methodology.py) #11, #12 |
-| Partition Conservation | Platforms = Languages = Licenses = $`36{,}683`$ | [`merge_all_platforms.py`](../scripts/merge_all_platforms.py#L702) | [`verify_methodology.py`](../scripts/verify_methodology.py) #5–#7, #15 |
+| Star Lorenz & Gini | $`G = \frac{\sum (2i-N-1)s_{(i)}}{N\sum s_{(i)}} = 0.9671`$ | [`InsightsView.tsx`](../src/components/InsightsView.tsx) | [`verify_methodology.py`](../scripts/verify_methodology.py) #11, #12 |
+| Partition Conservation | Platforms = Languages = Licenses = $`37{,}830`$ | [`merge_all_platforms.py`](../scripts/merge_all_platforms.py#L702) | [`verify_methodology.py`](../scripts/verify_methodology.py) #5–#7, #15 |
 | Canonical Dedup | `extract_github_slug` + normalized URL | [`merge_all_platforms.py`](../scripts/merge_all_platforms.py#L76) | [`test_taxonomy.py`](../scripts/tests/test_taxonomy.py), #13 |
 | Columnar Client Retrieval | 21-col tuple (`1.75×`), bitmask filter (`4.2 ms`) | [`loadCatalog.ts`](../src/data/loadCatalog.ts), [`searchEngine.ts`](../src/data/searchEngine.ts) | [`verify_frontend.mjs`](../scripts/verify_frontend.mjs), #19 |

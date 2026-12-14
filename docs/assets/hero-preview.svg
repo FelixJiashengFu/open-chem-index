@@ -41,95 +41,95 @@
     <circle cx="86" cy="50" r="5.2" fill="#10b981" fill-opacity="0.85"/>
     <text x="106" y="55" fill="#f1f5f9" font-size="13" font-weight="700">14 Chemistry Domains · Live Catalog Scale</text>
     <rect x="559" y="39" width="141" height="22" rx="6" fill="#0c4a6e" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1"/>
-    <text x="629.5" y="53.5" text-anchor="middle" fill="#e0f2fe" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2" font-weight="700">v2.2 · 2026-12-07</text>
-    <text x="48" y="94" fill="#94a3b8" font-size="11">Multi-label taxonomy synced 2026-12-07 · 36,683 verified chemistry tools · 62 subcategories</text>
+    <text x="629.5" y="53.5" text-anchor="middle" fill="#e0f2fe" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2" font-weight="700">v2.2 · 2026-12-14</text>
+    <text x="48" y="94" fill="#94a3b8" font-size="11">Multi-label taxonomy synced 2026-12-14 · 37,830 verified chemistry tools · 62 subcategories</text>
     <text x="46" y="126.0" fill="#e2e8f0" font-size="11.2" font-weight="500">Quantum Chemistry &amp; Elec. Struct.</text>
     <rect x="264" y="115.0" width="290" height="14" rx="3.5" fill="#1e293b" fill-opacity="0.55"/>
     <rect x="264" y="115.0" width="290.0" height="14" rx="3.5" fill="url(#bar-sapphire)"/>
-    <text x="564" y="126.0" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4" font-weight="600">10,906</text>
+    <text x="564" y="126.0" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4" font-weight="600">11,271</text>
     <rect x="634" y="113.5" width="60" height="17" rx="5" fill="#0f2942" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
-    <text x="664" y="125.5" text-anchor="middle" fill="#bae6fd" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.8" font-weight="700">29.7%</text>
+    <text x="664" y="125.5" text-anchor="middle" fill="#bae6fd" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.8" font-weight="700">29.8%</text>
     <text x="46" y="154.5" fill="#e2e8f0" font-size="11.2" font-weight="500">Cheminformatics &amp; Representations</text>
     <rect x="264" y="143.5" width="290" height="14" rx="3.5" fill="#1e293b" fill-opacity="0.55"/>
-    <rect x="264" y="143.5" width="257.8" height="14" rx="3.5" fill="url(#bar-sapphire)"/>
-    <text x="564" y="154.5" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4" font-weight="600">9,696</text>
+    <rect x="264" y="143.5" width="257.3" height="14" rx="3.5" fill="url(#bar-sapphire)"/>
+    <text x="564" y="154.5" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4" font-weight="600">9,999</text>
     <rect x="634" y="142.0" width="60" height="17" rx="5" fill="#0f2942" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
     <text x="664" y="154.0" text-anchor="middle" fill="#bae6fd" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.8" font-weight="700">26.4%</text>
     <text x="46" y="183.0" fill="#e2e8f0" font-size="11.2" font-weight="500">Spectroscopy &amp; Analytical Chem.</text>
     <rect x="264" y="172.0" width="290" height="14" rx="3.5" fill="#1e293b" fill-opacity="0.55"/>
-    <rect x="264" y="172.0" width="199.1" height="14" rx="3.5" fill="url(#bar-sapphire)"/>
-    <text x="564" y="183.0" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4" font-weight="600">7,488</text>
+    <rect x="264" y="172.0" width="198.0" height="14" rx="3.5" fill="url(#bar-sapphire)"/>
+    <text x="564" y="183.0" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4" font-weight="600">7,694</text>
     <rect x="634" y="170.5" width="60" height="17" rx="5" fill="#0f2942" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
-    <text x="664" y="182.5" text-anchor="middle" fill="#bae6fd" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.8" font-weight="700">20.4%</text>
+    <text x="664" y="182.5" text-anchor="middle" fill="#bae6fd" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.8" font-weight="700">20.3%</text>
     <text x="46" y="211.5" fill="#e2e8f0" font-size="11.2" font-weight="500">Materials &amp; Crystallography</text>
     <rect x="264" y="200.5" width="290" height="14" rx="3.5" fill="#1e293b" fill-opacity="0.55"/>
-    <rect x="264" y="200.5" width="125.3" height="14" rx="3.5" fill="url(#bar-sapphire)"/>
-    <text x="564" y="211.5" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4" font-weight="600">4,711</text>
+    <rect x="264" y="200.5" width="125.6" height="14" rx="3.5" fill="url(#bar-sapphire)"/>
+    <text x="564" y="211.5" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4" font-weight="600">4,882</text>
     <rect x="634" y="199.0" width="60" height="17" rx="5" fill="#0f2942" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
-    <text x="664" y="211.0" text-anchor="middle" fill="#bae6fd" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.8" font-weight="700">12.8%</text>
+    <text x="664" y="211.0" text-anchor="middle" fill="#bae6fd" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.8" font-weight="700">12.9%</text>
     <text x="46" y="240.0" fill="#e2e8f0" font-size="11.2" font-weight="500">Electrochemistry &amp; Energy</text>
     <rect x="264" y="229.0" width="290" height="14" rx="3.5" fill="#1e293b" fill-opacity="0.55"/>
-    <rect x="264" y="229.0" width="111.4" height="14" rx="3.5" fill="url(#bar-sapphire)"/>
-    <text x="564" y="240.0" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4" font-weight="600">4,191</text>
+    <rect x="264" y="229.0" width="111.6" height="14" rx="3.5" fill="url(#bar-sapphire)"/>
+    <text x="564" y="240.0" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4" font-weight="600">4,337</text>
     <rect x="634" y="227.5" width="60" height="17" rx="5" fill="#0f2942" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
-    <text x="664" y="239.5" text-anchor="middle" fill="#bae6fd" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.8" font-weight="700">11.4%</text>
+    <text x="664" y="239.5" text-anchor="middle" fill="#bae6fd" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.8" font-weight="700">11.5%</text>
     <text x="46" y="268.5" fill="#e2e8f0" font-size="11.2" font-weight="500">Molecular Dynamics &amp; StatMech</text>
     <rect x="264" y="257.5" width="290" height="14" rx="3.5" fill="#1e293b" fill-opacity="0.55"/>
-    <rect x="264" y="257.5" width="91.2" height="14" rx="3.5" fill="url(#bar-teal)"/>
-    <text x="564" y="268.5" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4" font-weight="600">3,429</text>
+    <rect x="264" y="257.5" width="90.5" height="14" rx="3.5" fill="url(#bar-teal)"/>
+    <text x="564" y="268.5" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4" font-weight="600">3,517</text>
     <rect x="634" y="256.0" width="60" height="17" rx="5" fill="#0f2942" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
     <text x="664" y="268.0" text-anchor="middle" fill="#bae6fd" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.8" font-weight="700">9.3%</text>
     <text x="46" y="297.0" fill="#e2e8f0" font-size="11.2" font-weight="500">Drug Discovery &amp; Mol. Docking</text>
     <rect x="264" y="286.0" width="290" height="14" rx="3.5" fill="#1e293b" fill-opacity="0.55"/>
-    <rect x="264" y="286.0" width="88.4" height="14" rx="3.5" fill="url(#bar-teal)"/>
-    <text x="564" y="297.0" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4" font-weight="600">3,325</text>
+    <rect x="264" y="286.0" width="88.3" height="14" rx="3.5" fill="url(#bar-teal)"/>
+    <text x="564" y="297.0" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4" font-weight="600">3,431</text>
     <rect x="634" y="284.5" width="60" height="17" rx="5" fill="#0f2942" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
     <text x="664" y="296.5" text-anchor="middle" fill="#bae6fd" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.8" font-weight="700">9.1%</text>
     <text x="46" y="325.5" fill="#e2e8f0" font-size="11.2" font-weight="500">Chemical Eng. &amp; Thermodynamics</text>
     <rect x="264" y="314.5" width="290" height="14" rx="3.5" fill="#1e293b" fill-opacity="0.55"/>
     <rect x="264" y="314.5" width="56.3" height="14" rx="3.5" fill="url(#bar-teal)"/>
-    <text x="564" y="325.5" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4" font-weight="600">2,117</text>
+    <text x="564" y="325.5" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4" font-weight="600">2,189</text>
     <rect x="634" y="313.0" width="60" height="17" rx="5" fill="#0f2942" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
     <text x="664" y="325.0" text-anchor="middle" fill="#bae6fd" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.8" font-weight="700">5.8%</text>
     <text x="46" y="354.0" fill="#e2e8f0" font-size="11.2" font-weight="500">AI4Chem &amp; ML Potentials</text>
     <rect x="264" y="343.0" width="290" height="14" rx="3.5" fill="#1e293b" fill-opacity="0.55"/>
-    <rect x="264" y="343.0" width="48.3" height="14" rx="3.5" fill="url(#bar-teal)"/>
-    <text x="564" y="354.0" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4" font-weight="600">1,815</text>
+    <rect x="264" y="343.0" width="48.2" height="14" rx="3.5" fill="url(#bar-teal)"/>
+    <text x="564" y="354.0" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4" font-weight="600">1,873</text>
     <rect x="634" y="341.5" width="60" height="17" rx="5" fill="#0f2942" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
-    <text x="664" y="353.5" text-anchor="middle" fill="#bae6fd" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.8" font-weight="700">4.9%</text>
+    <text x="664" y="353.5" text-anchor="middle" fill="#bae6fd" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.8" font-weight="700">5.0%</text>
     <text x="46" y="382.5" fill="#e2e8f0" font-size="11.2" font-weight="500">Education &amp; Curated Lists</text>
     <rect x="264" y="371.5" width="290" height="14" rx="3.5" fill="#1e293b" fill-opacity="0.55"/>
-    <rect x="264" y="371.5" width="33.6" height="14" rx="3.5" fill="url(#bar-teal)"/>
-    <text x="564" y="382.5" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4" font-weight="600">1,262</text>
+    <rect x="264" y="371.5" width="33.5" height="14" rx="3.5" fill="url(#bar-teal)"/>
+    <text x="564" y="382.5" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4" font-weight="600">1,301</text>
     <rect x="634" y="370.0" width="60" height="17" rx="5" fill="#0f2942" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
     <text x="664" y="382.0" text-anchor="middle" fill="#bae6fd" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.8" font-weight="700">3.4%</text>
     <text x="46" y="411.0" fill="#e2e8f0" font-size="11.2" font-weight="500">Mol. Visualization &amp; Plotting</text>
     <rect x="264" y="400.0" width="290" height="14" rx="3.5" fill="#1e293b" fill-opacity="0.55"/>
-    <rect x="264" y="400.0" width="31.0" height="14" rx="3.5" fill="url(#bar-amber)"/>
-    <text x="564" y="411.0" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4" font-weight="600">1,167</text>
+    <rect x="264" y="400.0" width="31.2" height="14" rx="3.5" fill="url(#bar-amber)"/>
+    <text x="564" y="411.0" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4" font-weight="600">1,212</text>
     <rect x="634" y="398.5" width="60" height="17" rx="5" fill="#0f2942" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
     <text x="664" y="410.5" text-anchor="middle" fill="#bae6fd" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.8" font-weight="700">3.2%</text>
     <text x="46" y="439.5" fill="#e2e8f0" font-size="11.2" font-weight="500">Biochemistry &amp; Structural Bio.</text>
     <rect x="264" y="428.5" width="290" height="14" rx="3.5" fill="#1e293b" fill-opacity="0.55"/>
-    <rect x="264" y="428.5" width="25.9" height="14" rx="3.5" fill="url(#bar-amber)"/>
-    <text x="564" y="439.5" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4" font-weight="600">974</text>
+    <rect x="264" y="428.5" width="25.8" height="14" rx="3.5" fill="url(#bar-amber)"/>
+    <text x="564" y="439.5" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4" font-weight="600">1,002</text>
     <rect x="634" y="427.0" width="60" height="17" rx="5" fill="#0f2942" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
-    <text x="664" y="439.0" text-anchor="middle" fill="#bae6fd" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.8" font-weight="700">2.7%</text>
+    <text x="664" y="439.0" text-anchor="middle" fill="#bae6fd" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.8" font-weight="700">2.6%</text>
     <text x="46" y="468.0" fill="#e2e8f0" font-size="11.2" font-weight="500">Organic Synthesis &amp; Catalysis</text>
     <rect x="264" y="457.0" width="290" height="14" rx="3.5" fill="#1e293b" fill-opacity="0.55"/>
-    <rect x="264" y="457.0" width="23.0" height="14" rx="3.5" fill="url(#bar-amber)"/>
-    <text x="564" y="468.0" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4" font-weight="600">865</text>
+    <rect x="264" y="457.0" width="22.8" height="14" rx="3.5" fill="url(#bar-amber)"/>
+    <text x="564" y="468.0" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4" font-weight="600">888</text>
     <rect x="634" y="455.5" width="60" height="17" rx="5" fill="#0f2942" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
-    <text x="664" y="467.5" text-anchor="middle" fill="#bae6fd" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.8" font-weight="700">2.4%</text>
+    <text x="664" y="467.5" text-anchor="middle" fill="#bae6fd" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.8" font-weight="700">2.3%</text>
     <text x="46" y="496.5" fill="#e2e8f0" font-size="11.2" font-weight="500">Lab Automation, Robotics &amp; ELN</text>
     <rect x="264" y="485.5" width="290" height="14" rx="3.5" fill="#1e293b" fill-opacity="0.55"/>
-    <rect x="264" y="485.5" width="20.3" height="14" rx="3.5" fill="url(#bar-amber)"/>
-    <text x="564" y="496.5" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4" font-weight="600">765</text>
+    <rect x="264" y="485.5" width="20.5" height="14" rx="3.5" fill="url(#bar-amber)"/>
+    <text x="564" y="496.5" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4" font-weight="600">796</text>
     <rect x="634" y="484.0" width="60" height="17" rx="5" fill="#0f2942" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
     <text x="664" y="496.0" text-anchor="middle" fill="#bae6fd" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.8" font-weight="700">2.1%</text>
     <line x1="46" y1="522" x2="698" y2="522" stroke="#1e293b" stroke-width="1"/>
     <rect x="46" y="538" width="122" height="72" rx="10" fill="#162033" stroke="#1e293b" stroke-width="1"/>
-    <text x="107" y="570" text-anchor="middle" fill="#f8fafc" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="16.5" font-weight="700">36,683</text>
+    <text x="107" y="570" text-anchor="middle" fill="#f8fafc" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="16.5" font-weight="700">37,830</text>
     <text x="107" y="595" text-anchor="middle" fill="#94a3b8" font-size="10.8">Indexed Tools</text>
     <rect x="178" y="538" width="122" height="72" rx="10" fill="#162033" stroke="#1e293b" stroke-width="1"/>
     <text x="239" y="570" text-anchor="middle" fill="#38bdf8" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="16.5" font-weight="700">13</text>
@@ -141,7 +141,7 @@
     <text x="503" y="570" text-anchor="middle" fill="#fbbf24" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="16.5" font-weight="700">27</text>
     <text x="503" y="595" text-anchor="middle" fill="#94a3b8" font-size="10.8">Channels</text>
     <rect x="574" y="538" width="122" height="72" rx="10" fill="#162033" stroke="#1e293b" stroke-width="1"/>
-    <text x="635" y="570" text-anchor="middle" fill="#86efac" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="16.5" font-weight="700">17,283</text>
+    <text x="635" y="570" text-anchor="middle" fill="#86efac" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="16.5" font-weight="700">18,029</text>
     <text x="635" y="595" text-anchor="middle" fill="#94a3b8" font-size="10.8">Niche Gems</text>
     <rect x="732" y="28" width="400" height="288" rx="16" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
     <path d="M732 44 a16 16 0 0 1 16 -16 h368 a16 16 0 0 1 16 16 v28 h-400 z" fill="#162033"/>
@@ -150,14 +150,14 @@
     <rect x="1026" y="39" width="92" height="22" rx="6" fill="#064e3b" stroke="#2dd4bf" stroke-opacity="0.7" stroke-width="1"/>
     <text x="1072.0" y="53.5" text-anchor="middle" fill="#e0f2fe" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2" font-weight="700">avg 4.2 ms</text>
     <rect x="748" y="84" width="368" height="168" rx="10" fill="#020617" stroke="#1e293b" stroke-width="1"/>
-    <text x="760" y="109.0" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.6"><tspan fill="#38bdf8">q=&quot;核磁&quot; | &quot;nmr&quot;</tspan><tspan x="968" fill="#94a3b8"># 1,496 hits</tspan></text>
+    <text x="760" y="109.0" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.6"><tspan fill="#38bdf8">q=&quot;核磁&quot; | &quot;nmr&quot;</tspan><tspan x="968" fill="#94a3b8"># 1,540 hits</tspan></text>
     <text x="760" y="133.5" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.6"><tspan fill="#2dd4bf">q=&quot;boltz&quot; | &quot;alphafold3&quot;</tspan><tspan x="968" fill="#94a3b8"># AI4Chem co-folding</tspan></text>
-    <text x="760" y="158.0" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.6"><tspan fill="#fbbf24">platform=&quot;gitlab&quot;</tspan><tspan x="968" fill="#94a3b8"># 518 tools · 1.1 ms</tspan></text>
+    <text x="760" y="158.0" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.6"><tspan fill="#fbbf24">platform=&quot;gitlab&quot;</tspan><tspan x="968" fill="#94a3b8"># 538 tools · 1.1 ms</tspan></text>
     <text x="760" y="182.5" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.6"><tspan fill="#a78bfa">q=&quot;Multiwfn&quot; | &quot;ORCA&quot;</tspan><tspan x="968" fill="#94a3b8"># Academic standalone</tspan></text>
     <text x="760" y="207.0" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.6"><tspan fill="#38bdf8">q=&quot;xcms&quot; | &quot;ChemoSpec&quot;</tspan><tspan x="968" fill="#94a3b8"># 581 CRAN/Bioc</tspan></text>
-    <text x="760" y="231.5" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.6"><tspan fill="#86efac">preset=&quot;niche&quot; (&lt;60★)</tspan><tspan x="968" fill="#94a3b8"># 17,283 gems · 4.5 ms</tspan></text>
+    <text x="760" y="231.5" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.6"><tspan fill="#86efac">preset=&quot;niche&quot; (&lt;60★)</tspan><tspan x="968" fill="#94a3b8"># 18,029 gems · 4.5 ms</tspan></text>
     <rect x="748" y="266" width="118" height="34" rx="7" fill="#052e16" stroke="#22c55e" stroke-opacity="0.55" stroke-width="1"/>
-    <text x="807" y="287" text-anchor="middle" fill="#86efac" font-size="10.2" font-weight="600">21-Col 10.46 MB</text>
+    <text x="807" y="287" text-anchor="middle" fill="#86efac" font-size="10.2" font-weight="600">21-Col 10.83 MB</text>
     <rect x="873" y="266" width="118" height="34" rx="7" fill="#052e16" stroke="#22c55e" stroke-opacity="0.55" stroke-width="1"/>
     <text x="932" y="287" text-anchor="middle" fill="#86efac" font-size="10.2" font-weight="600">340 ZH Curated</text>
     <rect x="998" y="266" width="118" height="34" rx="7" fill="#052e16" stroke="#22c55e" stroke-opacity="0.55" stroke-width="1"/>
@@ -176,11 +176,11 @@
     <text x="762" y="485" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.1">R(Δt) = 22·exp(-Δt/365),  t₁/₂ = 365·ln 2 = 253 d</text>
     <rect x="748" y="506" width="368" height="50" rx="9" fill="#162033" stroke="#1e293b" stroke-width="1"/>
     <rect x="748" y="506" width="4" height="50" rx="2" fill="#f59e0b"/>
-    <text x="762" y="525" fill="#f1f5f9" font-size="11" font-weight="700">Long-Tail Skewness · Gini G = 0.9665</text>
-    <text x="762" y="544" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.1">Top 1% = 74.8% stars  |  &lt;60★ = 84.7% GH</text>
+    <text x="762" y="525" fill="#f1f5f9" font-size="11" font-weight="700">Long-Tail Skewness · Gini G = 0.9671</text>
+    <text x="762" y="544" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.1">Top 1% = 75.1% stars  |  &lt;60★ = 85.1% GH</text>
     <rect x="748" y="565" width="368" height="50" rx="9" fill="#162033" stroke="#1e293b" stroke-width="1"/>
     <rect x="748" y="565" width="4" height="50" rx="2" fill="#a78bfa"/>
     <text x="762" y="584" fill="#f1f5f9" font-size="11" font-weight="700">Trap-Guarded 27-Channel Dedup · merge</text>
-    <text x="762" y="603" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.1">14 doms (H=3.33 bits) · 5,998 non-GH · 0 dups</text>
+    <text x="762" y="603" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.1">14 doms (H=3.33 bits) · 6,081 non-GH · 0 dups</text>
   </g>
 </svg>
