@@ -29,9 +29,9 @@
   <a href="#verification-ci--license">Verification &amp; License</a>
 </p>
 
-<img src="docs/assets/hero-preview.svg" width="920" alt="OpenChemIndex overview: 14 chemistry domains scale, 5 live catalog KPIs, sub-60ms bilingual search showcase, and core mathematical invariants">
+<img src="docs/assets/hero-preview.svg" width="920" alt="Entry counts and shares for {{domains_n}} chemistry fields, with a heatmap of the number of entries shared by each pair.">
 
-<sub>Left: live distribution across all 14 chemistry domains and 62 subcategories synced <code>{{sync_date}}</code>. Right: sub-60ms bilingual retrieval (6.24 ms avg) across 13 integrated platforms and verified scoring/concentration invariants from <a href="scripts/verify_methodology.py"><code>scripts/verify_methodology.py</code></a>.</sub>
+<sub>Panel A shows shares of all {{total}} entries. An entry can belong to several fields. Both axes in B use the field numbers from A. Slashes mark self-comparisons.</sub>
 
 </div>
 
@@ -70,7 +70,7 @@ Three strict engineering guarantees:
 ## Ecosystem Panorama (13 Platforms)
 
 <div align="center">
-<img src="docs/assets/ecosystem-panorama.svg" width="920" alt="OpenChemIndex ecosystem panorama: all 13 integrated platforms on log10 scale, top 10 programming languages, and open-source license distribution">
+<img src="docs/assets/ecosystem-panorama.svg" width="920" alt="Platform counts on a logarithmic scale, with the ten most common language and license labels. {{non_gh_pct}}% of entries come from outside GitHub.">
 </div>
 
 <!-- oci:sort-rows col=4 -->
@@ -127,7 +127,7 @@ Every entry carries a 14-bit domain bitmask (`domMask`) and 62-subcategory index
 > **Full 8-Chapter Technical Monograph**: [**`docs/METHODOLOGY_AND_ARCHITECTURE.md`**](docs/METHODOLOGY_AND_ARCHITECTURE.md) ([简体中文版](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md)) derives every ranking equation, trap guard, deduplication homomorphism, and client retrieval complexity bound—backed by **20 automated checks** in [`scripts/verify_methodology.py`](scripts/verify_methodology.py).
 
 <div align="center">
-<img src="docs/assets/analytics-math-panels.svg" width="920" alt="Three-panel computed empirical analytics: GitHub star Lorenz curve (G={{gini}}), multi-platform impact saturation and exponential recency decay, and 27-channel capture overlap">
+<img src="docs/assets/analytics-math-panels.svg" width="920" alt="GitHub star concentration (Gini {{gini}}), source counts, impact and recency scores. The top 1% of GitHub repositories account for {{top1_pct}}% of stars.">
 </div>
 
 ### 1. Multi-Platform Normalized Quality Score (`compute_quality_and_flags`)
@@ -163,7 +163,7 @@ Every record packs a 27-bit source mask $`\sigma_i`$: **{{ch1}} entries (`{{ch1_
 ## Architecture & Weekly Automation
 
 <div align="center">
-<img src="docs/assets/architecture-pipeline.svg" width="920" alt="OpenChemIndex 4-stage automated discovery, deduplication, mathematical scoring, and sub-60ms web delivery architecture">
+<img src="docs/assets/architecture-pipeline.svg" width="920" alt="Weekly data flow from {{platforms_n}} platforms through deduplication, classification and validation to the catalog, metadata, Chinese descriptions and changelog.">
 </div>
 
 | Path | Role & Contents |

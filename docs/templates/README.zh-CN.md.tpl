@@ -29,9 +29,9 @@
   <a href="#自动化校验ci-与开源协议">校验与协议</a>
 </p>
 
-<img src="docs/assets/hero-preview.zh.svg" width="920" alt="OpenChemIndex 全景概览：左侧为 14 大化学学科分布与 5 项核心指标，右侧为亚 60ms 双语检索与数理模型不变量">
+<img src="docs/assets/hero-preview.zh.svg" width="920" alt="各学科的收录量和学科交集。条形图列出 {{domains_n}} 个学科的数量与占比，热图显示每对学科共有的条目数。">
 
-<sub>左图：截至 <code>{{sync_date}}</code> 实测同步的 14 大化学学科与 62 个子方向分布；右图：跨越 13 大平台的毫秒级中英双语检索（均值 6.24 ms）及经 <a href="scripts/verify_methodology.py"><code>scripts/verify_methodology.py</code></a> 核验的核心数理不变量。</sub>
+<sub>图 A 的占比以全库 {{total}} 条记录为分母，同一条记录可归入多个学科。图 B 的行列沿用图 A 的学科编号，斜线表示同一学科。</sub>
 
 </div>
 
@@ -70,7 +70,7 @@
 ## 生态全景（13 大代码与科研平台）
 
 <div align="center">
-<img src="docs/assets/ecosystem-panorama.zh.svg" width="920" alt="OpenChemIndex 生态全景：13 大代码与科研平台对数坐标分布、Top 10 编程语言与开源协议守恒分布">
+<img src="docs/assets/ecosystem-panorama.zh.svg" width="920" alt="平台收录量的对数点图和语言、许可证分布。全库有 {{non_gh_pct}}% 的条目来自 GitHub 以外的平台。">
 </div>
 
 <!-- oci:sort-rows col=4 -->
@@ -127,7 +127,7 @@
 > **完整 8 章专题推导白皮书**：[**`docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md`**](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md) 详述了 27 位溯源掩码、跨平台质量函数、长尾 Lorenz 浓度与客户端位运算检索的完整推导，并由 [`scripts/verify_methodology.py`](scripts/verify_methodology.py) 执行 **20 项自动化校验**。
 
 <div align="center">
-<img src="docs/assets/analytics-math-panels.zh.svg" width="920" alt="三联定量分析验证图：GitHub 星标实证 Lorenz 曲线 (G={{gini}})、多平台对数饱和与指数衰减律、以及 27 通道召回分布与交叉重合率">
+<img src="docs/assets/analytics-math-panels.zh.svg" width="920" alt="GitHub 星标的洛伦兹曲线（基尼系数 {{gini}}）、发现渠道、影响力和时效得分。前 1% 的仓库占全部星标的 {{top1_pct}}%。">
 </div>
 
 ### 1. 多平台归一化综合质量评分（`compute_quality_and_flags`）
@@ -163,7 +163,7 @@ G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = {{gini
 ## 系统架构与每周自动同步
 
 <div align="center">
-<img src="docs/assets/architecture-pipeline.zh.svg" width="920" alt="OpenChemIndex 四阶段自动化采集、跨平台去重、数理分类与亚 60ms 双语图谱交付架构">
+<img src="docs/assets/architecture-pipeline.zh.svg" width="920" alt="每周从 {{platforms_n}} 个平台收集条目，合并去重、分类、评分并校验，随后发布目录、元数据、中文简介与更新日志。">
 </div>
 
 | 目录 / 文件 | 职责与核心内容 |

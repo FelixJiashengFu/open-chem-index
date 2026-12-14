@@ -1,132 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 470" role="img" aria-label="OpenChemIndex Architecture Pipeline">
-  <title>OpenChemIndex Architecture Pipeline</title>
-  <defs>
-    <linearGradient id="bg-canvas" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0b1120"/>
-      <stop offset="56%" stop-color="#111827"/>
-      <stop offset="100%" stop-color="#0f172a"/>
-    </linearGradient>
-    <radialGradient id="glow-sapphire" cx="0.16" cy="0.14" r="0.62">
-      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.25"/>
-      <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glow-teal" cx="0.86" cy="0.82" r="0.60">
-      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="bar-sapphire" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#0369a1"/>
-      <stop offset="100%" stop-color="#38bdf8"/>
-    </linearGradient>
-    <linearGradient id="bar-teal" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#0f766e"/>
-      <stop offset="100%" stop-color="#2dd4bf"/>
-    </linearGradient>
-    <linearGradient id="bar-amber" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#c2410c"/>
-      <stop offset="60%" stop-color="#f59e0b"/>
-      <stop offset="100%" stop-color="#fbbf24"/>
-    </linearGradient>
-    <clipPath id="card-clip"><rect width="1160" height="470" rx="24"/></clipPath>
-  </defs>
-  <g clip-path="url(#card-clip)" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif">
-    <rect width="1160" height="470" fill="url(#bg-canvas)"/>
-    <rect width="1160" height="470" fill="url(#glow-sapphire)"/>
-    <rect width="1160" height="470" fill="url(#glow-teal)"/>
-    <rect x="28" y="28" width="1104" height="414" rx="16" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
-    <path d="M28 44 a16 16 0 0 1 16 -16 h1072 a16 16 0 0 1 16 16 v28 h-1104 z" fill="#162033"/>
-    <line x1="28" y1="72" x2="1132" y2="72" stroke="#1e293b" stroke-width="1"/>
-    <circle cx="50" cy="50" r="5.2" fill="#ef4444" fill-opacity="0.85"/>
-    <circle cx="68" cy="50" r="5.2" fill="#f59e0b" fill-opacity="0.85"/>
-    <circle cx="86" cy="50" r="5.2" fill="#10b981" fill-opacity="0.85"/>
-    <text x="106" y="55" fill="#f1f5f9" font-size="13" font-weight="700">OpenChemIndex 4-Stage Automated Discovery, Dedup, Taxonomy &amp; Atlas Architecture</text>
-    <rect x="935" y="39" width="183" height="22" rx="6" fill="#0c4a6e" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1"/>
-    <text x="1026.5" y="53.5" text-anchor="middle" fill="#e0f2fe" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2" font-weight="700">27 Channels -&gt; Sub-60ms</text>
-    <rect x="52" y="94" width="242" height="320" rx="12" fill="#162033" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.3"/>
-    <rect x="52" y="94" width="242" height="52" rx="12" fill="#0c4a6e" fill-opacity="0.55"/>
-    <text x="68" y="117" fill="#f8fafc" font-size="12.5" font-weight="700">1. 13-Platform Sources</text>
-    <text x="68" y="135" fill="#38bdf8" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10">27 Discovery Channels</text>
-    <rect x="64" y="160" width="218" height="48" rx="8" fill="#0b1120" stroke="#1e293b" stroke-width="1"/>
-    <rect x="64" y="160" width="3.5" height="48" rx="1.5" fill="#38bdf8"/>
-    <text x="76" y="179" fill="#e2e8f0" font-size="10.8" font-weight="600">GitHub (7 ch)</text>
-    <text x="76" y="197" fill="#94a3b8" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.3">189 Topics · 191 Orgs</text>
-    <rect x="64" y="220" width="218" height="48" rx="8" fill="#0b1120" stroke="#1e293b" stroke-width="1"/>
-    <rect x="64" y="220" width="3.5" height="48" rx="1.5" fill="#38bdf8"/>
-    <text x="76" y="239" fill="#e2e8f0" font-size="10.8" font-weight="600">Forges &amp; Pkgs</text>
-    <text x="76" y="257" fill="#94a3b8" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.3">GitLab · BB · Conda · PyPI · Julia</text>
-    <rect x="64" y="280" width="218" height="48" rx="8" fill="#0b1120" stroke="#1e293b" stroke-width="1"/>
-    <rect x="64" y="280" width="3.5" height="48" rx="1.5" fill="#38bdf8"/>
-    <text x="76" y="299" fill="#e2e8f0" font-size="10.8" font-weight="600">AI &amp; Archives</text>
-    <text x="76" y="317" fill="#94a3b8" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.3">HuggingFace · Zenodo · Figshare</text>
-    <rect x="64" y="340" width="218" height="48" rx="8" fill="#0b1120" stroke="#1e293b" stroke-width="1"/>
-    <rect x="64" y="340" width="3.5" height="48" rx="1.5" fill="#38bdf8"/>
-    <text x="76" y="359" fill="#e2e8f0" font-size="10.8" font-weight="600">Science &amp; Labs</text>
-    <text x="76" y="377" fill="#94a3b8" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.3">bio.tools · DebiChem · Spack · Web</text>
-    <line x1="296" y1="254" x2="308" y2="254" stroke="#38bdf8" stroke-width="2.2"/>
-    <polygon points="314,254 306,249 306,259" fill="#38bdf8"/>
-    <rect x="318" y="94" width="242" height="320" rx="12" fill="#162033" stroke="#2dd4bf" stroke-opacity="0.45" stroke-width="1.3"/>
-    <rect x="318" y="94" width="242" height="52" rx="12" fill="#064e3b" fill-opacity="0.55"/>
-    <text x="334" y="117" fill="#f8fafc" font-size="12.5" font-weight="700">2. Crawlers &amp; Refresh</text>
-    <text x="334" y="135" fill="#2dd4bf" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10">Fault-Tolerant Pipeline</text>
-    <rect x="330" y="160" width="218" height="48" rx="8" fill="#0b1120" stroke="#1e293b" stroke-width="1"/>
-    <rect x="330" y="160" width="3.5" height="48" rx="1.5" fill="#2dd4bf"/>
-    <text x="342" y="179" fill="#e2e8f0" font-size="10.8" font-weight="600">crawl_github_chem.py</text>
-    <text x="342" y="197" fill="#94a3b8" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.3">GraphQL Sharded + README</text>
-    <rect x="330" y="220" width="218" height="48" rx="8" fill="#0b1120" stroke="#1e293b" stroke-width="1"/>
-    <rect x="330" y="220" width="3.5" height="48" rx="1.5" fill="#2dd4bf"/>
-    <text x="342" y="239" fill="#e2e8f0" font-size="10.8" font-weight="600">crawl_forges_pkgs + ext</text>
-    <text x="342" y="257" fill="#94a3b8" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.3">GitLab/BB/Conda/PyPI/Julia/Spack</text>
-    <rect x="330" y="280" width="218" height="48" rx="8" fill="#0b1120" stroke="#1e293b" stroke-width="1"/>
-    <rect x="330" y="280" width="3.5" height="48" rx="1.5" fill="#2dd4bf"/>
-    <text x="342" y="299" fill="#e2e8f0" font-size="10.8" font-weight="600">crawl_science_ai.py</text>
-    <text x="342" y="317" fill="#94a3b8" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.3">HF/Zenodo/OpenAlex/bio.tools</text>
-    <rect x="330" y="340" width="218" height="48" rx="8" fill="#0b1120" stroke="#1e293b" stroke-width="1"/>
-    <rect x="330" y="340" width="3.5" height="48" rx="1.5" fill="#2dd4bf"/>
-    <text x="342" y="359" fill="#e2e8f0" font-size="10.8" font-weight="600">sync_refresh.py</text>
-    <text x="342" y="377" fill="#94a3b8" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.3">Fast GraphQL Live Refresh</text>
-    <line x1="562" y1="254" x2="574" y2="254" stroke="#38bdf8" stroke-width="2.2"/>
-    <polygon points="580,254 572,249 572,259" fill="#38bdf8"/>
-    <rect x="584" y="94" width="242" height="320" rx="12" fill="#162033" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1.3"/>
-    <rect x="584" y="94" width="242" height="52" rx="12" fill="#431407" fill-opacity="0.55"/>
-    <text x="600" y="117" fill="#f8fafc" font-size="12.5" font-weight="700">3. Dedup &amp; Math Gate</text>
-    <text x="600" y="135" fill="#f59e0b" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10">scripts/taxonomy.py</text>
-    <rect x="596" y="160" width="218" height="48" rx="8" fill="#0b1120" stroke="#1e293b" stroke-width="1"/>
-    <rect x="596" y="160" width="3.5" height="48" rx="1.5" fill="#f59e0b"/>
-    <text x="608" y="179" fill="#e2e8f0" font-size="10.8" font-weight="600">Canonical Dedup</text>
-    <text x="608" y="197" fill="#94a3b8" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.3">Slug + DOI + URL + Homepage</text>
-    <rect x="596" y="220" width="218" height="48" rx="8" fill="#0b1120" stroke="#1e293b" stroke-width="1"/>
-    <rect x="596" y="220" width="3.5" height="48" rx="1.5" fill="#f59e0b"/>
-    <text x="608" y="239" fill="#e2e8f0" font-size="10.8" font-weight="600">Trap Guard</text>
-    <text x="608" y="257" fill="#94a3b8" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.3">Polymer / Crypto / CIF / OrcaSlicer</text>
-    <rect x="596" y="280" width="218" height="48" rx="8" fill="#0b1120" stroke="#1e293b" stroke-width="1"/>
-    <rect x="596" y="280" width="3.5" height="48" rx="1.5" fill="#f59e0b"/>
-    <text x="608" y="299" fill="#e2e8f0" font-size="10.8" font-weight="600">14-Dom / 62-Sub</text>
-    <text x="608" y="317" fill="#94a3b8" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.3">14-bit + 27-bit Bitmasks</text>
-    <rect x="596" y="340" width="218" height="48" rx="8" fill="#0b1120" stroke="#1e293b" stroke-width="1"/>
-    <rect x="596" y="340" width="3.5" height="48" rx="1.5" fill="#f59e0b"/>
-    <text x="608" y="359" fill="#e2e8f0" font-size="10.8" font-weight="600">Quality [1..100]</text>
-    <text x="608" y="377" fill="#94a3b8" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.3">I_p + R(Δt) + Hygiene · 16,309 Gems</text>
-    <line x1="828" y1="254" x2="840" y2="254" stroke="#38bdf8" stroke-width="2.2"/>
-    <polygon points="846,254 838,249 838,259" fill="#38bdf8"/>
-    <rect x="850" y="94" width="242" height="320" rx="12" fill="#162033" stroke="#a78bfa" stroke-opacity="0.45" stroke-width="1.3"/>
-    <rect x="850" y="94" width="242" height="52" rx="12" fill="#2e1065" fill-opacity="0.55"/>
-    <text x="866" y="117" fill="#f8fafc" font-size="12.5" font-weight="700">4. Web Atlas &amp; CI/CD</text>
-    <text x="866" y="135" fill="#a78bfa" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10">React 19 + GitHub Pages</text>
-    <rect x="862" y="160" width="218" height="48" rx="8" fill="#0b1120" stroke="#1e293b" stroke-width="1"/>
-    <rect x="862" y="160" width="3.5" height="48" rx="1.5" fill="#a78bfa"/>
-    <text x="874" y="179" fill="#e2e8f0" font-size="10.8" font-weight="600">21-Col JSON</text>
-    <text x="874" y="197" fill="#94a3b8" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.3">30,648 rows · 9.78 MB</text>
-    <rect x="862" y="220" width="218" height="48" rx="8" fill="#0b1120" stroke="#1e293b" stroke-width="1"/>
-    <rect x="862" y="220" width="3.5" height="48" rx="1.5" fill="#a78bfa"/>
-    <text x="874" y="239" fill="#e2e8f0" font-size="10.8" font-weight="600">Bilingual Engine</text>
-    <text x="874" y="257" fill="#94a3b8" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.3">1,041 ZH + 69-Rule Glossary</text>
-    <rect x="862" y="280" width="218" height="48" rx="8" fill="#0b1120" stroke="#1e293b" stroke-width="1"/>
-    <rect x="862" y="280" width="3.5" height="48" rx="1.5" fill="#a78bfa"/>
-    <text x="874" y="299" fill="#e2e8f0" font-size="10.8" font-weight="600">Sub-60ms Client</text>
-    <text x="874" y="317" fill="#94a3b8" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.3">&lt;60ms Search · Operators &amp; Syn</text>
-    <rect x="862" y="340" width="218" height="48" rx="8" fill="#0b1120" stroke="#1e293b" stroke-width="1"/>
-    <rect x="862" y="340" width="3.5" height="48" rx="1.5" fill="#a78bfa"/>
-    <text x="874" y="359" fill="#e2e8f0" font-size="10.8" font-weight="600">Weekly Auto-Sync</text>
-    <text x="874" y="377" fill="#94a3b8" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.3">Actions + Verify + SVG Gen</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 580" role="img" lang="en" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" fill="currentColor">
+<title id="title">How the weekly catalog is built</title>
+<desc id="desc">The Monday sync is scheduled for 03:00 UTC. GitHub Pages publishes the atlas after validation.</desc>
+<style>.paper{color:#fcfcfa}.ink{color:#182731}.muted{color:#536472}.axis{color:#70818c}.rule{color:#bcc7cb}.grid{color:#dee4e5}.bar{color:#405f73}.accent{color:#006d6b}.heat1{color:#e1edeb}.heat2{color:#bad9d4}.heat3{color:#80b9b1}.heat4{color:#3d9188}.heat5{color:#005c5b}@media (prefers-color-scheme:dark){.paper{color:#10151b}.ink{color:#eef2f4}.muted{color:#a7b5c1}.axis{color:#8899a8}.rule{color:#394651}.grid{color:#28333e}.bar{color:#91afc3}.accent{color:#6ed2bf}.heat1{color:#20333c}.heat2{color:#2c5057}.heat3{color:#3b797a}.heat4{color:#57a69d}.heat5{color:#90e1cd}}text{font-variant-numeric:tabular-nums}</style>
+<rect class="paper" x="0" y="0" width="1100.00" height="580"></rect>
+<text class="accent" x="32" y="53" font-size="24" text-anchor="start" font-family="Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', SimSun, serif" font-weight="600">Fig. 4</text>
+<path class="rule" d="M116 28L116 57" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text class="ink" x="139" y="55" font-size="34" text-anchor="start" font-family="Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', SimSun, serif" font-weight="600">How the weekly catalog is built</text>
+<text class="muted" x="1068" y="51" font-size="16" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">2026-12-14</text>
+<text class="muted" x="32" y="94" font-size="18" text-anchor="start">The Monday sync is scheduled for 03:00 UTC. GitHub Pages publishes the atlas after validation.</text>
+<path class="axis" d="M32 119L1068 119" fill="none" stroke="currentColor" stroke-width="1.3"/>
+<text class="accent" x="32" y="162" font-size="18" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-weight="600">A</text>
+<text class="ink" x="61" y="162" font-size="20" text-anchor="start" font-weight="600">Sources</text>
+<text class="accent" x="381" y="162" font-size="18" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-weight="600">B</text>
+<text class="ink" x="410" y="162" font-size="20" text-anchor="start" font-weight="600">Merge and classify</text>
+<text class="accent" x="381" y="364" font-size="18" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-weight="600">C</text>
+<text class="ink" x="410" y="364" font-size="20" text-anchor="start" font-weight="600">Validate and build</text>
+<text class="accent" x="794" y="162" font-size="18" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-weight="600">D</text>
+<text class="ink" x="823" y="162" font-size="20" text-anchor="start" font-weight="600">Published files</text>
+<text class="ink" x="32" y="220" font-size="18" text-anchor="start" font-weight="600">Code hosts</text>
+<text class="muted" x="32" y="246" font-size="16" text-anchor="start">GitHub, GitLab, SourceForge</text>
+<text class="ink" x="794" y="220" font-size="17" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">repos.json</text>
+<text class="muted" x="794" y="246" font-size="16" text-anchor="start">30,648 entries, 21 columns</text>
+<path class="axis" d="M274 215L314 215" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<path class="axis" d="M736 215L772 215" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<path class="axis" d="M764 210l8 5-8 5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text class="ink" x="32" y="300" font-size="18" text-anchor="start" font-weight="600">Package registries</text>
+<text class="muted" x="32" y="326" font-size="16" text-anchor="start">CRAN, Conda, PyPI, Julia</text>
+<text class="ink" x="794" y="300" font-size="17" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">meta.json</text>
+<text class="muted" x="794" y="326" font-size="16" text-anchor="start">Taxonomy and platform totals</text>
+<path class="axis" d="M274 295L314 295" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<path class="axis" d="M736 295L772 295" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<path class="axis" d="M764 290l8 5-8 5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text class="ink" x="32" y="380" font-size="18" text-anchor="start" font-weight="600">Models and archives</text>
+<text class="muted" x="32" y="406" font-size="16" text-anchor="start">Hugging Face, Zenodo</text>
+<text class="ink" x="794" y="380" font-size="17" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">desc_zh.json</text>
+<text class="muted" x="794" y="406" font-size="16" text-anchor="start">1,041 Chinese descriptions</text>
+<path class="axis" d="M274 375L314 375" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<path class="axis" d="M736 375L772 375" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<path class="axis" d="M764 370l8 5-8 5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text class="ink" x="32" y="460" font-size="18" text-anchor="start" font-weight="600">Directories and papers</text>
+<text class="muted" x="32" y="486" font-size="16" text-anchor="start">bio.tools, NMRbox, OpenAlex</text>
+<text class="ink" x="794" y="460" font-size="17" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">weekly_changelog.json</text>
+<text class="muted" x="794" y="486" font-size="16" text-anchor="start">New entries, releases and trends</text>
+<path class="axis" d="M274 455L314 455" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<path class="axis" d="M736 455L772 455" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<path class="axis" d="M764 450l8 5-8 5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<path class="axis" d="M314 215L314 455" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<path class="accent" d="M314 245L360 245" fill="none" stroke="currentColor" stroke-width="2"/>
+<path class="accent" d="M351 239l9 6-9 6" fill="none" stroke="currentColor" stroke-width="2"/>
+<path class="axis" d="M736 215L736 455" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<path class="accent" d="M705 425L736 425" fill="none" stroke="currentColor" stroke-width="2"/>
+<path class="accent" d="M533 296L533 331" fill="none" stroke="currentColor" stroke-width="2"/>
+<path class="accent" d="M527 322l6 9 6-9" fill="none" stroke="currentColor" stroke-width="2"/>
+<text class="accent" x="381" y="197" font-size="16" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">merge_all_platforms.py</text>
+<text class="ink" x="381" y="229" font-size="16.5" text-anchor="start">Match repository IDs, DOIs and URLs.</text>
+<text class="ink" x="381" y="254" font-size="16.5" text-anchor="start">Use 14 fields and 62 subfields.</text>
+<text class="ink" x="381" y="279" font-size="16.5" text-anchor="start">Score entries and record sources.</text>
+<text class="accent" x="381" y="399" font-size="16" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">verify_catalog.py</text>
+<text class="ink" x="381" y="431" font-size="16.5" text-anchor="start">Check schema, counts and labels.</text>
+<text class="ink" x="381" y="456" font-size="16.5" text-anchor="start">Test scoring rules and benchmarks.</text>
+<text class="ink" x="381" y="481" font-size="16.5" text-anchor="start">Generate figures and build the site.</text>
+<path class="rule" d="M32 517L1068 517" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="32" y="554" font-size="16" text-anchor="start">13 platforms, 27 discovery channels</text>
+<text class="muted" x="1068" y="554" font-size="15" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">public/data/repos.json   9.78 MiB</text>
 </svg>

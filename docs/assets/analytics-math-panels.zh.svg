@@ -1,127 +1,121 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 450" role="img" aria-label="OpenChemIndex Mathematical &amp; Statistical Analytics">
-  <title>OpenChemIndex Mathematical &amp; Statistical Analytics</title>
-  <defs>
-    <linearGradient id="bg-canvas" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0b1120"/>
-      <stop offset="56%" stop-color="#111827"/>
-      <stop offset="100%" stop-color="#0f172a"/>
-    </linearGradient>
-    <radialGradient id="glow-sapphire" cx="0.16" cy="0.14" r="0.62">
-      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.25"/>
-      <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glow-teal" cx="0.86" cy="0.82" r="0.60">
-      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="bar-sapphire" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#0369a1"/>
-      <stop offset="100%" stop-color="#38bdf8"/>
-    </linearGradient>
-    <linearGradient id="bar-teal" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#0f766e"/>
-      <stop offset="100%" stop-color="#2dd4bf"/>
-    </linearGradient>
-    <linearGradient id="bar-amber" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#c2410c"/>
-      <stop offset="60%" stop-color="#f59e0b"/>
-      <stop offset="100%" stop-color="#fbbf24"/>
-    </linearGradient>
-    <clipPath id="card-clip"><rect width="1160" height="450" rx="24"/></clipPath>
-  </defs>
-  <g clip-path="url(#card-clip)" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif">
-    <rect width="1160" height="450" fill="url(#bg-canvas)"/>
-    <rect width="1160" height="450" fill="url(#glow-sapphire)"/>
-    <rect width="1160" height="450" fill="url(#glow-teal)"/>
-    <rect x="28" y="28" width="356" height="394" rx="16" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
-    <path d="M28 44 a16 16 0 0 1 16 -16 h324 a16 16 0 0 1 16 16 v28 h-356 z" fill="#162033"/>
-    <line x1="28" y1="72" x2="384" y2="72" stroke="#1e293b" stroke-width="1"/>
-    <text x="48" y="55" fill="#f1f5f9" font-size="13" font-weight="700">GitHub 星标 Lorenz 曲线 (G=0.8964)</text>
-    <rect x="402" y="28" width="356" height="394" rx="16" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
-    <path d="M402 44 a16 16 0 0 1 16 -16 h324 a16 16 0 0 1 16 16 v28 h-356 z" fill="#162033"/>
-    <line x1="402" y1="72" x2="758" y2="72" stroke="#1e293b" stroke-width="1"/>
-    <text x="422" y="55" fill="#f1f5f9" font-size="13" font-weight="700">多平台对数饱和与指数衰减律</text>
-    <rect x="776" y="28" width="356" height="394" rx="16" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
-    <path d="M776 44 a16 16 0 0 1 16 -16 h324 a16 16 0 0 1 16 16 v28 h-356 z" fill="#162033"/>
-    <line x1="776" y1="72" x2="1132" y2="72" stroke="#1e293b" stroke-width="1"/>
-    <text x="796" y="55" fill="#f1f5f9" font-size="13" font-weight="700">27 通道召回分布与交叉重合率</text>
-    <line x1="146.5" y1="130" x2="146.5" y2="354" stroke="#1e293b" stroke-width="0.8"/>
-    <line x1="76" y1="298.0" x2="358" y2="298.0" stroke="#1e293b" stroke-width="0.8"/>
-    <line x1="217.0" y1="130" x2="217.0" y2="354" stroke="#1e293b" stroke-width="0.8"/>
-    <line x1="76" y1="242.0" x2="358" y2="242.0" stroke="#1e293b" stroke-width="0.8"/>
-    <line x1="287.5" y1="130" x2="287.5" y2="354" stroke="#1e293b" stroke-width="0.8"/>
-    <line x1="76" y1="186.0" x2="358" y2="186.0" stroke="#1e293b" stroke-width="0.8"/>
-    <line x1="358.0" y1="130" x2="358.0" y2="354" stroke="#1e293b" stroke-width="0.8"/>
-    <line x1="76" y1="130.0" x2="358" y2="130.0" stroke="#1e293b" stroke-width="0.8"/>
-    <rect x="76" y="130" width="282" height="224" fill="none" stroke="#334155" stroke-width="1"/>
-    <line x1="76" y1="354" x2="358" y2="130" stroke="#64748b" stroke-dasharray="5 4" stroke-width="1.3"/>
-    <rect x="76" y="130" width="262.4" height="224" fill="#2dd4bf" fill-opacity="0.06"/>
-    <line x1="338.4" y1="130" x2="338.4" y2="354" stroke="#2dd4bf" stroke-dasharray="3 3" stroke-width="1.1"/>
-    <path d="M76.0,354.0 L83.1,354.0 L90.1,354.0 L97.2,354.0 L104.2,354.0 L111.3,354.0 L118.3,354.0 L125.4,354.0 L132.4,354.0 L139.5,354.0 L146.5,354.0 L153.6,354.0 L160.6,354.0 L167.7,354.0 L174.7,353.9 L181.8,353.6 L188.8,353.4 L195.9,353.2 L202.9,353.0 L210.0,352.8 L217.0,352.3 L224.1,351.9 L231.1,351.5 L238.2,350.9 L245.2,350.2 L252.3,349.5 L259.3,348.6 L266.4,347.5 L273.4,346.2 L280.5,344.7 L287.5,342.9 L294.6,340.7 L301.6,338.1 L308.7,334.8 L315.7,330.5 L322.8,325.2 L329.8,318.2 L336.9,308.6 L343.9,293.7 L351.0,266.3 L358.0,130.0 L358,354 L76,354 Z" fill="#38bdf8" fill-opacity="0.18"/>
-    <path d="M76.0,354.0 L83.1,354.0 L90.1,354.0 L97.2,354.0 L104.2,354.0 L111.3,354.0 L118.3,354.0 L125.4,354.0 L132.4,354.0 L139.5,354.0 L146.5,354.0 L153.6,354.0 L160.6,354.0 L167.7,354.0 L174.7,353.9 L181.8,353.6 L188.8,353.4 L195.9,353.2 L202.9,353.0 L210.0,352.8 L217.0,352.3 L224.1,351.9 L231.1,351.5 L238.2,350.9 L245.2,350.2 L252.3,349.5 L259.3,348.6 L266.4,347.5 L273.4,346.2 L280.5,344.7 L287.5,342.9 L294.6,340.7 L301.6,338.1 L308.7,334.8 L315.7,330.5 L322.8,325.2 L329.8,318.2 L336.9,308.6 L343.9,293.7 L351.0,266.3 L358.0,130.0" fill="none" stroke="#38bdf8" stroke-width="2.6"/>
-    <text x="250" y="230" text-anchor="middle" fill="#cbd5e1" font-size="9.6" transform="rotate(-38.5 250 230)">完全均衡线 (G=0)</text>
-    <rect x="84" y="138" width="160" height="44" rx="6" fill="#0b1120" fill-opacity="0.92" stroke="#1e293b"/>
-    <text x="92" y="155" fill="#38bdf8" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.1" font-weight="700">Gini G = 0.8964</text>
-    <text x="92" y="172" fill="#fbbf24" font-size="9.6">Top 1% 占 45.9% 星标</text>
-    <text x="332.4" y="342" text-anchor="end" fill="#5eead4" font-size="9.6" font-weight="600">&lt;60★ 占比 93.0%</text>
-    <text x="217.0" y="374" text-anchor="middle" fill="#94a3b8" font-size="10">累计仓库分位数 F(x)</text>
-    <text x="46" y="242.0" text-anchor="middle" fill="#94a3b8" font-size="10" transform="rotate(-90 46 242.0)">累计星标占比 L(x)</text>
-    <text x="76" y="367" fill="#64748b" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9">0</text>
-    <text x="358" y="367" text-anchor="end" fill="#64748b" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9">1.0</text>
-    <text x="70" y="135" text-anchor="end" fill="#64748b" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9">1.0</text>
-    <rect x="450" y="94" width="282" height="112" fill="#0b1120" fill-opacity="0.55" stroke="#334155" stroke-width="1"/>
-    <path d="M450.0,206.0 L456.3,202.9 L462.5,199.8 L468.8,196.7 L475.1,193.6 L481.3,190.6 L487.6,187.5 L493.9,184.4 L500.1,181.3 L506.4,178.2 L512.7,175.1 L518.9,172.0 L525.2,168.9 L531.5,165.8 L537.7,162.7 L544.0,159.7 L550.3,156.6 L556.5,153.5 L562.8,150.4 L569.1,147.3 L575.3,144.2 L581.6,141.1 L587.9,138.0 L594.1,134.9 L600.4,131.8 L606.7,128.8 L612.9,125.7 L619.2,122.6 L625.5,119.5 L631.7,119.1 L638.0,119.1 L644.3,119.1 L650.5,119.1 L656.8,119.1 L663.1,119.1 L669.3,119.1 L675.6,119.1 L681.9,119.1 L688.1,119.1 L694.4,119.1 L700.7,119.1 L706.9,119.1 L713.2,119.1 L719.5,119.1 L725.7,119.1 L732.0,119.1" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3"/>
-    <path d="M450.0,206.0 L456.3,203.4 L462.5,200.8 L468.8,198.2 L475.1,195.6 L481.3,193.0 L487.6,190.4 L493.9,187.8 L500.1,185.1 L506.4,182.5 L512.7,179.9 L518.9,177.3 L525.2,174.7 L531.5,172.1 L537.7,169.5 L544.0,166.9 L550.3,164.3 L556.5,161.7 L562.8,159.1 L569.1,156.5 L575.3,153.9 L581.6,151.3 L587.9,148.6 L594.1,146.0 L600.4,143.4 L606.7,140.8 L612.9,138.2 L619.2,135.6 L625.5,133.0 L631.7,130.4 L638.0,127.8 L644.3,125.2 L650.5,122.6 L656.8,120.0 L663.1,119.1 L669.3,119.1 L675.6,119.1 L681.9,119.1 L688.1,119.1 L694.4,119.1 L700.7,119.1 L706.9,119.1 L713.2,119.1 L719.5,119.1 L725.7,119.1 L732.0,119.1" fill="none" stroke="#38bdf8" stroke-width="2.4"/>
-    <circle cx="658.9" cy="119.1" r="4.5" fill="#fbbf24" stroke="#0f172a" stroke-width="1.5"/>
-    <text x="724" y="138.1" text-anchor="end" fill="#fbbf24" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="600">s*=2,153★ (45pt)</text>
-    <text x="460" y="108" fill="#38bdf8" font-size="9.4" font-weight="600">GitHub 13.5·log₁₀ vs HF 16·log₁₀</text>
-    <text x="732" y="218" text-anchor="end" fill="#64748b" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="8.8">log₁₀(s+1): 0 → 4.5</text>
-    <rect x="450" y="246" width="282" height="112" fill="#0b1120" fill-opacity="0.55" stroke="#334155" stroke-width="1"/>
-    <path d="M450.0,275.9 L455.2,280.2 L460.3,284.4 L465.5,288.3 L470.6,292.0 L475.8,295.5 L480.9,298.9 L486.1,302.0 L491.2,305.0 L496.4,307.8 L501.5,310.5 L506.7,313.0 L511.8,315.4 L517.0,317.7 L522.1,319.9 L527.3,321.9 L532.4,323.8 L537.6,325.6 L542.7,327.4 L547.9,329.0 L553.0,330.5 L558.2,332.0 L563.3,333.4 L568.5,334.7 L573.6,336.0 L578.8,337.1 L583.9,338.2 L589.1,339.3 L594.2,340.3 L599.4,341.2 L604.5,342.1 L609.7,343.0 L614.8,343.8 L620.0,344.5 L625.1,345.3 L630.3,345.9 L635.4,346.6 L640.6,347.2 L645.7,347.8 L650.9,348.3 L656.0,348.8 L661.2,349.3 L666.3,349.8 L671.5,350.2 L676.6,350.6 L681.8,351.0 L686.9,351.4 L692.1,351.7 L697.2,352.1 L702.4,352.4 L707.5,352.7 L712.7,353.0 L717.8,353.2 L723.0,353.5 L728.1,353.7 L732,358 L450,358 Z" fill="#2dd4bf" fill-opacity="0.16"/>
-    <path d="M450.0,275.9 L455.2,280.2 L460.3,284.4 L465.5,288.3 L470.6,292.0 L475.8,295.5 L480.9,298.9 L486.1,302.0 L491.2,305.0 L496.4,307.8 L501.5,310.5 L506.7,313.0 L511.8,315.4 L517.0,317.7 L522.1,319.9 L527.3,321.9 L532.4,323.8 L537.6,325.6 L542.7,327.4 L547.9,329.0 L553.0,330.5 L558.2,332.0 L563.3,333.4 L568.5,334.7 L573.6,336.0 L578.8,337.1 L583.9,338.2 L589.1,339.3 L594.2,340.3 L599.4,341.2 L604.5,342.1 L609.7,343.0 L614.8,343.8 L620.0,344.5 L625.1,345.3 L630.3,345.9 L635.4,346.6 L640.6,347.2 L645.7,347.8 L650.9,348.3 L656.0,348.8 L661.2,349.3 L666.3,349.8 L671.5,350.2 L676.6,350.6 L681.8,351.0 L686.9,351.4 L692.1,351.7 L697.2,352.1 L702.4,352.4 L707.5,352.7 L712.7,353.0 L717.8,353.2 L723.0,353.5 L728.1,353.7" fill="none" stroke="#2dd4bf" stroke-width="2.4"/>
-    <line x1="515.2" y1="358" x2="515.2" y2="316.9" stroke="#fbbf24" stroke-dasharray="3 3" stroke-width="1.2"/>
-    <circle cx="515.2" cy="316.9" r="4.2" fill="#fbbf24" stroke="#0f172a" stroke-width="1.5"/>
-    <text x="525.2" y="310.9" fill="#fde68a" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.2">t₁/₂ = 253 d (11.0 pt)</text>
-    <text x="460" y="260" fill="#5eead4" font-size="9.4" font-weight="600">活跃度指数衰减 R(Δt) = 22·e^(-Δt/365)</text>
-    <text x="732" y="371" text-anchor="end" fill="#64748b" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="8.8">Δt: 0 → 1,095 days (3 yrs)</text>
-    <text x="794" y="103.0" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.8">topic</text>
-    <rect x="874" y="93.0" width="176" height="12" rx="3" fill="#1e293b" fill-opacity="0.55"/>
-    <rect x="874" y="93.0" width="176.0" height="12" rx="3" fill="url(#bar-sapphire)"/>
-    <text x="1116" y="103.0" text-anchor="end" fill="#e2e8f0" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.6">16,581</text>
-    <text x="794" y="128.5" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.8">readme</text>
-    <rect x="874" y="118.5" width="176" height="12" rx="3" fill="#1e293b" fill-opacity="0.55"/>
-    <rect x="874" y="118.5" width="56.0" height="12" rx="3" fill="url(#bar-sapphire)"/>
-    <text x="1116" y="128.5" text-anchor="end" fill="#e2e8f0" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.6">5,279</text>
-    <text x="794" y="154.0" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.8">org</text>
-    <rect x="874" y="144.0" width="176" height="12" rx="3" fill="#1e293b" fill-opacity="0.55"/>
-    <rect x="874" y="144.0" width="41.9" height="12" rx="3" fill="url(#bar-sapphire)"/>
-    <text x="1116" y="154.0" text-anchor="end" fill="#e2e8f0" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.6">3,944</text>
-    <text x="794" y="179.5" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.8">biotools</text>
-    <rect x="874" y="169.5" width="176" height="12" rx="3" fill="#1e293b" fill-opacity="0.55"/>
-    <rect x="874" y="169.5" width="22.5" height="12" rx="3" fill="url(#bar-amber)"/>
-    <text x="1116" y="179.5" text-anchor="end" fill="#e2e8f0" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.6">2,122</text>
-    <text x="794" y="205.0" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.8">huggingface</text>
-    <rect x="874" y="195.0" width="176" height="12" rx="3" fill="#1e293b" fill-opacity="0.55"/>
-    <rect x="874" y="195.0" width="10.5" height="12" rx="3" fill="url(#bar-amber)"/>
-    <text x="1116" y="205.0" text-anchor="end" fill="#e2e8f0" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.6">990</text>
-    <text x="794" y="230.5" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.8">zenodo</text>
-    <rect x="874" y="220.5" width="176" height="12" rx="3" fill="#1e293b" fill-opacity="0.55"/>
-    <rect x="874" y="220.5" width="8.5" height="12" rx="3" fill="url(#bar-amber)"/>
-    <text x="1116" y="230.5" text-anchor="end" fill="#e2e8f0" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.6">803</text>
-    <text x="794" y="256.0" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.8">openalex</text>
-    <rect x="874" y="246.0" width="176" height="12" rx="3" fill="#1e293b" fill-opacity="0.55"/>
-    <rect x="874" y="246.0" width="7.9" height="12" rx="3" fill="url(#bar-amber)"/>
-    <text x="1116" y="256.0" text-anchor="end" fill="#e2e8f0" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.6">746</text>
-    <text x="794" y="281.5" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.8">conda</text>
-    <rect x="874" y="271.5" width="176" height="12" rx="3" fill="#1e293b" fill-opacity="0.55"/>
-    <rect x="874" y="271.5" width="7.3" height="12" rx="3" fill="url(#bar-amber)"/>
-    <text x="1116" y="281.5" text-anchor="end" fill="#e2e8f0" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.6">685</text>
-    <rect x="794" y="304" width="320" height="96" rx="10" fill="#162033" stroke="#1e293b"/>
-    <text x="806" y="324" fill="#f1f5f9" font-size="10.2" font-weight="700">跨通道互补验证（3,809 个项目 ≥2 通道命中）</text>
-    <rect x="806" y="336" width="259.2" height="16" rx="3" fill="#0284c7"/>
-    <rect x="1065.2" y="336" width="29.5" height="16" rx="2" fill="#14b8a6"/>
-    <rect x="1094.7" y="336" width="7.3" height="16" rx="2" fill="#f59e0b"/>
-    <text x="806" y="370" fill="#bae6fd" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.4">1ch: 26,839 (87.6%)</text>
-    <text x="806" y="387" fill="#5eead4" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.4">2ch: 3,055 (10.0%)  ·  3+ch: 754</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 798" role="img" lang="zh" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" fill="currentColor">
+<title id="title">星标分布、发现渠道与评分模型</title>
+<desc id="desc">在 23,267 个 GitHub 仓库中，星标数排名前 1% 的仓库占全部星标的 45.9%。</desc>
+<style>.paper{color:#fcfcfa}.ink{color:#182731}.muted{color:#536472}.axis{color:#70818c}.rule{color:#bcc7cb}.grid{color:#dee4e5}.bar{color:#405f73}.accent{color:#006d6b}.heat1{color:#e1edeb}.heat2{color:#bad9d4}.heat3{color:#80b9b1}.heat4{color:#3d9188}.heat5{color:#005c5b}@media (prefers-color-scheme:dark){.paper{color:#10151b}.ink{color:#eef2f4}.muted{color:#a7b5c1}.axis{color:#8899a8}.rule{color:#394651}.grid{color:#28333e}.bar{color:#91afc3}.accent{color:#6ed2bf}.heat1{color:#20333c}.heat2{color:#2c5057}.heat3{color:#3b797a}.heat4{color:#57a69d}.heat5{color:#90e1cd}}text{font-variant-numeric:tabular-nums}</style>
+<rect class="paper" x="0" y="0" width="1100.00" height="798"></rect>
+<text class="accent" x="32" y="53" font-size="24" text-anchor="start" font-family="Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', SimSun, serif" font-weight="600">图 3</text>
+<path class="rule" d="M116 28L116 57" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text class="ink" x="139" y="55" font-size="34" text-anchor="start" font-family="Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', SimSun, serif" font-weight="600">星标分布、发现渠道与评分模型</text>
+<text class="muted" x="1068" y="51" font-size="16" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">2026-12-14</text>
+<text class="muted" x="32" y="94" font-size="18" text-anchor="start">在 23,267 个 GitHub 仓库中，星标数排名前 1% 的仓库占全部星标的 45.9%。</text>
+<path class="axis" d="M32 119L1068 119" fill="none" stroke="currentColor" stroke-width="1.3"/>
+<text class="accent" x="32" y="159" font-size="18" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-weight="600">A</text>
+<text class="ink" x="61" y="159" font-size="20" text-anchor="start" font-weight="600">GitHub 星标的洛伦兹曲线</text>
+<text class="accent" x="576" y="159" font-size="18" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-weight="600">B</text>
+<text class="ink" x="605" y="159" font-size="20" text-anchor="start" font-weight="600">发现条目最多的八个渠道</text>
+<path class="rule" d="M550 142L550 448" fill="none" stroke="currentColor" stroke-width="1"/>
+<path class="rule" d="M32 469L1068 469" fill="none" stroke="currentColor" stroke-width="1"/>
+<path class="rule" d="M550 492L550 773" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="32" y="189" font-size="16" text-anchor="start">星标累计占比</text>
+<text class="accent" x="521" y="189" font-size="16" text-anchor="end" font-weight="600">Gini = 0.8964</text>
+<path class="axis" d="M92 386L498 386" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="81" y="391" font-size="14.5" text-anchor="end">0%</text>
+<path class="grid" d="M92 342.5L498 342.5" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="81" y="347.5" font-size="14.5" text-anchor="end">25%</text>
+<path class="grid" d="M92 299L498 299" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="81" y="304" font-size="14.5" text-anchor="end">50%</text>
+<path class="grid" d="M92 255.5L498 255.5" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="81" y="260.5" font-size="14.5" text-anchor="end">75%</text>
+<path class="grid" d="M92 212L498 212" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="81" y="217" font-size="14.5" text-anchor="end">100%</text>
+<path class="axis" d="M92 386L92 212" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="92" y="410" font-size="14.5" text-anchor="middle">0%</text>
+<path class="axis" d="M193.5 386L193.5 391" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="193.5" y="410" font-size="14.5" text-anchor="middle">25%</text>
+<path class="axis" d="M295 386L295 391" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="295" y="410" font-size="14.5" text-anchor="middle">50%</text>
+<path class="axis" d="M396.5 386L396.5 391" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="396.5" y="410" font-size="14.5" text-anchor="middle">75%</text>
+<path class="axis" d="M498 386L498 391" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="498" y="410" font-size="14.5" text-anchor="middle">100%</text>
+<path class="axis" d="M92 386L498 212" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text class="muted" x="123" y="275" font-size="15" text-anchor="start">均等分布</text>
+<path class="accent" d="M92.000 386.000L227.496 386.000L283.701 385.074L317.885 383.947L339.627 382.873L355.297 381.840L366.971 380.878L377.353 379.852L385.328 378.932L392.255 378.019L398.380 377.111L403.545 376.260L408.292 375.399L412.514 374.564L416.353 373.742L419.424 373.034L422.094 372.374L424.851 371.647L427.451 370.919L429.755 370.236L431.953 369.547L434.065 368.851L436.071 368.157L437.956 367.474L440.085 366.667L441.777 365.998L443.313 365.365L445.006 364.640L446.262 364.081L447.675 363.429L449.054 362.771L450.101 362.253L451.218 361.683L452.282 361.121L453.469 360.476L454.620 359.831L455.528 359.308L456.610 358.666L457.499 358.123L458.354 357.588L459.262 357.005L459.995 356.522L460.728 356.027L461.321 355.616L462.176 355.011L462.944 354.454L463.345 354.156L463.921 353.720L464.427 353.328L464.898 352.955L465.509 352.462L466.015 352.045L466.434 351.693L467.009 351.200L467.655 350.636L467.969 350.357L468.318 350.041L468.789 349.606L469.103 349.311L469.435 348.994L469.732 348.706L470.011 348.430L470.517 347.921L470.988 347.440L471.320 347.096L471.511 346.893L471.860 346.519L472.192 346.159L472.489 345.831L472.890 345.382L473.204 345.025L473.326 344.884L473.553 344.618L473.937 344.163L474.269 343.764L474.495 343.488L474.652 343.293L474.897 342.988L475.158 342.655L475.350 342.409L475.542 342.159L475.734 341.906L475.944 341.626L476.171 341.320L476.432 340.962L476.659 340.648L476.816 340.428L477.043 340.107L477.183 339.907L477.357 339.654L477.497 339.449L477.758 339.061L478.160 338.459L478.387 338.115L478.544 337.874L478.666 337.685L478.840 337.412L479.050 337.081L479.189 336.858L479.364 336.576L479.556 336.263L479.730 335.975L479.835 335.801L480.044 335.449L480.254 335.094L480.411 334.825L480.585 334.523L480.690 334.340L480.830 334.094L481.109 333.597L481.196 333.440L481.353 333.156L481.405 333.060L481.597 332.706L481.754 332.413L481.877 332.184L481.999 331.952L482.103 331.752L482.278 331.416L482.383 331.212L482.470 331.041L482.505 330.972L482.592 330.798L482.766 330.448L482.889 330.200L482.941 330.093L482.993 329.985L483.115 329.732L483.290 329.367L483.482 328.962L483.534 328.850L483.604 328.701L483.796 328.287L483.901 328.059L483.988 327.868L484.058 327.714L484.197 327.403L484.389 326.973L484.494 326.737L484.599 326.499L484.669 326.339L484.756 326.137L484.826 325.975L484.913 325.771L485.017 325.525L485.087 325.359L485.244 324.984L485.279 324.900L485.349 324.731L485.471 324.433L485.558 324.219L485.698 323.874L485.768 323.700L485.855 323.481L485.907 323.349L485.925 323.305L485.960 323.216L486.064 322.947L486.152 322.720L486.222 322.537L486.274 322.399L486.344 322.214L486.379 322.121L486.431 321.980L486.553 321.650L486.623 321.460L486.693 321.269L486.745 321.125L486.850 320.835L486.885 320.738L486.972 320.494L487.111 320.101L487.146 320.002L487.181 319.902L487.216 319.802L487.321 319.500L487.408 319.247L487.443 319.145L487.583 318.736L487.617 318.633L487.687 318.426L487.775 318.166L487.809 318.061L487.897 317.798L487.932 317.692L487.984 317.533L488.036 317.372L488.106 317.157L488.211 316.833L488.246 316.724L488.281 316.615L488.385 316.286L488.455 316.065L488.612 315.565L488.664 315.398L488.682 315.342L488.734 315.173L488.752 315.116L488.787 315.002L488.822 314.888L488.874 314.715L488.909 314.600L488.961 314.426L489.013 314.250L489.118 313.899L489.170 313.722L489.240 313.485L489.310 313.247L489.345 313.127L489.362 313.067L489.415 312.886L489.485 312.643L489.519 312.521L489.537 312.460L489.554 312.399L489.607 312.213L489.642 312.089L489.694 311.902L489.711 311.839L489.729 311.776L489.781 311.585L489.816 311.457L489.834 311.393L489.868 311.263L489.886 311.199L489.991 310.807L490.043 310.610L490.060 310.544L490.095 310.412L490.130 310.279L490.252 309.812L490.305 309.611L490.357 309.410L490.392 309.274L490.462 309.001L490.479 308.933L490.549 308.658L490.566 308.589L490.619 308.381L490.671 308.172L490.724 307.962L490.758 307.821L490.793 307.680L490.811 307.609L490.828 307.537L490.898 307.251L490.950 307.035L490.968 306.963L490.985 306.891L491.038 306.672L491.073 306.526L491.090 306.453L491.107 306.379L491.160 306.158L491.230 305.861L491.247 305.787L491.317 305.488L491.334 305.413L491.352 305.337L491.404 305.109L491.421 305.033L491.491 304.727L491.526 304.574L491.544 304.497L491.579 304.340L491.613 304.183L491.631 304.104L491.648 304.025L491.683 303.866L491.701 303.786L491.770 303.465L491.858 303.062L491.928 302.739L491.962 302.577L492.015 302.333L492.032 302.251L492.067 302.085L492.085 302.002L492.137 301.751L492.207 301.416L492.242 301.246L492.294 300.992L492.329 300.822L492.381 300.566L492.399 300.480L492.416 300.394L492.434 300.308L492.468 300.135L492.486 300.048L492.521 299.873L492.556 299.697L492.573 299.609L492.643 299.255L492.660 299.166L492.713 298.898L492.748 298.718L492.765 298.628L492.783 298.538L492.800 298.447L492.817 298.356L492.835 298.265L492.852 298.173L492.887 297.988L492.905 297.896L492.940 297.710L492.975 297.523L493.009 297.336L493.044 297.148L493.079 296.959L493.097 296.864L493.132 296.673L493.149 296.577L493.184 296.385L493.219 296.191L493.254 295.997L493.306 295.703L493.341 295.506L493.358 295.408L493.428 295.012L493.446 294.913L493.481 294.713L493.515 294.513L493.533 294.413L493.550 294.312L493.585 294.110L493.620 293.906L493.655 293.702L493.707 293.395L493.725 293.292L493.742 293.189L493.760 293.086L493.812 292.773L493.830 292.669L493.847 292.564L493.882 292.353L493.917 292.142L493.934 292.035L493.952 291.929L494.004 291.604L494.021 291.496L494.056 291.278L494.074 291.169L494.091 291.059L494.109 290.949L494.126 290.838L494.161 290.617L494.179 290.506L494.196 290.394L494.213 290.282L494.231 290.168L494.266 289.940L494.301 289.710L494.318 289.594L494.370 289.245L494.405 289.012L494.440 288.778L494.493 288.426L494.510 288.308L494.545 288.071L494.562 287.952L494.580 287.833L494.615 287.594L494.632 287.475L494.685 287.111L494.702 286.990L494.719 286.868L494.754 286.624L494.772 286.501L494.789 286.378L494.824 286.131L494.842 286.007L494.859 285.882L494.877 285.757L494.894 285.631L494.911 285.505L494.929 285.377L494.946 285.249L494.964 285.121L494.981 284.992L494.999 284.861L495.016 284.730L495.034 284.598L495.051 284.465L495.068 284.331L495.103 284.062L495.121 283.927L495.156 283.656L495.173 283.520L495.191 283.384L495.208 283.248L495.226 283.112L495.243 282.975L495.260 282.837L495.295 282.558L495.313 282.418L495.330 282.278L495.348 282.137L495.365 281.995L495.383 281.852L495.400 281.708L495.417 281.564L495.435 281.420L495.452 281.275L495.470 281.130L495.487 280.984L495.505 280.838L495.522 280.689L495.540 280.540L495.557 280.391L495.575 280.238L495.592 280.085L495.609 279.930L495.627 279.775L495.644 279.620L495.679 279.309L495.697 279.153L495.714 278.996L495.732 278.839L495.749 278.681L495.766 278.523L495.801 278.206L495.819 278.047L495.836 277.887L495.871 277.567L495.906 277.246L495.923 277.084L495.958 276.759L495.976 276.596L495.993 276.429L496.011 276.262L496.028 276.094L496.046 275.924L496.063 275.753L496.081 275.580L496.098 275.406L496.115 275.230L496.133 275.053L496.150 274.875L496.168 274.697L496.185 274.517L496.203 274.336L496.220 274.155L496.238 273.973L496.255 273.791L496.272 273.608L496.290 273.422L496.307 273.234L496.325 273.045L496.342 272.856L496.360 272.667L496.377 272.476L496.395 272.279L496.430 271.881L496.447 271.681L496.464 271.476L496.482 271.270L496.499 271.063L496.517 270.855L496.534 270.647L496.552 270.436L496.569 270.223L496.587 270.011L496.604 269.798L496.621 269.583L496.639 269.364L496.656 269.144L496.674 268.924L496.691 268.702L496.709 268.475L496.726 268.245L496.744 268.013L496.761 267.780L496.779 267.547L496.796 267.304L496.813 267.055L496.831 266.802L496.848 266.548L496.866 266.291L496.883 266.033L496.901 265.774L496.918 265.507L496.953 264.971L496.970 264.699L496.988 264.425L497.005 264.149L497.023 263.869L497.040 263.588L497.058 263.305L497.075 263.020L497.093 262.732L497.110 262.433L497.128 262.132L497.145 261.829L497.162 261.519L497.180 261.197L497.197 260.873L497.215 260.544L497.232 260.204L497.250 259.862L497.267 259.516L497.285 259.158L497.302 258.796L497.319 258.419L497.337 258.032L497.354 257.626L497.372 257.217L497.389 256.805L497.407 256.386L497.424 255.966L497.442 255.541L497.459 255.105L497.477 254.668L497.494 254.210L497.511 253.745L497.529 253.259L497.546 252.755L497.564 252.251L497.581 251.745L497.599 251.230L497.616 250.706L497.634 250.168L497.651 249.628L497.668 249.071L497.686 248.488L497.703 247.904L497.721 247.309L497.738 246.704L497.756 246.089L497.773 245.471L497.791 244.784L497.808 244.079L497.826 243.363L497.843 242.630L497.860 241.721L497.878 240.698L497.895 239.623L497.913 238.364L497.930 236.841L497.948 234.771L497.965 232.220L497.983 229.409L498.000 212.000" fill="none" stroke="currentColor" stroke-width="3"/>
+<text class="muted" x="294" y="443" font-size="16" text-anchor="middle">按星标从少到多排列的仓库累计占比</text>
+<path class="rule" d="M739 181.5L739 381.5" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="ink" x="576" y="199" font-size="16" text-anchor="start">GitHub 主题</text>
+<rect class="bar" x="739" y="189" width="237.00" height="10"></rect>
+<text class="ink" x="1068" y="199" font-size="16" text-anchor="end" font-weight="600">16,581</text>
+<text class="ink" x="576" y="224" font-size="16" text-anchor="start">README 检索</text>
+<rect class="bar" x="739" y="214" width="75.46" height="10"></rect>
+<text class="ink" x="1068" y="224" font-size="16" text-anchor="end" font-weight="600">5,279</text>
+<text class="ink" x="576" y="249" font-size="16" text-anchor="start">组织与课题组</text>
+<rect class="bar" x="739" y="239" width="56.37" height="10"></rect>
+<text class="ink" x="1068" y="249" font-size="16" text-anchor="end" font-weight="600">3,944</text>
+<text class="ink" x="576" y="274" font-size="16" text-anchor="start">bio.tools</text>
+<rect class="bar" x="739" y="264" width="30.33" height="10"></rect>
+<text class="ink" x="1068" y="274" font-size="16" text-anchor="end" font-weight="600">2,122</text>
+<text class="ink" x="576" y="299" font-size="16" text-anchor="start">Hugging Face</text>
+<rect class="bar" x="739" y="289" width="14.15" height="10"></rect>
+<text class="ink" x="1068" y="299" font-size="16" text-anchor="end" font-weight="600">990</text>
+<text class="ink" x="576" y="324" font-size="16" text-anchor="start">Zenodo</text>
+<rect class="bar" x="739" y="314" width="11.48" height="10"></rect>
+<text class="ink" x="1068" y="324" font-size="16" text-anchor="end" font-weight="600">803</text>
+<text class="ink" x="576" y="349" font-size="16" text-anchor="start">OpenAlex</text>
+<rect class="bar" x="739" y="339" width="10.66" height="10"></rect>
+<text class="ink" x="1068" y="349" font-size="16" text-anchor="end" font-weight="600">746</text>
+<text class="ink" x="576" y="374" font-size="16" text-anchor="start">Conda</text>
+<rect class="bar" x="739" y="364" width="9.79" height="10"></rect>
+<text class="ink" x="1068" y="374" font-size="16" text-anchor="end" font-weight="600">685</text>
+<text class="muted" x="576" y="416" font-size="16" text-anchor="start">3,809 条记录（12.4%）由多个渠道发现。</text>
+<text class="muted" x="576" y="442" font-size="16" text-anchor="start">各渠道分别计数，同一条记录可计入多行。</text>
+<text class="accent" x="32" y="511" font-size="18" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-weight="600">C</text>
+<text class="ink" x="61" y="511" font-size="20" text-anchor="start" font-weight="600">影响力得分</text>
+<text class="accent" x="576" y="511" font-size="18" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-weight="600">D</text>
+<text class="ink" x="605" y="511" font-size="20" text-anchor="start" font-weight="600">更新时效得分</text>
+<path class="accent" d="M32 540L64 540" fill="none" stroke="currentColor" stroke-width="3"/>
+<text class="ink" x="73" y="545" font-size="15.5" text-anchor="start">GitHub 星标</text>
+<path class="bar" d="M220 540L252 540" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 4"/>
+<text class="ink" x="261" y="545" font-size="15.5" text-anchor="start">Hugging Face 点赞</text>
+<path class="axis" d="M92 708L498 708" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="81" y="713" font-size="14.5" text-anchor="end">0</text>
+<path class="grid" d="M92 662.333L498 662.333" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="81" y="667.333" font-size="14.5" text-anchor="end">15</text>
+<path class="grid" d="M92 616.667L498 616.667" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="81" y="621.667" font-size="14.5" text-anchor="end">30</text>
+<path class="grid" d="M92 571L498 571" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="81" y="576" font-size="14.5" text-anchor="end">45</text>
+<path class="axis" d="M92 708L92 571" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="92" y="732" font-size="14.5" text-anchor="middle">0</text>
+<path class="axis" d="M193.5 708L193.5 713" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="193.5" y="732" font-size="14.5" text-anchor="middle">1</text>
+<path class="axis" d="M295 708L295 713" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="295" y="732" font-size="14.5" text-anchor="middle">2</text>
+<path class="axis" d="M396.5 708L396.5 713" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="396.5" y="732" font-size="14.5" text-anchor="middle">3</text>
+<path class="axis" d="M498 708L498 713" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="498" y="732" font-size="14.5" text-anchor="middle">4</text>
+<path class="accent" d="M92.000 708.000L430.333 571.000L498.000 571.000" fill="none" stroke="currentColor" stroke-width="3"/>
+<path class="bar" d="M92.000 708.000L377.469 571.000L498.000 571.000" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="7 5"/>
+<text class="muted" x="294" y="766" font-size="16" text-anchor="middle">log₁₀（星标数或点赞数 + 1），下载量设为 0</text>
+<text class="muted" x="576" y="545" font-size="16" text-anchor="start">已知更新时间时，分值随时间指数衰减。</text>
+<path class="axis" d="M623 708L1042 708" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="612" y="713" font-size="14.5" text-anchor="end">0</text>
+<path class="grid" d="M623 639.5L1042 639.5" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="612" y="644.5" font-size="14.5" text-anchor="end">11</text>
+<path class="grid" d="M623 571L1042 571" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="612" y="576" font-size="14.5" text-anchor="end">22</text>
+<path class="axis" d="M623 708L623 571" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="623" y="732" font-size="14.5" text-anchor="middle">0</text>
+<path class="axis" d="M762.667 708L762.667 713" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="762.667" y="732" font-size="14.5" text-anchor="middle">365</text>
+<path class="axis" d="M902.333 708L902.333 713" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="902.333" y="732" font-size="14.5" text-anchor="middle">730</text>
+<path class="axis" d="M1042 708L1042 713" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="1042" y="732" font-size="14.5" text-anchor="middle">1,095</text>
+<path class="axis" d="M719.81 708L719.81 639.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path class="accent" d="M623.000 571.000L624.913 572.864L626.826 574.702L628.740 576.516L630.653 578.305L632.566 580.069L634.479 581.810L636.393 583.527L638.306 585.220L640.219 586.891L642.132 588.538L644.046 590.164L645.959 591.767L647.872 593.348L649.785 594.908L651.699 596.447L653.612 597.965L655.525 599.462L657.438 600.938L659.352 602.395L661.265 603.832L663.178 605.249L665.091 606.647L667.005 608.026L668.918 609.386L670.831 610.728L672.744 612.051L674.658 613.356L676.571 614.644L678.484 615.914L680.397 617.167L682.311 618.403L684.224 619.622L686.137 620.824L688.050 622.010L689.963 623.180L691.877 624.334L693.790 625.472L695.703 626.595L697.616 627.703L699.530 628.795L701.443 629.873L703.356 630.936L705.269 631.984L707.183 633.019L709.096 634.039L711.009 635.045L712.922 636.037L714.836 637.017L716.749 637.982L718.662 638.935L720.575 639.875L722.489 640.801L724.402 641.716L726.315 642.617L728.228 643.507L730.142 644.384L732.055 645.250L733.968 646.104L735.881 646.946L737.795 647.776L739.708 648.596L741.621 649.404L743.534 650.201L745.447 650.988L747.361 651.763L749.274 652.528L751.187 653.283L753.100 654.028L755.014 654.762L756.927 655.486L758.840 656.201L760.753 656.905L762.667 657.601L764.580 658.286L766.493 658.963L768.406 659.630L770.320 660.288L772.233 660.937L774.146 661.577L776.059 662.209L777.973 662.832L779.886 663.446L781.799 664.053L783.712 664.650L785.626 665.240L787.539 665.822L789.452 666.396L791.365 666.962L793.279 667.520L795.192 668.071L797.105 668.614L799.018 669.150L800.932 669.679L802.845 670.200L804.758 670.714L806.671 671.222L808.584 671.722L810.498 672.215L812.411 672.702L814.324 673.183L816.237 673.656L818.151 674.124L820.064 674.584L821.977 675.039L823.890 675.487L825.804 675.930L827.717 676.366L829.630 676.797L831.543 677.221L833.457 677.640L835.370 678.053L837.283 678.460L839.196 678.862L841.110 679.259L843.023 679.650L844.936 680.035L846.849 680.416L848.763 680.791L850.676 681.161L852.589 681.526L854.502 681.887L856.416 682.242L858.329 682.592L860.242 682.938L862.155 683.279L864.068 683.615L865.982 683.947L867.895 684.274L869.808 684.597L871.721 684.916L873.635 685.230L875.548 685.539L877.461 685.845L879.374 686.146L881.288 686.444L883.201 686.737L885.114 687.026L887.027 687.312L888.941 687.593L890.854 687.871L892.767 688.145L894.680 688.415L896.594 688.681L898.507 688.944L900.420 689.203L902.333 689.459L904.247 689.711L906.160 689.960L908.073 690.206L909.986 690.448L911.900 690.686L913.813 690.922L915.726 691.154L917.639 691.384L919.553 691.610L921.466 691.833L923.379 692.053L925.292 692.270L927.205 692.484L929.119 692.695L931.032 692.903L932.945 693.108L934.858 693.311L936.772 693.511L938.685 693.708L940.598 693.902L942.511 694.094L944.425 694.283L946.338 694.470L948.251 694.654L950.164 694.836L952.078 695.015L953.991 695.191L955.904 695.366L957.817 695.538L959.731 695.707L961.644 695.874L963.557 696.039L965.470 696.202L967.384 696.363L969.297 696.521L971.210 696.677L973.123 696.831L975.037 696.983L976.950 697.133L978.863 697.281L980.776 697.427L982.689 697.570L984.603 697.712L986.516 697.852L988.429 697.990L990.342 698.127L992.256 698.261L994.169 698.393L996.082 698.524L997.995 698.653L999.909 698.780L1001.822 698.906L1003.735 699.029L1005.648 699.151L1007.562 699.272L1009.475 699.391L1011.388 699.508L1013.301 699.623L1015.215 699.737L1017.128 699.850L1019.041 699.961L1020.954 700.070L1022.868 700.178L1024.781 700.284L1026.694 700.389L1028.607 700.493L1030.521 700.595L1032.434 700.696L1034.347 700.795L1036.260 700.893L1038.174 700.990L1040.087 701.085L1042.000 701.179" fill="none" stroke="currentColor" stroke-width="3"/>
+<circle class="accent" cx="719.81" cy="639.50" r="5.5"/>
+<text class="accent" x="742" y="622" font-size="15" text-anchor="start" font-weight="600">253 天，11 分</text>
+<text class="muted" x="832" y="766" font-size="16" text-anchor="middle">距上次更新的天数</text>
 </svg>
