@@ -48,7 +48,8 @@ export function App() {
     } catch {
       // ignore storage errors
     }
-    return 'zh';
+    // English entry links for first-time visitors. The lang filter selects a programming language.
+    return new URLSearchParams(window.location.search).get('ui') === 'en' ? 'en' : 'zh';
   });
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [searchController] = useState(createInputController);

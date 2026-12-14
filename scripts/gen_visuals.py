@@ -8,7 +8,7 @@ Reads public/data/{meta.json,repos.json,desc_zh.json} and scripts/taxonomy.py to
   - docs/assets/ecosystem-panorama.svg / .zh.svg
   - docs/assets/analytics-math-panels.svg / .zh.svg
   - docs/assets/architecture-pipeline.svg / .zh.svg
-  - docs/assets/social-preview.svg
+  - docs/assets/logo.svg (from public/favicon.svg) and social-preview.svg
 """
 
 from __future__ import annotations
@@ -684,47 +684,57 @@ def build_architecture_svg(lang: str, stats: dict[str, Any]) -> str:
 # 5. GitHub Social Preview Banner (social-preview.svg)
 # ---------------------------------------------------------------------------
 
-def build_social_preview_svg(stats: dict[str, Any]) -> str:
-    total = stats["total"]
-    sync_date = stats["sync_date"]
-    lines = [
-        # Mini benzene atlas emblem on left
-        '    <rect x="64" y="132" width="376" height="376" rx="86" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="3"/>',
-        '    <circle cx="252" cy="320" r="144" fill="none" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="5" stroke-dasharray="10 10"/>',
-        '    <ellipse cx="252" cy="320" rx="76" ry="144" fill="none" stroke="#38bdf8" stroke-opacity="0.16" stroke-width="4"/>',
-        '    <ellipse cx="252" cy="320" rx="144" ry="62" fill="none" stroke="#2dd4bf" stroke-opacity="0.16" stroke-width="4"/>',
-        '    <polygon points="252,228 331.7,274 331.7,366 252,412 172.3,366 172.3,274" fill="#38bdf8" fill-opacity="0.14" stroke="#38bdf8" stroke-width="12" stroke-linejoin="round"/>',
-        '    <circle cx="252" cy="320" r="52" fill="none" stroke="#2dd4bf" stroke-width="7" stroke-dasharray="12 8"/>',
-        '    <circle cx="252" cy="320" r="12" fill="#f8fafc" stroke="#2dd4bf" stroke-width="5"/>',
-        '    <path d="M 150.2 421.8 A 144 144 0 0 0 385.5 266.1" fill="none" stroke="#fbbf24" stroke-width="11" stroke-linecap="round"/>',
-        '    <circle cx="385.5" cy="266.1" r="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="4"/>',
-        # Right Typography & Live Metrics
-        '    <text x="492" y="218" fill="#f8fafc" font-size="60" font-weight="800" letter-spacing="-1">OpenChemIndex</text>',
-        '    <text x="492" y="266" fill="#38bdf8" font-size="24" font-weight="600">全球多平台开源化学工具图谱 · Global Chemistry Atlas</text>',
-        '    <text x="492" y="314" fill="#cbd5e1" font-size="18.5">Exhaustive, weekly-synced directory across GitHub, GitLab, Hugging Face,</text>',
-        '    <text x="492" y="342" fill="#cbd5e1" font-size="18.5">Zenodo, CRAN, Bioconductor, Conda, bio.tools, NMRbox &amp; academic sites.</text>',
+def build_social_preview_svg(stats: dict[str, Any], logo: str) -> str:
+    """Set the site mark into a field of tiles like the atlas search mosaic."""
+    meta = stats["meta"]
+    platforms = sum(p["count"] > 0 for p in meta["platforms"])
+    domains = len(meta["domains"])
+    rows = [
+        ["Mg", "Al", "Si", "P"],
+        ["Ca", "", "", "Co"],
+        ["Zn", "", "", "Kr"],
+        ["Cd", "Sn", "Sb", "Te"],
     ]
-    badges = [
-        (f"{total:,} Tools", "#38bdf8", "#0c4a6e"),
-        ("13 Platforms", "#2dd4bf", "#064e3b"),
-        ("14 Domains · 62 Subs", "#fbbf24", "#431407"),
-        ("Bilingual ZH+EN", "#a78bfa", "#2e1065"),
-    ]
-    bx = 492
-    for btxt, bcol, bbg in badges:
-        bw = len(btxt) * 9.5 + 28
-        lines.extend([
-            f'    <rect x="{bx}" y="392" width="{bw:.0f}" height="40" rx="10" fill="{bbg}" stroke="{bcol}" stroke-opacity="0.7" stroke-width="1.5"/>',
-            f'    <text x="{bx + bw/2:.1f}" y="418" text-anchor="middle" fill="#f8fafc" font-family="{FONT_MONO}" font-size="15" font-weight="700">{esc(btxt)}</text>',
-        ])
-        bx += int(bw) + 14
-    lines.append(f'    <text x="492" y="486" fill="#64748b" font-family="{FONT_MONO}" font-size="15">felixjiashengfu.github.io/open-chem-index/ · Synced {sync_date}</text>')
-    return _svg_shell(1280, 640, "OpenChemIndex Social Preview", "\n".join(lines))
+    colors = ("#60bdff", "#42df99", "#c197ff", "#ff657c", "#ffd054")
+    tiles = []
+    for row, symbols in enumerate(rows):
+        for col, symbol in enumerate(symbols):
+            if not symbol:
+                continue
+            x, y = 686 + col * 140, 46 + row * 140
+            color = colors[(col * 2 + row * 3 + 1) % len(colors)]
+            opacity = 0.12 if col in (0, 3) and row in (0, 3) else 0.24
+            tiles.append(
+                f'    <g transform="translate({x} {y})" opacity="{opacity}">'
+                f'<rect width="128" height="128" rx="28" fill="{color}"/>'
+                f'<text x="64" y="80" text-anchor="middle" fill="#fff" font-size="44" font-weight="600">{symbol}</text></g>'
+            )
+    # Embed the mark so the preview also renders in viewers that block external files.
+    mark = logo.strip().replace("<svg ", '<svg x="826" y="186" width="268" height="268" ', 1)
+    return "\n".join([
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" role="img" aria-label="OpenChemIndex">',
+        '  <title>OpenChemIndex · Open-source chemistry software</title>',
+        '  <rect width="1280" height="640" fill="#0b0c10"/>',
+        f'  <g font-family="{FONT_SANS}">',
+        *tiles,
+        mark,
+        f'    <text x="70" y="157" fill="#64dfac" font-size="22" font-family="{FONT_MONO}">UPDATED WEEKLY  /  EN + ZH</text>',
+        '    <text x="64" y="278" fill="#f8f9fc" font-size="82" letter-spacing="-2.6" font-weight="300">Open<tspan font-weight="700">ChemIndex</tspan></text>',
+        '    <text x="70" y="359" fill="#d8dae3" font-size="33">Search open-source chemistry tools</text>',
+        '    <text x="70" y="404" fill="#d8dae3" font-size="33">from GitHub, Zenodo, CRAN and more.</text>',
+        f'    <text x="70" y="499" fill="#abb2c4" font-size="21" font-family="{FONT_MONO}">{stats["total"]:,} entries · {platforms} platforms · {domains} fields</text>',
+        f'    <text x="70" y="540" fill="#abb2c4" font-size="17" font-family="{FONT_MONO}">felixjiashengfu.github.io/open-chem-index/ · {stats["sync_date"]}</text>',
+        '  </g>',
+        '</svg>',
+        '',
+    ])
 
 
 def main() -> int:
     stats = load_live_stats()
+    logo = (ROOT / "public" / "favicon.svg").read_text(encoding="utf-8")
     outputs = {
+        "logo.svg": logo,
         "hero-preview.svg": build_hero_svg("en", stats),
         "hero-preview.zh.svg": build_hero_svg("zh", stats),
         "ecosystem-panorama.svg": build_ecosystem_svg("en", stats),
@@ -733,7 +743,7 @@ def main() -> int:
         "analytics-math-panels.zh.svg": build_math_panels_svg("zh", stats),
         "architecture-pipeline.svg": build_architecture_svg("en", stats),
         "architecture-pipeline.zh.svg": build_architecture_svg("zh", stats),
-        "social-preview.svg": build_social_preview_svg(stats),
+        "social-preview.svg": build_social_preview_svg(stats, logo),
     }
     for fname, content in outputs.items():
         ET.fromstring(content)  # strict XML parse check

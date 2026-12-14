@@ -1,77 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="OpenChemIndex">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="OpenChemIndex">
   <title>OpenChemIndex</title>
-  <defs>
-    <linearGradient id="oci-tile" x1="0" y1="0" x2="0.22" y2="1" gradientUnits="objectBoundingBox">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="55%" stop-color="#111c33"/>
-      <stop offset="100%" stop-color="#070d19"/>
-    </linearGradient>
-    <radialGradient id="oci-glow-cyan" cx="0.24" cy="0.22" r="0.68">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
-      <stop offset="55%" stop-color="#0284c7" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#070d19" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="oci-glow-teal" cx="0.78" cy="0.78" r="0.68">
-      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.30"/>
-      <stop offset="60%" stop-color="#0f766e" stop-opacity="0.08"/>
-      <stop offset="100%" stop-color="#070d19" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="oci-glow-amber" cx="0.80" cy="0.22" r="0.48">
-      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.20"/>
-      <stop offset="100%" stop-color="#070d19" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="oci-hex-stroke" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="50%" stop-color="#e0f2fe"/>
-      <stop offset="100%" stop-color="#2dd4bf"/>
-    </linearGradient>
-    <linearGradient id="oci-hex-fill" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0.06"/>
-    </linearGradient>
-    <linearGradient id="oci-sweep" x1="259" y1="765" x2="844" y2="378" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0284c7"/>
-      <stop offset="55%" stop-color="#2dd4bf"/>
-      <stop offset="100%" stop-color="#fbbf24"/>
-    </linearGradient>
-  </defs>
-
-  <!-- Rounded squircle tile matching the *-rs / FelixJiashengFu flagship aesthetic -->
-  <rect x="48" y="48" width="928" height="928" rx="212" fill="url(#oci-tile)"/>
-  <rect x="48" y="48" width="928" height="928" rx="212" fill="url(#oci-glow-cyan)"/>
-  <rect x="48" y="48" width="928" height="928" rx="212" fill="url(#oci-glow-teal)"/>
-  <rect x="48" y="48" width="928" height="928" rx="212" fill="url(#oci-glow-amber)"/>
-  <rect x="52" y="52" width="920" height="920" rx="208" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="5"/>
-
-  <!-- Global Atlas meridians & orbital reference circle (r = 358) -->
-  <circle cx="512" cy="512" r="358" fill="none" stroke="#38bdf8" stroke-opacity="0.15" stroke-width="12" stroke-dasharray="20 22"/>
-  <ellipse cx="512" cy="512" rx="188" ry="358" fill="none" stroke="#38bdf8" stroke-opacity="0.12" stroke-width="9"/>
-  <ellipse cx="512" cy="512" rx="358" ry="152" fill="none" stroke="#2dd4bf" stroke-opacity="0.12" stroke-width="9"/>
-
-  <!-- Centered regular aromatic benzene ring (radius 224 around 512,512) -->
-  <!-- Vertices at 30, 90, 150, 210, 270, 330 deg from +x axis:
-       (512, 288), (706.0, 400.0), (706.0, 624.0), (512, 736), (318.0, 624.0), (318.0, 400.0) -->
-  <polygon points="512,288 706,400 706,624 512,736 318,624 318,400"
-           fill="url(#oci-hex-fill)" stroke="url(#oci-hex-stroke)" stroke-width="32" stroke-linejoin="round"/>
-
-  <!-- Inner delocalized aromatic pi-ring + central atlas core -->
-  <circle cx="512" cy="512" r="126" fill="none" stroke="#7dd3fc" stroke-opacity="0.72" stroke-width="18" stroke-dasharray="28 18" stroke-linecap="round"/>
-  <circle cx="512" cy="512" r="46" fill="#38bdf8" fill-opacity="0.22"/>
-  <circle cx="512" cy="512" r="22" fill="#f8fafc" stroke="#2dd4bf" stroke-width="10"/>
-
-  <!-- Six aromatic vertex atom beacons -->
-  <circle cx="512" cy="288" r="24" fill="#0f172a" stroke="#f8fafc" stroke-width="12"/>
-  <circle cx="706" cy="400" r="24" fill="#0f172a" stroke="#38bdf8" stroke-width="12"/>
-  <circle cx="706" cy="624" r="24" fill="#0f172a" stroke="#2dd4bf" stroke-width="12"/>
-  <circle cx="512" cy="736" r="24" fill="#0f172a" stroke="#f8fafc" stroke-width="12"/>
-  <circle cx="318" cy="624" r="24" fill="#0f172a" stroke="#2dd4bf" stroke-width="12"/>
-  <circle cx="318" cy="400" r="24" fill="#0f172a" stroke="#38bdf8" stroke-width="12"/>
-
-  <!-- Multi-platform discovery sweep arc (135 deg CCW to -22 deg, matching concentric r=358 family arc) -->
-  <path d="M 258.9 765.1 A 358 358 0 0 0 843.9 377.9"
-        fill="none" stroke="url(#oci-sweep)" stroke-width="32" stroke-linecap="round"/>
-  <!-- Satellite platform beacon at arc tip (-22 deg) and bottom-left origin (135 deg) -->
-  <circle cx="843.9" cy="377.9" r="36" fill="#fbbf24" fill-opacity="0.26"/>
-  <circle cx="843.9" cy="377.9" r="19" fill="#fef3c7" stroke="#f59e0b" stroke-width="10"/>
-  <circle cx="258.9" cy="765.1" r="18" fill="#0f172a" stroke="#38bdf8" stroke-width="10"/>
+  <desc>Oxygen, carbon, helium and indium spell O, C, He, In from OpenChemIndex.</desc>
+  <style>
+    @media (max-width: 63px) {
+      .oci-numbers { display: none }
+      .oci-symbols { transform: translateY(-6px) }
+    }
+    @media (max-width: 20px) {
+      .oci-symbols { display: none }
+    }
+  </style>
+  <path fill="#ff657c" d="M34 0H81Q96 0 96 15V87Q96 96 87 96H15Q0 96 0 81V34Q0 0 34 0Z"/>
+  <path fill="#42df99" d="M119 0H166Q200 0 200 34V81Q200 96 185 96H113Q104 96 104 87V15Q104 0 119 0Z"/>
+  <path fill="#c197ff" d="M15 104H87Q96 104 96 113V185Q96 200 81 200H34Q0 200 0 166V119Q0 104 15 104Z"/>
+  <path fill="#60bdff" d="M113 104H185Q200 104 200 119V166Q200 200 166 200H119Q104 200 104 185V113Q104 104 113 104Z"/>
+  <g class="oci-numbers" fill="none" stroke="#101323" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path transform="translate(1 -2)" d="M16 18.6a3.65 3.15 0 1 1 7.3 0a3.65 3.15 0 1 1-7.3 0M15.4 25.2a4.25 3.45 0 1 1 8.5 0a4.25 3.45 0 1 1-8.5 0"/>
+    <path transform="translate(0 -2)" d="M126.5 17.6C125 14 118.7 14 118.7 22.9C118.7 30.8 127 29.8 127 24.4C127 19.1 119 19.2 118.8 24"/>
+    <path transform="translate(1 -4)" d="M14.5 122.6C15.1 117.1 23.2 117.4 22.7 122.6C22.5 125.1 19.2 127 14.6 131H23"/>
+    <path transform="translate(0 -4)" d="M126 131V118.7H124.2L118 127.4H128.4M131.8 129C133.4 132.8 139.7 132.5 139.7 124.3C139.7 116 131.4 117.1 131.4 122.2C131.4 127.6 139.6 127.2 139.6 122.6"/>
+  </g>
+  <g class="oci-symbols" fill="#101323" fill-rule="evenodd">
+    <!-- O / C -->
+    <path d="M48 29C17.5 29 17.5 79 48 79S78.5 29 48 29ZM48 39C63 39 63 69 48 69S33 39 48 39Z"/>
+    <path d="M174 46H162.4C160 35 141.5 35.9 141.5 54S160.2 73 162.4 62H174C171 85.3 130 86.5 130 54C130 21.5 171.3 22.6 174 46Z"/>
+    <!-- He / In -->
+    <path d="M12 136H22V153H38V136H48V180H38V162H22V180H12Z"/>
+    <path d="M84 166.6H62C62.1 174.4 72.2 176.2 74.5 171.1H83.7C81.3 184.9 52 185.3 52 163.8C52 140.8 85.9 140.4 84 166.6ZM62 160.4H74.3C73.9 152 62.8 152.1 62 160.4Z"/>
+    <path d="M124 136H147V144H141V172H147V180H124V172H130V144H124Z"/>
+    <path d="M152 147.5H161.8V152.2C166.5 143.4 183 144.4 183 158.6V180H172.9V161.1C172.9 153.1 162.2 153.7 162.2 161.8V180H152Z"/>
+  </g>
 </svg>

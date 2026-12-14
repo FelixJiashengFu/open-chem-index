@@ -41,28 +41,29 @@ export function Header({ lang, onToggleLang, dark, onToggleTheme, activeTab, onC
   ];
 
   const iconBtn =
-    'press inline-flex h-9 items-center justify-center gap-1.5 rounded-full px-2.5 text-[13px] font-medium cursor-pointer hover:bg-[var(--accent-primary-soft)]';
+    'press inline-flex h-9 items-center justify-center gap-1.5 rounded-full px-2 lg:px-2.5 text-[13px] font-medium cursor-pointer hover:bg-[var(--accent-primary-soft)]';
 
   return (
     <header
       className="sticky top-0 z-30 backdrop-blur-md"
       style={{ backgroundColor: 'color-mix(in srgb, var(--bg-canvas) 86%, transparent)' }}
     >
-      <Column className="flex h-16 items-center justify-between gap-3">
+      <Column className="flex h-16 items-center justify-between gap-3 max-[360px]:gap-1">
         <button
           type="button"
           aria-label={t(lang, 'homeLink')}
           onClick={onHome}
-          className="press flex items-center text-[19px] tracking-tight cursor-pointer shrink-0"
+          className="press flex items-center text-[16px] max-[360px]:text-[14px] lg:text-[19px] tracking-tight cursor-pointer shrink-0"
           style={{ color: 'var(--text-primary)' }}
         >
+          <img src="./favicon.svg?v=elements" alt="" width="32" height="32" className="mr-2 size-7 max-[360px]:mr-1.5 max-[360px]:size-6 lg:size-8" />
           <span className="font-light">Open</span>
           <span className="font-semibold">ChemIndex</span>
         </button>
 
         <nav
           aria-label={t(lang, 'primaryViews')}
-          className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-0.5 rounded-full border p-1"
+          className="hidden md:flex xl:absolute xl:left-1/2 xl:-translate-x-1/2 whitespace-nowrap md:max-lg:[&>*]:px-1.5 items-center gap-0.5 rounded-full border p-1"
           style={{ borderColor: 'var(--border-default)', backgroundColor: 'var(--bg-surface)' }}
         >
           {navLinks.map((item) =>
@@ -105,7 +106,7 @@ export function Header({ lang, onToggleLang, dark, onToggleTheme, activeTab, onC
           </a>
           <button type="button" onClick={onToggleLang} aria-label={t(lang, 'toggleLang')} title={t(lang, 'toggleLang')} className={iconBtn}>
             <Languages className="w-4 h-4" aria-hidden="true" />
-            <span className="hidden sm:inline">{zh ? 'EN' : '中文'}</span>
+            <span className="hidden min-[880px]:inline">{zh ? 'EN' : '中文'}</span>
           </button>
           <button
             type="button"

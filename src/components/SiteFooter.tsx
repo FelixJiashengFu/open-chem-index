@@ -55,7 +55,7 @@ export function SiteFooter({ lang, version, meta, onChangeTab, onToggleLang }: S
       <Column className="py-12 grid gap-10 md:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div className="max-w-sm">
           <div className="flex items-center gap-2.5">
-            <img src="./favicon.svg" alt="" aria-hidden="true" className="w-8 h-8 rounded-lg" />
+            <img src="./favicon.svg?v=elements" alt="" aria-hidden="true" width="32" height="32" />
             <span className="text-[17px] tracking-tight" style={{ color: 'var(--text-primary)' }}>
               <span className="font-light">Open</span>
               <span className="font-semibold">ChemIndex</span>
