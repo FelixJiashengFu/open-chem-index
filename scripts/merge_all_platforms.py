@@ -3,20 +3,22 @@ OpenChemIndex v2.0 Multi-Platform Merger & Catalog Builder.
 
 Preserves all verified GitHub repositories from public/data/repos.json (and any
 snapshotted non-GitHub records on weekly runs), merges external platform crawls:
-  - .cache/ext_forges_pkgs.json   (GitLab, SourceForge, Codeberg, Conda, CRAN, Bioc, Maven)
+  - .cache/ext_forges_pkgs.json   (GitLab, Bitbucket, SourceForge, Codeberg, Conda, CRAN, Bioc, Maven)
+  - .cache/ext_ecosystems.json    (PyPI, Julia, MATLAB, DebiChem, Spack)
   - .cache/ext_science_ai.json    (Zenodo, Figshare, Hugging Face, bio.tools, RSD, AiiDA, ms-utils, NMRbox, Galaxy, OpenAlex)
+  - .cache/ext_pkg_installs.json  (Optional GitHub slug -> crates/npm install command map)
   - data/non_github_seeds.json    (Curated landmark non-GitHub chemistry software)
 
 Performs smart cross-platform deduplication:
   1. External records linking to an existing github.com/owner/repo enrich that GitHub
      record (srcMask, homepage, installCmd, peer-reviewed flag, topics) instead of duplicating.
-  2. Standalone non-GitHub records deduplicate by normalized canonical URL / (platform, id),
-     pass scripts/taxonomy.py multi-platform relevance + classification + 0..100 quality scoring,
-     and are emitted as first-class records in v2 public/data/{meta,repos,weekly_changelog}.json.
+  2. Standalone non-GitHub records deduplicate by normalized canonical URL / (platform, id) /
+     DOI / unique homepage, pass scripts/taxonomy.py multi-platform relevance + classification +
+     0..100 quality scoring, and are emitted as first-class records in v2 public/data/*.json.
 
 Usage:
   python -u scripts/merge_all_platforms.py --mode full
-  python -u scripts/merge_all_platforms.py --mode weekly
+  python -u scripts/merge_all_platforms.py --mode weekly --reclassify
 """
 
 from __future__ import annotations
@@ -37,6 +39,15 @@ PUBLIC_DATA_DIR = ROOT_DIR / "public" / "data"
 CACHE_DIR = ROOT_DIR / ".cache"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from http_utils import write_json_atomic  # noqa: E402
+from normalizers import (  # noqa: E402
+    extract_doi,
+    extract_github_slug,
+    normalize_homepage,
+    normalize_language,
+    normalize_license,
+    normalize_url,
+)
 from taxonomy import (  # noqa: E402
     DOMAINS,
     DOMAIN_INDEX,
@@ -54,17 +65,6 @@ from taxonomy import (  # noqa: E402
     score_chemistry_relevance,
 )
 
-GITHUB_URL_RE = re.compile(
-    r"https?://(?:www\.)?github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)",
-    re.IGNORECASE,
-)
-
-NON_REPO_OWNERS = {
-    "topics", "orgs", "users", "marketplace", "sponsors", "features", "enterprise",
-    "pricing", "about", "login", "signup", "settings", "explore", "trending",
-    "collections", "events", "security", "solutions", "apps", "search",
-}
-
 V2_FIELDS = [
     "fullName", "desc", "stars", "forks", "langIdx", "licIdx",
     "pushedDays", "createdDate", "flags", "primaryDomIdx", "domMask",
@@ -72,79 +72,31 @@ V2_FIELDS = [
     "starsDelta", "quality", "platformIdx", "url", "installCmd",
 ]
 
-
-def extract_github_slug(url: str | None) -> str | None:
-    if not url:
-        return None
-    m = GITHUB_URL_RE.search(url.strip())
-    if not m:
-        return None
-    owner, repo = m.group(1), m.group(2)
-    repo = repo.rstrip(".,);:]\"'/")
-    if repo.endswith(".git"):
-        repo = repo[:-4]
-    if not owner or not repo or owner.lower() in NON_REPO_OWNERS:
-        return None
-    if repo.lower() in {"issues", "pulls", "wiki", "releases", "actions", "blob", "tree", "archive"}:
-        return None
-    return f"{owner}/{repo}".lower()
+_GENERIC_HOMEPAGE_HOSTS = {
+    "github.com", "gitlab.com", "bitbucket.org", "codeberg.org",
+    "cran.r-project.org", "bioconductor.org", "pypi.org", "anaconda.org",
+    "zenodo.org", "figshare.com", "huggingface.co", "sourceforge.net",
+    "bio.tools", "doi.org", "dx.doi.org", "central.sonatype.com",
+    "search.maven.org", "juliahub.com", "www.mathworks.com", "mathworks.com",
+    "crates.io", "npmjs.com", "salsa.debian.org", "packages.spack.io",
+    "arxiv.org", "sciencedirect.com", "springer.com", "nature.com",
+    "onlinelibrary.wiley.com", "pubs.acs.org", "pubs.rsc.org",
+    "joss.theoj.org", "readthedocs.io", "github.io",
+}
 
 
-def normalize_url(url: str | None) -> str:
-    if not url:
+def _homepage_dedup_key(raw_homepage: str | None) -> str:
+    hp = normalize_homepage(raw_homepage)
+    if not hp:
         return ""
-    raw = url.strip()
-    if not raw:
-        return ""
+    norm = normalize_url(hp)
     try:
-        p = urllib.parse.urlparse(raw)
-        if not p.scheme or not p.netloc:
-            return raw.lower().rstrip("/")
-        host = p.netloc.lower()
-        if host.startswith("www."):
-            host = host[4:]
-        path = re.sub(r"/+", "/", p.path).rstrip("/")
-        if path.endswith(".git"):
-            path = path[:-4]
-        # Preserve query only when path is generic (e.g. ?id=...)
-        query = f"?{p.query}" if p.query and len(path) <= 2 else ""
-        return f"https://{host}{path.lower()}{query}"
+        host = urllib.parse.urlparse(norm).netloc.lower()
     except Exception:
-        return raw.lower().rstrip("/")
-
-
-def normalize_license(lic: str | None) -> str:
-    val = (lic or "").strip()
-    if not val:
         return ""
-    upper = val.upper()
-    if upper in ("NOASSERTION", "UNSPECIFIED", "NONE", "OTHER", "UNKNOWN", "CUSTOM"):
+    if not host or host in _GENERIC_HOMEPAGE_HOSTS or host.endswith(".github.io") or host.endswith(".readthedocs.io"):
         return ""
-    return val[:40]
-
-
-def normalize_language(lang: str | None) -> str:
-    val = (lang or "").strip()
-    if not val or val.lower() in ("other", "unknown", "none", "n/a"):
-        return "Other"
-    aliases = {
-        "python3": "Python",
-        "py": "Python",
-        "c++": "C++",
-        "cpp": "C++",
-        "js": "JavaScript",
-        "ts": "TypeScript",
-        "r": "R",
-        "fortran 90": "Fortran",
-        "fortran90": "Fortran",
-        "fortran 77": "Fortran",
-        "matlab": "MATLAB",
-        "octave": "MATLAB",
-        "julia": "Julia",
-        "shell": "Shell",
-        "bash": "Shell",
-    }
-    return aliases.get(val.lower(), val[:32])
+    return norm
 
 
 def prefer_install_cmd(existing: str, incoming: str) -> str:
@@ -244,13 +196,21 @@ def _load_existing_catalog(
 
         url = str(row[19]) if len(row) > 19 and row[19] else ""
         install_cmd = str(row[20]) if len(row) > 20 and row[20] else ""
+        topics = [str(t) for t in (row[13] or [])[:10]]
+        homepage = normalize_homepage(str(row[14] or ""))
 
         rec = {
             "full_name": full_name,
             "desc": str(row[1] or "")[:240],
             "stars": int(row[2] or 0),
             "forks": int(row[3] or 0),
-            "language": normalize_language(lang),
+            "language": normalize_language(
+                lang,
+                platform=plat_id,
+                url=f"https://github.com/{full_name}" if plat_id == "github" else url,
+                topics=topics,
+                install_cmd=install_cmd,
+            ),
             "license": normalize_license(lic),
             "pushed_days": int(row[6]),
             "created_date": str(row[7] or "")[:10],
@@ -259,8 +219,8 @@ def _load_existing_catalog(
             "dom_mask": int(row[10]),
             "sub_idxs": [int(x) for x in (row[11] or [])],
             "src_mask": new_src_mask,
-            "topics": [str(t) for t in (row[13] or [])[:10]],
-            "homepage": str(row[14] or ""),
+            "topics": topics,
+            "homepage": homepage,
             "release_tag": str(row[15] or ""),
             "release_date": release_dates.get(key, ""),
             "stars_delta": int(row[16] or 0),
@@ -353,13 +313,145 @@ def _merge_external_raw(existing: dict[str, Any], incoming: dict[str, Any]) -> d
     return merged
 
 
-def merge_all_platforms(mode: str = "full") -> None:
+def _signals_from_mask(mask: int) -> set[str]:
+    return {SOURCES[i] for i in range(len(SOURCES)) if int(mask) & (1 << i)}
+
+
+def _reclassify_existing_record(
+    rec: dict[str, Any],
+    *,
+    is_github: bool,
+    now: datetime,
+    chem_orgs: set[str],
+    seed_entry: dict[str, Any] | None = None,
+) -> tuple[bool, str, dict[str, Any]]:
+    """
+    Re-audit, re-normalize, and re-classify a loaded GitHub or carried-over non-GitHub record
+    using the latest taxonomy, normalizers, and trap filters.
+    """
+    full_name = str(rec.get("full_name") or "").strip()
+    plat = "github" if is_github else normalize_platform(rec.get("platform") or "academic-web")
+    sigs = _signals_from_mask(int(rec.get("src_mask") or 0))
+    if seed_entry is not None:
+        sigs.add("seed")
+    if not sigs:
+        sigs.add(normalize_source(plat) or ("topic" if is_github else "academic"))
+
+    repo_url = f"https://github.com/{full_name}" if is_github else str(rec.get("url") or "")
+    hp = normalize_homepage(rec.get("homepage"))
+    if normalize_url(hp) == normalize_url(repo_url):
+        hp = ""
+    lang = normalize_language(
+        rec.get("language"),
+        platform=plat,
+        url=repo_url,
+        topics=rec.get("topics"),
+        install_cmd=rec.get("install_cmd"),
+    )
+    lic = normalize_license(rec.get("license"))
+    old_flags = int(rec.get("flags") or 0)
+    is_archived = bool(old_flags & 1)
+    is_peer_reviewed = bool(old_flags & 8) or ("joss" in sigs) or ("openalex" in sigs)
+
+    norm_rec = {
+        "full_name": full_name,
+        "platform": plat,
+        "description": str(rec.get("desc") or "").strip(),
+        "stars": int(rec.get("stars") or 0),
+        "forks": int(rec.get("forks") or 0),
+        "downloads": 0,
+        "language": lang,
+        "license": lic,
+        "is_archived": is_archived,
+        "is_fork": False,
+        "is_peer_reviewed": is_peer_reviewed,
+        "homepage": hp,
+        "topics": list(rec.get("topics") or []),
+        "release_tag": str(rec.get("release_tag") or "").strip(),
+    }
+
+    accepted, rel_score, reason = score_chemistry_relevance(
+        norm_rec,
+        sigs,
+        seed_entry=seed_entry,
+        chem_orgs=chem_orgs,
+    )
+    if not accepted:
+        return False, reason, rec
+
+    primary_dom, doms, subs, is_awesome = classify_repo(norm_rec, sigs, seed_entry=seed_entry)
+    p_days = int(rec.get("pushed_days") or 0)
+    c_date = str(rec.get("created_date") or "")
+    c_days = days_since(c_date, now) if c_date else p_days
+
+    if old_flags & 2:
+        norm_rec["newly_discovered"] = True
+    quality, new_flags = compute_quality_and_flags(
+        norm_rec,
+        relevance_score=rel_score,
+        pushed_days_ago=p_days,
+        created_days_ago=c_days,
+        signals=sigs,
+        is_awesome=is_awesome,
+    )
+    if old_flags & 8:
+        new_flags |= 8
+    if is_github:
+        new_flags &= ~32
+    else:
+        new_flags |= 32
+
+    dom_mask = 0
+    for d_id in doms:
+        if d_id in DOMAIN_INDEX:
+            dom_mask |= 1 << DOMAIN_INDEX[d_id]
+    if dom_mask == 0:
+        dom_mask = 1 << DOMAIN_INDEX[primary_dom]
+
+    src_mask = int(rec.get("src_mask") or 0)
+    for s_name in sigs:
+        ns = normalize_source(s_name)
+        if ns and ns in SOURCE_BIT:
+            src_mask |= SOURCE_BIT[ns]
+
+    sub_idxs = [SUBCATEGORY_INDEX[s] for s in subs if s in SUBCATEGORY_INDEX]
+
+    updated = dict(rec)
+    updated.update(
+        {
+            "language": lang,
+            "license": lic,
+            "homepage": hp,
+            "flags": new_flags,
+            "primary_dom_idx": DOMAIN_INDEX[primary_dom],
+            "dom_mask": dom_mask,
+            "sub_idxs": sub_idxs,
+            "src_mask": src_mask,
+            "quality": quality,
+        }
+    )
+    return True, "accepted", updated
+
+
+def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> None:
+    if reclassify is None:
+        reclassify = mode == "full"
     now = datetime.now(timezone.utc)
     now_iso = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     today_str = now.strftime("%Y-%m-%d")
 
     STATE_DIR.mkdir(parents=True, exist_ok=True)
     PUBLIC_DATA_DIR.mkdir(parents=True, exist_ok=True)
+
+    # Load trusted pure-chemistry organizations (excluding mega non-chem orgs inside taxonomy.py)
+    chem_orgs: set[str] = set()
+    sources_cfg_path = DATA_DIR / "sources_config.json"
+    if sources_cfg_path.exists():
+        try:
+            cfg = json.loads(sources_cfg_path.read_text(encoding="utf-8"))
+            chem_orgs = {str(o).strip().lower() for o in (cfg.get("chem_orgs") or []) if o}
+        except Exception as e:
+            print(f"  [Warn] Failed reading {sources_cfg_path}: {e}")
 
     # 1. Load existing GitHub catalog from public/data/ (and previous snapshot on weekly runs)
     gh_records, existing_non_gh = _load_existing_catalog(
@@ -415,26 +507,84 @@ def merge_all_platforms(mode: str = "full") -> None:
         except Exception as e:
             print(f"  [Warn] Failed reading {gh_refresh_path}: {e}")
 
-    # Load GitHub seeds map (for seed signal verification)
+    # Load GitHub & non-GitHub seeds maps (for seed signal verification and classification guarantees)
     gh_seeds_list = _load_json_list(DATA_DIR / "seeds.json")
-    gh_seeds_keys = {str(s.get("repo") or "").lower() for s in gh_seeds_list if s.get("repo")}
-    for sk in gh_seeds_keys:
+    gh_seeds_map = {str(s.get("repo") or "").lower(): s for s in gh_seeds_list if s.get("repo")}
+    for sk in gh_seeds_map:
         if sk in gh_records:
             gh_records[sk]["src_mask"] |= SOURCE_BIT["seed"]
 
+    # Optional external package install command map (from crawl_github_chem crates/npm passes)
+    ext_pkg_path = CACHE_DIR / "ext_pkg_installs.json"
+    if ext_pkg_path.exists():
+        try:
+            ext_pkgs = json.loads(ext_pkg_path.read_text(encoding="utf-8"))
+            if isinstance(ext_pkgs, dict):
+                applied_cmds = 0
+                for slug, cmd in ext_pkgs.items():
+                    sk = str(slug).lower()
+                    if sk in gh_records and cmd:
+                        gh_records[sk]["install_cmd"] = prefer_install_cmd(
+                            gh_records[sk].get("install_cmd", ""), str(cmd)
+                        )
+                        applied_cmds += 1
+                if applied_cmds:
+                    print(f"[Load] Applied {applied_cmds} package install commands from {ext_pkg_path.name}")
+        except Exception as e:
+            print(f"  [Warn] Failed reading {ext_pkg_path}: {e}")
+
+    # Re-audit & re-classify all existing GitHub records when --reclassify (or --mode full) is enabled
+    gh_before_reclass = len(gh_records)
+    dropped_gh_samples: list[tuple[int, str, str]] = []
+    reject_reasons: dict[str, int] = {}
+    filtered_out = 0
+
+    if reclassify and gh_records:
+        kept_gh: dict[str, dict[str, Any]] = {}
+        for k, rec in gh_records.items():
+            accepted, reason, updated = _reclassify_existing_record(
+                rec,
+                is_github=True,
+                now=now,
+                chem_orgs=chem_orgs,
+                seed_entry=gh_seeds_map.get(k),
+            )
+            if accepted:
+                kept_gh[k] = updated
+            else:
+                filtered_out += 1
+                reject_reasons[reason] = reject_reasons.get(reason, 0) + 1
+                dropped_gh_samples.append((int(rec.get("stars") or 0), rec["full_name"], reason))
+        gh_records = kept_gh
+        dropped_gh_samples.sort(key=lambda x: (-x[0], x[1].lower()))
+        print(
+            f"[Reclassify] GitHub audit: kept={len(gh_records)}/{gh_before_reclass} "
+            f"(purged {gh_before_reclass - len(gh_records)} false positives)"
+        )
+
     # 2. Load external platform crawls + curated non-GitHub seeds
     raw_forges = _load_json_list(CACHE_DIR / "ext_forges_pkgs.json")
+    raw_eco = _load_json_list(CACHE_DIR / "ext_ecosystems.json")
     raw_science = _load_json_list(CACHE_DIR / "ext_science_ai.json")
     raw_seeds = _load_json_list(DATA_DIR / "non_github_seeds.json")
 
+    ng_seeds_by_name: dict[str, dict[str, Any]] = {}
+    ng_seeds_by_url: dict[str, dict[str, Any]] = {}
+    for seed in raw_seeds:
+        if seed.get("full_name"):
+            ng_seeds_by_name[str(seed["full_name"]).strip().lower()] = seed
+        if seed.get("url"):
+            ng_seeds_by_url[normalize_url(seed["url"])] = seed
+
     print(
         f"[Load] External inputs: ext_forges_pkgs={len(raw_forges)}, "
-        f"ext_science_ai={len(raw_science)}, non_github_seeds={len(raw_seeds)}"
+        f"ext_ecosystems={len(raw_eco)}, ext_science_ai={len(raw_science)}, "
+        f"non_github_seeds={len(raw_seeds)}"
     )
 
     # Normalize incoming external records into unified format
     all_ext: list[dict[str, Any]] = []
-    for item in raw_forges + raw_science:
+    for item in raw_forges + raw_eco + raw_science:
         rec = dict(item)
         src = normalize_source(rec.get("source")) or normalize_source(rec.get("platform")) or "academic"
         rec["_signals"] = {src}
@@ -454,17 +604,19 @@ def merge_all_platforms(mode: str = "full") -> None:
 
     # 3. Smart Cross-Platform Deduplication:
     #    - Match against existing GitHub repos via github_url (or url/homepage if pointing to github.com)
-    #    - Otherwise deduplicate standalone non-GitHub records by normalized URL / (platform, id)
+    #    - Otherwise deduplicate standalone non-GitHub records by normalized URL / (platform, id) / DOI / unique homepage
     enriched_github_count = 0
     standalone_by_key: dict[str, dict[str, Any]] = {}
     url_to_key: dict[str, str] = {}
     id_to_key: dict[str, str] = {}
+    doi_to_key: dict[str, str] = {}
+    homepage_to_key: dict[str, str] = {}
 
     for rec in all_ext:
         plat = normalize_platform(rec.get("platform") or rec.get("source") or "academic-web")
         rec["platform"] = plat
         url = (rec.get("url") or "").strip()
-        homepage = (rec.get("homepage") or "").strip()
+        homepage = normalize_homepage(rec.get("homepage"))
         gh_url = (rec.get("github_url") or "").strip()
 
         # Detect GitHub link for cross-platform enrichment (skip if record is an explicit non-GitHub forge seed
@@ -489,7 +641,9 @@ def merge_all_platforms(mode: str = "full") -> None:
             elif url and not extract_github_slug(url) and not target.get("homepage") and plat in (
                 "cran-bioc", "biotools-rsd", "spectro-dir", "journals"
             ):
-                target["homepage"] = url
+                safe_hp = normalize_homepage(url)
+                if safe_hp:
+                    target["homepage"] = safe_hp
             # Merge missing topics (up to 10)
             if rec.get("topics") and len(target["topics"]) < 10:
                 seen_t = {t.lower() for t in target["topics"]}
@@ -515,17 +669,30 @@ def merge_all_platforms(mode: str = "full") -> None:
         if not url:
             continue
         rec["url"] = url
+        rec["homepage"] = homepage
 
         norm_u = normalize_url(url)
         rec_id = str(rec.get("id") or rec.get("full_name") or "").strip().lower()
         pid_key = f"{plat}:{rec_id}" if rec_id else norm_u
+        doi = extract_doi(url) or extract_doi(rec.get("description"))
+        hp_dedup = _homepage_dedup_key(homepage)
 
         existing_key = url_to_key.get(norm_u) or id_to_key.get(pid_key)
+        if existing_key is None and doi and not rec.get("_is_seed"):
+            cand_doi_key = doi_to_key.get(doi)
+            if cand_doi_key and not (standalone_by_key.get(cand_doi_key, {}).get("_is_seed")):
+                existing_key = cand_doi_key
+        if existing_key is None and hp_dedup and not rec.get("_is_seed"):
+            cand_hp_key = homepage_to_key.get(hp_dedup)
+            if cand_hp_key and not (standalone_by_key.get(cand_hp_key, {}).get("_is_seed")):
+                existing_key = cand_hp_key
         if existing_key is None and gh_slug:
             # Avoid duplicating the exact same uncrawled GitHub project across multiple registries
             gh_dedup = f"ext_gh:{gh_slug}"
-            existing_key = id_to_key.get(gh_dedup)
-            if existing_key is None:
+            cand_gh_key = id_to_key.get(gh_dedup)
+            if cand_gh_key and not (rec.get("_is_seed") and standalone_by_key.get(cand_gh_key, {}).get("_is_seed")):
+                existing_key = cand_gh_key
+            elif gh_dedup not in id_to_key:
                 id_to_key[gh_dedup] = norm_u or pid_key
 
         if existing_key is not None and existing_key in standalone_by_key:
@@ -537,6 +704,10 @@ def merge_all_platforms(mode: str = "full") -> None:
                 url_to_key[norm_u] = canonical_key
             if pid_key:
                 id_to_key[pid_key] = canonical_key
+            if doi and doi not in doi_to_key:
+                doi_to_key[doi] = canonical_key
+            if hp_dedup and hp_dedup not in homepage_to_key:
+                homepage_to_key[hp_dedup] = canonical_key
 
     print(
         f"[Dedup] Enriched {enriched_github_count} existing GitHub repos | "
@@ -565,8 +736,7 @@ def merge_all_platforms(mode: str = "full") -> None:
     verified_records: list[dict[str, Any]] = list(gh_records.values())
     used_names: set[str] = {r["full_name"].lower() for r in verified_records}
     covered_non_gh_urls: set[str] = set()
-    filtered_out = 0
-    reject_reasons: dict[str, int] = {}
+    covered_non_gh_dois: set[str] = set()
 
     for canonical_key, raw_rec in standalone_by_key.items():
         plat = normalize_platform(raw_rec.get("platform") or "academic-web")
@@ -584,7 +754,8 @@ def merge_all_platforms(mode: str = "full") -> None:
         desc_clean = re.sub(r"\s+", " ", str(raw_rec.get("description") or "")).strip()
         topics_clean = [str(t).strip() for t in (raw_rec.get("topics") or []) if str(t).strip()][:10]
         url = str(raw_rec.get("url") or "").strip()
-        homepage = str(raw_rec.get("homepage") or "").strip()
+        install_cmd = infer_install_cmd(raw_rec, plat, url)
+        homepage = normalize_homepage(raw_rec.get("homepage"))
         if normalize_url(homepage) == normalize_url(url):
             homepage = ""
 
@@ -595,7 +766,13 @@ def merge_all_platforms(mode: str = "full") -> None:
             "stars": int(raw_rec.get("stars") or 0),
             "forks": int(raw_rec.get("forks") or 0),
             "downloads": int(raw_rec.get("downloads") or 0),
-            "language": normalize_language(raw_rec.get("language")),
+            "language": normalize_language(
+                raw_rec.get("language"),
+                platform=plat,
+                url=url,
+                topics=topics_clean,
+                install_cmd=install_cmd,
+            ),
             "license": normalize_license(raw_rec.get("license")),
             "is_archived": bool(raw_rec.get("is_archived")),
             "is_fork": bool(raw_rec.get("is_fork")),
@@ -608,7 +785,9 @@ def merge_all_platforms(mode: str = "full") -> None:
             "is_peer_reviewed": bool(raw_rec.get("is_peer_reviewed")),
         }
 
-        accepted, rel_score, reason = score_chemistry_relevance(norm_rec, sigs, seed_entry=seed_entry)
+        accepted, rel_score, reason = score_chemistry_relevance(
+            norm_rec, sigs, seed_entry=seed_entry, chem_orgs=chem_orgs
+        )
         if not accepted:
             filtered_out += 1
             reject_reasons[reason] = reject_reasons.get(reason, 0) + 1
@@ -665,7 +844,6 @@ def merge_all_platforms(mode: str = "full") -> None:
             src_mask |= SOURCE_BIT[fallback_src]
 
         sub_idxs = [SUBCATEGORY_INDEX[s] for s in subs if s in SUBCATEGORY_INDEX]
-        install_cmd = infer_install_cmd(raw_rec, plat, url)
 
         verified_records.append(
             {
@@ -696,22 +874,57 @@ def merge_all_platforms(mode: str = "full") -> None:
             }
         )
         covered_non_gh_urls.add(normalize_url(url))
+        rec_doi = extract_doi(url) or extract_doi(desc_clean)
+        if rec_doi:
+            covered_non_gh_dois.add(rec_doi)
 
     # 6. Fault-tolerant weekly carry-over: preserve previously verified non-GitHub records if a connector
     #    failed or was incremental during weekly sync
     carried_over = 0
+    carried_purged = 0
     if mode == "weekly" and existing_non_gh:
         for dk, prev_rec in existing_non_gh.items():
-            norm_u = normalize_url(prev_rec.get("url"))
+            prev_url = prev_rec.get("url")
+            norm_u = normalize_url(prev_url)
             if norm_u and norm_u in covered_non_gh_urls:
                 continue
-            if prev_rec["full_name"].lower() in used_names:
+            prev_doi = extract_doi(prev_url) or extract_doi(prev_rec.get("desc"))
+            if prev_doi and prev_doi in covered_non_gh_dois:
                 continue
-            used_names.add(prev_rec["full_name"].lower())
-            verified_records.append(prev_rec)
+            prev_name_l = prev_rec["full_name"].lower()
+            if prev_name_l in used_names:
+                continue
+            seed_entry = ng_seeds_by_name.get(prev_name_l) or (ng_seeds_by_url.get(norm_u) if norm_u else None)
+            prev_plat = prev_rec.get("platform") or "academic-web"
+            if not seed_entry and prev_plat not in ("gitlab", "sourceforge", "huggingface", "academic-web"):
+                gh_slug = extract_github_slug(prev_url)
+                if gh_slug and gh_slug in gh_records:
+                    continue
+
+            record_out = prev_rec
+            if reclassify:
+                ok_prev, reason_prev, updated_prev = _reclassify_existing_record(
+                    prev_rec,
+                    is_github=False,
+                    now=now,
+                    chem_orgs=chem_orgs,
+                    seed_entry=seed_entry,
+                )
+                if not ok_prev:
+                    carried_purged += 1
+                    filtered_out += 1
+                    reject_reasons[reason_prev] = reject_reasons.get(reason_prev, 0) + 1
+                    continue
+                record_out = updated_prev
+
+            used_names.add(record_out["full_name"].lower())
+            verified_records.append(record_out)
             carried_over += 1
-        if carried_over:
-            print(f"[Weekly Carry-Over] Preserved {carried_over} previously verified non-GitHub records.")
+        if carried_over or carried_purged:
+            print(
+                f"[Weekly Carry-Over] Preserved {carried_over} previously verified non-GitHub records "
+                f"(purged={carried_purged})."
+            )
 
     # Update repo_history for every verified record
     for r in verified_records:
@@ -911,16 +1124,58 @@ def merge_all_platforms(mode: str = "full") -> None:
         "sync_history": sync_history,
     }
 
-    (PUBLIC_DATA_DIR / "meta.json").write_text(
-        json.dumps(meta_out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+    write_json_atomic(PUBLIC_DATA_DIR / "meta.json", meta_out, compact=True)
+    write_json_atomic(PUBLIC_DATA_DIR / "repos.json", repos_out, compact=True)
+    write_json_atomic(changelog_path, changelog_out, indent=2)
+    write_json_atomic(history_path, history, compact=True)
+
+    # Emit comprehensive data/state/quality_report.json
+    unspec_lic = lic_counts.get("", 0)
+    other_lang = lang_counts.get("Other", 0)
+    malformed_hp = sum(
+        1
+        for r in verified_records
+        if r.get("homepage") and not normalize_homepage(r.get("homepage"))
     )
-    (PUBLIC_DATA_DIR / "repos.json").write_text(
-        json.dumps(repos_out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+    lic_lower_dups = len(lic_list) - len({k.lower() for k in lic_list})
+    lang_lower_dups = len(lang_list) - len({k.lower() for k in lang_list})
+    thinnest_subs = sorted(
+        (SUBCATEGORY_LIST[i]["id"], sub_counts[i]) for i in range(len(SUBCATEGORY_LIST))
     )
-    changelog_path.write_text(json.dumps(changelog_out, ensure_ascii=False, indent=2), encoding="utf-8")
-    history_path.write_text(
-        json.dumps(history, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
-    )
+    thinnest_subs.sort(key=lambda kv: (kv[1], kv[0]))
+
+    quality_report = {
+        "generated_at": now_iso,
+        "mode": mode,
+        "reclassified": bool(reclassify),
+        "total_repos": len(verified_records),
+        "github_count": plat_counts[0],
+        "non_github_count": non_github_count,
+        "github_before_reclassify": gh_before_reclass,
+        "github_purged_count": len(dropped_gh_samples),
+        "carried_over_non_github": carried_over,
+        "carried_over_purged": carried_purged,
+        "filtered_out_count": filtered_out,
+        "top_reject_reasons": dict(sorted(reject_reasons.items(), key=lambda kv: (-kv[1], kv[0]))[:25]),
+        "top_dropped_github_samples": [
+            {"full_name": fn, "stars": st, "reason": rs} for st, fn, rs in dropped_gh_samples[:30]
+        ],
+        "hygiene": {
+            "unspecified_license_count": unspec_lic,
+            "unspecified_license_pct": round(100.0 * unspec_lic / max(1, len(verified_records)), 2),
+            "other_language_count": other_lang,
+            "other_language_pct": round(100.0 * other_lang / max(1, len(verified_records)), 2),
+            "malformed_homepage_count": malformed_hp,
+            "case_duplicate_licenses": lic_lower_dups,
+            "case_duplicate_languages": lang_lower_dups,
+            "unique_full_names": len({r["full_name"].lower() for r in verified_records}),
+        },
+        "platforms": {p["id"]: p["count"] for p in platforms_meta},
+        "domains": {d["id"]: d["count"] for d in domains_meta},
+        "thinnest_subcategories": [{"id": sid, "count": cnt} for sid, cnt in thinnest_subs[:10]],
+        "repos_json_bytes": (PUBLIC_DATA_DIR / "repos.json").stat().st_size,
+    }
+    write_json_atomic(STATE_DIR / "quality_report.json", quality_report, indent=2)
 
     size_mb = (PUBLIC_DATA_DIR / "repos.json").stat().st_size / (1024 * 1024)
     active_plats = sum(1 for p in platforms_meta if p["count"] > 0)
@@ -939,8 +1194,14 @@ def merge_all_platforms(mode: str = "full") -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="OpenChemIndex v2.0 Multi-Platform Merger")
     parser.add_argument("--mode", choices=["full", "weekly"], default="full")
+    parser.add_argument(
+        "--reclassify",
+        action=argparse.BooleanOptionalAction,
+        default=None,
+        help="Re-run taxonomy relevance, classification, and normalizers across existing & carried-over rows",
+    )
     args = parser.parse_args()
-    merge_all_platforms(mode=args.mode)
+    merge_all_platforms(mode=args.mode, reclassify=args.reclassify)
 
 
 if __name__ == "__main__":

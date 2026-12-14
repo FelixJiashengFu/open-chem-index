@@ -29,6 +29,8 @@ CACHE_DIR = ROOT_DIR / ".cache"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import crawl_github_chem as cgc  # noqa: E402
 import merge_all_platforms as map_mod  # noqa: E402
+from http_utils import write_json_atomic  # noqa: E402
+from normalizers import normalize_homepage  # noqa: E402
 from taxonomy import (  # noqa: E402
     DOMAIN_INDEX,
     PLATFORMS,
@@ -59,8 +61,16 @@ CORE_ACTIVE_TOPICS = [
     "interatomic-potentials",
     "mlip",
     "ai4chemistry",
+    "llm4chem",
     "crystallography",
     "lab-automation",
+    "self-driving-labs",
+    "retrosynthesis",
+    "polymer-chemistry",
+    "raman-spectroscopy",
+    "xrd",
+    "battery-modeling",
+    "co-folding",
 ]
 
 
@@ -243,7 +253,7 @@ def main() -> int:
                 "sub_idxs": sub_idxs,
                 "src_mask": src_mask,
                 "topics": [t for t in (repo.get("topics") or [])[:10]],
-                "homepage": repo.get("homepage") or "",
+                "homepage": normalize_homepage(repo.get("homepage") or ""),
                 "release_tag": repo.get("release_tag") or "",
                 "release_date": (repo.get("release_date") or "")[:10],
                 "stars_delta": stars_delta,
@@ -257,7 +267,7 @@ def main() -> int:
         )
 
     out_path = CACHE_DIR / "github_refresh.json"
-    out_path.write_text(json.dumps(refreshed_records, ensure_ascii=False), encoding="utf-8")
+    write_json_atomic(out_path, refreshed_records, compact=True)
     print(
         f"[Refresh] Emitted {len(refreshed_records)} verified refreshed/new GitHub records "
         f"(newly_discovered={newly_added}, rising_stars={rising}, rejected={rejected}, gql_rem={client.gql_remaining})."

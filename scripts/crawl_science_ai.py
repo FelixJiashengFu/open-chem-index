@@ -39,6 +39,12 @@ from typing import Any
 ROOT_DIR = Path(__file__).resolve().parents[1]
 DEFAULT_OUT = ROOT_DIR / ".cache" / "ext_science_ai.json"
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from http_utils import write_json_atomic  # noqa: E402
+from normalizers import extract_doi, normalize_homepage  # noqa: E402
+from normalizers import normalize_language as canon_language  # noqa: E402
+from normalizers import normalize_license as canon_license  # noqa: E402
+
 USER_AGENT = (
     "OpenChemIndex/2.0 "
     "(https://github.com/felixjiashengfu/open-chem-index; chemistry software index)"
@@ -234,71 +240,28 @@ def norm_license(val: Any) -> str:
         return ""
     if isinstance(val, dict):
         val = val.get("id") or val.get("name") or ""
-    s = str(val).strip()
-    if not s:
-        return ""
-    low = s.lower().strip()
-    mapping = {
-        "mit": "MIT",
-        "mit-license": "MIT",
-        "mit license": "MIT",
-        "apache2.0": "Apache-2.0",
-        "apache-2.0": "Apache-2.0",
-        "apache license 2.0": "Apache-2.0",
-        "apache software license": "Apache-2.0",
-        "gpl-3.0": "GPL-3.0",
-        "gpl-3.0-only": "GPL-3.0",
-        "gpl-3.0-or-later": "GPL-3.0",
-        "gplv3": "GPL-3.0",
-        "gpl-2.0": "GPL-2.0",
-        "gpl-2.0-only": "GPL-2.0",
-        "gpl-2.0-or-later": "GPL-2.0",
-        "lgpl-3.0": "LGPL-3.0",
-        "lgpl-3.0-only": "LGPL-3.0",
-        "lgpl-2.1": "LGPL-2.1",
-        "bsd-3-clause": "BSD-3-Clause",
-        "bsd-2-clause": "BSD-2-Clause",
-        "bsd license": "BSD",
-        "cc-by-4.0": "CC-BY-4.0",
-        "cc-by-sa-4.0": "CC-BY-SA-4.0",
-        "cc0-1.0": "CC0-1.0",
-        "mpl-2.0": "MPL-2.0",
-        "isc": "ISC",
-        "unlicense": "Unlicense",
-        "artistic-2.0": "Artistic-2.0",
-        "epl-2.0": "EPL-2.0",
-        "agpl-3.0": "AGPL-3.0",
-        "notspecified": "",
-        "other-open": "Open",
-        "other": "",
-        "freeware": "Freeware",
-        "proprietary": "Proprietary",
-    }
-    if low in mapping:
-        return mapping[low]
-    if "gnu general public license v3" in low or "gplv3" in low:
-        return "GPL-3.0"
-    if "gnu general public license v2" in low or "gplv2" in low:
-        return "GPL-2.0"
-    if "lesser general public" in low or "lgpl" in low:
-        return "LGPL-3.0" if "3" in low else "LGPL"
-    if "mit" in low and "license" in low:
-        return "MIT"
-    if "apache" in low and "2" in low:
-        return "Apache-2.0"
-    if "bsd" in low:
-        if "3" in low:
-            return "BSD-3-Clause"
-        if "2" in low:
-            return "BSD-2-Clause"
-        return "BSD"
-    if "mozilla public" in low:
-        return "MPL-2.0"
-    if "creative commons attribution" in low:
-        return "CC-BY-4.0"
-    if len(s) > 32:
-        s = s[:32].strip()
-    return s
+    return canon_license(str(val))
+
+
+def infer_lang_from_text(text: str) -> str:
+    low = (text or "").lower()
+    if re.search(r"\b(?:python\s+(?:package|library|toolkit|module|framework|implementation)|written\s+in\s+python|pip\s+install)\b", low):
+        return "Python"
+    if re.search(r"\b(?:r\s+package|bioconductor|cran\s+package|shiny\s+app)\b", low):
+        return "R"
+    if re.search(r"\b(?:julia\s+(?:package|library)|written\s+in\s+julia|\.jl)\b", low):
+        return "Julia"
+    if re.search(r"\b(?:c\+\+\s+(?:library|code|package|program)|written\s+in\s+c\+\+)\b", low):
+        return "C++"
+    if re.search(r"\b(?:rust\s+(?:crate|library|package|tool)|written\s+in\s+rust|cargo\s+install)\b", low):
+        return "Rust"
+    if re.search(r"\b(?:fortran\s+(?:code|program|package)|written\s+in\s+fortran)\b", low):
+        return "Fortran"
+    if re.search(r"\b(?:java\s+(?:library|toolkit|application)|written\s+in\s+java)\b", low):
+        return "Java"
+    if re.search(r"\b(?:matlab\s+(?:toolbox|package|script)|written\s+in\s+matlab)\b", low):
+        return "MATLAB"
+    return ""
 
 
 def norm_topics(raw_topics: list[str], limit: int = 10) -> list[str]:
@@ -446,6 +409,10 @@ def make_record(
     install_cmd: str = "",
     is_peer_reviewed: bool = False,
 ) -> dict[str, Any]:
+    clean_topics = norm_topics(topics or [], limit=10)
+    resolved_lang = canon_language(language, platform=platform, url=url, topics=clean_topics, install_cmd=install_cmd)
+    if resolved_lang == "Other":
+        resolved_lang = infer_lang_from_text(description) or "Other"
     return {
         "id": str(rec_id).strip(),
         "full_name": str(full_name).strip(),
@@ -457,10 +424,10 @@ def make_record(
         "stars": max(0, int(stars or 0)),
         "forks": max(0, int(forks or 0)),
         "downloads": max(0, int(downloads or 0)),
-        "language": str(language or "").strip()[:32],
+        "language": resolved_lang,
         "license": norm_license(license_str),
-        "topics": norm_topics(topics or [], limit=10),
-        "homepage": str(homepage or "").strip(),
+        "topics": clean_topics,
+        "homepage": normalize_homepage(homepage),
         "release_tag": str(release_tag or "").strip()[:32],
         "created_at": norm_date(created_at),
         "pushed_at": norm_date(pushed_at or created_at),
@@ -591,6 +558,12 @@ ZENODO_QUERIES = [
     "thermodynamics",
     "retrosynthesis",
     "chemometrics",
+    "interatomic potential",
+    "battery modeling",
+    "polymer informatics",
+    "self-driving lab",
+    "XPS",
+    "CALPHAD",
 ]
 
 
@@ -736,6 +709,10 @@ FIGSHARE_QUERIES = [
     "electrochemistry",
     "catalysis",
     "quantum chemistry",
+    "Raman",
+    "XRD",
+    "battery",
+    "thermodynamics",
 ]
 
 
@@ -829,6 +806,30 @@ HF_QUERIES = [
     "molformer",
     "qm9",
     "admet",
+    "mace",
+    "mattersim",
+    "mattergen",
+    "orb-models",
+    "sevennet",
+    "fairchem",
+    "chgnet",
+    "nequip",
+    "boltz",
+    "protenix",
+    "diffdock",
+    "txgemma",
+    "chemdfm",
+    "chembench",
+    "llasmol",
+    "mol-instructions",
+    "chemllm",
+    "raman",
+    "ftir",
+    "mass-spec",
+    "xrd",
+    "mof",
+    "zeolite",
+    "electrolyte",
 ]
 
 HF_AMBIGUOUS_QUERIES = {"drug", "catalyst", "materials", "crystal", "polymer", "battery"}
@@ -1833,6 +1834,18 @@ def _reconstruct_abstract(inv_idx: dict[str, list[int]] | None) -> str:
     return " ".join(pos_map[p] for p in sorted(pos_map))
 
 
+_SOFTWARE_PAPER_RE = re.compile(
+    r"\b("
+    r"software|package|toolkit|library|program|codebase|open[- ]source|"
+    r"github\.com|gitlab\.com|web[- ]server|web application|desktop application|"
+    r"python\s+(?:package|library|toolkit|module)|r\s+package|julia\s+package|"
+    r"c\+\+\s+library|rust\s+crate|command[- ]line\s+tool|benchmark\s+suite|"
+    r"database|repository|plugin|workflow\s+engine|simulator|solver"
+    r")\b",
+    re.I,
+)
+
+
 def crawl_openalex(mode: str) -> list[dict[str, Any]]:
     api_key = os.environ.get("OPENALEX_API_KEY", "").strip()
     select_fields = (
@@ -1842,21 +1855,31 @@ def crawl_openalex(mode: str) -> list[dict[str, Any]]:
 
     if mode == "weekly":
         queries = [
-            ("jcheminf", "1758-2946", "software OR package OR toolkit OR database OR web server OR open source", "publication_date:desc", 50, False),
-            ("softwarex", "2352-7110", "chemistry OR spectroscopy OR molecular OR crystal OR catalysis OR electrochemistry OR nmr OR mass spectrometry", "publication_date:desc", 50, True),
-            ("cpc", "0010-4655", "quantum chemistry OR molecular dynamics OR density functional OR crystal OR spectroscopy", "publication_date:desc", 50, True),
+            ("jcheminf", "1758-2946", "software OR package OR toolkit OR database OR web server OR open source", "publication_date:desc", 50, False, False),
+            ("softwarex", "2352-7110", "chemistry OR spectroscopy OR molecular OR crystal OR catalysis OR electrochemistry OR nmr OR mass spectrometry", "publication_date:desc", 50, True, False),
+            ("cpc", "0010-4655", "quantum chemistry OR molecular dynamics OR density functional OR crystal OR spectroscopy", "publication_date:desc", 50, True, False),
+            ("jcim", "1549-9596", "open source OR github OR python package OR software OR toolkit OR web server", "publication_date:desc", 50, True, True),
+            ("jctc", "1549-9618", "open source OR github OR software package OR code OR library", "publication_date:desc", 50, True, True),
+            ("jcc", "0192-8651", "open source OR github OR software OR program OR package", "publication_date:desc", 40, True, True),
+            ("digitaldiscovery", "2635-098X", "open source OR github OR python package OR software OR toolkit", "publication_date:desc", 50, True, True),
+            ("analchem", "0003-2700", "open source OR github OR python package OR r package OR software", "publication_date:desc", 40, True, True),
         ]
     else:
         queries = [
-            ("jcheminf", "1758-2946", "software OR package OR toolkit OR database OR web server OR open source", "cited_by_count:desc", 250, False),
-            ("jcheminf", "1758-2946", "software OR package OR toolkit OR database OR web server OR open source", "publication_date:desc", 100, False),
-            ("softwarex", "2352-7110", "chemistry OR spectroscopy OR molecular OR crystal OR catalysis OR electrochemistry OR nmr OR mass spectrometry", "cited_by_count:desc", 250, True),
-            ("cpc", "0010-4655", "quantum chemistry OR molecular dynamics OR density functional OR crystal OR spectroscopy", "cited_by_count:desc", 250, True),
+            ("jcheminf", "1758-2946", "software OR package OR toolkit OR database OR web server OR open source", "cited_by_count:desc", 250, False, False),
+            ("jcheminf", "1758-2946", "software OR package OR toolkit OR database OR web server OR open source", "publication_date:desc", 100, False, False),
+            ("softwarex", "2352-7110", "chemistry OR spectroscopy OR molecular OR crystal OR catalysis OR electrochemistry OR nmr OR mass spectrometry", "cited_by_count:desc", 250, True, False),
+            ("cpc", "0010-4655", "quantum chemistry OR molecular dynamics OR density functional OR crystal OR spectroscopy", "cited_by_count:desc", 250, True, False),
+            ("jcim", "1549-9596", "open source OR github OR python package OR software OR toolkit OR web server", "cited_by_count:desc", 150, True, True),
+            ("jctc", "1549-9618", "open source OR github OR software package OR code OR library", "cited_by_count:desc", 120, True, True),
+            ("jcc", "0192-8651", "open source OR github OR software OR program OR package", "cited_by_count:desc", 100, True, True),
+            ("digitaldiscovery", "2635-098X", "open source OR github OR python package OR software OR toolkit", "cited_by_count:desc", 100, True, True),
+            ("analchem", "0003-2700", "open source OR github OR python package OR r package OR software", "cited_by_count:desc", 100, True, True),
         ]
 
     by_work: dict[str, dict[str, Any]] = {}
 
-    for journal_slug, issn, search_q, sort_by, target_n, strict_chem in queries:
+    for journal_slug, issn, search_q, sort_by, target_n, strict_chem, require_software_signal in queries:
         fetched = 0
         page = 1
         while fetched < target_n:
@@ -1902,17 +1925,18 @@ def crawl_openalex(mode: str) -> list[dict[str, Any]]:
                     if isinstance(c, dict) and float(c.get("score") or 0) >= 0.35 and c.get("display_name")
                 ]
 
-                # Strict chemistry check on SoftwareX and CPC to reject LIGO, HEP, plasma, CFD, astrophysics, crops, etc.
+                if require_software_signal and not _SOFTWARE_PAPER_RE.search(f"{title} {abstract}"):
+                    continue
+
+                # Strict chemistry check on general/broad journals to reject LIGO, HEP, plasma, CFD, astrophysics, wet-lab noise
                 if strict_chem:
                     if not is_clean_chemistry(title, abstract, kw_list + concept_list[:5], strict_title_or_desc=True):
                         continue
-                    # Require chemistry signal in title OR >= 2 distinct strong chemistry terms in title+abstract
                     if not _CHEM_STRONG_RE.search(title):
                         distinct_hits = set(m.lower() for m in _CHEM_STRONG_RE.findall(f"{title} {abstract}"))
                         if len(distinct_hits) < 2:
                             continue
                 else:
-                    # JCheminf is already a pure chemistry journal; just drop obvious editorial/erratum entries
                     low_t = title.lower()
                     if any(low_t.startswith(p) for p in ("erratum:", "correction:", "retraction:", "editorial:")):
                         continue
@@ -1920,18 +1944,13 @@ def crawl_openalex(mode: str) -> list[dict[str, Any]]:
                 doi_url = str(w.get("doi") or "").strip()
                 ploc = w.get("primary_location") or {}
                 landing = str(ploc.get("landing_page_url") or "").strip() if isinstance(ploc, dict) else ""
+                oa_lic = str(ploc.get("license") or "").strip() if isinstance(ploc, dict) else ""
                 if not doi_url and landing:
                     doi_url = landing
                 if not doi_url:
                     doi_url = oa_id
 
-                doi_clean = doi_url
-                if doi_clean.startswith("https://doi.org/"):
-                    doi_clean = doi_clean[len("https://doi.org/"):]
-                elif doi_clean.startswith("http://dx.doi.org/"):
-                    doi_clean = doi_clean[len("http://dx.doi.org/"):]
-                elif not doi_clean.startswith("10."):
-                    doi_clean = ""
+                doi_clean = extract_doi(doi_url)
 
                 gh_url = extract_github_url(abstract, landing)
                 gitlab_m = _GITLAB_URL_RE.search(abstract) if abstract else None
@@ -1943,10 +1962,16 @@ def crawl_openalex(mode: str) -> list[dict[str, Any]]:
                     "jcheminf": "Journal of Cheminformatics",
                     "softwarex": "SoftwareX",
                     "cpc": "Computer Physics Communications",
+                    "jcim": "Journal of Chemical Information and Modeling",
+                    "jctc": "Journal of Chemical Theory and Computation",
+                    "jcc": "Journal of Computational Chemistry",
+                    "digitaldiscovery": "Digital Discovery",
+                    "analchem": "Analytical Chemistry",
                 }[journal_slug]
 
                 desc = clean_html(abstract, max_len=400) if abstract else f"Peer-reviewed chemistry software article in {journal_label}: {title}"
                 topics = [journal_slug, "peer-reviewed"] + kw_list[:5] + concept_list[:4]
+                inferred_lang = infer_lang_from_text(f"{title} {abstract}")
 
                 if short_id not in by_work:
                     by_work[short_id] = make_record(
@@ -1959,8 +1984,8 @@ def crawl_openalex(mode: str) -> list[dict[str, Any]]:
                         description=desc,
                         stars=cites,
                         downloads=0,
-                        language="",
-                        license_str="",
+                        language=inferred_lang,
+                        license_str=oa_lic,
                         topics=topics,
                         homepage=code_home or landing or doi_url,
                         release_tag=str(w.get("publication_year") or ""),
@@ -2070,10 +2095,7 @@ def main() -> int:
         per_source_counts[name] = kept
 
     # Atomic write
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    tmp_path = args.out.with_suffix(".json.tmp")
-    tmp_path.write_text(json.dumps(all_records, ensure_ascii=False, indent=None, separators=(",", ":")), encoding="utf-8")
-    tmp_path.replace(args.out)
+    write_json_atomic(args.out, all_records, compact=True)
 
     elapsed = time.monotonic() - t_start
     size_mb = args.out.stat().st_size / (1024 * 1024)

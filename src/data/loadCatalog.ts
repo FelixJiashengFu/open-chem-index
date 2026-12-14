@@ -1,3 +1,4 @@
+import { safeHttpUrl } from './safeUrl';
 import type {
   CatalogMeta,
   PlatformMeta,
@@ -140,7 +141,8 @@ export function hydrateCatalog(
     const subIdxs = Array.isArray(row[11]) ? (row[11] as number[]) : [];
     const srcMask = Number(row[12] || 0);
     const topics = Array.isArray(row[13]) ? (row[13] as string[]) : [];
-    const homepage = String(row[14] || '');
+    const rawHomepage = String(row[14] || '');
+    const homepage = safeHttpUrl(rawHomepage);
     const releaseTag = String(row[15] || '');
     const starsDelta = Number(row[16] || 0);
     const quality = Number(row[17] || 0);
@@ -151,7 +153,8 @@ export function hydrateCatalog(
     const platformMeta = platforms[platformIdx] || DEFAULT_GITHUB_PLATFORM;
     const rawUrl = row.length > 19 ? String(row[19] || '') : '';
     const installCmd = row.length > 20 ? String(row[20] || '') : '';
-    const url = rawUrl || (platformIdx === 0 ? `https://github.com/${fullName}` : homepage);
+    const fallbackUrl = platformIdx === 0 ? `https://github.com/${fullName}` : homepage;
+    const url = safeHttpUrl(rawUrl) || safeHttpUrl(fallbackUrl);
     const isNonGithub = (flags & 32) !== 0 || platformIdx !== 0;
 
     const language = langNames[langIdx] || 'Other';
@@ -182,17 +185,21 @@ export function hydrateCatalog(
     if (langLower) {
       searchMetaLower = searchMetaLower ? `${searchMetaLower} ${langLower}` : langLower;
     }
-    const curatedZh = descZhMap[fullName.toLowerCase()];
+    const fullNameLower = fullName.toLowerCase();
+    const descLower = desc.toLowerCase();
+    const topicsLower = topics.join(' ').toLowerCase();
+    const curatedZh = descZhMap[fullNameLower];
     if (curatedZh) {
       searchMetaLower = searchMetaLower ? `${searchMetaLower} ${curatedZh.toLowerCase()}` : curatedZh.toLowerCase();
     }
+    const searchAllLower = `${fullNameLower} ${descLower} ${topicsLower} ${searchMetaLower}`;
 
     return {
       id: idx,
       fullName,
-      fullNameLower: fullName.toLowerCase(),
+      fullNameLower,
       desc,
-      descLower: desc.toLowerCase(),
+      descLower,
       stars,
       forks,
       langIdx,
@@ -215,8 +222,9 @@ export function hydrateCatalog(
       subIdxs,
       srcMask,
       topics,
-      topicsLower: topics.join(' ').toLowerCase(),
+      topicsLower,
       searchMetaLower,
+      searchAllLower,
       homepage,
       releaseTag,
       starsDelta,
@@ -248,30 +256,52 @@ export function hydrateCatalog(
   };
 }
 
-export async function fetchCatalogData(): Promise<{
+async function fetchJsonWithRetry<T>(
+  url: string,
+  options?: { signal?: AbortSignal; optional?: boolean },
+  retries = 2,
+): Promise<T | null> {
+  let lastError: unknown;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      const res = await fetch(url, { signal: options?.signal });
+      if (!res.ok) {
+        if (options?.optional && res.status >= 400 && res.status < 500) {
+          return null;
+        }
+        throw new Error(`HTTP ${res.status} (${url})`);
+      }
+      return (await res.json()) as T;
+    } catch (err) {
+      if (options?.signal?.aborted) throw err;
+      lastError = err;
+      if (attempt < retries) {
+        const delayMs = 250 * Math.pow(2, attempt);
+        await new Promise((resolve) => setTimeout(resolve, delayMs));
+      }
+    }
+  }
+  if (options?.optional) return null;
+  throw lastError instanceof Error ? lastError : new Error(String(lastError));
+}
+
+export async function fetchCatalogData(signal?: AbortSignal): Promise<{
   catalog: LoadedCatalog;
   changelog: WeeklyChangelog | null;
 }> {
-  const [metaRes, reposRes, changelogRes, descZhRes] = await Promise.all([
-    fetch('./data/meta.json'),
-    fetch('./data/repos.json'),
-    fetch('./data/weekly_changelog.json').catch(() => null),
-    fetch('./data/desc_zh.json').catch(() => null),
+  const [meta, rawRepos, changelog, descZhMap] = await Promise.all([
+    fetchJsonWithRetry<CatalogMeta>('./data/meta.json', { signal }),
+    fetchJsonWithRetry<RawReposJson>('./data/repos.json', { signal }),
+    fetchJsonWithRetry<WeeklyChangelog>('./data/weekly_changelog.json', { signal, optional: true }),
+    fetchJsonWithRetry<Record<string, string>>('./data/desc_zh.json', { signal, optional: true }),
   ]);
 
-  if (!metaRes.ok || !reposRes.ok) {
-    throw new Error(`HTTP ${metaRes.status} / ${reposRes.status}`);
+  if (!meta || !rawRepos) {
+    throw new Error('Failed to load catalog metadata or repository rows');
   }
 
-  const [meta, rawRepos, changelog, descZhMap] = await Promise.all([
-    metaRes.json() as Promise<CatalogMeta>,
-    reposRes.json() as Promise<RawReposJson>,
-    changelogRes && changelogRes.ok ? (changelogRes.json() as Promise<WeeklyChangelog>) : Promise.resolve(null),
-    descZhRes && descZhRes.ok ? (descZhRes.json() as Promise<Record<string, string>>) : Promise.resolve({}),
-  ]);
-
   return {
-    catalog: hydrateCatalog(meta, rawRepos, descZhMap),
+    catalog: hydrateCatalog(meta, rawRepos, descZhMap ?? {}),
     changelog,
   };
 }

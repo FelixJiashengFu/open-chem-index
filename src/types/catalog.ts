@@ -93,6 +93,7 @@ export interface RepoRecord {
   topics: string[];
   topicsLower: string;
   searchMetaLower: string;
+  searchAllLower: string;
   homepage: string;
   releaseTag: string;
   starsDelta: number;

@@ -1546,5 +1546,1314 @@
       "eln-lims-mining"
     ],
     "note": "ChemDataExtractor v2 automated NLP extraction of chemical entities and spectra from papers"
+  },
+  {
+    "repo": "OSU-NLP-Group/LLM4Chem",
+    "domains": [
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "chem-llm-agents",
+      "datasets-benchmarks"
+    ],
+    "note": "LlaSMol large language models and instruction tuning for chemistry"
+  },
+  {
+    "repo": "OpenDFM/ChemDFM",
+    "domains": [
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "chem-llm-agents"
+    ],
+    "note": "Dialogue foundation model for chemistry and molecular understanding"
+  },
+  {
+    "repo": "zjunlp/Mol-Instructions",
+    "domains": [
+      "ml-ai-chemistry",
+      "biochem-structural"
+    ],
+    "subcategories": [
+      "chem-llm-agents",
+      "datasets-benchmarks"
+    ],
+    "note": "Large-scale biomolecular and chemical instruction dataset for LLMs"
+  },
+  {
+    "repo": "Future-House/ether0",
+    "domains": [
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "chem-llm-agents"
+    ],
+    "note": "Scientific reasoning model, dataset, and verifier rewards for chemistry"
+  },
+  {
+    "repo": "ChemFoundationModels/ChemLLMBench",
+    "domains": [
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "chem-llm-agents",
+      "datasets-benchmarks"
+    ],
+    "note": "Comprehensive benchmark suite for evaluating LLMs on chemistry tasks"
+  },
+  {
+    "repo": "OpenDFM/LLM4Chemistry",
+    "domains": [
+      "ml-ai-chemistry",
+      "education-curated"
+    ],
+    "subcategories": [
+      "chem-llm-agents",
+      "awesome-directories"
+    ],
+    "note": "Curated paper survey and resources on large language models for chemistry"
+  },
+  {
+    "repo": "OSU-NLP-Group/ChemMCP",
+    "domains": [
+      "ml-ai-chemistry",
+      "lab-automation-eln"
+    ],
+    "subcategories": [
+      "chem-llm-agents"
+    ],
+    "note": "Model Context Protocol toolkit connecting LLM agents to chemistry tools"
+  },
+  {
+    "repo": "shenwanxiang/ChemBench",
+    "domains": [
+      "ml-ai-chemistry",
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "property-gnn",
+      "datasets-benchmarks"
+    ],
+    "note": "MoleculeNet and MolMapNet chemical property benchmark suite"
+  },
+  {
+    "repo": "CederGroupHub/chgnet",
+    "domains": [
+      "ml-ai-chemistry",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "mlip-potentials",
+      "ht-materials-informatics"
+    ],
+    "note": "Pretrained charge-informed universal graph neural network interatomic potential"
+  },
+  {
+    "repo": "materialyzeai/matgl",
+    "domains": [
+      "ml-ai-chemistry",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "mlip-potentials",
+      "property-gnn"
+    ],
+    "note": "Materials Graph Library supporting M3GNet and CHGNet interatomic potentials"
+  },
+  {
+    "repo": "ulissigroup/amptorch",
+    "domains": [
+      "ml-ai-chemistry",
+      "synthesis-catalysis"
+    ],
+    "subcategories": [
+      "mlip-potentials",
+      "catalysis-microkinetics"
+    ],
+    "note": "PyTorch atomistic neural network potential framework for surface catalysis"
+  },
+  {
+    "repo": "gcorso/DiffDock",
+    "domains": [
+      "drug-discovery",
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "docking-scoring",
+      "generative-design"
+    ],
+    "note": "Diffusion generative model for blind protein-ligand molecular docking"
+  },
+  {
+    "repo": "dauparas/ProteinMPNN",
+    "domains": [
+      "biochem-structural",
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "protein-ligand-folding",
+      "generative-design"
+    ],
+    "note": "Message passing neural network for inverse protein sequence design"
+  },
+  {
+    "repo": "MolecularAI/REINVENT4",
+    "domains": [
+      "drug-discovery",
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "generative-design",
+      "virtual-screening"
+    ],
+    "note": "De novo molecular design framework with reinforcement and curriculum learning"
+  },
+  {
+    "repo": "MolecularAI/Chemformer",
+    "domains": [
+      "ml-ai-chemistry",
+      "synthesis-catalysis"
+    ],
+    "subcategories": [
+      "reaction-prediction",
+      "retrosynthesis"
+    ],
+    "note": "BART transformer for molecular property prediction, synthesis, and optimization"
+  },
+  {
+    "repo": "rxn4chemistry/rxnfp",
+    "domains": [
+      "synthesis-catalysis",
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "reaction-prediction",
+      "fingerprints-similarity"
+    ],
+    "note": "Transformer-based chemical reaction fingerprints and reaction atlas mapping"
+  },
+  {
+    "repo": "MolecularAI/reaction_utils",
+    "domains": [
+      "synthesis-catalysis",
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "retrosynthesis",
+      "reaction-db-mech"
+    ],
+    "note": "Utilities for reaction datasets, templates, and synthetic route manipulation"
+  },
+  {
+    "repo": "asad/ReactionDecoder",
+    "domains": [
+      "synthesis-catalysis",
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "reaction-prediction",
+      "reaction-db-mech"
+    ],
+    "note": "Atom-atom mapping and reaction classification decoder tool in Java"
+  },
+  {
+    "repo": "kaist-amsg/LocalTransform",
+    "domains": [
+      "synthesis-catalysis",
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "reaction-prediction"
+    ],
+    "note": "Generalized reaction outcome prediction via local chemical template learning"
+  },
+  {
+    "repo": "ASKCOS/ASKCOS-legacy-v0",
+    "domains": [
+      "synthesis-catalysis"
+    ],
+    "subcategories": [
+      "retrosynthesis",
+      "reaction-prediction"
+    ],
+    "note": "MIT open-source computer-aided synthesis planning and retrosynthesis suite"
+  },
+  {
+    "repo": "SUNCAT-Center/catmap",
+    "domains": [
+      "synthesis-catalysis",
+      "electrochemistry-energy"
+    ],
+    "subcategories": [
+      "catalysis-microkinetics",
+      "fuelcell-electrocatalysis"
+    ],
+    "note": "Catalyst Micro-kinetic Analysis Package for surface and electrocatalytic descriptors"
+  },
+  {
+    "repo": "SUNCAT-Center/CatHub",
+    "domains": [
+      "synthesis-catalysis",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "catalysis-microkinetics",
+      "reaction-db-mech"
+    ],
+    "note": "Python API for Catalysis-Hub DFT adsorption and activation energy databases"
+  },
+  {
+    "repo": "VlachosGroup/pMuTT",
+    "domains": [
+      "synthesis-catalysis",
+      "chem-eng-thermo"
+    ],
+    "subcategories": [
+      "catalysis-microkinetics",
+      "eos-fluids"
+    ],
+    "note": "Python Multiscale Thermochemistry Toolbox for heterogeneous catalysis microkinetics"
+  },
+  {
+    "repo": "PMEAL/OpenPNM",
+    "domains": [
+      "electrochemistry-energy",
+      "chem-eng-thermo"
+    ],
+    "subcategories": [
+      "fuelcell-electrocatalysis",
+      "reactors-separation"
+    ],
+    "note": "Pore network modeling package for fuel cell gas diffusion layers and porous electrodes"
+  },
+  {
+    "repo": "patonlab/GoodVibes",
+    "domains": [
+      "quantum-chemistry",
+      "synthesis-catalysis"
+    ],
+    "subcategories": [
+      "qc-parsers-workflows",
+      "catalysis-microkinetics"
+    ],
+    "note": "Quasi-harmonic thermochemistry and reaction free-energy corrections from DFT logs"
+  },
+  {
+    "repo": "patonlab/DBSTEP",
+    "domains": [
+      "quantum-chemistry",
+      "synthesis-catalysis"
+    ],
+    "subcategories": [
+      "qc-parsers-workflows",
+      "catalysis-microkinetics"
+    ],
+    "note": "DFT-based Steric Parameters (buried volume & Sterimol) for ligands and catalysts"
+  },
+  {
+    "repo": "patonlab/pyQRC",
+    "domains": [
+      "quantum-chemistry",
+      "synthesis-catalysis"
+    ],
+    "subcategories": [
+      "qc-parsers-workflows",
+      "reaction-energy-diagrams"
+    ],
+    "note": "Quick Reaction Coordinate transition-state normal mode displacement tool"
+  },
+  {
+    "repo": "Tonner-Zech-Group/chem-diagrams",
+    "domains": [
+      "viz-plotting",
+      "synthesis-catalysis"
+    ],
+    "subcategories": [
+      "reaction-energy-diagrams",
+      "scientific-plotting"
+    ],
+    "note": "Publication-quality potential energy surface and reaction energy diagram plotter"
+  },
+  {
+    "repo": "liyuanhe211/Energy_Diagram_Plotter_CDXML",
+    "domains": [
+      "viz-plotting",
+      "synthesis-catalysis"
+    ],
+    "subcategories": [
+      "reaction-energy-diagrams",
+      "2d-editors-chemdraw"
+    ],
+    "note": "Pixel-accurate reaction energy diagram generator exported as editable ChemDraw CDXML"
+  },
+  {
+    "repo": "giacomomarchioro/PyEnergyDiagrams",
+    "domains": [
+      "viz-plotting",
+      "synthesis-catalysis"
+    ],
+    "subcategories": [
+      "reaction-energy-diagrams",
+      "scientific-plotting"
+    ],
+    "note": "Lightweight matplotlib utility for plotting chemical reaction energy profiles"
+  },
+  {
+    "repo": "crest-lab/crest",
+    "domains": [
+      "quantum-chemistry",
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "semiempirical-xtb",
+      "conformer-3d"
+    ],
+    "note": "Conformer-Rotamer Ensemble Sampling Tool based on xTB semiempirical methods"
+  },
+  {
+    "repo": "tblite/tblite",
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "semiempirical-xtb"
+    ],
+    "note": "Light-weight extended tight-binding (GFN1-xTB / GFN2-xTB) library with Python/C/Fortran APIs"
+  },
+  {
+    "repo": "yambo-code/yambo",
+    "domains": [
+      "quantum-chemistry",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "wavefunction-abinitio",
+      "dft-electronic"
+    ],
+    "note": "Many-body perturbation theory (GW/BSE) and TDDFT excited-state plane-wave code"
+  },
+  {
+    "repo": "QMCPACK/qmcpack",
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "wavefunction-abinitio"
+    ],
+    "note": "Open-source high-performance ab initio Quantum Monte Carlo electronic structure suite"
+  },
+  {
+    "repo": "sharc-md/sharc",
+    "domains": [
+      "quantum-chemistry",
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "dft-electronic",
+      "md-engines"
+    ],
+    "note": "Surface Hopping including Arbitrary Couplings for non-adiabatic excited-state MD"
+  },
+  {
+    "repo": "quantum-visualizations/qmsolve",
+    "domains": [
+      "quantum-chemistry",
+      "education-curated"
+    ],
+    "subcategories": [
+      "wavefunction-abinitio",
+      "courseware-labs"
+    ],
+    "note": "Interactive solver and visualizer for single- and two-particle Schrodinger equations"
+  },
+  {
+    "repo": "qiskit-community/qiskit-nature",
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "quantum-computing-chem"
+    ],
+    "note": "Quantum computing chemistry framework for ground/excited electronic structure on Qiskit"
+  },
+  {
+    "repo": "tencent-quantum-lab/tensorcircuit",
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "quantum-computing-chem"
+    ],
+    "note": "Tensor network quantum circuit simulator supporting variational quantum chemistry (VQE)"
+  },
+  {
+    "repo": "entropicalabs/openqaoa",
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "quantum-computing-chem"
+    ],
+    "note": "Multi-backend quantum optimization SDK for Hamiltonian and QAOA workloads"
+  },
+  {
+    "repo": "openforcefield/openff-bespokefit",
+    "domains": [
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "force-fields"
+    ],
+    "note": "Automated generation of bespoke QM-fitted SMIRNOFF force field parameters"
+  },
+  {
+    "repo": "choderalab/openmmtools",
+    "domains": [
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "md-engines",
+      "enhanced-sampling-fe"
+    ],
+    "note": "Integrators, alchemical thermodynamics, and enhanced sampling utilities for OpenMM"
+  },
+  {
+    "repo": "choderalab/yank",
+    "domains": [
+      "molecular-dynamics",
+      "drug-discovery"
+    ],
+    "subcategories": [
+      "enhanced-sampling-fe",
+      "docking-scoring"
+    ],
+    "note": "GPU-accelerated alchemical free energy calculation framework on OpenMM"
+  },
+  {
+    "repo": "choderalab/pymbar",
+    "domains": [
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "enhanced-sampling-fe",
+      "trajectory-analysis"
+    ],
+    "note": "Multistate Bennett Acceptance Ratio (MBAR) estimator for free energies and reweighting"
+  },
+  {
+    "repo": "choderalab/perses",
+    "domains": [
+      "molecular-dynamics",
+      "drug-discovery"
+    ],
+    "subcategories": [
+      "enhanced-sampling-fe"
+    ],
+    "note": "Relative alchemical free energy perturbation (FEP) engine built on OpenMM"
+  },
+  {
+    "repo": "alchemistry/alchemlyb",
+    "domains": [
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "enhanced-sampling-fe",
+      "trajectory-analysis"
+    ],
+    "note": "Unified Python library for alchemical free energy estimators (TI, BAR, MBAR)"
+  },
+  {
+    "repo": "OpenFreeEnergy/openfe",
+    "domains": [
+      "drug-discovery",
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "enhanced-sampling-fe",
+      "docking-scoring"
+    ],
+    "note": "Open-source consortium framework for alchemical relative binding free energy campaigns"
+  },
+  {
+    "repo": "mosdef-hub/mbuild",
+    "domains": [
+      "molecular-dynamics",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "md-engines",
+      "polymers-softmatter"
+    ],
+    "note": "Hierarchical component-based molecular system builder for MD and soft matter"
+  },
+  {
+    "repo": "mosdef-hub/foyer",
+    "domains": [
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "force-fields"
+    ],
+    "note": "Automated SMARTS-based atom typing and force-field parameterization engine"
+  },
+  {
+    "repo": "glotzerlab/hoomd-blue",
+    "domains": [
+      "molecular-dynamics",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "coarse-grained-mc",
+      "polymers-softmatter"
+    ],
+    "note": "GPU-accelerated particle MD and hard-particle Monte Carlo engine for soft matter"
+  },
+  {
+    "repo": "glotzerlab/freud",
+    "domains": [
+      "molecular-dynamics",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "trajectory-analysis",
+      "polymers-softmatter"
+    ],
+    "note": "High-performance radial distribution, Voronoi, and order-parameter trajectory analysis"
+  },
+  {
+    "repo": "MDAnalysis/pmda",
+    "domains": [
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "trajectory-analysis"
+    ],
+    "note": "Parallel Dask-backed molecular dynamics trajectory analysis for MDAnalysis"
+  },
+  {
+    "repo": "openmm/openmm-setup",
+    "domains": [
+      "molecular-dynamics",
+      "biochem-structural"
+    ],
+    "subcategories": [
+      "md-engines"
+    ],
+    "note": "Browser-based interactive PDB preparation and OpenMM simulation script generator"
+  },
+  {
+    "repo": "Amber-MD/pytraj",
+    "domains": [
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "trajectory-analysis"
+    ],
+    "note": "Python interface to Amber cpptraj for high-speed MD trajectory processing"
+  },
+  {
+    "repo": "RadonPy/RadonPy",
+    "domains": [
+      "materials-crystallography",
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "polymers-softmatter",
+      "ht-materials-informatics"
+    ],
+    "note": "Automated all-atom polymer MD and thermophysical property workflow via LAMMPS"
+  },
+  {
+    "repo": "marrink-lab/polyply_1.0",
+    "domains": [
+      "molecular-dynamics",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "polymers-softmatter",
+      "coarse-grained-mc"
+    ],
+    "note": "Martini coarse-grained and atomistic polymer topology/coordinate generator"
+  },
+  {
+    "repo": "lamalab-org/PolyMetriX",
+    "domains": [
+      "materials-crystallography",
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "polymers-softmatter",
+      "property-gnn"
+    ],
+    "note": "Domain-aware featurization and ML benchmark library for polymer informatics"
+  },
+  {
+    "repo": "alejandrosantanabonilla/pysoftk",
+    "domains": [
+      "materials-crystallography",
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "polymers-softmatter",
+      "conformer-3d"
+    ],
+    "note": "Python toolkit for automated polymer and supramolecular structure generation"
+  },
+  {
+    "repo": "HugoMVale/polykin",
+    "domains": [
+      "chem-eng-thermo",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "polymers-softmatter",
+      "kinetics-combustion"
+    ],
+    "note": "Polymerization kinetics, reactor modeling, and polymer chemical engineering toolkit"
+  },
+  {
+    "repo": "m3g/Packmol.jl",
+    "domains": [
+      "molecular-dynamics",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "md-engines"
+    ],
+    "note": "Julia wrapper and packing optimization for initial MD solvation boxes"
+  },
+  {
+    "repo": "m3g/ComplexMixtures.jl",
+    "domains": [
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "trajectory-analysis"
+    ],
+    "note": "Minimum-distance distribution functions (MDDF) and Kirkwood-Buff solvation analysis in Julia"
+  },
+  {
+    "repo": "the-matter-lab/selfies",
+    "domains": [
+      "cheminformatics",
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "smiles-inchi-selfies",
+      "generative-design"
+    ],
+    "note": "100% valid SELFIES molecular string representation for generative models"
+  },
+  {
+    "repo": "reymond-group/map4",
+    "domains": [
+      "cheminformatics",
+      "drug-discovery"
+    ],
+    "subcategories": [
+      "fingerprints-similarity",
+      "virtual-screening"
+    ],
+    "note": "MinHashed Atom-Pair fingerprint of radius 2 bridging small molecules and peptides"
+  },
+  {
+    "repo": "MLCIL/scikit-fingerprints",
+    "domains": [
+      "cheminformatics",
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "fingerprints-similarity",
+      "property-gnn"
+    ],
+    "note": "Scikit-learn compatible library implementing 30+ molecular fingerprints at high speed"
+  },
+  {
+    "repo": "PatWalters/useful_rdkit_utils",
+    "domains": [
+      "cheminformatics",
+      "drug-discovery"
+    ],
+    "subcategories": [
+      "core-toolkits",
+      "qsar-admet"
+    ],
+    "note": "Practical RDKit helper utilities for conformers, ring systems, and drug discovery"
+  },
+  {
+    "repo": "jensengroup/xyz2mol",
+    "domains": [
+      "cheminformatics",
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "format-converters",
+      "core-toolkits"
+    ],
+    "note": "Perceives bond orders and formal charges to convert 3D XYZ coordinates to RDKit Mol"
+  },
+  {
+    "repo": "lab-cosmo/chemiscope",
+    "domains": [
+      "viz-plotting",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "3d-mol-viewers",
+      "ht-materials-informatics"
+    ],
+    "note": "Interactive synchronized 2D property map and 3D molecular/crystal structure explorer"
+  },
+  {
+    "repo": "chembl/chembl_webresource_client",
+    "domains": [
+      "drug-discovery",
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "bioactivity-clients"
+    ],
+    "note": "Official Python client for querying bioactivity, assays, and targets in ChEMBL"
+  },
+  {
+    "repo": "chembl/ChEMBL_Structure_Pipeline",
+    "domains": [
+      "cheminformatics",
+      "drug-discovery"
+    ],
+    "subcategories": [
+      "core-toolkits",
+      "bioactivity-clients"
+    ],
+    "note": "Official ChEMBL molecular structure standardization, salt stripping, and QC checks"
+  },
+  {
+    "repo": "chemosim-lab/ProLIF",
+    "domains": [
+      "drug-discovery",
+      "biochem-structural"
+    ],
+    "subcategories": [
+      "docking-scoring",
+      "fingerprints-similarity"
+    ],
+    "note": "Protein-Ligand Interaction Fingerprints from MD trajectories and docking poses"
+  },
+  {
+    "repo": "oddt/oddt",
+    "domains": [
+      "drug-discovery",
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "virtual-screening",
+      "docking-scoring"
+    ],
+    "note": "Open Drug Discovery Toolkit integrating scoring functions and ML virtual screening"
+  },
+  {
+    "repo": "pharmai/plip",
+    "domains": [
+      "drug-discovery",
+      "biochem-structural"
+    ],
+    "subcategories": [
+      "docking-scoring",
+      "protein-ligand-folding"
+    ],
+    "note": "Protein-Ligand Interaction Profiler for non-covalent 3D binding detection"
+  },
+  {
+    "repo": "forlilab/Meeko",
+    "domains": [
+      "drug-discovery"
+    ],
+    "subcategories": [
+      "docking-scoring"
+    ],
+    "note": "Official receptor and flexible ligand preparation interface for AutoDock Vina/GPU"
+  },
+  {
+    "repo": "levitsky/pyteomics",
+    "domains": [
+      "spectroscopy-analytical",
+      "biochem-structural"
+    ],
+    "subcategories": [
+      "mass-spectrometry"
+    ],
+    "note": "Lightweight Python framework for proteomics MS parsing, FDR, and peptide masses"
+  },
+  {
+    "repo": "xraypy/xraylarch",
+    "domains": [
+      "spectroscopy-analytical",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "xray-diffraction",
+      "optical-spectroscopy"
+    ],
+    "note": "EXAFS, XANES, XRF, and powder XRD data analysis suite for synchrotron beamlines"
+  },
+  {
+    "repo": "sirius-ms/sirius",
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "mass-spectrometry",
+      "chemometrics-peaks"
+    ],
+    "note": "SIRIUS and CSI:FingerID de novo metabolite annotation from tandem MS spectra"
+  },
+  {
+    "repo": "rformassspectrometry/Spectra",
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "mass-spectrometry"
+    ],
+    "note": "Bioconductor R infrastructure for scalable MS/MS spectral handling and matching"
+  },
+  {
+    "repo": "rformassspectrometry/MsCoreUtils",
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "mass-spectrometry",
+      "chemometrics-peaks"
+    ],
+    "note": "Core signal-processing and peak matching algorithms for R mass spectrometry"
+  },
+  {
+    "repo": "CCMS-UCSD/GNPS_Workflows",
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "mass-spectrometry"
+    ],
+    "note": "Open GNPS molecular networking and metabolomics mass spectrometry workflows"
+  },
+  {
+    "repo": "ProteoWizard/pwiz",
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "mass-spectrometry",
+      "format-converters"
+    ],
+    "note": "Cross-vendor C++ msconvert library for raw mass spectrometry data conversion"
+  },
+  {
+    "repo": "diffpy/diffpy.pdfgui",
+    "domains": [
+      "materials-crystallography",
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "xray-diffraction",
+      "crystal-cif"
+    ],
+    "note": "GUI and engine for atomic Pair Distribution Function (PDF) total scattering fits"
+  },
+  {
+    "repo": "silx-kit/pyFAI",
+    "domains": [
+      "spectroscopy-analytical",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "xray-diffraction"
+    ],
+    "note": "Fast azimuthal integration for 2D X-ray scattering, SAXS, and powder diffraction"
+  },
+  {
+    "repo": "echemdata/galvani",
+    "domains": [
+      "electrochemistry-energy",
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "potentiostat-parsers",
+      "cv-eis"
+    ],
+    "note": "Python parser for BioLogic (.mpr), Gamry, and Arbin potentiostat cycling files"
+  },
+  {
+    "repo": "TRI-AMDD/beep",
+    "domains": [
+      "electrochemistry-energy",
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "battery-modeling",
+      "potentiostat-parsers"
+    ],
+    "note": "Battery Evaluation and Early Prediction cycle-life featurization and ML toolkit"
+  },
+  {
+    "repo": "jepegit/cellpy",
+    "domains": [
+      "electrochemistry-energy",
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "potentiostat-parsers",
+      "battery-modeling"
+    ],
+    "note": "Extract, calibrate, and analyze battery potentiostat and cycling cell test data"
+  },
+  {
+    "repo": "kbknudsen/PyEIS",
+    "domains": [
+      "electrochemistry-energy",
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "cv-eis",
+      "battery-modeling"
+    ],
+    "note": "Equivalent-circuit electrochemical impedance spectroscopy (EIS) simulator and fitter"
+  },
+  {
+    "repo": "fuzhanrahmanian/MADAP",
+    "domains": [
+      "electrochemistry-energy",
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "cv-eis",
+      "potentiostat-parsers"
+    ],
+    "note": "Modular and autonomous Python package for EIS, cyclic voltammetry, and Arrhenius fits"
+  },
+  {
+    "repo": "dgbowl/yadg",
+    "domains": [
+      "lab-automation-eln",
+      "electrochemistry-energy"
+    ],
+    "subcategories": [
+      "potentiostat-parsers",
+      "eln-lims-mining"
+    ],
+    "note": "Fair datagram converter for potentiostat, GC, MS, and automated lab instruments"
+  },
+  {
+    "repo": "materialsproject/api",
+    "domains": [
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "ht-materials-informatics",
+      "crystal-cif"
+    ],
+    "note": "Next-generation mp-api Python client for Materials Project structures and properties"
+  },
+  {
+    "repo": "WMD-group/SMACT",
+    "domains": [
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "solidstate-calphad",
+      "ht-materials-informatics"
+    ],
+    "note": "Semiconducting Materials from Analogy and Chemical Theory composition screening"
+  },
+  {
+    "repo": "Andrew-S-Rosen/QMOF",
+    "domains": [
+      "materials-crystallography",
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "mofs-zeolites",
+      "ht-materials-informatics"
+    ],
+    "note": "Quantum-mechanical DFT properties database and toolkit for metal-organic frameworks"
+  },
+  {
+    "repo": "peteboyd/lammps_interface",
+    "domains": [
+      "materials-crystallography",
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "mofs-zeolites",
+      "force-fields"
+    ],
+    "note": "Automated UFF/Dreiding force-field parameterization for MOF MD simulations in LAMMPS"
+  },
+  {
+    "repo": "hspark1212/MOFTransformer",
+    "domains": [
+      "materials-crystallography",
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "mofs-zeolites",
+      "property-gnn"
+    ],
+    "note": "Multi-modal transformer pre-trained on 1M+ metal-organic frameworks"
+  },
+  {
+    "repo": "hjkgrp/molSimplify",
+    "domains": [
+      "quantum-chemistry",
+      "synthesis-catalysis"
+    ],
+    "subcategories": [
+      "qc-parsers-workflows",
+      "catalysis-microkinetics"
+    ],
+    "note": "Automated 3D transition-metal complex and MOF cluster structure generator"
+  },
+  {
+    "repo": "ClapeyronThermo/Clapeyron.jl",
+    "domains": [
+      "chem-eng-thermo"
+    ],
+    "subcategories": [
+      "eos-fluids",
+      "process-simulation"
+    ],
+    "note": "Extensible Julia thermodynamic equation-of-state library (SAFT, cubic, activity models)"
+  },
+  {
+    "repo": "ReactionMechanismGenerator/ARC",
+    "domains": [
+      "chem-eng-thermo",
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "kinetics-combustion",
+      "qc-parsers-workflows"
+    ],
+    "note": "Automated Rate Calculator orchestrating DFT TS searches and Master Equation kinetics"
+  },
+  {
+    "repo": "b-shields/edbo",
+    "domains": [
+      "lab-automation-eln",
+      "synthesis-catalysis"
+    ],
+    "subcategories": [
+      "self-driving-labs",
+      "catalysis-microkinetics"
+    ],
+    "note": "Bayesian experimental optimization toolkit tailored for chemical reaction spaces"
+  },
+  {
+    "repo": "emdgroup/baybe",
+    "domains": [
+      "lab-automation-eln",
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "self-driving-labs",
+      "datasets-benchmarks"
+    ],
+    "note": "Chemical-encoding Bayesian optimization engine for industrial formulation and R&D"
+  },
+  {
+    "repo": "experimental-design/bofire",
+    "domains": [
+      "lab-automation-eln",
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "self-driving-labs"
+    ],
+    "note": "Multi-objective constrained Bayesian optimization framework from BASF/Evonik"
+  },
+  {
+    "repo": "elabftw/elabftw",
+    "domains": [
+      "lab-automation-eln"
+    ],
+    "subcategories": [
+      "eln-lims-mining"
+    ],
+    "note": "Widely adopted open-source electronic lab notebook (ELN) and lab inventory manager"
+  },
+  {
+    "repo": "CederGroupHub/alabos",
+    "domains": [
+      "lab-automation-eln",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "self-driving-labs",
+      "liquid-handling"
+    ],
+    "note": "Autonomous laboratory operating system scheduling robotic synthesis and characterization"
+  },
+  {
+    "repo": "fl-sean03/OpenSDL",
+    "domains": [
+      "lab-automation-eln"
+    ],
+    "subcategories": [
+      "self-driving-labs",
+      "liquid-handling"
+    ],
+    "note": "Modular Python workflow engine for reproducible computational and autonomous labs"
+  },
+  {
+    "repo": "sparks-baird/self-driving-lab-demo",
+    "domains": [
+      "lab-automation-eln",
+      "education-curated"
+    ],
+    "subcategories": [
+      "self-driving-labs",
+      "courseware-labs"
+    ],
+    "note": "Low-cost educational microcontroller platform demonstrating closed-loop self-driving labs"
+  },
+  {
+    "repo": "adaptyvbio/automancer",
+    "domains": [
+      "lab-automation-eln",
+      "biochem-structural"
+    ],
+    "subcategories": [
+      "flow-microfluidics",
+      "liquid-handling"
+    ],
+    "note": "Design and control software for automated microfluidic assays and liquid robotics"
+  },
+  {
+    "repo": "biopython/biopython",
+    "domains": [
+      "biochem-structural"
+    ],
+    "subcategories": [
+      "protein-ligand-folding",
+      "nucleic-glycans"
+    ],
+    "note": "Core Python library for computational molecular biology, PDB parsing, and sequence analysis"
+  },
+  {
+    "repo": "opencobra/cobrapy",
+    "domains": [
+      "biochem-structural"
+    ],
+    "subcategories": [
+      "enzymology-metabolism"
+    ],
+    "note": "Constraint-based reconstruction and flux balance analysis (FBA) for metabolic networks"
+  },
+  {
+    "repo": "BojarLab/glycowork",
+    "domains": [
+      "biochem-structural",
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "nucleic-glycans",
+      "property-gnn"
+    ],
+    "note": "Graph and sequence toolkit for glycan motif analysis and glycobiology ML"
+  },
+  {
+    "repo": "lorenzo-rovigatti/oxDNA",
+    "domains": [
+      "biochem-structural",
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "nucleic-glycans",
+      "coarse-grained-mc"
+    ],
+    "note": "Coarse-grained nucleotide-level MD/MC simulator for DNA and RNA nanotechnology"
+  },
+  {
+    "repo": "ViennaRNA/ViennaRNA",
+    "domains": [
+      "biochem-structural"
+    ],
+    "subcategories": [
+      "nucleic-glycans"
+    ],
+    "note": "Thermodynamic minimum free-energy RNA folding, partition function, and kinetics package"
+  },
+  {
+    "repo": "lbcb-sci/RiNALMo",
+    "domains": [
+      "biochem-structural",
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "nucleic-glycans",
+      "chem-llm-agents"
+    ],
+    "note": "Foundation RNA language model for secondary structure and functional prediction"
+  },
+  {
+    "repo": "chaitjo/geometric-rna-design",
+    "domains": [
+      "biochem-structural",
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "nucleic-glycans",
+      "generative-design"
+    ],
+    "note": "gRNAde geometric equivariant graph neural network for 3D inverse RNA design"
+  },
+  {
+    "repo": "srnas/barnaba",
+    "domains": [
+      "biochem-structural",
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "nucleic-glycans",
+      "trajectory-analysis"
+    ],
+    "note": "RNA/DNA nucleic acid conformational torsion, eRMSD, and MD trajectory analysis"
+  },
+  {
+    "repo": "wallnerlab/DockQ",
+    "domains": [
+      "biochem-structural",
+      "drug-discovery"
+    ],
+    "subcategories": [
+      "protein-ligand-folding",
+      "docking-scoring"
+    ],
+    "note": "Continuous quality metric for protein-protein, nucleic-acid, and peptide complex docking"
+  },
+  {
+    "repo": "sbmlteam/libsbml",
+    "domains": [
+      "biochem-structural",
+      "chem-eng-thermo"
+    ],
+    "subcategories": [
+      "enzymology-metabolism",
+      "kinetics-combustion"
+    ],
+    "note": "Official C++/Python library for reading and validating SBML biochemical reaction networks"
+  },
+  {
+    "repo": "Andrew-S-Rosen/periodic_trends",
+    "domains": [
+      "education-curated",
+      "viz-plotting"
+    ],
+    "subcategories": [
+      "periodic-stoichiometry",
+      "scientific-plotting"
+    ],
+    "note": "Periodic table heatmap plotting script for elemental and chemical descriptor trends"
   }
 ]

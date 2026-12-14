@@ -10,10 +10,17 @@ async function importTsModule(relPath) {
   try {
     return await import(pathToFileURL(absPath).href);
   } catch {
-    // Fallback for Node versions without native TypeScript type-stripping
-    const { transform } = await import('esbuild');
-    const source = fs.readFileSync(absPath, 'utf8');
-    const { code } = await transform(source, { loader: 'ts', format: 'esm' });
+    // Fallback bundling relative TypeScript imports via esbuild
+    const { build } = await import('esbuild');
+    const res = await build({
+      entryPoints: [absPath],
+      bundle: true,
+      write: false,
+      format: 'esm',
+      platform: 'neutral',
+      mainFields: ['module', 'main'],
+    });
+    const code = res.outputFiles[0].text;
     const dataUrl = `data:text/javascript;base64,${Buffer.from(code, 'utf8').toString('base64')}`;
     return await import(dataUrl);
   }
@@ -22,6 +29,7 @@ async function importTsModule(relPath) {
 const { hydrateCatalog } = await importTsModule('src/data/loadCatalog.ts');
 const { DEFAULT_FILTERS, filterAndSortRepos } = await importTsModule('src/data/searchEngine.ts');
 const { getBilingualDescription } = await importTsModule('src/data/bilingualDesc.ts');
+const { safeHttpUrl } = await importTsModule('src/data/safeUrl.ts');
 
 const metaPath = path.join(root, 'public/data/meta.json');
 const reposPath = path.join(root, 'public/data/repos.json');
@@ -249,6 +257,54 @@ if (!uncurated) {
     fail(`Synthesized Chinese description failed for ${uncurated.fullName}`);
   }
   console.log(`  [bilingual sample] ${uncurated.fullName} -> ${biLong.zh}`);
+}
+
+// 10. Structured search operators & bilingual synonym expansion
+const { hits: opLangStarsHits } = runQuery('q="lang:python stars:>500"', { q: 'lang:python stars:>500' });
+if (
+  opLangStarsHits.length === 0 ||
+  opLangStarsHits.some((r) => r.langLower !== 'python' || r.stars <= 500)
+) {
+  fail('Operator query lang:python stars:>500 returned invalid records');
+}
+
+const { hits: opLicHits } = runQuery('q="license:mit"', { q: 'license:mit' });
+if (opLicHits.length === 0 || opLicHits.some((r) => !r.licenseLower.includes('mit'))) {
+  fail('Operator query license:mit returned invalid records');
+}
+
+const { hits: opNegHits } = runQuery('q="rdkit -awesome -archived"', {
+  q: 'rdkit -awesome -archived',
+  hideArchived: false,
+});
+if (opNegHits.length === 0 || opNegHits.some((r) => r.isArchived || r.fullNameLower.includes('awesome'))) {
+  fail('Negation operator -awesome -archived leaked excluded entries');
+}
+
+const { hits: opPlatHits } = runQuery('q="platform:gitlab ase"', { q: 'platform:gitlab ase' });
+if (!opPlatHits.some((r) => r.platformId === 'gitlab')) {
+  fail('Operator query platform:gitlab ase missed GitLab entries');
+}
+
+for (const zhQ of ['核磁', '机器学习势', '电池', '逆合成']) {
+  const { hits: synHits } = runQuery(`zh-synonym="${zhQ}"`, { q: zhQ });
+  if (synHits.length === 0) {
+    fail(`Bilingual synonym query "${zhQ}" returned 0 hits`);
+  }
+}
+
+// 11. safeHttpUrl hardening edge cases
+const safeOk = safeHttpUrl('https://rdkit.org/docs/') === 'https://rdkit.org/docs/';
+const safeLocal = safeHttpUrl('http://localhost:3000/app') === 'http://localhost:3000/app';
+const safeBadJs = safeHttpUrl('javascript:alert(1)') === '';
+const safeBadProtoRel = safeHttpUrl('//evil.example.com') === '';
+const safeBadAuth = safeHttpUrl('https://user:pass@example.com') === '';
+const safeBadNoDot = safeHttpUrl('https://invalidhost/path') === '';
+const safeBadSpace = safeHttpUrl('http://bad url.com') === '';
+const safeBadTag = safeHttpUrl('<script>alert(1)</script>') === '';
+const safeSiciDoi = safeHttpUrl('https://doi.org/10.1002/(sici)1096-987x(199803)19:4<377::aid-jcc1>3.0.co;2-p').startsWith('https://doi.org/10.1002/');
+if (!safeOk || !safeLocal || !safeBadJs || !safeBadProtoRel || !safeBadAuth || !safeBadNoDot || !safeBadSpace || !safeBadTag || !safeSiciDoi) {
+  fail('safeHttpUrl security/sanitization edge check failed');
 }
 
 if (failures.length > 0) {

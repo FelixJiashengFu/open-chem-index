@@ -19,6 +19,7 @@ ROOT_DIR = Path(__file__).resolve().parents[1]
 PUBLIC_DATA = ROOT_DIR / "public" / "data"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from normalizers import normalize_homepage  # noqa: E402
 from taxonomy import PLATFORMS, PLATFORM_INDEX, SOURCES, SOURCE_BIT  # noqa: E402
 
 REQUIRED_BENCHMARKS = [
@@ -55,6 +56,22 @@ FORBIDDEN_TRAPS = [
     "crystal-lang/crystal",
     "ansible/molecule",
     "seleniumhq/selenium",
+    "sindresorhus/awesome",
+    "vinta/awesome-python",
+    "ollama/ollama",
+    "langchain-ai/langchain",
+    "karpathy/autoresearch",
+    "karpathy/nn-zero-to-hero",
+    "gorhill/uBlock",
+    "facebookresearch/detectron2",
+    "bytedance/xgplayer",
+    "OrcaSlicer/OrcaSlicer",
+    "pymupdf/PyMuPDF",
+    "moleculerjs/moleculer",
+    "WebODM/OpenSplat",
+    "cashapp/molecule",
+    "dockpanelsuite/dockpanelsuite",
+    "Dirkster99/AvalonDock",
 ]
 
 
@@ -221,6 +238,24 @@ def main() -> int:
         print(f"FAIL: Expected AiiDA >= 40, got {aiida_count}")
         return 1
 
+    # Expanded platform breadth gates
+    julia_matlab_count = plat_counts.get("julia-matlab", 0)
+    conda_pypi_count = plat_counts.get("conda-pypi", 0)
+    academic_web_count = plat_counts.get("academic-web", 0)
+    journals_count = plat_counts.get("journals", 0)
+    if julia_matlab_count < 80:
+        print(f"FAIL: Expected julia-matlab >= 80, got {julia_matlab_count}")
+        return 1
+    if conda_pypi_count < 350:
+        print(f"FAIL: Expected conda-pypi >= 350, got {conda_pypi_count}")
+        return 1
+    if academic_web_count < 100:
+        print(f"FAIL: Expected academic-web >= 100, got {academic_web_count}")
+        return 1
+    if journals_count < 600:
+        print(f"FAIL: Expected journals >= 600, got {journals_count}")
+        return 1
+
     # 8. Zero forbidden traps (exact or platform-prefixed)
     trap_set = {t.lower() for t in FORBIDDEN_TRAPS}
     traps_present = []
@@ -232,6 +267,44 @@ def main() -> int:
     if traps_present:
         print(f"FAIL: Trap repos leaked into catalog: {traps_present}")
         return 1
+
+    # 9. Metadata hygiene gates (homepages, canonical licenses/languages, curated Chinese desc_zh)
+    bad_homepages = [r[0] for r in rows if r[14] and not normalize_homepage(r[14])]
+    if bad_homepages:
+        print(f"FAIL: Found {len(bad_homepages)} malformed homepages: {bad_homepages[:10]}")
+        return 1
+
+    lic_names = [str(x.get("name") or "") for x in (meta.get("licenses") or []) if x.get("name")]
+    if len(lic_names) != len({n.lower() for n in lic_names}):
+        print(f"FAIL: Case-duplicate licenses in meta.json: {lic_names}")
+        return 1
+
+    truncated_bad = {
+        n
+        for n in lic_names
+        if n not in {"Unspecified", "Other", "Custom", "NIST"}
+        and (
+            n.endswith((",", "-", " OR", " AND", " with"))
+            or n in {"Apache", "AGPL", "CC-BY"}
+            or "copyright (c)" in n.lower()
+            or (len(n) >= 40 and " " in n)
+        )
+    }
+    if truncated_bad:
+        print(f"FAIL: Non-canonical or truncated license names detected: {sorted(truncated_bad)}")
+        return 1
+
+    lang_names = [str(x.get("name") or "") for x in (meta.get("languages") or []) if x.get("name")]
+    if len(lang_names) != len({n.lower() for n in lang_names}) or "FORTRAN" in lang_names:
+        print(f"FAIL: Case-duplicate or non-canonical language names: {lang_names[:20]}")
+        return 1
+
+    desc_zh_path = PUBLIC_DATA / "desc_zh.json"
+    if desc_zh_path.exists():
+        desc_zh = json.loads(desc_zh_path.read_text(encoding="utf-8"))
+        if len(desc_zh) < 700:
+            print(f"FAIL: Expected curated desc_zh >= 700, got {len(desc_zh)}")
+            return 1
 
     print("PASS: OpenChemIndex v2.0 multi-platform catalog verified successfully!")
     return 0

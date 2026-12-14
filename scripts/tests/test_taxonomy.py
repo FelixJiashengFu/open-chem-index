@@ -329,6 +329,141 @@ class TaxonomyTestCase(unittest.TestCase):
         self.assertEqual(normalize_license("NOASSERTION"), "")
         self.assertEqual(normalize_license("MIT"), "MIT")
 
+    def test_mega_orgs_and_zero_evidence_leaks_rejected(self):
+        leaks = [
+            ({"full_name": "sindresorhus/awesome", "description": "Awesome lists about all kinds of interesting topics", "topics": ["lists", "awesome"], "stars": 300000}, {"awesome"}),
+            ({"full_name": "vinta/awesome-python", "description": "A curated list of awesome Python frameworks", "topics": ["python", "awesome"], "stars": 200000}, {"awesome"}),
+            ({"full_name": "ollama/ollama", "description": "Get up and running with Llama, DeepSeek, Qwen", "topics": ["llm", "go"], "stars": 180000}, {"awesome", "readme"}),
+            ({"full_name": "karpathy/nn-zero-to-hero", "description": "Neural Networks: Zero to Hero", "topics": ["neural-networks"], "stars": 26000}, {"readme"}),
+            ({"full_name": "gorhill/uBlock", "description": "uBlock Origin - An efficient blocker for Chromium and Firefox", "topics": ["adblock"], "stars": 70000}, {"awesome"}),
+            ({"full_name": "facebookresearch/detectron2", "description": "Detectron2 is a platform for object detection and segmentation", "topics": ["object-detection"], "stars": 35000}, {"org", "readme"}),
+            ({"full_name": "bytedance/xgplayer", "description": "A HTML5 video player with a parser that saves traffic", "topics": ["video", "html5"], "stars": 9300}, {"org"}),
+            ({"full_name": "google-deepmind/alphacode", "description": "Competitive programming code generation benchmark", "topics": ["code-generation"], "stars": 2500}, {"org"}),
+            ({"full_name": "someone/cpp-atomic-queue", "description": "Lock-free atomic ring buffer in C++20", "topics": ["cpp", "concurrency"], "stars": 800}, {"readme"}),
+            ({"full_name": "someone/awesome-random", "description": "Curated list of web dev bookmarks", "topics": ["awesome"], "stars": 100}, {"awesome"}),
+        ]
+        for repo, sigs in leaks:
+            ok, score, reason = score_chemistry_relevance(repo, sigs, chem_orgs={"bytedance", "facebookresearch", "google-deepmind", "nmrtist"})
+            self.assertFalse(ok, f"Leak {repo['full_name']} should be rejected, got score={score}, reason={reason}")
+
+    def test_pure_chem_org_with_sparse_desc_accepted(self):
+        repo = {
+            "full_name": "nmrtist/nmr-helper",
+            "description": "Helper utility for relaxation tables and contour levels",
+            "topics": [],
+            "stars": 5,
+            "is_fork": False,
+        }
+        ok, score, _ = score_chemistry_relevance(repo, {"org"}, chem_orgs={"nmrtist"})
+        self.assertTrue(ok)
+        self.assertGreaterEqual(score, 50)
+
+    def test_word_boundary_no_substring_misclassification(self):
+        # 'other'/'there'/'thermo'/'hero' must NOT hit 'her' -> fuelcell-electrocatalysis
+        r1 = {"full_name": "org/thermo-helper", "description": "There are other phase equilibria tools here", "topics": ["thermodynamics"]}
+        _, _, subs1, _ = classify_repo(r1, {"topic"})
+        self.assertNotIn("fuelcell-electrocatalysis", subs1)
+
+        # 'database'/'based'/'phase' must NOT hit 'ase' -> qc-parsers-workflows
+        r2 = {"full_name": "org/smiles-database", "description": "Database based on phase properties", "topics": ["smiles"]}
+        _, _, subs2, _ = classify_repo(r2, {"topic"})
+        self.assertNotIn("qc-parsers-workflows", subs2)
+
+        # 'pharmaceutical' must NOT hit 'mace' -> mlip-potentials
+        r3 = {"full_name": "org/pharmaceutical-qsar", "description": "Pharmaceutical QSAR solubility modeling", "topics": ["qsar"]}
+        _, _, subs3, _ = classify_repo(r3, {"topic"})
+        self.assertNotIn("mlip-potentials", subs3)
+
+        # 'specific' must NOT hit 'cif' -> crystal-cif
+        r4 = {"full_name": "org/raman-specific", "description": "Specific baseline correction for Raman spectra", "topics": ["raman"]}
+        _, _, subs4, _ = classify_repo(r4, {"topic"})
+        self.assertNotIn("crystal-cif", subs4)
+
+        # 'windows'/'dose' must NOT hit 'dos' -> solidstate-calphad
+        r5 = {"full_name": "org/dose-response-qsar", "description": "Windows GUI for dose response IC50 toxicity curves", "topics": ["qsar"]}
+        _, _, subs5, _ = classify_repo(r5, {"topic"})
+        self.assertNotIn("solidstate-calphad", subs5)
+
+        # Exact 'ase' topic or repo slug SHOULD still hit qc-parsers-workflows
+        r6 = {"full_name": "ase/ase", "description": "Atomic Simulation Environment", "topics": ["ase"]}
+        _, _, subs6, _ = classify_repo(r6, {"gitlab"})
+        self.assertIn("qc-parsers-workflows", subs6)
+
+    def test_thin_subcategories_classification(self):
+        c1 = {"full_name": "ur-whitelab/chemcrow-public", "description": "Chemistry LLM agent integrating synthesis and cheminformatics tools", "topics": ["chemcrow", "llm4chem"]}
+        p1, _, s1, _ = classify_repo(c1, {"topic"})
+        self.assertEqual(p1, "ml-ai-chemistry")
+        self.assertIn("chem-llm-agents", s1)
+
+        c2 = {"full_name": "emdgroup/baybe", "description": "Bayesian optimization for self-driving labs and chemical reaction optimization", "topics": ["bayesian-optimization", "self-driving-labs"]}
+        p2, _, s2, _ = classify_repo(c2, {"topic"})
+        self.assertEqual(p2, "lab-automation-eln")
+        self.assertIn("self-driving-labs", s2)
+
+        c3 = {"full_name": "RadonPy/RadonPy", "description": "Automated polymer informatics and BigSMILES force field simulation", "topics": ["polymer-informatics", "bigsmiles"]}
+        p3, _, s3, _ = classify_repo(c3, {"topic"})
+        self.assertIn("polymers-softmatter", s3)
+        self.assertEqual(p3, "materials-crystallography")
+
+    def test_source_aliases_v2_extensions(self):
+        from taxonomy import normalize_source
+        self.assertEqual(normalize_source("pypi"), "conda")
+        self.assertEqual(normalize_source("debichem"), "conda")
+        self.assertEqual(normalize_source("spack"), "conda")
+        self.assertEqual(normalize_source("juliahub"), "julia")
+
+    def test_homonym_traps_rejected_while_genuine_chem_accepted(self):
+        homonyms = [
+            ({"full_name": "OrcaSlicer/OrcaSlicer", "description": "G-code generator for 3D printers", "topics": ["orca", "3d-printer"], "stars": 16000}, {"topic"}),
+            ({"full_name": "pymupdf/PyMuPDF", "description": "Layout-aware PDF document engine", "topics": ["xps", "pdf-documents"], "stars": 11000}, {"topic"}),
+            ({"full_name": "WebODM/OpenSplat", "description": "3D gaussian splatting for drones", "topics": ["gaussian", "splatting", "radiance-field"], "stars": 2000}, {"topic"}),
+            ({"full_name": "Dirkster99/AvalonDock", "description": "WPF document docking library", "topics": ["wpf", "docking"], "stars": 1700}, {"readme"}),
+            ({"full_name": "MingLunHan/CIF-PyTorch", "description": "Continuous Integrate-and-Fire for speech recognition", "topics": ["cif", "speech-recognition"], "stars": 200}, {"topic"}),
+            ({"full_name": "caiomborges/Python-XTB-API", "description": "Python API for the XTB global trading platform", "topics": ["xtb", "forex"], "stars": 120}, {"topic"}),
+            ({"full_name": "mikeclayton/Kingsland.MofParser", "description": "C# library for Managed Object Format (MOF) files", "topics": ["mof"], "stars": 50}, {"topic"}),
+            ({"full_name": "someone/unlisted-orca-slicer", "description": "Open 3D printing slicer profile for ORCA", "topics": ["orca", "3d-printing"], "stars": 90}, {"topic"}),
+            ({"full_name": "someone/unlisted-xps-pdf", "description": "XPS viewer and PDF document reader", "topics": ["xps", "pdf-documents"], "stars": 50}, {"topic"}),
+        ]
+        for repo, sigs in homonyms:
+            ok, score, reason = score_chemistry_relevance(repo, sigs)
+            self.assertFalse(ok, f"Homonym trap {repo['full_name']} should be rejected (score={score}, reason={reason})")
+
+        genuine = [
+            ({"full_name": "faccts/opi", "description": "ORCA Python Interface for quantum chemistry calculations", "topics": ["orca", "quantum-chemistry"], "stars": 200}, {"topic"}),
+            ({"full_name": "org/xps-analyzer", "description": "X-ray photoelectron spectroscopy XPS peak fitting for catalysis", "topics": ["xps", "spectroscopy", "catalysis"], "stars": 40}, {"topic"}),
+            ({"full_name": "org/cif-reader", "description": "Crystallographic Information File CIF parser for unit cell symmetry", "topics": ["cif", "crystallography"], "stars": 30}, {"topic"}),
+            ({"full_name": "org/mof-adsorbent", "description": "Metal-organic framework MOF porosity and adsorption isotherm tool", "topics": ["mof", "metal-organic-frameworks"], "stars": 45}, {"topic"}),
+            ({"full_name": "org/xtb-driver", "description": "Tight-binding GFN2-xTB quantum chemistry wrapper", "topics": ["xtb", "quantum-chemistry"], "stars": 35}, {"topic"}),
+        ]
+        for repo, sigs in genuine:
+            ok, score, reason = score_chemistry_relevance(repo, sigs)
+            self.assertTrue(ok, f"Genuine chem {repo['full_name']} rejected: score={score}, reason={reason}")
+
+    def test_font_xps_rietveld_cif_xtb_homonyms_and_clean_org_precedence(self):
+        rejected = [
+            ({"full_name": "RandomMaerks/Overused-Grotesk", "description": "A variable sans serif typeface inspired by the classic neo-grotesk Swiss design", "topics": ["font", "typeface", "typography", "sans"], "stars": 849}, {"topic"}),
+            ({"full_name": "teamdfir/sift", "description": "SIFT forensic workstation toolkit", "topics": ["forensics", "sift", "sans", "memory-forensics"], "stars": 557}, {"topic"}),
+            ({"full_name": "johnzero7/XNALaraMesh", "description": "Blender addon Import/Export XPS Models, Poses", "topics": ["xps", "blender", "addon", "xnalara"], "stars": 600}, {"topic", "readme"}),
+            ({"full_name": "rietveld-codereview/rietveld", "description": "Code Review, hosted on Google App Engine", "topics": [], "stars": 588}, {"readme"}),
+            ({"full_name": "peterszombati/xapi-node", "description": "xStation5 Trading API for NodeJS/JS", "topics": ["xtb", "trading"], "stars": 65}, {"topic"}),
+            ({"full_name": "adobe/aem-core-cif-components", "description": "Adobe Experience Manager Core CIF Components", "topics": ["cif", "adobe"], "stars": 110}, {"topic"}),
+        ]
+        for repo, sigs in rejected:
+            ok, score, reason = score_chemistry_relevance(repo, sigs)
+            self.assertFalse(ok, f"Expected trap {repo['full_name']} to be rejected, got ok={ok}, score={score}, reason={reason}")
+
+        ok, score, reason = score_chemistry_relevance(
+            {
+                "full_name": "materialsproject/custodian",
+                "description": "A simple, robust and flexible just-in-time job management framework",
+                "topics": [],
+                "stars": 192,
+            },
+            {"awesome", "org", "readme"},
+            chem_orgs={"materialsproject"},
+        )
+        self.assertTrue(ok, f"Expected pure chem org repo custodian to pass even with awesome signal, got score={score}, reason={reason}")
+
 
 if __name__ == "__main__":
     unittest.main()

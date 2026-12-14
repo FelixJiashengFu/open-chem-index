@@ -293,6 +293,10 @@ SOURCE_ALIASES: dict[str, str] = {
     "bitbucket": "gitlab",
     "conda-forge": "conda",
     "bioconda": "conda",
+    "pypi": "conda",
+    "debichem": "conda",
+    "spack": "conda",
+    "juliahub": "julia",
     "hf": "huggingface",
     "ms-utils": "msutils",
     "non_github_seed": "seed",
@@ -350,13 +354,37 @@ STRICT_CHEM_TOPICS = {
     "cantera", "coolprop", "lab-automation", "self-driving-labs", "opentrons",
     "flow-chemistry", "chemdraw", "cdxml", "periodic-table", "stoichiometry",
     "chemistry-education", "chemistry-plotter", "ai4chemistry", "llm4chem",
-    "mol", "molecule", "molecules", "drug", "bioinformatics-chemistry",
+    "molecule", "molecules", "bioinformatics-chemistry",
+    "ml-potentials", "universal-potentials", "co-folding", "nmr-processing",
+    "retrosynthesis-planning", "gpu4pyscf", "biomolecular-structure",
+    "electrochemical-impedance", "battery-modeling", "chembench", "chemcrow",
+    "llasmol", "mattersim", "mattergen", "orb-models", "sevennet", "fairchem",
+    "boltz", "protenix", "diffdock", "openfe", "baybe", "bofire", "pylabrobot",
+    "bigsmiles", "polymer-informatics", "glycoinformatics", "nonadiabatic-dynamics",
+    "tddft", "epr-spectroscopy", "neutron-scattering", "geochemistry-modeling",
+    "phreeqc", "raspa", "gcmc", "qiskit-nature", "openfermion", "microreactor",
+    "chemotion", "rxnmapper", "alchemical-free-energy", "molecular-mechanics",
 }
 
 AMBIGUOUS_TOPICS = {
     "spectroscopy", "thermodynamics", "kinetics", "dft", "battery", "batteries",
     "polymer", "polymers", "biochemistry", "quantum-mechanics", "surface-science",
-    "corrosion", "fuel-cell", "microfluidics",
+    "corrosion", "fuel-cell", "microfluidics", "mol", "drug",
+    "molecule", "molecules", "orca", "xps", "sans",
+}
+STRICT_CHEM_TOPICS = STRICT_CHEM_TOPICS - {"molecule", "molecules", "orca", "xps", "sans"}
+
+MEGA_NON_CHEM_ORGS = {
+    "bytedance", "google-deepmind", "facebookresearch", "google", "microsoft",
+    "facebook", "meta", "openai", "anthropic", "ollama", "langchain-ai",
+    "vllm-project", "paddlepaddle", "opendatalab", "sindresorhus", "vinta",
+    "karpathy", "nvidia", "adobe", "apache", "aws", "amazon", "apple", "ibm",
+    "intel", "huggingface", "pytorch", "tensorflow", "significant-gravitas",
+    "foundationagents", "run-llama", "gorhill", "ocornut", "mementum", "reworkd",
+    "geerlingguy", "docling-project", "practical-tutorials", "awesomedata",
+    "josephmisiti", "fffaraz", "vsouza", "lecoupa", "aiming-lab", "crmne",
+    "withspectrum", "katspaugh", "adrientorris", "warp-tech", "pdfcrafttool",
+    "wilsonfreitas", "sinaptik-ai", "mlc-ai", "ruvnet", "k-dense-ai", "imbad0202",
 }
 
 HARD_BLOCKED_REPOS = {
@@ -374,6 +402,115 @@ HARD_BLOCKED_REPOS = {
     "sqlalchemy/sqlalchemy",
     "carbon-app/carbon",
     "pavel-demin/red-pitaya-notes",
+    "sindresorhus/awesome",
+    "vinta/awesome-python",
+    "practical-tutorials/project-based-learning",
+    "ollama/ollama",
+    "significant-gravitas/autogpt",
+    "langchain-ai/langchain",
+    "karpathy/autoresearch",
+    "karpathy/nn-zero-to-hero",
+    "vllm-project/vllm",
+    "paddlepaddle/paddleocr",
+    "bytedance/deer-flow",
+    "bytedance/ui-tars-desktop",
+    "bytedance/xgplayer",
+    "bytedance/iconpark",
+    "opendatalab/mineru",
+    "ruvnet/ruflo",
+    "awesomedata/awesome-public-datasets",
+    "ocornut/imgui",
+    "josephmisiti/awesome-machine-learning",
+    "fffaraz/awesome-cpp",
+    "foundationagents/metagpt",
+    "docling-project/docling",
+    "gorhill/ublock",
+    "microsoft/autogen",
+    "vsouza/awesome-ios",
+    "run-llama/llama_index",
+    "lecoupa/awesome-cheatsheets",
+    "facebookresearch/detectron2",
+    "facebookresearch/audiocraft",
+    "mementum/backtrader",
+    "nvidia/nvidia-docker",
+    "adobe/react-spectrum",
+    "katspaugh/wavesurfer.js",
+    "withspectrum/spectrum",
+    "reworkd/agentgpt",
+    "wilsonfreitas/awesome-quant",
+    "sinaptik-ai/pandas-ai",
+    "mlc-ai/web-llm",
+    "geerlingguy/ansible-for-devops",
+    "adrientorris/awesome-blazor",
+    "warp-tech/warpgate",
+    "crmne/spotifast",
+    "pdfcrafttool/pdfcraft",
+    "aiming-lab/autoresearchclaw",
+    "orcaslicer/orcaslicer",
+    "pymupdf/pymupdf",
+    "moleculerjs/moleculer",
+    "webodm/opensplat",
+    "cashapp/molecule",
+    "dtstack/molecule",
+    "dockpanelsuite/dockpanelsuite",
+    "dirkster99/avalondock",
+    "wieslawsoltes/dock",
+    "paveldogreat/super-blur",
+    "brutpitt/glslsmartdenoise",
+    "cammurray/orca",
+    "hundredrabbits/pilot",
+    "csirtgadgets/bearded-avenger",
+    "brackeys/force-field",
+    "mikeclayton/kingsland.mofparser",
+    "caiomborges/python-xtb-api",
+    "adobe/aem-cif-guides-venia",
+    "itsleeds/uk2gtfs",
+    "minglunhan/cif-pytorch",
+    "minglunhan/cif-hieradist",
+    "george0828zhang/torch_cif",
+    "orca-so/typescript-sdk",
+    "0x192/universal-android-debloater",
+    "alibaba/mnn",
+    "jesseduffield/lazygit",
+    "cloudalchemy/ansible-prometheus",
+    "ad-si/woxi",
+    "microsoft/aurora",
+    "pallada-92/dna-3d-engine",
+    "scipipe/scipipe",
+    "itrack/anaf",
+    "trondw/sharpglass",
+    "say2l/gaussianfusion",
+    "dualswapbot-dev/solana-sniper-bot",
+    "0xfnzero/solana-program-idls",
+    "smolmusk/solana-clamm-core",
+    "dongfangliu/nh-orca-python",
+    "huami1314/orca-ios",
+    "air-xvc/orca-guide",
+    "mswdev/orca-fleet-monitor",
+    "posaune0423/pstack-orca",
+    "citychampionboutique/orca-community",
+    "vankhangfet/orca-sdlc-kit",
+    "wilgon456/orca-agent-cleanup",
+    "wilgon456/icatdoit",
+    "wilgon456/paseobility",
+    "manomilano/orca-compass",
+    "xxiivv/alicef",
+    "openamrobot/openamr-platform-sw",
+    "andreacasalino/gaussian-mixture-model",
+    "pktparticle/gaussianplume",
+    "xanaduai/thewalrus",
+    "games-uchile/mogptk",
+    "parthatalukdar/junto",
+    "wenzhu23333/differential-privacy-based-federated-learning",
+    "graykode/distribution-is-all-you-need",
+    "johncoogan/learnquantum",
+    "lightaime/deep_gcns_torch",
+    "johnzero7/xnalaramesh",
+    "rietveld-codereview/rietveld",
+    "adobe/aem-core-cif-components",
+    "mims-harvard/units",
+    "peterszombati/xapi-node",
+    "federico123579/xtbapi",
 }
 
 TRAP_KEYWORDS = [
@@ -383,6 +520,28 @@ TRAP_KEYWORDS = [
     "discord-bot", "telegram-bot", "flask-admin", "flask-login", "electron-app",
     "ansible-role", "selenium-webdriver", "ionic-framework", "saltstack", "sqlalchemy",
     "spring-boot", "spring-framework", "apache spark", "game engine", "unity3d", "unreal engine",
+    "ad blocker", "video player", "svg icon", "backtesting", "trading strategy",
+    "audio waveform", "object detection", "pdf toolkit", "llm inference", "agent harness",
+    "browser extension", "quant finance", "spotify", "bastion", "blazor",
+    "awesome-ios", "awesome-cpp", "awesome-python", "project-based-learning",
+    "cheatsheets", "superagent", "conversational assistant", "document processing platform",
+    "react components", "ui components", "html5 video", "imgui", "ublock",
+    "olympusdao", "seismology", "earthquake", "polygeist", "etw providers", "ms-rpc",
+    "3d-printer", "3d-printing", "g-code", "orcaslicer", "gaussian splatting", "gaussian splats",
+    "radiance-field", "gaussian blur", "glsl", "shader graph", "jetpack compose", "stateflow",
+    "winforms", "avalonia", "visual studio", "wpf", "docking layout", "panel docking",
+    "web ide", "microservices", "microservice", "mupdf", "pdf-documents", "epub",
+    "commerce integration framework", "managed object format", "threat intelligence", "csirt",
+    "continuous integrate-and-fire", "speech recognition", "uk transport", "gtfs",
+    "trading platform", "pump.fun", "pumpswap", "raydium", "sniper bot", "whirlpools",
+    "microsoft defender", "office 365", "coding agents", "agent orchestrator", "rvo2",
+    "two-wheeled robots", "mobile base", "nav2", "slam", "livecoding", "synthesizer",
+    "federated learning", "differential privacy", "autonomous driving", "gaussian mixture",
+    "codul fiscal", "multi-output gaussian process",
+    "sans-serif", "typeface", "font-family", "typography", "cybersecurity",
+    "digital-forensics", "memory-forensics", "xnalara", "blender addon",
+    "code review", "xstation", "xstation5", "trading api",
+    "adobe experience manager", "wmi", "powershell dsc",
     # Crypto / Web3 (Numeraire NMR / Alchemy RPC)
     "numeraire", "cryptocurrency", "blockchain", "erc20", "solidity", "ethereum",
     "defi", "web3", "crypto-address", "address-validator", "bitcoin", "solana", "forex",
@@ -398,7 +557,9 @@ TRAP_KEYWORDS = [
 
 STRONG_CHEM_TERMS_RE = re.compile(
     r"\b("
-    r"chem\w*|molecul\w*|atom\w*|smiles|inchi\w*|selfies|smarts|smirks|"
+    r"chem\w*|molecul\w*|atomistic|interatomic|"
+    r"atomic\s+(?:structure|orbital|simulation|coordinate|mass|number|weight|potential|charge|spectr\w*)|"
+    r"smiles|inchi\w*|selfies|smarts|smirks|"
     r"rdkit|openbabel|pyscf|psi4|cp2k|lammps|gromacs|openmm|pymatgen|xtb|vasp|orca|gaussian|"
     r"multiwfn|openmolcas|molcas|octopus|siesta|gpaw|abinit|bigdft|nwchem|dalton|dirac|gamess|turbomole|q-chem|dftk|"
     r"density functional|kohn-sham|b3lyp|pbe0|ab initio|hartree-fock|coupled cluster|tight-binding|mlip|wavefunction|"
@@ -512,6 +673,27 @@ def score_chemistry_relevance(
     ):
         return False, -40, "trap:dft_dsp"
 
+    # Special guard: Gaussian splatting / blur / GMM / CIF speech-commerce / Managed Object Format MOF
+    if any(
+        w in text
+        for w in (
+            "gaussian splat", "gaussian blur", "radiance-field", "gaussian mixture",
+            "gaussian plume", "continuous integrate-and-fire", "commerce integration framework",
+            "managed object format", "uk transport", "gtfs", "agent orchestrator", "coding agents",
+        )
+    ) and len(unique_chem_hits) < 2:
+        return False, -45, "trap:homonym_guard"
+
+    # Special guard: Blender/XNALara .xps game meshes & XTB financial broker APIs
+    if ("xps" in topics or "xps" in lower_name) and any(
+        w in text for w in ("xnalara", "blender", "poses", "mesh")
+    ) and len(unique_chem_hits) < 2:
+        return False, -45, "trap:homonym_guard"
+    if ("xtb" in topics or "xtb" in lower_name) and any(
+        w in text for w in ("xstation", "trading", "forex", "broker", "xapi")
+    ) and len(unique_chem_hits) < 2:
+        return False, -45, "trap:homonym_guard"
+
     # Special guard: non-GitHub general-purpose traps (Flask web, ElectronJS, Crystal lang, Selenium, Ansible Molecule)
     if platform != "github":
         if any(
@@ -524,16 +706,18 @@ def score_chemistry_relevance(
             return False, -40, "trap:non_chem_software"
 
     score = 0
-    if chem_orgs and owner in {o.lower() for o in chem_orgs}:
+    pure_chem_orgs = ({o.lower() for o in chem_orgs} - MEGA_NON_CHEM_ORGS) if chem_orgs else set()
+    is_trusted_chem_org = bool(owner and owner in pure_chem_orgs)
+    if is_trusted_chem_org:
         score += 35
-    if "org" in norm_signals:
-        score += 20
+    if "org" in norm_signals and owner not in MEGA_NON_CHEM_ORGS:
+        score += 15
     if "joss" in norm_signals:
-        score += 30
+        score += 15
     if "awesome" in norm_signals:
-        score += 25
+        score += 15
     if "readme" in norm_signals:
-        score += 25
+        score += 15
 
     # Multi-platform provenance weights (chemistry-dedicated directories vs general platforms)
     if norm_signals & {"aiida", "msutils", "nmrbox"}:
@@ -561,12 +745,25 @@ def score_chemistry_relevance(
 
     score += min(45, len(unique_chem_hits) * 15)
 
-    # For general non-GitHub platforms (HF/Conda/Maven/Zenodo/Figshare/GitLab/SF/Galaxy/bio.tools/RSD),
-    # require explicit chemistry evidence (chem_hits or strict topic or trusted chem-vertical source)
-    trusted_chem_sources = {"seed", "aiida", "msutils", "nmrbox", "academic", "joss", "org", "awesome"}
-    if platform != "github" and not (norm_signals & trusted_chem_sources):
-        if not unique_chem_hits and not strict_topic_hits:
-            return False, score, "non_github_no_chem_evidence"
+    # Compute pure chemistry vertical/org eligibility before generic awesome exclusion
+    pure_chem_verticals = {"aiida", "msutils", "nmrbox", "academic"}
+    has_trusted_vertical = bool(norm_signals & pure_chem_verticals)
+    has_clean_chem_org = is_trusted_chem_org and bool(desc) and not trap_hits
+
+    # Reject generic awesome lists lacking explicit chemistry evidence (unless from a clean pure-chemistry org)
+    if (
+        ("awesome" in norm_signals or "awesome" in lower_name)
+        and not unique_chem_hits
+        and not strict_topic_hits
+        and not has_clean_chem_org
+    ):
+        return False, score, "awesome_non_chem"
+
+    # Require explicit chemistry evidence for all non-seed records EXCEPT pure chem-vertical sources
+    # or verified pure-chemistry orgs with a non-empty description and zero trap hits.
+    if not unique_chem_hits and not strict_topic_hits and not has_trusted_vertical and not has_clean_chem_org:
+        reason = "non_github_no_chem_evidence" if platform != "github" else "no_chem_evidence"
+        return False, score, reason
 
     # Low-quality empty repo filter (GitHub requires stars/desc/release/trusted signal; non-GitHub allows desc or downloads)
     if (
@@ -590,82 +787,106 @@ def score_chemistry_relevance(
 
 SUBCATEGORY_RULES: dict[str, list[str]] = {
     # 1. Quantum Chemistry
-    "dft-electronic": ["dft", "density-functional-theory", "density functional", "vasp", "quantum-espresso", "cp2k", "abinit", "gpaw", "siesta", "elk", "wien2k", "kohn-sham", "plane-wave", "electronic-structure", "electronic structure", "bader", "wannier", "octopus", "bigdft", "exciting", "dftk"],
-    "wavefunction-abinitio": ["pyscf", "psi4", "nwchem", "orca", "gaussian", "ab-initio", "ab initio", "hartree-fock", "coupled-cluster", "coupled cluster", "ccsd", "casscf", "mp2", "fci", "mcscf", "qchem", "molpro", "cfour", "dirac", "multiwfn", "openmolcas", "molcas", "dalton", "mrchem", "gamess"],
-    "semiempirical-xtb": ["xtb", "dftb", "mopac", "semiempirical", "tight-binding", "gfn2", "crest", "pm7", "am1"],
-    "qc-parsers-workflows": ["cclib", "qcarchive", "qcdb", "ase", "qmflows", "aiida", "custodian", "pyiron", "quantum chemistry", "quantum-chemistry", "computational-chemistry", "transition state", "neb", "irc"],
-    "quantum-computing-chem": ["openfermion", "pennylane", "qiskit-nature", "vqe", "quantum computing", "quantum-mechanics", "qubit hamiltonian"],
+    "dft-electronic": ["dft", "density-functional-theory", "density functional", "vasp", "quantum-espresso", "cp2k", "abinit", "gpaw", "siesta", "elk", "wien2k", "kohn-sham", "plane-wave", "electronic-structure", "electronic structure", "bader", "wannier", "octopus", "bigdft", "exciting", "dftk", "tddft", "fhi-aims", "castep"],
+    "wavefunction-abinitio": ["pyscf", "psi4", "nwchem", "orca", "gaussian", "ab-initio", "ab initio", "hartree-fock", "coupled-cluster", "coupled cluster", "ccsd", "casscf", "mp2", "fci", "mcscf", "qchem", "q-chem", "molpro", "cfour", "dirac", "multiwfn", "openmolcas", "molcas", "dalton", "mrchem", "gamess", "turbomole", "gpu4pyscf", "qmcpack", "nonadiabatic", "sharc", "newton-x"],
+    "semiempirical-xtb": ["xtb", "dftb", "dftb+", "dftbplus", "mopac", "semiempirical", "tight-binding", "gfn2", "crest", "pm7", "am1", "tblite", "dftd4", "dftd3"],
+    "qc-parsers-workflows": ["cclib", "qcarchive", "qcdb", "qcelemental", "qcengine", "atomic simulation environment", "ase/ase", "ase-org", "qmflows", "aiida", "custodian", "pyiron", "quantum chemistry", "quantum-chemistry", "computational-chemistry", "transition state", "nudged elastic band", "ci-neb", "intrinsic reaction coordinate"],
+    "quantum-computing-chem": ["openfermion", "pennylane", "qiskit-nature", "vqe", "quantum computing", "quantum-mechanics", "qubit hamiltonian", "uccsd"],
     # 2. Molecular Dynamics
-    "md-engines": ["lammps", "gromacs", "openmm", "amber", "namd", "charmm", "hoomd", "molecular-dynamics", "molecular dynamics", "molecular-simulation", "cp2k", "molly"],
-    "force-fields": ["force-field", "force-fields", "force field", "openff", "smirnoff", "antechamber", "parmed", "gaff", "opls", "ambertools", "reaxff"],
-    "enhanced-sampling-fe": ["plumed", "free-energy", "free energy", "enhanced-sampling", "metadynamics", "alchemical", "fep", "umbrella sampling", "thermodynamic integration", "pmx"],
-    "trajectory-analysis": ["mdanalysis", "mdtraj", "cpptraj", "pytraj", "trajectory", "rmsd", "ramachandran", "vmd"],
-    "coarse-grained-mc": ["coarse-grained", "martini", "monte carlo", "mc simulation", "dissipative particle"],
+    "md-engines": ["lammps", "gromacs", "openmm", "amber", "namd", "charmm", "hoomd", "molecular-dynamics", "molecular dynamics", "molecular-simulation", "cp2k", "molly", "dl_poly", "gulp"],
+    "force-fields": ["force-field", "force-fields", "force field", "openff", "smirnoff", "antechamber", "parmed", "gaff", "opls", "ambertools", "reaxff", "espaloma", "foyer"],
+    "enhanced-sampling-fe": ["plumed", "free-energy", "free energy", "enhanced-sampling", "metadynamics", "alchemical", "alchemlyb", "pymbar", "openfe", "fep", "umbrella sampling", "thermodynamic integration", "pmx", "yank"],
+    "trajectory-analysis": ["mdanalysis", "mdtraj", "cpptraj", "pytraj", "trajectory", "rmsd", "ramachandran", "vmd", "prody", "chemfiles"],
+    "coarse-grained-mc": ["coarse-grained", "martini", "monte carlo", "mc simulation", "dissipative particle", "gcmc", "raspa", "polyply"],
     # 3. ML & AI Chemistry
-    "mlip-potentials": ["mlip", "machine-learning-potentials", "interatomic-potentials", "interatomic potential", "deepmd", "mace", "nequip", "allegro", "chgnet", "m3gnet", "orb-models", "sevennet", "schnet", "painn", "ani-2x", "torchani", "acepotentials"],
-    "property-gnn": ["chemprop", "deepchem", "graph neural network", "molecular-graph", "mpnn", "dgllife", "torchdrug", "attentivefp", "admet-ai", "chemberta"],
-    "generative-design": ["molecular-generation", "de novo", "reinvent", "molgan", "jtnn", "diffusion molecule", "3d generation", "scaffold hopping", "drug-design"],
-    "chem-llm-agents": ["llm4chem", "ai4chemistry", "chemcrow", "chembench", "chemllm", "mol-instructions", "chemistry agent", "reaction llm"],
-    "datasets-benchmarks": ["therapeutics data commons", "tdc", "moleculenet", "qm9", "oc20", "oc22", "open-catalyst", "moses", "guacamol", "matbench", "chem-benchmark"],
+    "mlip-potentials": ["mlip", "machine-learning-potentials", "interatomic-potentials", "interatomic potential", "deepmd", "mace", "nequip", "allegro", "chgnet", "m3gnet", "matgl", "orb-models", "sevennet", "mattersim", "fairchem", "schnet", "painn", "ani-2x", "torchani", "acepotentials", "pet-mad"],
+    "property-gnn": ["chemprop", "deepchem", "graph neural network", "molecular-graph", "mpnn", "dgllife", "torchdrug", "attentivefp", "admet-ai", "chemberta", "molformer", "molfeat"],
+    "generative-design": ["molecular-generation", "de novo", "reinvent", "molgan", "jtnn", "diffusion molecule", "3d generation", "scaffold hopping", "drug-design", "mattergen"],
+    "chem-llm-agents": ["llm4chem", "ai4chemistry", "chemcrow", "chembench", "chemllm", "chemdfm", "llasmol", "mol-instructions", "ether0", "chemformer", "chemistry agent", "reaction llm", "chemistry llm", "chemical llm", "txgemma"],
+    "datasets-benchmarks": ["therapeutics data commons", "tdc", "moleculenet", "qm9", "oc20", "oc22", "open-catalyst", "moses", "guacamol", "matbench", "chem-benchmark", "polaris-hub"],
     # 4. Cheminformatics
-    "core-toolkits": ["rdkit", "openbabel", "cdk", "indigo", "datamol", "cheminformatics", "chemoinformatics", "blueobelisk", "cinfony", "opsin", "rcdk", "chemminer", "knime"],
+    "core-toolkits": ["rdkit", "openbabel", "cdk", "indigo", "datamol", "cheminformatics", "chemoinformatics", "blueobelisk", "cinfony", "opsin", "rcdk", "chemminer", "knime", "openchemlib"],
     "smiles-inchi-selfies": ["smiles", "inchi", "inchikey", "selfies", "smarts", "canonicalize", "bigsmiles", "deepsmiles"],
     "fingerprints-similarity": ["morgan fingerprint", "ecfp", "tanimoto", "maccs", "chemical space", "umap chem", "butina", "scaffold"],
     "conformer-3d": ["conformer", "etkdg", "torsion", "3d geometry", "rmsd align", "chirality", "stereochem"],
-    "format-converters": ["sdf", "mol2", "pdb", "xyz", "molfile", "cml", "format converter", "chemfiles"],
+    "format-converters": ["sdf", "mol2", "pdb", "xyz", "molfile", "cml", "format converter", "chemfiles", "xyz2mol"],
     # 5. Drug Discovery
-    "docking-scoring": ["docking", "molecular-docking", "autodock", "vina", "gnina", "smina", "diffdock", "equibind", "scoring function", "binding affinity"],
+    "docking-scoring": ["docking", "molecular-docking", "autodock", "vina", "gnina", "smina", "diffdock", "equibind", "scoring function", "binding affinity", "plip", "prolif"],
     "virtual-screening": ["virtual-screening", "virtual screening", "pharmacophore", "ligand-based", "hit discovery", "ultra-large"],
-    "qsar-admet": ["qsar", "admet", "pkcsm", "tox21", "lipinski", "solubility", "permeability", "herg", "bbb", "toxicity prediction"],
-    "sbdd-peptides": ["sbdd", "fbdd", "fragment-based", "peptide", "protac", "macrocycle", "covalent inhibitor", "medicinal-chemistry"],
+    "qsar-admet": ["qsar", "admet", "pkcsm", "tox21", "lipinski", "solubility", "permeability", "herg", "blood-brain barrier", "toxicity prediction"],
+    "sbdd-peptides": ["sbdd", "fbdd", "fragment-based", "peptide", "protac", "macrocycle", "covalent inhibitor", "medicinal-chemistry", "fpocket"],
     "bioactivity-clients": ["chembl", "pubchem", "pubchempy", "drugbank", "bindingdb", "zinc database", "unichem"],
     # 6. Spectroscopy & Analytical
-    "nmr-spectroscopy": ["nmr", "nmr-spectroscopy", "dosy", "topspin", "mnova", "mestrenova", "nmrpipe", "nmrglue", "nmrium", "spectrochempy", "bruker", "chemical shift", "j-coupling", "spin system", "fid", "nmrbox", "sparky", "ccpn", "spinach", "easyspin", "pepsnmr", "rnmr1d", "nmrtools", "gnat", "ssnake", "dmfit"],
-    "mass-spectrometry": ["mass-spectrometry", "mass spectrometry", "msms", "ms/ms", "lc-ms", "gc-ms", "mzml", "mzxml", "openms", "matchms", "fragpipe", "gnps", "sirius", "magma", "metabolomics", "proteomics", "lipidomics", "fragmentation", "xcms", "msnbase", "ms-utils", "maldiquant"],
-    "optical-spectroscopy": ["raman", "raman-spectroscopy", "ftir", "atr-ftir", "infrared spectrum", "uv-vis", "absorbance", "fluorescence spectrum", "circular dichroism", "hyperspec", "chemospec"],
-    "xray-diffraction": ["xrd", "powder-diffraction", "diffractogram", "rietveld", "xps", "xas", "xanes", "exafs", "saxs", "sans", "synchrotron", "bragg", "gsas", "fullprof"],
-    "chromatography-separation": ["chromatography", "hplc", "uhplc", "gc-ms", "chromatogram", "retention time", "openchrom", "elution"],
-    "chemometrics-peaks": ["chemometrics", "baseline correction", "peak picking", "peak fitting", "deconvolution", "pls", "mcr-als", "jcamp", "jcamp-dx", "fityk", "mdatools", "prospectr", "chemospec"],
+    "nmr-spectroscopy": ["nmr", "nmr-spectroscopy", "dosy", "topspin", "mnova", "mestrenova", "nmrpipe", "nmrglue", "nmrium", "spectrochempy", "bruker", "chemical shift", "j-coupling", "spin system", "free induction decay", "nmr fid", "nmrbox", "sparky", "ccpn", "spinach", "easyspin", "pepsnmr", "rnmr1d", "nmrtools", "gnat", "ssnake", "dmfit", "poky", "simpson", "bmrb"],
+    "mass-spectrometry": ["mass-spectrometry", "mass spectrometry", "msms", "ms/ms", "lc-ms", "gc-ms", "mzml", "mzxml", "openms", "matchms", "fragpipe", "gnps", "sirius", "magma", "metabolomics", "proteomics", "lipidomics", "fragmentation", "xcms", "msnbase", "ms-utils", "maldiquant", "pyteomics", "maxquant", "skyline"],
+    "optical-spectroscopy": ["raman", "raman-spectroscopy", "ramanspy", "ftir", "atr-ftir", "infrared spectrum", "uv-vis", "absorbance", "fluorescence spectrum", "circular dichroism", "hyperspec", "chemospec", "epr", "mossbauer"],
+    "xray-diffraction": ["xrd", "powder-diffraction", "diffractogram", "rietveld", "xps", "xas", "xanes", "exafs", "saxs", "small-angle neutron", "neutron scattering", "synchrotron", "bragg", "gsas", "fullprof", "xraylarch", "pyfai"],
+    "chromatography-separation": ["chromatography", "hplc", "uhplc", "gc-ms", "chromatogram", "retention time", "openchrom", "elution", "hplc-py"],
+    "chemometrics-peaks": ["chemometrics", "baseline correction", "pybaselines", "peak picking", "peak fitting", "deconvolution", "partial least squares", "pls-da", "mcr-als", "jcamp", "jcamp-dx", "fityk", "mdatools", "prospectr", "chemospec"],
     # 7. Materials & Crystallography
-    "crystal-cif": ["crystallography", "cif", "space group", "spglib", "gemmi", "pyxtal", "wyckoff", "bravais", "miller", "unit cell", "poscar", "shelx", "ccp4", "vesta", "iucr"],
-    "ht-materials-informatics": ["pymatgen", "matminer", "materials-informatics", "computational-materials-science", "materials-science", "atomate", "fireworks", "optimade", "nomad", "aflow", "materials project", "materials cloud", "aiida"],
-    "mofs-zeolites": ["mof", "metal-organic-frameworks", "metal-organic framework", "zeolite", "zeolites", "cof", "poreblazer", "zeo++", "adsorption isotherm", "porosity"],
-    "solidstate-calphad": ["phonopy", "phonon", "calphad", "pycalphad", "phase diagram", "band structure", "dos", "elastic tensor", "perovskite", "thermoelectric"],
-    "polymers-softmatter": ["polymer-chemistry", "polymers", "copolymer", "monomer", "polymerization", "glass transition", "soft matter", "polymer informatics"],
+    "crystal-cif": ["crystallography", "cif", "mmcif", "space group", "spglib", "gemmi", "pyxtal", "wyckoff", "bravais", "miller", "unit cell", "poscar", "shelx", "ccp4", "vesta", "iucr", "olex2"],
+    "ht-materials-informatics": ["pymatgen", "matminer", "materials-informatics", "computational-materials-science", "materials-science", "atomate", "atomate2", "optimade", "nomad", "aflow", "materials project", "materials cloud", "aiida", "smact", "emmet-core"],
+    "mofs-zeolites": ["mof", "metal-organic-frameworks", "metal-organic framework", "zeolite", "zeolites", "covalent organic framework", "covalent-organic", "poreblazer", "zeo++", "adsorption isotherm", "porosity", "mofchecker"],
+    "solidstate-calphad": ["phonopy", "phono3py", "phonon", "calphad", "pycalphad", "phase diagram", "band structure", "density of states", "pdos", "elastic tensor", "perovskite", "thermoelectric", "ifermi", "pyprocar"],
+    "polymers-softmatter": ["polymer-chemistry", "polymer-informatics", "polymer chemistry", "polymers", "copolymer", "monomer", "polymerization", "glass transition", "soft matter", "polymer informatics", "radonpy", "bigsmiles", "polyply", "pysimm", "hydrogel"],
     # 8. Electrochemistry & Energy
-    "battery-modeling": ["pybamm", "battery", "lithium-ion", "cathode", "anode", "electrolyte", "sei", "solid-state battery", "cycling", "capacity fade", "galvanostatic"],
-    "cv-eis": ["cyclic-voltammetry", "cyclic voltammetry", "impedance-spectroscopy", "eis", "nyquist", "bode", "randles", "tafel", "voltammetry", "chronoamperometry", "zfit"],
-    "potentiostat-parsers": ["potentiostat", "biologic", "gamry", "autolab", "ec-lab", "ixdat", "mpt file", "dta file"],
-    "fuelcell-electrocatalysis": ["electrocatalysis", "fuel-cell", "fuel cell", "pem", "oxygen reduction", "orr", "her", "oer", "co2rr", "electrolysis", "corrosion", "electrochemistry"],
+    "battery-modeling": ["pybamm", "battery", "battery-modeling", "lithium-ion", "li-ion", "cathode", "anode", "electrolyte", "solid electrolyte interphase", "sei layer", "solid-state battery", "cycling", "capacity fade", "galvanostatic", "battdat", "cellpy"],
+    "cv-eis": ["cyclic-voltammetry", "cyclic voltammetry", "impedance-spectroscopy", "electrochemical impedance", "electrochemical-impedance", "eis spectrum", "eis fitting", "nyquist", "bode", "randles", "tafel", "voltammetry", "chronoamperometry", "zfit", "drttools"],
+    "potentiostat-parsers": ["potentiostat", "biologic", "gamry", "autolab", "ec-lab", "ixdat", "yadg", "galvani", "eclabfiles", "mpt file", "dta file"],
+    "fuelcell-electrocatalysis": ["electrocatalysis", "fuel-cell", "fuel cell", "proton exchange membrane", "pemfc", "pem electrolyzer", "hydrogen evolution", "oxygen reduction", "oxygen evolution", "her electrocatal", "orr electrocatal", "oer electrocatal", "co2rr", "co2 reduction", "water splitting", "electrolysis", "corrosion", "electrochemistry"],
     # 9. Synthesis & Catalysis
-    "retrosynthesis": ["retrosynthesis", "aizynthfinder", "askcos", "synthesis planning", "route planning", "synthetic accessibility"],
-    "reaction-prediction": ["reaction-prediction", "reaction prediction", "rxnmapper", "atom-mapping", "atom mapping", "smirks", "reaction template", "forward synthesis", "yield prediction"],
-    "catalysis-microkinetics": ["catalysis", "heterogeneous-catalysis", "microkinetics", "microkinetic", "adsorption energy", "volcano plot", "sabatier", "ligand cone angle", "buried volume"],
+    "retrosynthesis": ["retrosynthesis", "retrosynthesis-planning", "aizynthfinder", "askcos", "synthesis planning", "route planning", "synthetic accessibility"],
+    "reaction-prediction": ["reaction-prediction", "reaction prediction", "rxnmapper", "rxnfp", "atom-mapping", "atom mapping", "smirks", "reaction template", "forward synthesis", "yield prediction", "photochemistry", "photoredox"],
+    "catalysis-microkinetics": ["catalysis", "heterogeneous-catalysis", "microkinetics", "microkinetic", "adsorption energy", "volcano plot", "sabatier", "ligand cone angle", "buried volume", "homogeneous catalysis"],
     "reaction-db-mech": ["open-reaction-database", "ord-schema", "chemical-reaction", "chemical-reactions", "reaction mechanism", "organic-chemistry", "organometallic"],
     # 10. ChemEng & Thermo
     "process-simulation": ["process-simulation", "process simulation", "dwsim", "idaes", "pyomo", "flowsheet", "aspen", "distillation", "chemical-engineering"],
-    "eos-fluids": ["coolprop", "thermo", "peng-robinson", "soave-redlich-kwong", "nrtl", "unifac", "uniquac", "vle", "equation of state", "chemical-thermodynamics", "fugacity", "activity coefficient", "clapeyron", "chnosz"],
-    "kinetics-combustion": ["cantera", "rmg-py", "chemkin", "combustion", "chemical-kinetics", "ignition delay", "flame speed", "reaction network", "arrhenius"],
-    "reactors-separation": ["cstr", "pfr", "packed bed", "membrane separation", "absorption column", "heat exchanger", "mass transfer"],
+    "eos-fluids": ["coolprop", "thermo", "peng-robinson", "soave-redlich-kwong", "nrtl", "unifac", "uniquac", "vle", "equation of state", "chemical-thermodynamics", "fugacity", "activity coefficient", "clapeyron", "chnosz", "feos", "phasepy", "epcsaft", "phreeqc", "geochemistry"],
+    "kinetics-combustion": ["cantera", "rmg-py", "chemkin", "combustion", "chemical-kinetics", "ignition delay", "flame speed", "reaction network", "arrhenius", "thermokin"],
+    "reactors-separation": ["cstr", "pfr", "packed bed", "fluidized bed", "membrane separation", "absorption column", "stripping column", "distillation column", "heat exchanger", "mass transfer", "microreactor", "chemical reactor", "adsorption column"],
     # 11. Lab Automation & ELN
     "liquid-handling": ["opentrons", "pylabrobot", "liquid-handling", "liquid handling", "pipetting", "tecan", "hamilton", "lab-automation"],
-    "self-driving-labs": ["self-driving-labs", "self-driving lab", "autonomous lab", "bayesian optimization chemistry", "closed-loop", "olympus"],
-    "flow-microfluidics": ["flow-chemistry", "flow chemistry", "microfluidics", "droplet microfluidics", "slug flow"],
-    "eln-lims-mining": ["chemotion", "electronic lab notebook", "eln", "lims", "datalab", "chemdataextractor", "chemical ner", "ocsr", "molecular image recognition"],
+    "self-driving-labs": ["self-driving-labs", "self-driving lab", "autonomous lab", "bayesian optimization", "baybe", "bofire", "edbo", "closed-loop", "olympus", "ivoryos", "alabos", "sdl"],
+    "flow-microfluidics": ["flow-chemistry", "flow chemistry", "microfluidics", "droplet microfluidics", "slug flow", "microreactor", "continuous flow"],
+    "eln-lims-mining": ["chemotion", "electronic lab notebook", "eln", "lims", "datalab", "chemdataextractor", "chemical ner", "ocsr", "molecular image recognition", "molscribe", "decimer", "elabftw"],
     # 12. Visualization & Plotting
-    "3d-mol-viewers": ["molstar", "3dmol", "nglviewer", "avogadro", "pymol", "molecular-visualization", "molecular viewer", "webgl molecule", "ovito", "jmol", "gabedit", "molden", "wxmacmolplt", "vesta", "vmd"],
-    "2d-editors-chemdraw": ["ketcher", "smilesdrawer", "chemdraw", "cdxml", "kekule", "2d structure", "chemical editor", "jsme", "rdkitjs", "xdrawchem", "bkchem", "chemtool", "gchempaint"],
-    "scientific-plotting": ["plotium", "chemistry-plotter", "figure preparation", "spectra viewer", "spectrum plot", "publication-ready", "periodic trends", "qtiplot"],
-    "reaction-energy-diagrams": ["energy diagram", "reaction coordinate", "potential energy surface", "pes plot", "chemfig", "mhchem"],
+    "3d-mol-viewers": ["molstar", "3dmol", "nglviewer", "nglview", "py3dmol", "avogadro", "pymol", "molecular-visualization", "molecular viewer", "webgl molecule", "ovito", "jmol", "gabedit", "molden", "wxmacmolplt", "vesta", "vmd", "chimerax", "chemiscope"],
+    "2d-editors-chemdraw": ["ketcher", "smilesdrawer", "chemdraw", "cdxml", "kekule", "2d structure", "chemical editor", "jsme", "rdkitjs", "xdrawchem", "bkchem", "chemtool", "gchempaint", "mols2grid"],
+    "scientific-plotting": ["plotium", "chemistry-plotter", "pymatviz", "figure preparation", "spectra viewer", "spectrum plot", "publication-ready", "periodic trends", "qtiplot", "scidavis", "raman plot", "nmr plot"],
+    "reaction-energy-diagrams": ["energy diagram", "reaction coordinate", "potential energy surface", "pes plot", "chemfig", "mhchem", "energy profile", "reaction pathway diagram"],
     # 13. Biochem & Structural
-    "protein-ligand-folding": ["alphafold", "boltz", "colabfold", "protein-ligand", "protein folding", "biopython", "biotite", "prody", "rosetta"],
+    "protein-ligand-folding": ["alphafold", "boltz", "protenix", "chai-lab", "colabfold", "co-folding", "proteinmpnn", "protein-ligand", "protein folding", "biopython", "biotite", "prody", "rosetta"],
     "enzymology-metabolism": ["enzymology", "cobra", "cobrapy", "metabolic network", "sbml", "michaelis-menten", "biochemistry", "chemical-biology"],
-    "nucleic-glycans": ["rna structure", "dna origami", "glycan", "oligonucleotide", "nucleic acid"],
+    "nucleic-glycans": ["rna structure", "dna origami", "oxdna", "glycan", "glycowork", "glycoinformatics", "oligonucleotide", "nucleic acid", "rna folding"],
     # 14. Education & Curated
     "periodic-stoichiometry": ["periodic-table", "periodic table", "mendeleev", "stoichiometry", "molar mass", "balance chemical", "chemical equation"],
-    "courseware-labs": ["chemistry-education", "chemistry course", "virtual lab", "titration simulator", "phet"],
-    "awesome-directories": ["awesome-chemistry", "awesome-cheminformatics", "awesome-python-chemistry", "awesome-quantum", "awesome-materials", "awesome-drug", "awesome-spectra", "curated list", "awesome "],
+    "courseware-labs": ["chemistry-education", "chemistry course", "virtual lab", "titration simulator", "phet", "psi4numpy"],
+    "awesome-directories": ["awesome-chemistry", "awesome-cheminformatics", "awesome-python-chemistry", "awesome-quantum", "awesome-materials", "awesome-drug", "awesome-spectra", "curated list"],
 }
+
+SUBCATEGORY_PATTERNS: dict[str, list[tuple[str, re.Pattern[str]]]] = {
+    sub_id: [
+        (kw, re.compile(rf"(?<![a-z0-9]){re.escape(kw)}(?![a-z0-9])"))
+        for kw in keywords
+    ]
+    for sub_id, keywords in SUBCATEGORY_RULES.items()
+}
+
+_FALLBACK_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    ("spectroscopy-analytical", re.compile(r"(?<![a-z0-9])(spectro\w*|nmr|mass spectrom\w*|xrd|raman|ftir|chromatog\w*)(?![a-z0-9])")),
+    ("quantum-chemistry", re.compile(r"(?<![a-z0-9])(quantum chemistry|dft|density functional|orbital|ab initio|hartree)(?![a-z0-9])")),
+    ("molecular-dynamics", re.compile(r"(?<![a-z0-9])(molecular dynamics|trajectory|lammps|gromacs|openmm)(?![a-z0-9])")),
+    ("materials-crystallography", re.compile(r"(?<![a-z0-9])(crystal\w*|materials science|materials informatics|alloy|lattice|cif)(?![a-z0-9])")),
+    ("electrochemistry-energy", re.compile(r"(?<![a-z0-9])(battery|batteries|electrochem\w*|voltammetry|impedance)(?![a-z0-9])")),
+    ("drug-discovery", re.compile(r"(?<![a-z0-9])(docking|drug discovery|drug design|ligand|qsar|admet)(?![a-z0-9])")),
+    ("synthesis-catalysis", re.compile(r"(?<![a-z0-9])(chemical reaction\w*|retrosynthesis|synthesis|catalys\w*)(?![a-z0-9])")),
+    ("chem-eng-thermo", re.compile(r"(?<![a-z0-9])(thermodynamic\w*|process simulation|chemical kinetics|equation of state|reactor)(?![a-z0-9])")),
+    ("lab-automation-eln", re.compile(r"(?<![a-z0-9])(opentrons|pylabrobot|electronic lab notebook|eln|lab automation)(?![a-z0-9])")),
+    ("viz-plotting", re.compile(r"(?<![a-z0-9])(molecular viewer|structure editor|chemdraw|pymol|avogadro|molstar)(?![a-z0-9])")),
+    ("biochem-structural", re.compile(r"(?<![a-z0-9])(protein|enzyme|biochem\w*|metabol\w*|glycan)(?![a-z0-9])")),
+    ("ml-ai-chemistry", re.compile(r"(?<![a-z0-9])(mlip|interatomic potential|graph neural|chemberta|chemcrow|chembench)(?![a-z0-9])")),
+    ("education-curated", re.compile(r"(?<![a-z0-9])(periodic table|stoichiometry|awesome chemistry|chemistry course)(?![a-z0-9])")),
+]
 
 
 def classify_repo(
@@ -679,6 +900,7 @@ def classify_repo(
     full_name = (repo.get("full_name") or "").lower()
     desc = (repo.get("description") or "").lower()
     topics = [t.lower() for t in (repo.get("topics") or [])]
+    topic_set = set(topics)
     readme = (repo.get("readme_snippet") or "").lower()
     query_hints = " ".join(s for s in signals if ":" in s).lower()
 
@@ -692,19 +914,23 @@ def classify_repo(
             return doms[0], doms[:3], subs[:4], is_awesome
 
     sub_scores: dict[str, int] = {}
-    for sub_id, keywords in SUBCATEGORY_RULES.items():
+    for sub_id, pat_list in SUBCATEGORY_PATTERNS.items():
         pts = 0
-        for kw in keywords:
-            if kw in topics:
+        for kw, pat in pat_list:
+            if kw in topic_set:
                 pts += 5
-            elif kw in full_name:
+            elif pat.search(full_name):
                 pts += 4
-            elif kw in desc or kw in query_hints:
+            elif pat.search(desc) or pat.search(query_hints):
                 pts += 3
-            elif kw in readme:
+            elif pat.search(readme):
                 pts += 2
         if pts > 0:
             sub_scores[sub_id] = pts
+
+    # Explicit exact topic/basename matches for 'ase' without substring bleed
+    if "ase" in topic_set or full_name in ("ase/ase", "gitlab:ase/ase"):
+        sub_scores["qc-parsers-workflows"] = sub_scores.get("qc-parsers-workflows", 0) + 5
 
     # Aggregate domain scores from matched subcategories
     dom_scores: dict[str, int] = {}
@@ -712,35 +938,13 @@ def classify_repo(
         dom_id = SUBCATEGORY_LIST[SUBCATEGORY_INDEX[sub_id]]["domain_id"]
         dom_scores[dom_id] = dom_scores.get(dom_id, 0) + pts
 
-    # Fallback domain mapping if no specific subcategory hit
+    # Fallback domain mapping if no specific subcategory hit (word-boundary only)
     if not dom_scores:
-        if any(k in text for k in ("spectro", "nmr", "mass", "xrd", "raman", "ftir", "chromatog")):
-            dom_scores["spectroscopy-analytical"] = 2
-        elif any(k in text for k in ("quantum", "dft", "orbital", "ab initio", "hartree")):
-            dom_scores["quantum-chemistry"] = 2
-        elif any(k in text for k in ("molecular dynamics", "trajectory", "lammps", "gromacs")):
-            dom_scores["molecular-dynamics"] = 2
-        elif any(k in text for k in ("crystal", "material", "alloy", "lattice", "cif")):
-            dom_scores["materials-crystallography"] = 2
-        elif any(k in text for k in ("battery", "electrochem", "voltammetry", "impedance")):
-            dom_scores["electrochemistry-energy"] = 2
-        elif any(k in text for k in ("docking", "drug", "ligand", "qsar", "admet")):
-            dom_scores["drug-discovery"] = 2
-        elif any(k in text for k in ("reaction", "synthesis", "catalys")):
-            dom_scores["synthesis-catalysis"] = 2
-        elif any(k in text for k in ("thermo", "process", "kinetic", "fluid", "reactor")):
-            dom_scores["chem-eng-thermo"] = 2
-        elif any(k in text for k in ("robot", "opentrons", "eln", "automation")):
-            dom_scores["lab-automation-eln"] = 2
-        elif any(k in text for k in ("plot", "visual", "viewer", "draw", "editor")):
-            dom_scores["viz-plotting"] = 2
-        elif any(k in text for k in ("protein", "enzyme", "biochem", "metabol")):
-            dom_scores["biochem-structural"] = 2
-        elif any(k in text for k in ("neural", "machine learning", "deep learning", "gnn", "llm")):
-            dom_scores["ml-ai-chemistry"] = 2
-        elif any(k in text for k in ("periodic table", "stoichiometry", "awesome", "course")):
-            dom_scores["education-curated"] = 2
-        else:
+        for dom_id, pat in _FALLBACK_PATTERNS:
+            if pat.search(text):
+                dom_scores[dom_id] = 2
+                break
+        if not dom_scores:
             dom_scores["cheminformatics"] = 1
 
     sorted_doms = sorted(dom_scores.items(), key=lambda kv: (-kv[1], kv[0]))

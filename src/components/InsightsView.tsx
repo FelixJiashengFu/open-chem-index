@@ -324,7 +324,42 @@ export function InsightsView({
     const medianQ = repos.length > 0 ? qSorted[Math.floor(repos.length / 2)] : 0;
     const maxBin = Math.max(1, ...bins);
 
-    return { gini, top1Share, nichePct, lorenzPts, bins, maxBin, meanQ, medianQ };
+    // Live metadata reliability & provenance telemetry
+    let licensedCount = 0;
+    let identifiedLangCount = 0;
+    let validHomepageCount = 0;
+    let multiChannelCount = 0;
+    let beyondGithubCount = 0;
+    let active365Count = 0;
+    for (let i = 0; i < repos.length; i++) {
+      const r = repos[i];
+      if (r.license && r.license !== 'Unspecified') licensedCount++;
+      if (r.language && r.language !== 'Other') identifiedLangCount++;
+      if (r.homepage) validHomepageCount++;
+      // Popcount of srcMask >= 2
+      const m = r.srcMask;
+      if (m !== 0 && (m & (m - 1)) !== 0) multiChannelCount++;
+      if (r.isNonGithub) beyondGithubCount++;
+      if (r.pushedDays <= 365) active365Count++;
+    }
+    const denom = Math.max(1, repos.length);
+
+    return {
+      gini,
+      top1Share,
+      nichePct,
+      lorenzPts,
+      bins,
+      maxBin,
+      meanQ,
+      medianQ,
+      licensedPct: (licensedCount / denom) * 100,
+      identifiedLangPct: (identifiedLangCount / denom) * 100,
+      validHomepagePct: (validHomepageCount / denom) * 100,
+      multiChannelPct: (multiChannelCount / denom) * 100,
+      beyondGithubPct: (beyondGithubCount / denom) * 100,
+      active365Pct: (active365Count / denom) * 100,
+    };
   }, [repos]);
 
   // SVG coordinate helpers for Lorenz chart (viewBox 0 0 360 180)
@@ -743,6 +778,48 @@ export function InsightsView({
               );
             })}
           </div>
+        </div>
+      </div>
+
+      {/* Catalog Reliability & Metadata Hygiene */}
+      <div
+        className="rounded-3xl border p-5 sm:p-6 space-y-4 min-w-0 atlas-panel"
+        style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
+      >
+        <div>
+          <h2 className="text-sm font-semibold">{t(lang, 'reliabilityTitle')}</h2>
+          <p className="text-[11px] mt-0.5" style={{ color: 'var(--text-muted)' }}>
+            {t(lang, 'reliabilitySubtitle')}
+          </p>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          {[
+            { label: t(lang, 'relLicensed'), pct: analytics.licensedPct, color: 'var(--accent-primary)' },
+            { label: t(lang, 'relIdentifiedLang'), pct: analytics.identifiedLangPct, color: 'var(--accent-teal)' },
+            { label: t(lang, 'relValidHomepage'), pct: analytics.validHomepagePct, color: 'var(--accent-amber)' },
+            { label: t(lang, 'relMultiChannel'), pct: analytics.multiChannelPct, color: 'var(--accent-teal)' },
+            { label: t(lang, 'relBeyondGithub'), pct: analytics.beyondGithubPct, color: 'var(--accent-primary)' },
+            { label: t(lang, 'relActive365'), pct: analytics.active365Pct, color: 'var(--accent-green)' },
+          ].map((item) => (
+            <div
+              key={item.label}
+              className="rounded-2xl border p-3.5 space-y-2"
+              style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--border-default)' }}
+            >
+              <div className="text-lg font-bold font-mono-num" style={{ color: item.color }}>
+                {item.pct.toFixed(1)}%
+              </div>
+              <div className="text-[11px] leading-snug" style={{ color: 'var(--text-secondary)' }}>
+                {item.label}
+              </div>
+              <div className="h-1.5 rounded-full overflow-hidden" style={{ backgroundColor: 'var(--bg-surface-alt)' }}>
+                <div
+                  className="h-full rounded-full"
+                  style={{ width: `${Math.min(100, Math.max(2, item.pct))}%`, backgroundColor: item.color }}
+                />
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </div>

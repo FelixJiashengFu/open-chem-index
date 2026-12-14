@@ -62,11 +62,19 @@ jobs:
           # 2. Non-GitHub code forges & package registries (fault-tolerant per connector)
           python -u scripts/crawl_forges_pkgs.py --mode "$MODE" || echo "::warning::crawl_forges_pkgs.py exited non-zero; continuing with previous snapshot & remaining connectors"
 
+          # 2b. Extended ecosystems (PyPI, Julia, MATLAB, DebiChem, Spack; fault-tolerant)
+          python -u scripts/crawl_ecosystems_ext.py --mode "$MODE" || echo "::warning::crawl_ecosystems_ext.py exited non-zero; continuing with previous snapshot & remaining connectors"
+
           # 3. Science archives, AI Hub, bio.tools, vertical directories & journals (fault-tolerant)
           python -u scripts/crawl_science_ai.py --mode "$MODE" || echo "::warning::crawl_science_ai.py exited non-zero; continuing with previous snapshot & remaining connectors"
 
           # 4. Smart cross-platform merge & v2 catalog build + strict verification gates & visual refresh
-          python -u scripts/merge_all_platforms.py --mode "$MODE"
+          RECLASSIFY_FLAG=""
+          if [[ "$MODE" == "full" ]]; then
+            RECLASSIFY_FLAG="--reclassify"
+          fi
+          python -u scripts/merge_all_platforms.py --mode "$MODE" $RECLASSIFY_FLAG
+          python -c "import json,sys; from pathlib import Path; prev_p=Path('.cache/prev_public_repos.json'); curr_p=Path('public/data/repos.json'); prev_n=len(json.loads(prev_p.read_text()).get('rows',[])) if prev_p.exists() else 0; curr_n=len(json.loads(curr_p.read_text()).get('rows',[])); print(f'Circuit breaker check: prev={prev_n}, curr={curr_n}'); sys.exit(1 if prev_n and curr_n < int(prev_n*0.85) else 0)"
           python scripts/verify_catalog.py
           python scripts/verify_methodology.py
           python scripts/gen_visuals.py

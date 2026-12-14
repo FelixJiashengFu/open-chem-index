@@ -4596,5 +4596,3684 @@
       "crystal-cif",
       "xray-diffraction"
     ]
+  },
+  {
+    "id": "academic:nwchem",
+    "full_name": "academic:NWChem",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://www.nwchem-sw.org/",
+    "github_url": "",
+    "description": "High-performance open-source computational chemistry suite for scalable ab initio quantum chemistry, DFT, CCSD(T), AIMD, and QM/MM.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Fortran",
+    "license": "ECL-2.0",
+    "topics": [
+      "nwchem",
+      "dft",
+      "coupled-cluster",
+      "qmmm",
+      "ab-initio"
+    ],
+    "homepage": "https://www.nwchem-sw.org/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "conda install -c conda-forge nwchem",
+    "is_peer_reviewed": true,
+    "domains": [
+      "quantum-chemistry",
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "dft-electronic",
+      "wavefunction-abinitio"
+    ]
+  },
+  {
+    "id": "academic:berkeleygw",
+    "full_name": "academic:BerkeleyGW",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://berkeleygw.org/",
+    "github_url": "",
+    "description": "Massively parallel excited-state electronic structure package computing quasiparticle GW band structures and Bethe-Salpeter optical excitons.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Fortran",
+    "license": "BSD-3-Clause",
+    "topics": [
+      "gw",
+      "bse",
+      "excited-states",
+      "dft",
+      "optical-properties"
+    ],
+    "homepage": "https://berkeleygw.org/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "quantum-chemistry",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "wavefunction-abinitio",
+      "dft-electronic"
+    ]
+  },
+  {
+    "id": "academic:wannier90",
+    "full_name": "academic:Wannier90",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://www.wannier.org/",
+    "github_url": "https://github.com/wannier-developers/wannier90",
+    "description": "Standard code for maximally localized Wannier functions, tight-binding Hamiltonians, Berry curvature, and anomalous transport in crystals.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Fortran",
+    "license": "GPL-2.0",
+    "topics": [
+      "wannier90",
+      "dft",
+      "tight-binding",
+      "band-structure"
+    ],
+    "homepage": "https://www.wannier.org/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "conda install -c conda-forge wannier90",
+    "is_peer_reviewed": true,
+    "domains": [
+      "quantum-chemistry",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "dft-electronic",
+      "solidstate-calphad"
+    ]
+  },
+  {
+    "id": "academic:fleur-flapw",
+    "full_name": "academic:FLEUR-FLAPW",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://www.flapw.de/",
+    "github_url": "",
+    "description": "All-electron Full-Potential Linearized Augmented Plane-Wave (FLAPW) DFT code from Forschungszentrum Julich for magnetism and heavy elements.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Fortran",
+    "license": "MIT",
+    "topics": [
+      "fleur",
+      "flapw",
+      "all-electron",
+      "dft",
+      "magnetism"
+    ],
+    "homepage": "https://www.flapw.de/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "quantum-chemistry",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "dft-electronic"
+    ]
+  },
+  {
+    "id": "academic:openmx",
+    "full_name": "academic:OpenMX",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://www.openmx-square.org/",
+    "github_url": "",
+    "description": "Linear-scaling DFT and NEGF quantum transport software suite for large-scale nanostructures and molecules using norm-conserving pseudopotentials.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C",
+    "license": "GPL-3.0",
+    "topics": [
+      "openmx",
+      "dft",
+      "negf",
+      "quantum-transport"
+    ],
+    "homepage": "https://www.openmx-square.org/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "quantum-chemistry",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "dft-electronic"
+    ]
+  },
+  {
+    "id": "academic:dftbplus-portal",
+    "full_name": "academic:DFTB+-Suite",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://dftbplus.org/",
+    "github_url": "https://github.com/dftbplus/dftbplus",
+    "description": "Fast density-functional tight-binding (DFTB, GFN-xTB) simulation package for large molecules, solids, excited states, and electron transport.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Fortran",
+    "license": "LGPL-3.0",
+    "topics": [
+      "dftb",
+      "xtb",
+      "semiempirical",
+      "tight-binding"
+    ],
+    "homepage": "https://dftbplus.org/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "conda install -c conda-forge dftbplus",
+    "is_peer_reviewed": true,
+    "domains": [
+      "quantum-chemistry",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "semiempirical-xtb"
+    ]
+  },
+  {
+    "id": "academic:scine-ethz",
+    "full_name": "academic:SCINE-ETHZ",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://scine.ethz.ch/",
+    "github_url": "",
+    "description": "ETH Zurich SCINE automated chemical reaction network exploration, Heron interactive reactivity, and Sparrow semiempirical suite.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C++",
+    "license": "BSD-3-Clause",
+    "topics": [
+      "scine",
+      "reaction-network",
+      "catalysis",
+      "semiempirical",
+      "automation"
+    ],
+    "homepage": "https://scine.ethz.ch/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "synthesis-catalysis",
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "reaction-db-mech",
+      "catalysis-microkinetics"
+    ]
+  },
+  {
+    "id": "academic:gulp",
+    "full_name": "academic:GULP-Lattice",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://gulp.curtin.edu.au/",
+    "github_url": "",
+    "description": "General Utility Lattice Program for force-field crystal structure optimization, phonon dispersion, defect energetics, and interatomic potentials.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Fortran",
+    "license": "",
+    "topics": [
+      "gulp",
+      "crystal",
+      "phonons",
+      "force-fields",
+      "interatomic-potentials"
+    ],
+    "homepage": "https://gulp.curtin.edu.au/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "materials-crystallography",
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "solidstate-calphad",
+      "force-fields"
+    ]
+  },
+  {
+    "id": "academic:dl-poly",
+    "full_name": "academic:DL_POLY",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://www.scd.stfc.ac.uk/Pages/DL_POLY.aspx",
+    "github_url": "",
+    "description": "General-purpose parallel classical molecular dynamics suite developed at STFC Daresbury for ionic crystals, biomolecules, and polymers.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Fortran",
+    "license": "BSD-3-Clause",
+    "topics": [
+      "dl-poly",
+      "molecular-dynamics",
+      "force-fields",
+      "radiation-damage"
+    ],
+    "homepage": "https://www.scd.stfc.ac.uk/Pages/DL_POLY.aspx",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "md-engines"
+    ]
+  },
+  {
+    "id": "academic:espressomd",
+    "full_name": "academic:ESPResSo-MD",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://espressomd.org/",
+    "github_url": "https://github.com/espressomd/espresso",
+    "description": "Extensible Simulation Package for Research on Soft Matter with lattice-Boltzmann hydrodynamics, electrokinetics, and coarse-grained polymers.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C++",
+    "license": "GPL-3.0",
+    "topics": [
+      "soft-matter",
+      "polymers",
+      "coarse-grained",
+      "hydrodynamics"
+    ],
+    "homepage": "https://espressomd.org/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "molecular-dynamics",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "coarse-grained-mc",
+      "polymers-softmatter"
+    ]
+  },
+  {
+    "id": "academic:ambermd-portal",
+    "full_name": "academic:AMBER-MD-Portal",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://ambermd.org/",
+    "github_url": "",
+    "description": "Official hub for the Amber and AmberTools biomolecular simulation suite, GAFF/ff19SB force fields, and free energy thermodynamics.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C++",
+    "license": "GPL-2.0",
+    "topics": [
+      "amber",
+      "ambertools",
+      "molecular-dynamics",
+      "force-fields"
+    ],
+    "homepage": "https://ambermd.org/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "molecular-dynamics",
+      "biochem-structural"
+    ],
+    "subcategories": [
+      "md-engines",
+      "force-fields"
+    ]
+  },
+  {
+    "id": "academic:charmm-portal",
+    "full_name": "academic:CHARMM-Academic",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://academiccharmm.org/",
+    "github_url": "",
+    "description": "Official academic portal for CHARMM biomolecular dynamics, Drude polarizable force fields, and QM/MM interfaces.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Fortran",
+    "license": "",
+    "topics": [
+      "charmm",
+      "molecular-dynamics",
+      "force-fields",
+      "qmmm"
+    ],
+    "homepage": "https://academiccharmm.org/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "molecular-dynamics",
+      "biochem-structural"
+    ],
+    "subcategories": [
+      "md-engines",
+      "force-fields"
+    ]
+  },
+  {
+    "id": "academic:atb-uq",
+    "full_name": "academic:ATB-ForceField-Builder",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://atb.uq.edu.au/",
+    "github_url": "",
+    "description": "Automated Topology Builder providing QM-validated GROMOS and unified atom force-field parameters for small molecules and ligands.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "",
+    "topics": [
+      "force-fields",
+      "gromos",
+      "topology",
+      "qm-parameterization"
+    ],
+    "homepage": "https://atb.uq.edu.au/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "force-fields"
+    ]
+  },
+  {
+    "id": "academic:ligpargen",
+    "full_name": "academic:LigParGen",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://traken.chem.yale.edu/ligpargen/",
+    "github_url": "",
+    "description": "Automated OPLS-AA force-field parameter and CM1A partial-charge generator outputting GROMACS, OpenMM, LAMMPS, and CHARMM topologies.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "MIT",
+    "topics": [
+      "opls-aa",
+      "force-fields",
+      "topology",
+      "ligpargen"
+    ],
+    "homepage": "https://traken.chem.yale.edu/ligpargen/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "molecular-dynamics",
+      "drug-discovery"
+    ],
+    "subcategories": [
+      "force-fields"
+    ]
+  },
+  {
+    "id": "academic:autodock-scripps",
+    "full_name": "academic:AutoDock-Suite",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://autodock.scripps.edu/",
+    "github_url": "",
+    "description": "Classic Scripps Research automated small-molecule ligand docking suite (AutoDock 4, AutoGrid, and AutoDockTools).",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C++",
+    "license": "GPL-2.0",
+    "topics": [
+      "autodock",
+      "molecular-docking",
+      "virtual-screening",
+      "drug-discovery"
+    ],
+    "homepage": "https://autodock.scripps.edu/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "drug-discovery"
+    ],
+    "subcategories": [
+      "docking-scoring",
+      "virtual-screening"
+    ]
+  },
+  {
+    "id": "academic:swissdock",
+    "full_name": "academic:SwissDock",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://www.swissdock.ch/",
+    "github_url": "",
+    "description": "SIB Molecular Modeling Group web platform for protein-ligand docking via Attracting Cavities and AutoDock Vina.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C++",
+    "license": "",
+    "topics": [
+      "docking",
+      "swissdock",
+      "protein-ligand",
+      "drug-discovery"
+    ],
+    "homepage": "https://www.swissdock.ch/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "drug-discovery"
+    ],
+    "subcategories": [
+      "docking-scoring"
+    ]
+  },
+  {
+    "id": "academic:admetlab",
+    "full_name": "academic:ADMETlab-3",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://admetlab3.scbdd.com/",
+    "github_url": "",
+    "description": "Comprehensive platform for systematic ADMET, physicochemical, medicinal chemistry, and toxicity evaluation of candidate molecules.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "",
+    "topics": [
+      "admet",
+      "qsar",
+      "drug-discovery",
+      "toxicity-prediction"
+    ],
+    "homepage": "https://admetlab3.scbdd.com/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "drug-discovery",
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "qsar-admet"
+    ]
+  },
+  {
+    "id": "academic:pkcsm",
+    "full_name": "academic:pkCSM",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://biosig.lab.uq.edu.au/pkcsm/",
+    "github_url": "",
+    "description": "Graph-based signatures web platform predicting small-molecule pharmacokinetic and toxicity (ADMET) properties.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "",
+    "topics": [
+      "pkcsm",
+      "admet",
+      "pharmacokinetics",
+      "qsar"
+    ],
+    "homepage": "https://biosig.lab.uq.edu.au/pkcsm/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "drug-discovery",
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "qsar-admet"
+    ]
+  },
+  {
+    "id": "academic:surechembl",
+    "full_name": "academic:SureChEMBL",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://www.surechembl.org/",
+    "github_url": "",
+    "description": "Automated patent chemistry extraction portal indexing chemical structures extracted from full-text world patent documents.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Java",
+    "license": "CC-BY-4.0",
+    "topics": [
+      "patents",
+      "cheminformatics",
+      "bioactivity",
+      "chemical-database"
+    ],
+    "homepage": "https://www.surechembl.org/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "cheminformatics",
+      "drug-discovery"
+    ],
+    "subcategories": [
+      "bioactivity-clients",
+      "core-toolkits"
+    ]
+  },
+  {
+    "id": "academic:rcsb-pdb",
+    "full_name": "academic:RCSB-PDB",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://www.rcsb.org/",
+    "github_url": "",
+    "description": "US Data Center for the global Protein Data Bank archiving 3D macromolecular, ligand-bound, and nucleic acid experimental structures.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Java",
+    "license": "CC0-1.0",
+    "topics": [
+      "pdb",
+      "structural-biology",
+      "protein-ligand",
+      "mmcif"
+    ],
+    "homepage": "https://www.rcsb.org/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "biochem-structural",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "protein-ligand-folding",
+      "crystal-cif"
+    ]
+  },
+  {
+    "id": "academic:alphafold-db",
+    "full_name": "academic:AlphaFold-DB",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://alphafold.ebi.ac.uk/",
+    "github_url": "",
+    "description": "DeepMind and EMBL-EBI open structural archive serving over 200 million predicted 3D protein structures with pLDDT confidence.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "CC-BY-4.0",
+    "topics": [
+      "alphafold",
+      "protein-folding",
+      "structural-biology",
+      "ai4science"
+    ],
+    "homepage": "https://alphafold.ebi.ac.uk/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "biochem-structural",
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "protein-ligand-folding",
+      "datasets-benchmarks"
+    ]
+  },
+  {
+    "id": "academic:opsin-cam",
+    "full_name": "academic:OPSIN-Cambridge",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://opsin.ch.cam.ac.uk/",
+    "github_url": "",
+    "description": "Open Parser for Systematic IUPAC Nomenclature converting chemical names into SMILES, InChI, and CML connection tables.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Java",
+    "license": "Artistic-2.0",
+    "topics": [
+      "opsin",
+      "iupac",
+      "smiles",
+      "inchi",
+      "cheminformatics"
+    ],
+    "homepage": "https://opsin.ch.cam.ac.uk/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "smiles-inchi-selfies",
+      "format-converters"
+    ]
+  },
+  {
+    "id": "academic:inchi-trust",
+    "full_name": "academic:IUPAC-InChI-Trust",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://www.inchi-trust.org/",
+    "github_url": "",
+    "description": "Official IUPAC InChI Trust home for International Chemical Identifier software releases, reaction RInChI, and nanomaterial specifications.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C",
+    "license": "MIT",
+    "topics": [
+      "inchi",
+      "inchikey",
+      "rinchi",
+      "iupac",
+      "cheminformatics"
+    ],
+    "homepage": "https://www.inchi-trust.org/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "smiles-inchi-selfies",
+      "format-converters"
+    ]
+  },
+  {
+    "id": "academic:jsme-editor",
+    "full_name": "academic:JSME-Molecule-Editor",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://jsme-editor.github.io/",
+    "github_url": "",
+    "description": "Widely embedded free JavaScript 2D chemical structure sketcher outputting SMILES, MOL/SDF, and reaction SMARTS.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "JavaScript",
+    "license": "BSD-3-Clause",
+    "topics": [
+      "jsme",
+      "2d-editor",
+      "smiles",
+      "cheminformatics"
+    ],
+    "homepage": "https://jsme-editor.github.io/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "viz-plotting",
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "2d-editors-chemdraw",
+      "smiles-inchi-selfies"
+    ]
+  },
+  {
+    "id": "academic:rhea-db",
+    "full_name": "academic:Rhea-Biocatalysis-DB",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://www.rhea-db.org/",
+    "github_url": "",
+    "description": "Expert-curated resource of stoichiometrically and charge-balanced biochemical and enzyme-catalyzed chemical reactions using ChEBI.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Java",
+    "license": "CC-BY-4.0",
+    "topics": [
+      "rhea",
+      "enzymology",
+      "metabolism",
+      "biocatalysis",
+      "reaction-db"
+    ],
+    "homepage": "https://www.rhea-db.org/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "biochem-structural",
+      "synthesis-catalysis"
+    ],
+    "subcategories": [
+      "enzymology-metabolism",
+      "reaction-db-mech"
+    ]
+  },
+  {
+    "id": "academic:brenda-enzymes",
+    "full_name": "academic:BRENDA-Enzyme-Portal",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://www.brenda-enzymes.org/",
+    "github_url": "",
+    "description": "Comprehensive enzyme functional, kinetic (Km, kcat), inhibitor, and metabolic pathway database for biochemistry and biocatalysis.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "",
+    "topics": [
+      "brenda",
+      "enzymology",
+      "kinetics",
+      "biocatalysis",
+      "metabolism"
+    ],
+    "homepage": "https://www.brenda-enzymes.org/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "biochem-structural",
+      "chem-eng-thermo"
+    ],
+    "subcategories": [
+      "enzymology-metabolism",
+      "kinetics-combustion"
+    ]
+  },
+  {
+    "id": "academic:bigg-models",
+    "full_name": "academic:BiGG-Models",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://bigg.ucsd.edu/",
+    "github_url": "",
+    "description": "Repository of standardized genome-scale metabolic reconstructions and flux balance constraint models in SBML and JSON formats.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "MIT",
+    "topics": [
+      "metabolism",
+      "fba",
+      "sbml",
+      "systems-biology",
+      "enzymology"
+    ],
+    "homepage": "https://bigg.ucsd.edu/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "biochem-structural"
+    ],
+    "subcategories": [
+      "enzymology-metabolism"
+    ]
+  },
+  {
+    "id": "academic:rnacentral",
+    "full_name": "academic:RNAcentral",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://rnacentral.org/",
+    "github_url": "",
+    "description": "Unified public sequence, secondary structure, and modified nucleotide database for non-coding RNA biology.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "CC0-1.0",
+    "topics": [
+      "rna",
+      "nucleic-acids",
+      "secondary-structure",
+      "biochemistry"
+    ],
+    "homepage": "https://rnacentral.org/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "biochem-structural"
+    ],
+    "subcategories": [
+      "nucleic-glycans"
+    ]
+  },
+  {
+    "id": "academic:viennarna-web",
+    "full_name": "academic:ViennaRNA-WebServices",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://rna.tbi.univie.ac.at/",
+    "github_url": "https://github.com/ViennaRNA/ViennaRNA",
+    "description": "University of Vienna web servers for RNA folding thermodynamics, RNAcofold duplex hybridization, and riboswitch energetics.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C",
+    "license": "MIT",
+    "topics": [
+      "rna-folding",
+      "nucleic-acids",
+      "thermodynamics"
+    ],
+    "homepage": "https://rna.tbi.univie.ac.at/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "biochem-structural"
+    ],
+    "subcategories": [
+      "nucleic-glycans"
+    ]
+  },
+  {
+    "id": "academic:glytoucan",
+    "full_name": "academic:GlyTouCan-Portal",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://glytoucan.org/",
+    "github_url": "",
+    "description": "International Glycan Structure Repository assigning persistent accession IDs and WURCS/GlycoCT encodings for carbohydrates.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Java",
+    "license": "CC-BY-4.0",
+    "topics": [
+      "glycans",
+      "carbohydrates",
+      "glycoinformatics",
+      "nucleic-glycans"
+    ],
+    "homepage": "https://glytoucan.org/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "biochem-structural",
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "nucleic-glycans",
+      "smiles-inchi-selfies"
+    ]
+  },
+  {
+    "id": "academic:jarvis-nist",
+    "full_name": "academic:NIST-JARVIS",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://jarvis.nist.gov/",
+    "github_url": "https://github.com/usnistgov/jarvis",
+    "description": "NIST Joint Automated Repository for Various Integrated Simulations with DFT, force-field, optical, and 2D/3D materials ML datasets.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "NIST",
+    "topics": [
+      "jarvis",
+      "materials-informatics",
+      "dft",
+      "datasets"
+    ],
+    "homepage": "https://jarvis.nist.gov/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "materials-crystallography",
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "ht-materials-informatics",
+      "datasets-benchmarks"
+    ]
+  },
+  {
+    "id": "academic:nomad-lab",
+    "full_name": "academic:NOMAD-Archive",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://nomad-lab.eu/",
+    "github_url": "",
+    "description": "FAIR materials science data infrastructure hosting millions of parsed DFT/MD inputs, outputs, and ELN metadata across 50+ codes.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "topics": [
+      "nomad",
+      "fair-data",
+      "dft",
+      "materials-informatics",
+      "eln"
+    ],
+    "homepage": "https://nomad-lab.eu/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "materials-crystallography",
+      "lab-automation-eln"
+    ],
+    "subcategories": [
+      "ht-materials-informatics",
+      "eln-lims-mining"
+    ]
+  },
+  {
+    "id": "academic:materialscloud-archive",
+    "full_name": "academic:MaterialsCloud-Archive",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://archive.materialscloud.org/",
+    "github_url": "",
+    "description": "AiiDA-backed FAIR repository hosting curated computational materials, catalysis, MOF, and battery datasets with full provenance graphs.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "CC-BY-4.0",
+    "topics": [
+      "materials-cloud",
+      "aiida",
+      "fair-data",
+      "provenance",
+      "datasets"
+    ],
+    "homepage": "https://archive.materialscloud.org/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "materials-crystallography",
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "ht-materials-informatics",
+      "datasets-benchmarks"
+    ]
+  },
+  {
+    "id": "academic:iza-zeolites",
+    "full_name": "academic:IZA-Zeolite-Atlas",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://www.iza-structure.org/databases/",
+    "github_url": "",
+    "description": "International Zeolite Association Structure Commission database of framework type codes, ring topologies, and CIF crystal coordinates.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Other",
+    "license": "",
+    "topics": [
+      "zeolites",
+      "porous-materials",
+      "crystallography",
+      "cif"
+    ],
+    "homepage": "https://www.iza-structure.org/databases/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "mofs-zeolites",
+      "crystal-cif"
+    ]
+  },
+  {
+    "id": "academic:nist-isodb",
+    "full_name": "academic:NIST-Adsorption-ISODB",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://adsorption.nist.gov/",
+    "github_url": "",
+    "description": "NIST/ARPA-E Database of Novel and Emerging Adsorbent Materials archiving gas adsorption isotherms on MOFs, zeolites, and carbons.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "NIST",
+    "topics": [
+      "mof",
+      "zeolites",
+      "adsorption",
+      "isotherms",
+      "porous-materials"
+    ],
+    "homepage": "https://adsorption.nist.gov/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "materials-crystallography",
+      "chem-eng-thermo"
+    ],
+    "subcategories": [
+      "mofs-zeolites",
+      "eos-fluids"
+    ]
+  },
+  {
+    "id": "academic:nist-thermoml",
+    "full_name": "academic:NIST-ThermoML-Archive",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://trc.nist.gov/ThermoML.html",
+    "github_url": "",
+    "description": "IUPAC standard XML thermophysical and thermodynamic property repository maintained by NIST Thermodynamics Research Center.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "XML",
+    "license": "NIST",
+    "topics": [
+      "thermodynamics",
+      "eos",
+      "vapor-liquid",
+      "thermoml",
+      "chemical-engineering"
+    ],
+    "homepage": "https://trc.nist.gov/ThermoML.html",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "chem-eng-thermo"
+    ],
+    "subcategories": [
+      "eos-fluids"
+    ]
+  },
+  {
+    "id": "academic:catalysis-hub",
+    "full_name": "academic:Catalysis-Hub.org",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://www.catalysis-hub.org/",
+    "github_url": "https://github.com/SUNCAT-Center/CatHub",
+    "description": "Open repository for surface reactions, adsorption energies, and volcano/microkinetic catalysis data via GraphQL API.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "MIT",
+    "topics": [
+      "catalysis",
+      "electrocatalysis",
+      "surface-science",
+      "dft",
+      "microkinetics"
+    ],
+    "homepage": "https://www.catalysis-hub.org/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "synthesis-catalysis",
+      "electrochemistry-energy"
+    ],
+    "subcategories": [
+      "catalysis-microkinetics",
+      "fuelcell-electrocatalysis"
+    ]
+  },
+  {
+    "id": "academic:ord-portal",
+    "full_name": "academic:Open-Reaction-Database",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://open-reaction-database.org/",
+    "github_url": "https://github.com/open-reaction-database/ord-schema",
+    "description": "Open-access schema and structured repository of millions of organic synthesis reactions with conditions, yields, and mechanisms.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "CC-BY-SA-4.0",
+    "topics": [
+      "chemical-reactions",
+      "synthesis",
+      "ord",
+      "datasets"
+    ],
+    "homepage": "https://open-reaction-database.org/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "synthesis-catalysis",
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "reaction-db-mech",
+      "datasets-benchmarks"
+    ]
+  },
+  {
+    "id": "academic:chemotion-repo",
+    "full_name": "academic:Chemotion-Repository",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://www.chemotion-repository.net/",
+    "github_url": "https://github.com/ComPlat/chemotion_ELN",
+    "description": "FAIR open research data repository for synthetic chemistry reactions, NMR, IR, and MS spectra integrated with Chemotion ELN.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Ruby",
+    "license": "AGPL-3.0",
+    "topics": [
+      "eln",
+      "chemotion",
+      "fair-data",
+      "nmr",
+      "synthesis"
+    ],
+    "homepage": "https://www.chemotion-repository.net/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "lab-automation-eln",
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "eln-lims-mining",
+      "reaction-db-mech"
+    ]
+  },
+  {
+    "id": "academic:elabftw-site",
+    "full_name": "academic:eLabFTW-Portal",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://www.elabftw.net/",
+    "github_url": "https://github.com/elabftw/elabftw",
+    "description": "Open-source electronic lab notebook and resource scheduler widely deployed across university chemistry and biology research labs.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "PHP",
+    "license": "AGPL-3.0",
+    "topics": [
+      "eln",
+      "lims",
+      "lab-management",
+      "open-science"
+    ],
+    "homepage": "https://www.elabftw.net/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "lab-automation-eln"
+    ],
+    "subcategories": [
+      "eln-lims-mining"
+    ]
+  },
+  {
+    "id": "academic:rosetta-commons",
+    "full_name": "academic:Rosetta-Macromolecular-Suite",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://www.rosettacommons.org/",
+    "github_url": "",
+    "description": "Flagship suite for de novo protein design, protein-ligand docking, RNA folding, and flexible backbone energy scoring.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C++",
+    "license": "",
+    "topics": [
+      "rosetta",
+      "protein-design",
+      "docking",
+      "structural-biology"
+    ],
+    "homepage": "https://www.rosettacommons.org/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "biochem-structural",
+      "drug-discovery"
+    ],
+    "subcategories": [
+      "protein-ligand-folding",
+      "docking-scoring"
+    ]
+  },
+  {
+    "id": "academic:cantera-site",
+    "full_name": "academic:Cantera-Kinetics",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://cantera.org/",
+    "github_url": "https://github.com/Cantera/cantera",
+    "description": "Open-source suite of tools for problems involving chemical kinetics, thermodynamics, combustion, fuel cells, and transport processes.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C++",
+    "license": "BSD-3-Clause",
+    "topics": [
+      "cantera",
+      "kinetics",
+      "combustion",
+      "fuel-cell",
+      "reactors"
+    ],
+    "homepage": "https://cantera.org/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "chem-eng-thermo",
+      "electrochemistry-energy"
+    ],
+    "subcategories": [
+      "kinetics-combustion",
+      "fuelcell-electrocatalysis"
+    ]
+  },
+  {
+    "id": "academic:dropbot-mf",
+    "full_name": "academic:DropBot-Microfluidics",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://sci-bots.com/dropbot/",
+    "github_url": "",
+    "description": "Open-hardware digital electrowetting-on-dielectric (EWOD) microfluidics instrument and MicroDrop droplet-routing control ecosystem.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "BSD-3-Clause",
+    "topics": [
+      "microfluidics",
+      "flow-chemistry",
+      "liquid-handling",
+      "lab-automation"
+    ],
+    "homepage": "https://sci-bots.com/dropbot/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "lab-automation-eln"
+    ],
+    "subcategories": [
+      "flow-microfluidics",
+      "liquid-handling"
+    ]
+  },
+  {
+    "id": "academic:pdb-redo",
+    "full_name": "academic:PDB-REDO",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://pdb-redo.eu/",
+    "github_url": "",
+    "description": "Automated crystallographic structure re-refinement, ligand geometry optimization, and electron-density validation pipeline for PDB entries.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C++",
+    "license": "BSD-2-Clause",
+    "topics": [
+      "crystallography",
+      "xray-diffraction",
+      "protein-ligand",
+      "refinement"
+    ],
+    "homepage": "https://pdb-redo.eu/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "biochem-structural",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "xray-diffraction",
+      "protein-ligand-folding"
+    ]
+  },
+  {
+    "id": "academic:foldit-puzzles",
+    "full_name": "academic:Foldit-Chem-Puzzles",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://fold.it/",
+    "github_url": "",
+    "description": "Interactive citizen-science protein folding and small-molecule binder design game powered by Rosetta physics.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C++",
+    "license": "",
+    "topics": [
+      "education",
+      "protein-folding",
+      "drug-design",
+      "interactive"
+    ],
+    "homepage": "https://fold.it/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "education-curated",
+      "biochem-structural"
+    ],
+    "subcategories": [
+      "courseware-labs",
+      "protein-ligand-folding"
+    ]
+  },
+  {
+    "id": "academic:libxc-portal",
+    "full_name": "academic:Libxc-Exchange-Correlation",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://libxc.org/",
+    "github_url": "",
+    "description": "Standard library of 600+ LDA, GGA, meta-GGA, and hybrid exchange-correlation density functionals shared across 40+ DFT codes.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C",
+    "license": "MPL-2.0",
+    "topics": [
+      "libxc",
+      "dft",
+      "functionals",
+      "electronic-structure"
+    ],
+    "homepage": "https://libxc.org/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "conda install -c conda-forge libxc",
+    "is_peer_reviewed": true,
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "dft-electronic"
+    ]
+  },
+  {
+    "id": "academic:chemcollective",
+    "full_name": "academic:ChemCollective-VirtualLabs",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://chemcollective.org/",
+    "github_url": "",
+    "description": "Carnegie Mellon virtual chemistry laboratory and stoichiometry, titration, acid-base, and thermochemistry interactive applets.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "JavaScript",
+    "license": "BSD-3-Clause",
+    "topics": [
+      "chemistry-education",
+      "virtual-lab",
+      "stoichiometry",
+      "courseware"
+    ],
+    "homepage": "https://chemcollective.org/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": false,
+    "domains": [
+      "education-curated"
+    ],
+    "subcategories": [
+      "courseware-labs",
+      "periodic-stoichiometry"
+    ]
+  },
+  {
+    "id": "academic:phet-chemistry",
+    "full_name": "academic:PhET-Chemistry-Sims",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://phet.colorado.edu/en/simulations/filter?subjects=chemistry",
+    "github_url": "",
+    "description": "University of Colorado Boulder open interactive HTML5 chemistry simulations covering quantum states, reactions, and gas laws.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "TypeScript",
+    "license": "GPL-3.0",
+    "topics": [
+      "phet",
+      "chemistry-education",
+      "simulations",
+      "courseware"
+    ],
+    "homepage": "https://phet.colorado.edu/en/simulations/filter?subjects=chemistry",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "education-curated"
+    ],
+    "subcategories": [
+      "courseware-labs",
+      "periodic-stoichiometry"
+    ]
+  },
+  {
+    "id": "academic:molview-org",
+    "full_name": "academic:MolView-Web",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://molview.org/",
+    "github_url": "",
+    "description": "Browser-based 2D chemical sketcher linked with live 3D structural, crystal, and spectral rendering powered by JSmol and PubChem.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "JavaScript",
+    "license": "GPL-3.0",
+    "topics": [
+      "2d-editor",
+      "3d-viewer",
+      "education",
+      "pubchem"
+    ],
+    "homepage": "https://molview.org/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": false,
+    "domains": [
+      "viz-plotting",
+      "education-curated"
+    ],
+    "subcategories": [
+      "2d-editors-chemdraw",
+      "3d-mol-viewers"
+    ]
+  },
+  {
+    "id": "spectro:nmrpipe",
+    "full_name": "spectro:NMRPipe",
+    "platform": "spectro-dir",
+    "source": "nmrbox",
+    "url": "https://www.ibbr.umd.edu/nmrpipe/",
+    "github_url": "",
+    "description": "Industry-standard UNIX software system for multidimensional NMR processing, linear prediction, NUS reconstruction, and quantitative analysis.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C",
+    "license": "",
+    "topics": [
+      "nmr",
+      "nmrpipe",
+      "spectral-processing",
+      "nus",
+      "spectroscopy"
+    ],
+    "homepage": "https://www.ibbr.umd.edu/nmrpipe/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "spectroscopy-analytical",
+      "biochem-structural"
+    ],
+    "subcategories": [
+      "nmr-spectroscopy",
+      "chemometrics-peaks"
+    ]
+  },
+  {
+    "id": "spectro:ccpn-analysis",
+    "full_name": "spectro:CcpNmr-Analysis",
+    "platform": "spectro-dir",
+    "source": "nmrbox",
+    "url": "https://ccpn.ac.uk/",
+    "github_url": "",
+    "description": "Collaborative Computing Project for NMR AnalysisAssign, AnalysisMetabolomics, and AnalysisScreen software suite.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "LGPL-3.0",
+    "topics": [
+      "nmr",
+      "ccpn",
+      "resonance-assignment",
+      "metabolomics"
+    ],
+    "homepage": "https://ccpn.ac.uk/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "nmr-spectroscopy"
+    ]
+  },
+  {
+    "id": "spectro:poky-nmr",
+    "full_name": "spectro:POKY-NMR-Platform",
+    "platform": "spectro-dir",
+    "source": "nmrbox",
+    "url": "https://sites.google.com/view/pokynmr",
+    "github_url": "",
+    "description": "Integrative Python/SPARKY NMR resonance assignment, peak picking, NOESY structure calculation, and AI automation suite.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "MIT",
+    "topics": [
+      "nmr",
+      "poky",
+      "sparky",
+      "structural-biology"
+    ],
+    "homepage": "https://sites.google.com/view/pokynmr",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "spectroscopy-analytical",
+      "biochem-structural"
+    ],
+    "subcategories": [
+      "nmr-spectroscopy"
+    ]
+  },
+  {
+    "id": "spectro:nmrml",
+    "full_name": "spectro:nmrML-Standard",
+    "platform": "spectro-dir",
+    "source": "msutils",
+    "url": "https://nmrml.org/",
+    "github_url": "",
+    "description": "Open XML exchange and ontology standard for raw FID, processed 1D/2D NMR spectra, and chemical peak assignments.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Java",
+    "license": "CC-BY-4.0",
+    "topics": [
+      "nmr",
+      "nmrml",
+      "fair-data",
+      "format-converter"
+    ],
+    "homepage": "https://nmrml.org/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "spectroscopy-analytical",
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "nmr-spectroscopy",
+      "format-converters"
+    ]
+  },
+  {
+    "id": "spectro:mzml-psidev",
+    "full_name": "spectro:HUPO-PSI-mzML",
+    "platform": "spectro-dir",
+    "source": "msutils",
+    "url": "https://www.psidev.info/mzML",
+    "github_url": "",
+    "description": "Official HUPO Proteomics Standards Initiative XML standard and validators for open vendor-neutral mass spectrometry data.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Java",
+    "license": "Apache-2.0",
+    "topics": [
+      "mzml",
+      "mass-spectrometry",
+      "hupo-psi",
+      "format-standard"
+    ],
+    "homepage": "https://www.psidev.info/mzML",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "mass-spectrometry",
+      "format-converters"
+    ]
+  },
+  {
+    "id": "spectro:gnps2",
+    "full_name": "spectro:GNPS2-Metabolomics",
+    "platform": "spectro-dir",
+    "source": "msutils",
+    "url": "https://gnps2.org/",
+    "github_url": "",
+    "description": "Next-generation Global Natural Products Social molecular networking and spectral library search workspace for tandem MS.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "BSD-3-Clause",
+    "topics": [
+      "gnps2",
+      "mass-spectrometry",
+      "metabolomics",
+      "molecular-networking"
+    ],
+    "homepage": "https://gnps2.org/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "mass-spectrometry"
+    ]
+  },
+  {
+    "id": "spectro:massbank-eu",
+    "full_name": "spectro:MassBank-Europe",
+    "platform": "spectro-dir",
+    "source": "msutils",
+    "url": "https://massbank.eu/",
+    "github_url": "https://github.com/MassBank/MassBank-data",
+    "description": "Open-access high-resolution experimental tandem mass spectral reference library for environmental, metabolomics, and small-molecule MS.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Java",
+    "license": "CC-BY-4.0",
+    "topics": [
+      "massbank",
+      "mass-spectrometry",
+      "spectral-library"
+    ],
+    "homepage": "https://massbank.eu/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "mass-spectrometry"
+    ]
+  },
+  {
+    "id": "spectro:nmrxiv",
+    "full_name": "spectro:nmrXiv-Archive",
+    "platform": "spectro-dir",
+    "source": "nmrbox",
+    "url": "https://nmrxiv.org/",
+    "github_url": "https://github.com/NFDI4Chem/nmrxiv",
+    "description": "Open, FAIR-compliant spectral data repository for raw NMR FIDs, peak tables, and structural elucidation datasets.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "PHP",
+    "license": "MIT",
+    "topics": [
+      "nmr",
+      "fair-data",
+      "nfdi4chem",
+      "spectral-repository"
+    ],
+    "homepage": "https://nmrxiv.org/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "spectroscopy-analytical",
+      "lab-automation-eln"
+    ],
+    "subcategories": [
+      "nmr-spectroscopy",
+      "eln-lims-mining"
+    ]
+  },
+  {
+    "id": "spectro:mona-fiehnlab",
+    "full_name": "spectro:MoNA-MassBank-NA",
+    "platform": "spectro-dir",
+    "source": "msutils",
+    "url": "https://mona.fiehnlab.ucdavis.edu/",
+    "github_url": "",
+    "description": "MassBank of North America centralized experimental and in-silico LC-MS/GC-MS spectral library with REST API and Splash keys.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Java",
+    "license": "CC-BY-4.0",
+    "topics": [
+      "mass-spectrometry",
+      "metabolomics",
+      "spectral-library",
+      "mona"
+    ],
+    "homepage": "https://mona.fiehnlab.ucdavis.edu/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "spectroscopy-analytical",
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "mass-spectrometry"
+    ]
+  },
+  {
+    "id": "spectro:metaboanalyst",
+    "full_name": "spectro:MetaboAnalyst",
+    "platform": "spectro-dir",
+    "source": "galaxy",
+    "url": "https://www.metaboanalyst.ca/",
+    "github_url": "",
+    "description": "Comprehensive web platform for LC-MS/NMR metabolomics statistics, chemometrics, peak annotation, and metabolic pathway enrichment.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "R",
+    "license": "GPL-2.0",
+    "topics": [
+      "metabolomics",
+      "chemometrics",
+      "nmr",
+      "mass-spectrometry"
+    ],
+    "homepage": "https://www.metaboanalyst.ca/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "spectroscopy-analytical",
+      "biochem-structural"
+    ],
+    "subcategories": [
+      "chemometrics-peaks",
+      "enzymology-metabolism"
+    ]
+  },
+  {
+    "id": "bioc:Cardinal",
+    "full_name": "Bioconductor:Cardinal",
+    "platform": "cran-bioc",
+    "source": "bioconductor",
+    "url": "https://bioconductor.org/packages/Cardinal/",
+    "github_url": "",
+    "description": "Statistical analysis and spatial segmentation of high-resolution MALDI and DESI mass spectrometry imaging (MSI) datasets in R.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "R",
+    "license": "Artistic-2.0",
+    "topics": [
+      "mass-spectrometry",
+      "msi",
+      "bioconductor",
+      "chemometrics"
+    ],
+    "homepage": "https://bioconductor.org/packages/Cardinal/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "BiocManager::install(\"Cardinal\")",
+    "is_peer_reviewed": true,
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "mass-spectrometry",
+      "chemometrics-peaks"
+    ]
+  },
+  {
+    "id": "bioc:xcms",
+    "full_name": "Bioconductor:xcms",
+    "platform": "cran-bioc",
+    "source": "bioconductor",
+    "url": "https://bioconductor.org/packages/xcms/",
+    "github_url": "https://github.com/sneumann/xcms",
+    "description": "Landmark LC-MS and GC-MS metabolomics peak detection, retention time alignment, correspondence, and annotation suite in R.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "R",
+    "license": "GPL-2.0",
+    "topics": [
+      "lcms",
+      "gcms",
+      "metabolomics",
+      "chromatography",
+      "mass-spectrometry"
+    ],
+    "homepage": "https://bioconductor.org/packages/xcms/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "BiocManager::install(\"xcms\")",
+    "is_peer_reviewed": true,
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "mass-spectrometry",
+      "chromatography-separation"
+    ]
+  },
+  {
+    "id": "bioc:MSnbase",
+    "full_name": "Bioconductor:MSnbase",
+    "platform": "cran-bioc",
+    "source": "bioconductor",
+    "url": "https://bioconductor.org/packages/MSnbase/",
+    "github_url": "https://github.com/lgatto/MSnbase",
+    "description": "Base R/Bioconductor infrastructure for proteomics/metabolomics mass spectrometry data manipulation, plotting, and quantification.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "R",
+    "license": "Artistic-2.0",
+    "topics": [
+      "mass-spectrometry",
+      "proteomics",
+      "bioconductor",
+      "mzml"
+    ],
+    "homepage": "https://bioconductor.org/packages/MSnbase/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "BiocManager::install(\"MSnbase\")",
+    "is_peer_reviewed": true,
+    "domains": [
+      "spectroscopy-analytical",
+      "biochem-structural"
+    ],
+    "subcategories": [
+      "mass-spectrometry"
+    ]
+  },
+  {
+    "id": "bioc:Spectra",
+    "full_name": "Bioconductor:Spectra",
+    "platform": "cran-bioc",
+    "source": "bioconductor",
+    "url": "https://bioconductor.org/packages/Spectra/",
+    "github_url": "https://github.com/rformassspectrometry/Spectra",
+    "description": "Scalable Bioconductor backend infrastructure for mass spectrometry spectral representation, filtering, and cosine similarity matching.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "R",
+    "license": "Artistic-2.0",
+    "topics": [
+      "mass-spectrometry",
+      "spectra",
+      "bioconductor"
+    ],
+    "homepage": "https://bioconductor.org/packages/Spectra/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "BiocManager::install(\"Spectra\")",
+    "is_peer_reviewed": true,
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "mass-spectrometry"
+    ]
+  },
+  {
+    "id": "bioc:ChemmineR",
+    "full_name": "Bioconductor:ChemmineR",
+    "platform": "cran-bioc",
+    "source": "bioconductor",
+    "url": "https://bioconductor.org/packages/ChemmineR/",
+    "github_url": "",
+    "description": "R cheminformatics package providing SDF/SMILES parsing, atom-pair fingerprints, clustering, and compound similarity searching.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "R",
+    "license": "Artistic-2.0",
+    "topics": [
+      "cheminformatics",
+      "fingerprints",
+      "smiles",
+      "clustering",
+      "r"
+    ],
+    "homepage": "https://bioconductor.org/packages/ChemmineR/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "BiocManager::install(\"ChemmineR\")",
+    "is_peer_reviewed": true,
+    "domains": [
+      "cheminformatics",
+      "drug-discovery"
+    ],
+    "subcategories": [
+      "core-toolkits",
+      "fingerprints-similarity"
+    ]
+  },
+  {
+    "id": "bioc:Rdisop",
+    "full_name": "Bioconductor:Rdisop",
+    "platform": "cran-bioc",
+    "source": "bioconductor",
+    "url": "https://bioconductor.org/packages/Rdisop/",
+    "github_url": "",
+    "description": "Bioconductor exact mass molecular formula decomposition and theoretical isotope distribution scoring for high-resolution MS.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "R",
+    "license": "GPL-2.0",
+    "topics": [
+      "mass-spectrometry",
+      "isotope-pattern",
+      "molecular-formula",
+      "bioconductor"
+    ],
+    "homepage": "https://bioconductor.org/packages/Rdisop/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "BiocManager::install(\"Rdisop\")",
+    "is_peer_reviewed": true,
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "mass-spectrometry",
+      "periodic-stoichiometry"
+    ]
+  },
+  {
+    "id": "cran:ChemoSpec",
+    "full_name": "CRAN:ChemoSpec",
+    "platform": "cran-bioc",
+    "source": "cran",
+    "url": "https://cran.r-project.org/package=ChemoSpec",
+    "github_url": "",
+    "description": "Exploratory chemometrics in R for NMR, IR, Raman, and UV-Vis spectroscopy featuring PCA, HCA, peak alignment, and outlier plots.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "R",
+    "license": "GPL-3.0",
+    "topics": [
+      "chemometrics",
+      "nmr",
+      "raman",
+      "infrared",
+      "spectroscopy"
+    ],
+    "homepage": "https://cran.r-project.org/package=ChemoSpec",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "install.packages(\"ChemoSpec\")",
+    "is_peer_reviewed": true,
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "chemometrics-peaks",
+      "nmr-spectroscopy",
+      "optical-spectroscopy"
+    ]
+  },
+  {
+    "id": "cran:pls",
+    "full_name": "CRAN:pls",
+    "platform": "cran-bioc",
+    "source": "cran",
+    "url": "https://cran.r-project.org/package=pls",
+    "github_url": "",
+    "description": "Partial Least Squares Regression (PLSR) and Principal Component Regression (PCR) workhorse package in analytical chemometrics.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "R",
+    "license": "GPL-2.0",
+    "topics": [
+      "chemometrics",
+      "pls",
+      "pcr",
+      "calibration",
+      "spectroscopy"
+    ],
+    "homepage": "https://cran.r-project.org/package=pls",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "install.packages(\"pls\")",
+    "is_peer_reviewed": true,
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "chemometrics-peaks"
+    ]
+  },
+  {
+    "id": "cran:CHNOSZ",
+    "full_name": "CRAN:CHNOSZ",
+    "platform": "cran-bioc",
+    "source": "cran",
+    "url": "https://cran.r-project.org/package=CHNOSZ",
+    "github_url": "",
+    "description": "Thermodynamic equilibrium, Pourbaix Eh-pH stability diagrams, activity coefficients, and biogeochemical reaction energetics in R.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "R",
+    "license": "GPL-2.0",
+    "topics": [
+      "thermodynamics",
+      "pourbaix",
+      "electrochemistry",
+      "geochemistry"
+    ],
+    "homepage": "https://cran.r-project.org/package=CHNOSZ",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "install.packages(\"CHNOSZ\")",
+    "is_peer_reviewed": true,
+    "domains": [
+      "chem-eng-thermo",
+      "electrochemistry-energy"
+    ],
+    "subcategories": [
+      "eos-fluids",
+      "cv-eis"
+    ]
+  },
+  {
+    "id": "cran:enviPat",
+    "full_name": "CRAN:enviPat",
+    "platform": "cran-bioc",
+    "source": "cran",
+    "url": "https://cran.r-project.org/package=enviPat",
+    "github_url": "",
+    "description": "Ultra-fast isotopic fine-structure envelope, exact mass, and resolution convolution calculator for high-resolution mass spectrometry.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "R",
+    "license": "GPL-2.0",
+    "topics": [
+      "mass-spectrometry",
+      "isotope-pattern",
+      "exact-mass"
+    ],
+    "homepage": "https://cran.r-project.org/package=enviPat",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "install.packages(\"enviPat\")",
+    "is_peer_reviewed": true,
+    "domains": [
+      "spectroscopy-analytical",
+      "education-curated"
+    ],
+    "subcategories": [
+      "mass-spectrometry",
+      "periodic-stoichiometry"
+    ]
+  },
+  {
+    "id": "cran:OrgMassSpecR",
+    "full_name": "CRAN:OrgMassSpecR",
+    "platform": "cran-bioc",
+    "source": "cran",
+    "url": "https://cran.r-project.org/package=OrgMassSpecR",
+    "github_url": "",
+    "description": "Organic mass spectrometry tools in R for peptide/fragmentation spectrum plotting, isotope pattern modeling, and MS/MS annotation.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "R",
+    "license": "BSD-2-Clause",
+    "topics": [
+      "mass-spectrometry",
+      "organic-chemistry",
+      "fragmentation",
+      "r"
+    ],
+    "homepage": "https://cran.r-project.org/package=OrgMassSpecR",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "install.packages(\"OrgMassSpecR\")",
+    "is_peer_reviewed": true,
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "mass-spectrometry"
+    ]
+  },
+  {
+    "id": "cran:bio3d",
+    "full_name": "CRAN:bio3d",
+    "platform": "cran-bioc",
+    "source": "cran",
+    "url": "https://cran.r-project.org/package=bio3d",
+    "github_url": "",
+    "description": "Structural bioinformatics and molecular dynamics trajectory PCA, normal mode analysis (NMA), and RMSD toolkit in R.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "R",
+    "license": "GPL-2.0",
+    "topics": [
+      "molecular-dynamics",
+      "trajectory-analysis",
+      "nma",
+      "structural-biology"
+    ],
+    "homepage": "https://cran.r-project.org/package=bio3d",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "install.packages(\"bio3d\")",
+    "is_peer_reviewed": true,
+    "domains": [
+      "molecular-dynamics",
+      "biochem-structural"
+    ],
+    "subcategories": [
+      "trajectory-analysis",
+      "protein-ligand-folding"
+    ]
+  },
+  {
+    "id": "cran:rcdk",
+    "full_name": "CRAN:rcdk",
+    "platform": "cran-bioc",
+    "source": "cran",
+    "url": "https://cran.r-project.org/package=rcdk",
+    "github_url": "",
+    "description": "R interface to the Chemistry Development Kit (CDK) for molecular descriptors, fingerprints, substructure search, and 2D depictions.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "R",
+    "license": "LGPL-2.1",
+    "topics": [
+      "cdk",
+      "cheminformatics",
+      "fingerprints",
+      "qsar"
+    ],
+    "homepage": "https://cran.r-project.org/package=rcdk",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "install.packages(\"rcdk\")",
+    "is_peer_reviewed": true,
+    "domains": [
+      "cheminformatics",
+      "drug-discovery"
+    ],
+    "subcategories": [
+      "core-toolkits",
+      "fingerprints-similarity",
+      "qsar-admet"
+    ]
+  },
+  {
+    "id": "conda:rdkit",
+    "full_name": "conda-forge:rdkit",
+    "platform": "conda-pypi",
+    "source": "conda",
+    "url": "https://anaconda.org/conda-forge/rdkit",
+    "github_url": "https://github.com/rdkit/rdkit",
+    "description": "Binary conda-forge distribution of the C++/Python RDKit cheminformatics toolkit with Boost and PostgreSQL cartridge support.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C++",
+    "license": "BSD-3-Clause",
+    "topics": [
+      "rdkit",
+      "cheminformatics",
+      "conda-forge"
+    ],
+    "homepage": "https://anaconda.org/conda-forge/rdkit",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "conda install -c conda-forge rdkit",
+    "is_peer_reviewed": true,
+    "domains": [
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "core-toolkits"
+    ]
+  },
+  {
+    "id": "conda:openbabel",
+    "full_name": "conda-forge:openbabel",
+    "platform": "conda-pypi",
+    "source": "conda",
+    "url": "https://anaconda.org/conda-forge/openbabel",
+    "github_url": "https://github.com/openbabel/openbabel",
+    "description": "Cross-platform conda-forge build of Open Babel supporting 110+ chemical file formats, SMARTS, conformers, and force fields.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C++",
+    "license": "GPL-2.0",
+    "topics": [
+      "openbabel",
+      "format-converters",
+      "cheminformatics"
+    ],
+    "homepage": "https://anaconda.org/conda-forge/openbabel",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "conda install -c conda-forge openbabel",
+    "is_peer_reviewed": true,
+    "domains": [
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "format-converters",
+      "core-toolkits"
+    ]
+  },
+  {
+    "id": "conda:pymol-open-source",
+    "full_name": "conda-forge:pymol-open-source",
+    "platform": "conda-pypi",
+    "source": "conda",
+    "url": "https://anaconda.org/conda-forge/pymol-open-source",
+    "github_url": "https://github.com/schrodinger/pymol-open-source",
+    "description": "Open-source PyMOL molecular visualization build distributed on conda-forge for biomolecular graphics, surfaces, and animations.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "Python-2.0",
+    "topics": [
+      "pymol",
+      "3d-viewer",
+      "molecular-visualization"
+    ],
+    "homepage": "https://anaconda.org/conda-forge/pymol-open-source",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "conda install -c conda-forge pymol-open-source",
+    "is_peer_reviewed": true,
+    "domains": [
+      "viz-plotting",
+      "biochem-structural"
+    ],
+    "subcategories": [
+      "3d-mol-viewers"
+    ]
+  },
+  {
+    "id": "conda:xtb",
+    "full_name": "conda-forge:xtb",
+    "platform": "conda-pypi",
+    "source": "conda",
+    "url": "https://anaconda.org/conda-forge/xtb",
+    "github_url": "https://github.com/grimme-lab/xtb",
+    "description": "Grimme Lab GFN0/GFN1/GFN2-xTB semiempirical extended tight-binding quantum chemistry binary distributed via conda-forge.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Fortran",
+    "license": "LGPL-3.0",
+    "topics": [
+      "xtb",
+      "semiempirical",
+      "tight-binding",
+      "quantum-chemistry"
+    ],
+    "homepage": "https://anaconda.org/conda-forge/xtb",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "conda install -c conda-forge xtb",
+    "is_peer_reviewed": true,
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "semiempirical-xtb"
+    ]
+  },
+  {
+    "id": "conda:ase",
+    "full_name": "conda-forge:ase",
+    "platform": "conda-pypi",
+    "source": "conda",
+    "url": "https://anaconda.org/conda-forge/ase",
+    "github_url": "",
+    "description": "Atomic Simulation Environment (ASE) conda-forge package unifying DFT, MLIP, MD calculators, nudged elastic band (NEB), and IO.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "LGPL-2.1",
+    "topics": [
+      "ase",
+      "atomistic-simulation",
+      "dft",
+      "mlip",
+      "neb"
+    ],
+    "homepage": "https://anaconda.org/conda-forge/ase",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "conda install -c conda-forge ase",
+    "is_peer_reviewed": true,
+    "domains": [
+      "materials-crystallography",
+      "quantum-chemistry",
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "qc-parsers-workflows",
+      "ht-materials-informatics"
+    ]
+  },
+  {
+    "id": "conda:cantera",
+    "full_name": "conda-forge:cantera",
+    "platform": "conda-pypi",
+    "source": "conda",
+    "url": "https://anaconda.org/conda-forge/cantera",
+    "github_url": "https://github.com/Cantera/cantera",
+    "description": "Prebuilt conda-forge distribution of Cantera chemical kinetics, reactor networks, thermodynamics, and solid-oxide/PEM fuel-cell solver.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C++",
+    "license": "BSD-3-Clause",
+    "topics": [
+      "cantera",
+      "kinetics",
+      "combustion",
+      "fuel-cell",
+      "reactors"
+    ],
+    "homepage": "https://anaconda.org/conda-forge/cantera",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "conda install -c conda-forge cantera",
+    "is_peer_reviewed": true,
+    "domains": [
+      "chem-eng-thermo",
+      "electrochemistry-energy"
+    ],
+    "subcategories": [
+      "kinetics-combustion",
+      "fuelcell-electrocatalysis"
+    ]
+  },
+  {
+    "id": "pypi:cclib",
+    "full_name": "PyPI:cclib",
+    "platform": "conda-pypi",
+    "source": "conda",
+    "url": "https://pypi.org/project/cclib/",
+    "github_url": "https://github.com/cclib/cclib",
+    "description": "Pure Python PyPI package parsing electronic structure outputs from Gaussian, ORCA, Psi4, Q-Chem, NWChem, GAMESS, and Turbomole.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "BSD-3-Clause",
+    "topics": [
+      "cclib",
+      "quantum-chemistry",
+      "output-parser",
+      "pypi"
+    ],
+    "homepage": "https://pypi.org/project/cclib/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "pip install cclib",
+    "is_peer_reviewed": true,
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "qc-parsers-workflows"
+    ]
+  },
+  {
+    "id": "pypi:chembl-client",
+    "full_name": "PyPI:chembl-webresource-client",
+    "platform": "conda-pypi",
+    "source": "conda",
+    "url": "https://pypi.org/project/chembl-webresource-client/",
+    "github_url": "https://github.com/chembl/chembl_webresource_client",
+    "description": "Official PyPI client library for programmatic retrieval of EMBL-EBI ChEMBL bioactivity assays, molecules, and protein targets.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "topics": [
+      "chembl",
+      "bioactivity",
+      "drug-discovery",
+      "pypi"
+    ],
+    "homepage": "https://pypi.org/project/chembl-webresource-client/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "pip install chembl-webresource-client",
+    "is_peer_reviewed": true,
+    "domains": [
+      "drug-discovery",
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "bioactivity-clients"
+    ]
+  },
+  {
+    "id": "pypi:periodictable",
+    "full_name": "PyPI:periodictable",
+    "platform": "conda-pypi",
+    "source": "conda",
+    "url": "https://pypi.org/project/periodictable/",
+    "github_url": "",
+    "description": "Extensible Python periodic table providing exact isotopic masses, X-ray and neutron scattering cross-sections, and stoichiometry.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "",
+    "topics": [
+      "periodic-table",
+      "isotopes",
+      "stoichiometry",
+      "scattering-lengths"
+    ],
+    "homepage": "https://pypi.org/project/periodictable/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "pip install periodictable",
+    "is_peer_reviewed": true,
+    "domains": [
+      "education-curated",
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "periodic-stoichiometry",
+      "xray-diffraction"
+    ]
+  },
+  {
+    "id": "pypi:pubchempy",
+    "full_name": "PyPI:PubChemPy",
+    "platform": "conda-pypi",
+    "source": "conda",
+    "url": "https://pypi.org/project/PubChemPy/",
+    "github_url": "",
+    "description": "Python wrapper around NCBI PubChem PUG REST API for SMILES, InChI, molecular properties, and substructure queries.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "MIT",
+    "topics": [
+      "pubchem",
+      "cheminformatics",
+      "api-client",
+      "smiles"
+    ],
+    "homepage": "https://pypi.org/project/PubChemPy/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "pip install PubChemPy",
+    "is_peer_reviewed": true,
+    "domains": [
+      "cheminformatics",
+      "drug-discovery"
+    ],
+    "subcategories": [
+      "bioactivity-clients",
+      "core-toolkits"
+    ]
+  },
+  {
+    "id": "pypi:molmass",
+    "full_name": "PyPI:molmass",
+    "platform": "conda-pypi",
+    "source": "conda",
+    "url": "https://pypi.org/project/molmass/",
+    "github_url": "",
+    "description": "Calculate molecular mass, monoisotopic mass, elemental composition, and mass spectrometry isotopic distributions from formulas.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "BSD-3-Clause",
+    "topics": [
+      "molecular-mass",
+      "isotopes",
+      "mass-spectrometry",
+      "stoichiometry"
+    ],
+    "homepage": "https://pypi.org/project/molmass/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "pip install molmass",
+    "is_peer_reviewed": true,
+    "domains": [
+      "education-curated",
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "periodic-stoichiometry",
+      "mass-spectrometry"
+    ]
+  },
+  {
+    "id": "pypi:pysmiles",
+    "full_name": "PyPI:pysmiles",
+    "platform": "conda-pypi",
+    "source": "conda",
+    "url": "https://pypi.org/project/pysmiles/",
+    "github_url": "",
+    "description": "Lightweight pure-Python SMILES parser and serializer returning NetworkX molecular graphs without heavy C++ dependencies.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "topics": [
+      "smiles",
+      "molecular-graph",
+      "cheminformatics",
+      "pypi"
+    ],
+    "homepage": "https://pypi.org/project/pysmiles/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "pip install pysmiles",
+    "is_peer_reviewed": true,
+    "domains": [
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "smiles-inchi-selfies",
+      "format-converters"
+    ]
+  },
+  {
+    "id": "pypi:galvani",
+    "full_name": "PyPI:galvani",
+    "platform": "conda-pypi",
+    "source": "conda",
+    "url": "https://pypi.org/project/galvani/",
+    "github_url": "https://github.com/echemdata/galvani",
+    "description": "Python PyPI parser for BioLogic EC-Lab (.mpr/.mpt) and battery cycling potentiostat data formats.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "GPL-3.0",
+    "topics": [
+      "potentiostat",
+      "biologic",
+      "electrochemistry",
+      "battery"
+    ],
+    "homepage": "https://pypi.org/project/galvani/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "pip install galvani",
+    "is_peer_reviewed": true,
+    "domains": [
+      "electrochemistry-energy",
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "potentiostat-parsers",
+      "cv-eis"
+    ]
+  },
+  {
+    "id": "pypi:impedance",
+    "full_name": "PyPI:impedance",
+    "platform": "conda-pypi",
+    "source": "conda",
+    "url": "https://pypi.org/project/impedance/",
+    "github_url": "https://github.com/ECSHackWeek/impedance.py",
+    "description": "PyPI package for electrochemical impedance spectroscopy (EIS) Nyquist/Bode modeling, equivalent-circuit fitting, and Kramers-Kronig checks.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "MIT",
+    "topics": [
+      "eis",
+      "electrochemistry",
+      "impedance",
+      "nyquist",
+      "cv-eis"
+    ],
+    "homepage": "https://pypi.org/project/impedance/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "pip install impedance",
+    "is_peer_reviewed": true,
+    "domains": [
+      "electrochemistry-energy",
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "cv-eis"
+    ]
+  },
+  {
+    "id": "pypi:selfies",
+    "full_name": "PyPI:selfies",
+    "platform": "conda-pypi",
+    "source": "conda",
+    "url": "https://pypi.org/project/selfies/",
+    "github_url": "https://github.com/the-matter-lab/selfies",
+    "description": "100% robust SELFIES self-referencing embedded strings molecular encoder/decoder on PyPI for generative chemistry.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "topics": [
+      "selfies",
+      "smiles",
+      "generative-design",
+      "pypi"
+    ],
+    "homepage": "https://pypi.org/project/selfies/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "pip install selfies",
+    "is_peer_reviewed": true,
+    "domains": [
+      "cheminformatics",
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "smiles-inchi-selfies",
+      "generative-design"
+    ]
+  },
+  {
+    "id": "pypi:mendeleev",
+    "full_name": "PyPI:mendeleev",
+    "platform": "conda-pypi",
+    "source": "conda",
+    "url": "https://pypi.org/project/mendeleev/",
+    "github_url": "https://github.com/lmmentel/mendeleev",
+    "description": "Python SQLAlchemy chemical element database on PyPI offering ionization energies, oxidation states, electronegativity, and ionic radii.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "MIT",
+    "topics": [
+      "periodic-table",
+      "elements",
+      "descriptors",
+      "pypi"
+    ],
+    "homepage": "https://pypi.org/project/mendeleev/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "pip install mendeleev",
+    "is_peer_reviewed": true,
+    "domains": [
+      "education-curated",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "periodic-stoichiometry",
+      "ht-materials-informatics"
+    ]
+  },
+  {
+    "id": "julia:unitfulatomic",
+    "full_name": "Julia:UnitfulAtomic.jl",
+    "platform": "julia-matlab",
+    "source": "julia",
+    "url": "https://juliahub.com/ui/Packages/General/UnitfulAtomic",
+    "github_url": "https://github.com/JuliaPhysics/UnitfulAtomic.jl",
+    "description": "Unitful.jl extension providing Hartree, Bohr, Rydberg, electronvolt, and atomic-unit conversions for quantum chemistry in Julia.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Julia",
+    "license": "MIT",
+    "topics": [
+      "atomic-units",
+      "quantum-chemistry",
+      "julia",
+      "hartree"
+    ],
+    "homepage": "https://juliahub.com/ui/Packages/General/UnitfulAtomic",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "julia -e 'using Pkg; Pkg.add(\"UnitfulAtomic\")'",
+    "is_peer_reviewed": true,
+    "domains": [
+      "quantum-chemistry",
+      "education-curated"
+    ],
+    "subcategories": [
+      "quantum-computing-chem",
+      "periodic-stoichiometry"
+    ]
+  },
+  {
+    "id": "julia:gaussianbasis",
+    "full_name": "Julia:GaussianBasis.jl",
+    "platform": "julia-matlab",
+    "source": "julia",
+    "url": "https://juliahub.com/ui/Packages/General/GaussianBasis",
+    "github_url": "https://github.com/FermiQC/GaussianBasis.jl",
+    "description": "High-performance Julia evaluation of contracted Gaussian molecular integrals (overlap, kinetic, nuclear, ERIs) with Basis Set Exchange support.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Julia",
+    "license": "MIT",
+    "topics": [
+      "gaussian-integrals",
+      "basis-sets",
+      "quantum-chemistry",
+      "julia"
+    ],
+    "homepage": "https://juliahub.com/ui/Packages/General/GaussianBasis",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "julia -e 'using Pkg; Pkg.add(\"GaussianBasis\")'",
+    "is_peer_reviewed": true,
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "wavefunction-abinitio",
+      "dft-electronic"
+    ]
+  },
+  {
+    "id": "julia:atomsio",
+    "full_name": "Julia:AtomsIO.jl",
+    "platform": "julia-matlab",
+    "source": "julia",
+    "url": "https://juliahub.com/ui/Packages/General/AtomsIO",
+    "github_url": "https://github.com/mfherbst/AtomsIO.jl",
+    "description": "Unified Julia IO layer reading CIF, XYZ, extXYZ, VASP POSCAR, Quantum ESPRESSO, and ASE trajectory files into AtomsBase structures.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Julia",
+    "license": "MIT",
+    "topics": [
+      "atomistic",
+      "cif",
+      "xyz",
+      "format-converter",
+      "julia"
+    ],
+    "homepage": "https://juliahub.com/ui/Packages/General/AtomsIO",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "julia -e 'using Pkg; Pkg.add(\"AtomsIO\")'",
+    "is_peer_reviewed": true,
+    "domains": [
+      "materials-crystallography",
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "crystal-cif",
+      "format-converters"
+    ]
+  },
+  {
+    "id": "julia:packmol",
+    "full_name": "Julia:Packmol.jl",
+    "platform": "julia-matlab",
+    "source": "julia",
+    "url": "https://juliahub.com/ui/Packages/General/Packmol",
+    "github_url": "https://github.com/m3g/Packmol.jl",
+    "description": "Pure Julia re-implementation and CLI wrapper for Packmol molecular box packing of solvents, membranes, and interfaces.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Julia",
+    "license": "MIT",
+    "topics": [
+      "packmol",
+      "molecular-dynamics",
+      "solvation",
+      "julia"
+    ],
+    "homepage": "https://juliahub.com/ui/Packages/General/Packmol",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "julia -e 'using Pkg; Pkg.add(\"Packmol\")'",
+    "is_peer_reviewed": true,
+    "domains": [
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "md-engines"
+    ]
+  },
+  {
+    "id": "hf:ibm/MoLFormer-XL-both-10pct",
+    "full_name": "hf:ibm/MoLFormer-XL-both-10pct",
+    "platform": "huggingface",
+    "source": "huggingface",
+    "url": "https://huggingface.co/ibm/MoLFormer-XL-both-10pct",
+    "github_url": "",
+    "description": "IBM Research linear-attention chemical language transformer pretrained on 1.1B SMILES from ZINC and PubChem for molecular property prediction.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "topics": [
+      "molformer",
+      "smiles",
+      "molecular-property",
+      "transformer",
+      "ai4chem"
+    ],
+    "homepage": "https://huggingface.co/ibm/MoLFormer-XL-both-10pct",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "ml-ai-chemistry",
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "property-gnn",
+      "smiles-inchi-selfies"
+    ]
+  },
+  {
+    "id": "hf:seyonec/ChemBERTa-zinc-base-v1",
+    "full_name": "hf:seyonec/ChemBERTa-zinc-base-v1",
+    "platform": "huggingface",
+    "source": "huggingface",
+    "url": "https://huggingface.co/seyonec/ChemBERTa-zinc-base-v1",
+    "github_url": "",
+    "description": "Widely used RoBERTa-based ChemBERTa molecular representation transformer pretrained on ZINC SMILES for QSAR and ADMET fine-tuning.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "MIT",
+    "topics": [
+      "chemberta",
+      "smiles",
+      "qsar",
+      "transformer",
+      "huggingface"
+    ],
+    "homepage": "https://huggingface.co/seyonec/ChemBERTa-zinc-base-v1",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "ml-ai-chemistry",
+      "drug-discovery"
+    ],
+    "subcategories": [
+      "property-gnn",
+      "qsar-admet"
+    ]
+  },
+  {
+    "id": "hf:DeepChem/ChemBERTa-77M-MLM",
+    "full_name": "hf:DeepChem/ChemBERTa-77M-MLM",
+    "platform": "huggingface",
+    "source": "huggingface",
+    "url": "https://huggingface.co/DeepChem/ChemBERTa-77M-MLM",
+    "github_url": "",
+    "description": "DeepChem large-scale masked-language-model ChemBERTa checkpoint pretrained on 77M SMILES from PubChem for MoleculeNet tasks.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "MIT",
+    "topics": [
+      "deepchem",
+      "chemberta",
+      "pubchem",
+      "moleculenet"
+    ],
+    "homepage": "https://huggingface.co/DeepChem/ChemBERTa-77M-MLM",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "ml-ai-chemistry",
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "property-gnn",
+      "smiles-inchi-selfies"
+    ]
+  },
+  {
+    "id": "hf:facebook/esm2_t33_650M_UR50D",
+    "full_name": "hf:facebook/esm2_t33_650M_UR50D",
+    "platform": "huggingface",
+    "source": "huggingface",
+    "url": "https://huggingface.co/facebook/esm2_t33_650M_UR50D",
+    "github_url": "",
+    "description": "Meta ESM-2 650M evolutionary-scale protein language model enabling zero-shot contact prediction, ESMFold, and enzyme engineering.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "MIT",
+    "topics": [
+      "esm2",
+      "protein-language-model",
+      "structural-biology",
+      "ai4science"
+    ],
+    "homepage": "https://huggingface.co/facebook/esm2_t33_650M_UR50D",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "biochem-structural",
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "protein-ligand-folding",
+      "chem-llm-agents"
+    ]
+  },
+  {
+    "id": "hf:m3rg-iitd/matscibert",
+    "full_name": "hf:m3rg-iitd/matscibert",
+    "platform": "huggingface",
+    "source": "huggingface",
+    "url": "https://huggingface.co/m3rg-iitd/matscibert",
+    "github_url": "",
+    "description": "Domain-pretrained BERT language model for inorganic materials synthesis literature mining, crystal properties, and glass/ceramics.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "topics": [
+      "matscibert",
+      "materials-informatics",
+      "text-mining",
+      "nlp"
+    ],
+    "homepage": "https://huggingface.co/m3rg-iitd/matscibert",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "materials-crystallography",
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "ht-materials-informatics",
+      "chem-llm-agents"
+    ]
+  },
+  {
+    "id": "hf:OpenDFM/ChemDFM-v1.5-8B",
+    "full_name": "hf:OpenDFM/ChemDFM-v1.5-8B",
+    "platform": "huggingface",
+    "source": "huggingface",
+    "url": "https://huggingface.co/OpenDFM/ChemDFM-v1.5-8B",
+    "github_url": "https://github.com/OpenDFM/ChemDFM",
+    "description": "8B-parameter chemical foundation LLM trained on literature, molecular instructions, reactions, and SMILES reasoning benchmarks.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "topics": [
+      "chemdfm",
+      "llm4chem",
+      "reaction-prediction",
+      "retrosynthesis"
+    ],
+    "homepage": "https://huggingface.co/OpenDFM/ChemDFM-v1.5-8B",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "ml-ai-chemistry",
+      "synthesis-catalysis"
+    ],
+    "subcategories": [
+      "chem-llm-agents",
+      "reaction-prediction"
+    ]
+  },
+  {
+    "id": "hf:osunlp/LlaSMol-Mistral-7B",
+    "full_name": "hf:osunlp/LlaSMol-Mistral-7B",
+    "platform": "huggingface",
+    "source": "huggingface",
+    "url": "https://huggingface.co/osunlp/LlaSMol-Mistral-7B",
+    "github_url": "https://github.com/OSU-NLP-Group/LLM4Chem",
+    "description": "OSU-NLP LlaSMol-Mistral-7B instruction-tuned chemistry LLM on SMolInstruct for name conversion, property prediction, and synthesis.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "MIT",
+    "topics": [
+      "llasmol",
+      "llm4chem",
+      "smiles",
+      "molecular-property"
+    ],
+    "homepage": "https://huggingface.co/osunlp/LlaSMol-Mistral-7B",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "chem-llm-agents",
+      "datasets-benchmarks"
+    ]
+  },
+  {
+    "id": "sf:avogadro",
+    "full_name": "sf:avogadro",
+    "platform": "sourceforge",
+    "source": "sourceforge",
+    "url": "https://sourceforge.net/projects/avogadro/",
+    "github_url": "",
+    "description": "Cross-platform 3D molecular editor and visualizer supporting QM input generation, conformer search, and crystal builders.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C++",
+    "license": "GPL-2.0",
+    "topics": [
+      "avogadro",
+      "3d-viewer",
+      "molecular-editor"
+    ],
+    "homepage": "https://sourceforge.net/projects/avogadro/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "viz-plotting",
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "3d-mol-viewers"
+    ]
+  },
+  {
+    "id": "sf:lammps",
+    "full_name": "sf:lammps",
+    "platform": "sourceforge",
+    "source": "sourceforge",
+    "url": "https://sourceforge.net/projects/lammps/",
+    "github_url": "https://github.com/lammps/lammps",
+    "description": "Large-scale Atomic/Molecular Massively Parallel Simulator distribution mirror on SourceForge for classical, ReaxFF, and CG MD.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C++",
+    "license": "GPL-2.0",
+    "topics": [
+      "lammps",
+      "molecular-dynamics",
+      "reaxff"
+    ],
+    "homepage": "https://sourceforge.net/projects/lammps/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "md-engines"
+    ]
+  },
+  {
+    "id": "sf:qutemol",
+    "full_name": "sf:QuteMol",
+    "platform": "sourceforge",
+    "source": "sourceforge",
+    "url": "https://sourceforge.net/projects/qutemol/",
+    "github_url": "",
+    "description": "Interactive GPU real-time ambient occlusion molecular renderer generating illustrative depth-cued publication graphics from PDB files.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C++",
+    "license": "GPL-2.0",
+    "topics": [
+      "molecular-visualization",
+      "ambient-occlusion",
+      "pdb",
+      "3d-viewer"
+    ],
+    "homepage": "https://sourceforge.net/projects/qutemol/",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "viz-plotting"
+    ],
+    "subcategories": [
+      "3d-mol-viewers"
+    ]
+  },
+  {
+    "id": "maven:cdk-core",
+    "full_name": "maven:org.openscience.cdk:cdk-core",
+    "platform": "maven",
+    "source": "maven",
+    "url": "https://central.sonatype.com/artifact/org.openscience.cdk/cdk-core",
+    "github_url": "https://github.com/cdk/cdk",
+    "description": "Chemistry Development Kit (CDK) core JVM Maven artifact powering Java cheminformatics, SMILES/SMARTS, descriptors, and mass decomposition.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Java",
+    "license": "LGPL-2.1",
+    "topics": [
+      "cdk",
+      "java",
+      "cheminformatics",
+      "maven"
+    ],
+    "homepage": "https://central.sonatype.com/artifact/org.openscience.cdk/cdk-core",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "core-toolkits"
+    ]
+  },
+  {
+    "id": "maven:opsin-core",
+    "full_name": "maven:uk.ac.cam.ch.wwmm.opsin:opsin-core",
+    "platform": "maven",
+    "source": "maven",
+    "url": "https://central.sonatype.com/artifact/uk.ac.cam.ch.wwmm.opsin/opsin-core",
+    "github_url": "",
+    "description": "JVM Maven dependency for Cambridge OPSIN IUPAC systematic chemical nomenclature to SMILES, InChI, and CML structure parsing.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Java",
+    "license": "Artistic-2.0",
+    "topics": [
+      "opsin",
+      "iupac",
+      "smiles",
+      "java",
+      "maven"
+    ],
+    "homepage": "https://central.sonatype.com/artifact/uk.ac.cam.ch.wwmm.opsin/opsin-core",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "smiles-inchi-selfies",
+      "format-converters"
+    ]
+  },
+  {
+    "id": "maven:biojava-structure",
+    "full_name": "maven:org.biojava:biojava-structure",
+    "platform": "maven",
+    "source": "maven",
+    "url": "https://central.sonatype.com/artifact/org.biojava/biojava-structure",
+    "github_url": "https://github.com/biojava/biojava",
+    "description": "BioJava structural biology Maven library for mmCIF/PDB parsing, alignment, ligand contacts, and symmetry assembly.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Java",
+    "license": "LGPL-2.1",
+    "topics": [
+      "biojava",
+      "pdb",
+      "structural-biology",
+      "java"
+    ],
+    "homepage": "https://central.sonatype.com/artifact/org.biojava/biojava-structure",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "biochem-structural"
+    ],
+    "subcategories": [
+      "protein-ligand-folding"
+    ]
+  },
+  {
+    "id": "maven:jnati-inchi",
+    "full_name": "maven:io.github.dan2097:jna-inchi-api",
+    "platform": "maven",
+    "source": "maven",
+    "url": "https://central.sonatype.com/artifact/io.github.dan2097/jna-inchi-api",
+    "github_url": "https://github.com/dan2097/jna-inchi",
+    "description": "Cross-platform JNA Maven binding wrapping the official IUPAC Standard InChI and InChIKey C library for Java cheminformatics.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Java",
+    "license": "LGPL-3.0",
+    "topics": [
+      "inchi",
+      "inchikey",
+      "iupac",
+      "java",
+      "cheminformatics"
+    ],
+    "homepage": "https://central.sonatype.com/artifact/io.github.dan2097/jna-inchi-api",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "smiles-inchi-selfies",
+      "format-converters"
+    ]
+  },
+  {
+    "id": "biotools:rdkit",
+    "full_name": "biotools:rdkit",
+    "platform": "biotools-rsd",
+    "source": "biotools",
+    "url": "https://bio.tools/rdkit",
+    "github_url": "https://github.com/rdkit/rdkit",
+    "description": "ELIXIR bio.tools registry entry for RDKit cheminformatics, molecular similarity, 2D/3D descriptors, and QSAR modeling.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C++",
+    "license": "BSD-3-Clause",
+    "topics": [
+      "rdkit",
+      "biotools",
+      "cheminformatics"
+    ],
+    "homepage": "https://bio.tools/rdkit",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "core-toolkits"
+    ]
+  },
+  {
+    "id": "biotools:openms",
+    "full_name": "biotools:openms",
+    "platform": "biotools-rsd",
+    "source": "biotools",
+    "url": "https://bio.tools/openms",
+    "github_url": "https://github.com/OpenMS/OpenMS",
+    "description": "ELIXIR bio.tools registry record for OpenMS C++/Python LC-MS/MS proteomics and metabolomics data processing workflows.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C++",
+    "license": "BSD-3-Clause",
+    "topics": [
+      "openms",
+      "mass-spectrometry",
+      "metabolomics",
+      "biotools"
+    ],
+    "homepage": "https://bio.tools/openms",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "spectroscopy-analytical",
+      "biochem-structural"
+    ],
+    "subcategories": [
+      "mass-spectrometry"
+    ]
+  },
+  {
+    "id": "biotools:gromacs",
+    "full_name": "biotools:gromacs",
+    "platform": "biotools-rsd",
+    "source": "biotools",
+    "url": "https://bio.tools/gromacs",
+    "github_url": "https://github.com/gromacs/gromacs",
+    "description": "ELIXIR bio.tools canonical entry for GROMACS high-throughput GPU biomolecular dynamics, free-energy, and force-field engine.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C++",
+    "license": "LGPL-2.1",
+    "topics": [
+      "gromacs",
+      "molecular-dynamics",
+      "biotools"
+    ],
+    "homepage": "https://bio.tools/gromacs",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "md-engines"
+    ]
+  },
+  {
+    "id": "biotools:autodock-vina",
+    "full_name": "biotools:autodock_vina",
+    "platform": "biotools-rsd",
+    "source": "biotools",
+    "url": "https://bio.tools/autodock_vina",
+    "github_url": "https://github.com/forlilab/AutoDock-Vina",
+    "description": "ELIXIR bio.tools entry for AutoDock Vina fast empirical protein-ligand molecular docking and virtual screening.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C++",
+    "license": "Apache-2.0",
+    "topics": [
+      "autodock-vina",
+      "docking",
+      "virtual-screening",
+      "biotools"
+    ],
+    "homepage": "https://bio.tools/autodock_vina",
+    "release_tag": "",
+    "created_at": "2018-01-01",
+    "pushed_at": "2026-06-01",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "drug-discovery"
+    ],
+    "subcategories": [
+      "docking-scoring",
+      "virtual-screening"
+    ]
   }
 ]

@@ -395,6 +395,30 @@ export function FilterSidebar({
             ))}
         </select>
       </div>
+
+      {/* Search Operators & Synonyms Hint */}
+      <div
+        className="rounded-2xl border px-3 py-2.5 text-[11px] space-y-1.5"
+        style={{ borderColor: 'var(--border-default)', backgroundColor: 'var(--bg-canvas)', color: 'var(--text-muted)' }}
+      >
+        <div className="font-semibold" style={{ color: 'var(--text-secondary)' }}>
+          {t(lang, 'searchTipsTitle')}
+        </div>
+        <p className="leading-relaxed">{t(lang, 'searchTipsBody')}</p>
+        <div className="flex flex-wrap gap-1 font-mono-num text-[10px]">
+          {['lang:python', 'stars:>500', 'license:mit', 'platform:gitlab', '-archived', '核磁 / NMR'].map((ex) => (
+            <button
+              key={ex}
+              type="button"
+              onClick={() => onUpdate({ q: ex.includes('/') ? '核磁' : ex })}
+              className="px-1.5 py-0.5 rounded border hover:bg-[var(--accent-primary-soft)] cursor-pointer"
+              style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)' }}
+            >
+              {ex}
+            </button>
+          ))}
+        </div>
+      </div>
     </div>
   );
 

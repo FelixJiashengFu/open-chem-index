@@ -37,6 +37,12 @@ from typing import Any
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_OUTPUT = ROOT_DIR / ".cache" / "ext_forges_pkgs.json"
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from http_utils import write_json_atomic  # noqa: E402
+from normalizers import normalize_license as canon_license  # noqa: E402
+from normalizers import normalize_language as canon_language  # noqa: E402
+from normalizers import normalize_homepage  # noqa: E402
+
 SSL_CTX = ssl.create_default_context()
 USER_AGENT = "OpenChemIndex-Bot/2.0 (+https://github.com/FelixJiashengFu/open-chem-index)"
 
@@ -192,6 +198,16 @@ CONDA_KNOWN_CHEM_PACKAGES = {
     "diffpy.pdfgui", "diffpy.cmi", "pyfai", "fabio", "silx", "hplc-py", "mocca",
     "chemometrics", "pychemometrics", "nmrium", "spike", "poky", "ccpnmr", "chargemol",
     "nmrml2isa", "nmrpro", "crystals", "crystalpytools", "easycrystallography",
+    "mace", "openfe", "baybe", "bofire", "radonpy", "glycowork", "pybaselines",
+    "ramanspy", "pymatviz", "chemformer", "chemcrow", "chembench", "polaris-lib",
+    "fairchem-core", "orb-models", "sevenn", "pet-mad", "mattersim", "mattergen",
+    "boltz", "protenix", "diffdock", "proteinmpnn", "alchemlyb", "yank", "perses",
+    "openff-interchange", "openff-units", "openff-bespokefit", "openff-qcsubmit",
+    "chemics", "chemformula", "periodictable", "molmass", "cirpy", "pepsnmr",
+    "rnmr1d", "brukeropusreader", "opusfc", "hplc-py", "mocca", "phreeqpy",
+    "chemdataextractor", "chemdataextractor2", "decimer", "molscribe", "rxnfp",
+    "pyxtal", "mofchecker", "molfeat", "datamol", "yadg", "ixdat", "galvani",
+    "eclabfiles", "battdat", "cellpy", "beep", "pyprocar", "ifermi", "lobsterpy",
 }
 
 MAVEN_BLOCKED_RE = re.compile(
@@ -216,9 +232,27 @@ MAVEN_REPO1_GROUPS: list[tuple[str, str, list[str]]] = [
     ("net.sf.jni-inchi", "JNI-InChI Java bindings for IUPAC International Chemical Identifier (InChI)", ["cheminformatics", "inchi", "chemistry"]),
     ("net.sourceforge.jmol", "Jmol Java 3D molecular and crystallographic structure visualization library", ["molecular-visualization", "chemistry", "jmol"]),
     ("com.actelion.research", "OpenChemLib Java cheminformatics library for 2D/3D molecules and descriptors", ["cheminformatics", "chemistry"]),
+    ("org.eclipse.chemclipse", "Eclipse ChemClipse analytical chemistry, chromatography & mass spectrometry Java framework", ["chromatography", "mass-spectrometry", "chemistry"]),
+    ("de.unijena.bioinf", "SIRIUS and CSI:FingerID computational mass spectrometry & metabolite structure elucidation suite", ["mass-spectrometry", "metabolomics", "chemistry"]),
 ]
 
-MAVEN_TRUSTED_GROUPS = {g for g, _, _ in MAVEN_REPO1_GROUPS} | {"eu.hoefel", "org.eclipse.chemclipse", "net.openchrom", "org.cheminfo"}
+MAVEN_GROUP_LICENSES: dict[str, str] = {
+    "org.openscience.cdk": "LGPL-2.1",
+    "io.github.msdk": "LGPL-2.1",
+    "org.biojava": "LGPL-2.1",
+    "org.rcsb": "Apache-2.0",
+    "io.github.dan2097": "MIT",
+    "uk.ac.cam.ch.opsin": "MIT",
+    "uk.ac.ebi.beam": "BSD-2-Clause",
+    "com.epam.indigo": "Apache-2.0",
+    "net.sf.jni-inchi": "LGPL-3.0",
+    "net.sourceforge.jmol": "LGPL-2.1",
+    "com.actelion.research": "BSD-3-Clause",
+    "org.eclipse.chemclipse": "EPL-1.0",
+    "de.unijena.bioinf": "LGPL-3.0",
+}
+
+MAVEN_TRUSTED_GROUPS = {g for g, _, _ in MAVEN_REPO1_GROUPS} | {"eu.hoefel", "org.eclipse.chemclipse", "net.openchrom", "org.cheminfo", "de.unijena.bioinf"}
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -269,54 +303,16 @@ def extract_github_url(*candidates: str | None) -> str:
 
 
 def normalize_license(raw: str | None) -> str:
-    if not raw:
-        return ""
-    s = WS_RE.sub(" ", str(raw)).strip()
-    low = s.lower()
-    if "mit" in low:
-        return "MIT"
-    if "apache" in low and "2" in low:
-        return "Apache-2.0"
-    if "bsd-3" in low or "3-clause" in low or "new bsd" in low:
-        return "BSD-3-Clause"
-    if "bsd-2" in low or "2-clause" in low:
-        return "BSD-2-Clause"
-    if "bsd" in low:
-        return "BSD"
-    if "lgpl" in low and "3" in low:
-        return "LGPL-3.0"
-    if "lgpl" in low:
-        return "LGPL-2.1"
-    if "agpl" in low:
-        return "AGPL-3.0"
-    if "gpl" in low and "3" in low:
-        return "GPL-3.0"
-    if "gpl" in low and "2" in low:
-        return "GPL-2.0"
-    if "gpl" in low:
-        return "GPL"
-    if "mpl" in low:
-        return "MPL-2.0"
-    if "epl" in low:
-        return "EPL-2.0"
-    if "artistic" in low:
-        return "Artistic-2.0"
-    if "cc0" in low or "public domain" in low:
-        return "CC0-1.0"
-    if "cc-by" in low:
-        return "CC-BY-4.0"
-    if "isc" in low:
-        return "ISC"
-    return s[:40]
+    return canon_license(raw)
 
 
 def infer_language(text: str, default: str = "") -> str:
     low = text.lower()
-    if any(k in low for k in ("python", "pypi", "pip install", "pytorch", "numpy", "scipy", "rdkit")):
+    if any(k in low for k in ("python", "pypi", "pip install", "pytorch", "numpy", "scipy", "rdkit", "pyscf", "ase")):
         return "Python"
-    if any(k in low for k in ("fortran", "f90", "f95", "f77")):
+    if any(k in low for k in ("fortran", "f90", "f95", "f77", "openmolcas", "siesta", "q-e")):
         return "Fortran"
-    if any(k in low for k in ("c++", "cpp", "cmake", "pybind11")):
+    if any(k in low for k in ("c++", "cpp", "cmake", "pybind11", "gromacs", "lammps", "openmm")):
         return "C++"
     if any(k in low for k in ("rust", "cargo", "crates.io")):
         return "Rust"
@@ -441,10 +437,10 @@ def make_record(
         "stars": max(0, int(stars or 0)),
         "forks": max(0, int(forks or 0)),
         "downloads": max(0, int(downloads or 0)),
-        "language": (language or "").strip()[:32],
+        "language": canon_language(language, platform=platform, url=url, topics=clean_topics, install_cmd=install_cmd),
         "license": normalize_license(license_str),
         "topics": clean_topics,
-        "homepage": (homepage or "").strip()[:300],
+        "homepage": normalize_homepage(homepage)[:300],
         "release_tag": (release_tag or "").strip()[:48],
         "created_at": to_ymd(created_at),
         "pushed_at": to_ymd(pushed_at),
@@ -696,7 +692,7 @@ def _crawl_single_inst_gitlab(
         time.sleep(0.08)
 
     for q in queries:
-        url = f"{base_url}/api/v4/projects?search={urllib.parse.quote(q)}&per_page=50"
+        url = f"{base_url}/api/v4/projects?search={urllib.parse.quote(q)}&license=true&per_page=50"
         try:
             items = http_get_json(url, timeout=12, retries=0)
             if isinstance(items, list):
@@ -764,6 +760,30 @@ def crawl_institutional_gitlabs(mode: str) -> list[dict[str, Any]]:
             "gitlab-hzdr",
             "https://gitlab.hzdr.de",
             ["molecular", "chemistry", "spectroscopy", "materials", "crystal", "quantum", "dft", "electrochemistry"],
+            [],
+        ),
+        (
+            "gitlab-cern",
+            "https://gitlab.cern.ch",
+            ["chemistry", "molecular", "geant4-chemistry", "spectroscopy", "crystal", "materials"],
+            [],
+        ),
+        (
+            "gitlab-ethz",
+            "https://gitlab.ethz.ch",
+            ["chemistry", "molecular", "quantum", "dft", "spectroscopy", "nmr", "catalysis", "crystal"],
+            [],
+        ),
+        (
+            "gitlab-in2p3",
+            "https://gitlab.in2p3.fr",
+            ["chemistry", "molecular", "spectroscopy", "crystal", "quantum", "materials"],
+            [],
+        ),
+        (
+            "framagit",
+            "https://framagit.org",
+            ["chemistry", "chimie", "molecule", "spectroscopy", "nmr", "periodic-table", "quantum"],
             [],
         ),
     ]
@@ -1426,6 +1446,67 @@ def _fetch_maven_metadata(group_path: str, artifact: str) -> tuple[str, str]:
         return "", ""
 
 
+def crawl_bitbucket(mode: str) -> list[dict[str, Any]]:
+    records: dict[str, dict[str, Any]] = {}
+    queries_full = [
+        "chemistry", "cheminformatics", "nmr", "spectroscopy",
+        "crystallography", "quantum chemistry", "molecular dynamics",
+        "electrochemistry", "thermodynamics",
+    ]
+    queries = queries_full if mode == "full" else queries_full[:4]
+
+    for q in queries:
+        bb_expr = f'name ~ "{q}" OR description ~ "{q}"'
+        url = (
+            "https://api.bitbucket.org/2.0/repositories"
+            f"?q={urllib.parse.quote(bb_expr)}&pagelen=50"
+        )
+        try:
+            payload = http_get_json(url, timeout=14, retries=1)
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 429):
+                break
+            continue
+        except Exception:
+            continue
+
+        for repo in (payload or {}).get("values") or []:
+            if not isinstance(repo, dict):
+                continue
+            full_name = (repo.get("full_name") or "").strip()
+            desc = clean_text(repo.get("description") or "")
+            lang = (repo.get("language") or "").strip()
+            links = repo.get("links") or {}
+            html_url = ((links.get("html") or {}).get("href") or "").strip()
+            if not full_name or not html_url:
+                continue
+            if not is_clean_chemistry(full_name, desc, ["bitbucket", q], require_strong=True):
+                continue
+            rec_id = f"bitbucket:{full_name}"
+            records[rec_id.lower()] = make_record(
+                rec_id=rec_id,
+                full_name=rec_id,
+                platform="gitlab",
+                source="gitlab",
+                url=html_url,
+                github_url=extract_github_url(desc),
+                description=desc or f"Bitbucket chemistry repository {full_name}.",
+                stars=0,
+                forks=0,
+                language=lang or infer_language(f"{full_name} {desc}"),
+                license_str="",
+                topics=["bitbucket", "chemistry"] + infer_chem_topics(full_name, desc),
+                homepage=html_url,
+                created_at=repo.get("created_on") or "",
+                pushed_at=repo.get("updated_on") or "",
+                install_cmd=f"git clone {html_url}.git",
+                is_peer_reviewed=False,
+            )
+        time.sleep(0.25)
+
+    return list(records.values())
+
+
 def crawl_maven(mode: str) -> list[dict[str, Any]]:
     records: dict[str, dict[str, Any]] = {}
 
@@ -1471,7 +1552,7 @@ def crawl_maven(mode: str) -> list[dict[str, Any]]:
             forks=0,
             downloads=0,
             language="Java",
-            license_str="",
+            license_str=MAVEN_GROUP_LICENSES.get(group_id, ""),
             topics=base_topics + ["maven", "java"],
             homepage=maven_url,
             release_tag=ver,
@@ -1523,6 +1604,11 @@ def crawl_maven(mode: str) -> list[dict[str, Any]]:
                     continue
                 maven_url = f"https://central.sonatype.com/artifact/{urllib.parse.quote(g)}/{urllib.parse.quote(a)}"
                 coord = f"{ga}:{ver}" if ver else ga
+                maven_lic = ""
+                for tg, gl in MAVEN_GROUP_LICENSES.items():
+                    if g == tg or g.startswith(tg + "."):
+                        maven_lic = gl
+                        break
                 records[rec_id.lower()] = make_record(
                     rec_id=rec_id,
                     full_name=rec_id,
@@ -1535,7 +1621,7 @@ def crawl_maven(mode: str) -> list[dict[str, Any]]:
                     forks=0,
                     downloads=0,
                     language="Java",
-                    license_str="",
+                    license_str=maven_lic,
                     topics=["maven", "java", "chemistry"] + infer_chem_topics(ga, ""),
                     homepage=maven_url,
                     release_tag=ver,
@@ -1568,6 +1654,7 @@ def main() -> int:
     stages = [
         ("gitlab_com", crawl_gitlab_com),
         ("gitlab_institutional", crawl_institutional_gitlabs),
+        ("bitbucket", crawl_bitbucket),
         ("sourceforge", crawl_sourceforge),
         ("codeberg", crawl_codeberg),
         ("anaconda", crawl_anaconda),
@@ -1607,9 +1694,7 @@ def main() -> int:
         counts[stage_name] = added
 
     out_list = sorted(all_records.values(), key=lambda r: (r["platform"], r["source"], -r["stars"], r["id"].lower()))
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    with open(args.output, "w", encoding="utf-8") as f:
-        json.dump(out_list, f, ensure_ascii=False, indent=2)
+    write_json_atomic(args.output, out_list, indent=2)
 
     elapsed = time.monotonic() - t0
     print(f"[crawl_forges_pkgs] DONE: {len(out_list)} total unique records written to {args.output} in {elapsed:.1f}s")

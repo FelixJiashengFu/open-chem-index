@@ -42,6 +42,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from taxonomy import (  # noqa: E402
     DOMAINS,
     DOMAIN_INDEX,
+    MEGA_NON_CHEM_ORGS as TAXONOMY_MEGA_NON_CHEM_ORGS,
     SUBCATEGORY_INDEX,
     SUBCATEGORY_LIST,
     classify_repo,
@@ -49,6 +50,14 @@ from taxonomy import (  # noqa: E402
     days_since,
     score_chemistry_relevance,
 )
+from http_utils import write_json_atomic  # noqa: E402
+from normalizers import (  # noqa: E402
+    normalize_homepage as canon_homepage,
+    normalize_language as canon_language,
+    normalize_license as canon_license,
+)
+
+VALID_SLUG_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 
 GITHUB_URL_RE = re.compile(
     r"https?://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)",
@@ -61,9 +70,7 @@ NON_REPO_SEGMENTS = {
     "collections", "events", "security", "solutions", "apps", "search",
 }
 
-MEGA_NON_CHEM_ORGS = {
-    "google", "microsoft", "facebook", "meta", "apache", "aws", "amazon", "nvidia",
-    "ibm", "intel", "apple", "huggingface", "pytorch", "tensorflow", "scikit-learn",
+MEGA_NON_CHEM_ORGS = set(TAXONOMY_MEGA_NON_CHEM_ORGS) | {
     "scipy", "numpy", "pandas-dev", "matplotlib", "jupyter", "conda-forge",
     "bioconda", "github", "docker", "kubernetes", "rust-lang", "golang", "nodejs",
     "vercel", "netlify", "cloudflare", "oracle", "redhat", "canonical", "mozilla",
@@ -214,13 +221,13 @@ def normalize_repo_node(node: dict[str, Any]) -> dict[str, Any] | None:
         "description": (node.get("description") or "").strip(),
         "stars": int(node.get("stargazerCount") or 0),
         "forks": int(node.get("forkCount") or 0),
-        "language": lang.get("name") or "",
-        "license": spdx,
+        "language": canon_language(lang.get("name") or ""),
+        "license": canon_license(spdx),
         "is_archived": bool(node.get("isArchived")),
         "is_fork": bool(node.get("isFork")),
         "created_at": node.get("createdAt") or "",
         "pushed_at": node.get("pushedAt") or "",
-        "homepage": (node.get("homepageUrl") or "").strip(),
+        "homepage": canon_homepage(node.get("homepageUrl") or ""),
         "topics": topics,
         "release_tag": (rel.get("tagName") or "").strip(),
         "release_date": (rel.get("publishedAt") or "").strip(),
@@ -242,13 +249,13 @@ def normalize_rest_repo(item: dict[str, Any]) -> dict[str, Any] | None:
         "description": (item.get("description") or "").strip(),
         "stars": int(item.get("stargazers_count") or 0),
         "forks": int(item.get("forks_count") or 0),
-        "language": item.get("language") or "",
-        "license": spdx,
+        "language": canon_language(item.get("language") or ""),
+        "license": canon_license(spdx),
         "is_archived": bool(item.get("archived")),
         "is_fork": bool(item.get("fork")),
         "created_at": item.get("created_at") or "",
         "pushed_at": item.get("pushed_at") or "",
-        "homepage": (item.get("homepage") or "").strip(),
+        "homepage": canon_homepage(item.get("homepage") or ""),
         "topics": list(item.get("topics") or []),
         "release_tag": "",
         "release_date": "",
@@ -455,6 +462,7 @@ def channel_external_registries(client: HttpClient, cfg: dict[str, Any], state: 
             time.sleep(0.12)
 
     crates_count = 0
+    pkg_installs: dict[str, str] = {}
     for q in cfg.get("crates_queries", []):
         for page in range(1, 4):
             url = f"https://crates.io/api/v1/crates?q={urllib.parse.quote(q)}&per_page=100&page={page}"
@@ -464,11 +472,14 @@ def channel_external_registries(client: HttpClient, cfg: dict[str, Any], state: 
                 break
             for c in crates:
                 repo_url = c.get("repository") or ""
+                crate_id = (c.get("id") or c.get("name") or "").strip()
                 m = GITHUB_URL_RE.search(repo_url)
                 if m:
                     cleaned = clean_repo_slug(m.group(1), m.group(2))
                     if cleaned:
                         state.queue_slug(cleaned, "crates")
+                        if crate_id:
+                            pkg_installs.setdefault(cleaned.lower(), f"cargo add {crate_id}")
                         crates_count += 1
             if len(crates) < 100:
                 break
@@ -480,15 +491,22 @@ def channel_external_registries(client: HttpClient, cfg: dict[str, Any], state: 
         d = client.request_json(url)
         objs = (d or {}).get("objects") or []
         for obj in objs:
-            links = ((obj or {}).get("package") or {}).get("links") or {}
+            pkg_obj = (obj or {}).get("package") or {}
+            links = pkg_obj.get("links") or {}
+            pkg_name = (pkg_obj.get("name") or "").strip()
             repo_url = links.get("repository") or ""
             m = GITHUB_URL_RE.search(repo_url)
             if m:
                 cleaned = clean_repo_slug(m.group(1), m.group(2))
                 if cleaned:
                     state.queue_slug(cleaned, "npm")
+                    if pkg_name:
+                        pkg_installs.setdefault(cleaned.lower(), f"npm install {pkg_name}")
                     npm_count += 1
         time.sleep(0.15)
+
+    if pkg_installs:
+        write_json_atomic(CACHE_DIR / "ext_pkg_installs.json", pkg_installs, compact=True)
 
     print(f"  -> Queued JOSS={joss_count}, crates.io={crates_count}, npm={npm_count}")
 
@@ -570,21 +588,18 @@ def hydrate_slugs_graphql(client: HttpClient, slugs: list[str], state: CrawlerSt
     Hydrate repo metadata in batches of 40 via GraphQL aliases.
     Handles partial errors gracefully (deleted/renamed repos return null in data).
     """
-    if not slugs:
+    valid_slugs = [s.strip() for s in slugs if VALID_SLUG_RE.match(str(s or "").strip())]
+    if not valid_slugs:
         return
-    print(f"[Channel 7] Hydrating {len(slugs)} repos in batches of 40 via GraphQL...")
+    print(f"[Channel 7] Hydrating {len(valid_slugs)} repos in batches of 40 via GraphQL...")
     batch_size = 40
-    for i in range(0, len(slugs), batch_size):
-        chunk = slugs[i : i + batch_size]
+    for i in range(0, len(valid_slugs), batch_size):
+        chunk = valid_slugs[i : i + batch_size]
         parts = ["rateLimit { remaining }"]
         for idx, slug in enumerate(chunk):
-            if "/" not in slug:
-                continue
             owner, name = slug.split("/", 1)
-            owner_esc = owner.replace('"', "")
-            name_esc = name.replace('"', "")
             parts.append(
-                f'r{idx}: repository(owner: "{owner_esc}", name: "{name_esc}") {{ '
+                f'r{idx}: repository(owner: "{owner}", name: "{name}") {{ '
                 "nameWithOwner description stargazerCount forkCount isArchived isFork "
                 "createdAt pushedAt homepageUrl primaryLanguage { name } "
                 "licenseInfo { spdxId } "
@@ -604,7 +619,7 @@ def hydrate_slugs_graphql(client: HttpClient, slugs: list[str], state: CrawlerSt
                     sig = next(iter(sigs)) if sigs else (default_signal or "seed")
                     state.add_repo(norm, sig)
         if (i // batch_size + 1) % 25 == 0:
-            print(f"  [Hydrate {min(i + batch_size, len(slugs))}/{len(slugs)}] total_repos={len(state.repos)} gql_rem={client.gql_remaining}")
+            print(f"  [Hydrate {min(i + batch_size, len(valid_slugs))}/{len(valid_slugs)}] total_repos={len(state.repos)} gql_rem={client.gql_remaining}")
         time.sleep(0.2)
 
 
@@ -613,11 +628,12 @@ def enrich_sparse_readmes(client: HttpClient, slugs: list[str], state: CrawlerSt
     For repos with empty topics and short/generic descriptions (like nmrtist/plotium),
     fetch first 1500 chars of README.md in batches of 30 so taxonomy classification is accurate.
     """
-    if not slugs:
+    valid_slugs = [s.strip() for s in slugs if VALID_SLUG_RE.match(str(s or "").strip())]
+    if not valid_slugs:
         return
-    print(f"Enriching README snippets for {len(slugs)} sparse-metadata repos...")
-    for i in range(0, len(slugs), 30):
-        chunk = slugs[i : i + 30]
+    print(f"Enriching README snippets for {len(valid_slugs)} sparse-metadata repos...")
+    for i in range(0, len(valid_slugs), 30):
+        chunk = valid_slugs[i : i + 30]
         parts = []
         for idx, slug in enumerate(chunk):
             owner, name = slug.split("/", 1)
@@ -918,10 +934,10 @@ def build_outputs(
         "sync_history": sync_history,
     }
 
-    (PUBLIC_DATA_DIR / "meta.json").write_text(json.dumps(meta_out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    (PUBLIC_DATA_DIR / "repos.json").write_text(json.dumps(repos_out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    changelog_path.write_text(json.dumps(changelog_out, ensure_ascii=False, indent=2), encoding="utf-8")
-    history_path.write_text(json.dumps(history, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    write_json_atomic(PUBLIC_DATA_DIR / "meta.json", meta_out, compact=True)
+    write_json_atomic(PUBLIC_DATA_DIR / "repos.json", repos_out, compact=True)
+    write_json_atomic(changelog_path, changelog_out, indent=2)
+    write_json_atomic(history_path, history, compact=True)
 
     print(
         f"DONE! Verified={len(verified_records)} | FilteredOut={filtered_out} | "

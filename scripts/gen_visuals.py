@@ -113,10 +113,14 @@ def load_live_stats() -> dict[str, Any]:
 
     pkg = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
     version = str(pkg.get("version", "0.0.0"))
+    cfg = json.loads((ROOT / "data" / "sources_config.json").read_text(encoding="utf-8"))
 
     return {
         "version": version,
         "version_short": "v" + ".".join(version.split(".")[:2]),
+        "topics_n": len(cfg.get("strict_topics", [])),
+        "orgs_n": len(cfg.get("chem_orgs", [])),
+        "glossary_n": 69,
         "repos_mb": (PUBLIC_DATA / "repos.json").stat().st_size / (1024 * 1024),
         "nmr_zh_hits": count_query_hits(meta, rows, desc_zh, "核磁"),
         "meta": meta,
@@ -607,10 +611,10 @@ def build_architecture_svg(lang: str, stats: dict[str, Any]) -> str:
             "title": "1. 全球多源发现" if zh else "1. 13-Platform Sources",
             "sub": "27 条召回通道" if zh else "27 Discovery Channels",
             "items": [
-                ("GitHub (7 ch)" if not zh else "GitHub (7 通道)", "155 Topics · 145 Orgs"),
-                ("Forges & Pkgs" if not zh else "代码库与包生态", "GitLab · Conda · CRAN · Bioc"),
+                ("GitHub (7 ch)" if not zh else "GitHub (7 通道)", f"{stats['topics_n']} Topics · {stats['orgs_n']} Orgs"),
+                ("Forges & Pkgs" if not zh else "代码库与包生态", "GitLab · BB · Conda · PyPI · Julia"),
                 ("AI & Archives" if not zh else "模型与学术归档", "HuggingFace · Zenodo · Figshare"),
-                ("Science & Labs" if not zh else "波谱与独立官网", "bio.tools · AiiDA · NMRbox · Web"),
+                ("Science & Labs" if not zh else "波谱与独立官网", "bio.tools · DebiChem · Spack · Web"),
             ],
         },
         {
@@ -619,7 +623,7 @@ def build_architecture_svg(lang: str, stats: dict[str, Any]) -> str:
             "sub": "容错快照继承" if zh else "Fault-Tolerant Pipeline",
             "items": [
                 ("crawl_github_chem.py", "GraphQL Sharded + README"),
-                ("crawl_forges_pkgs.py", "GitLab/SF/Conda/CRAN/Maven"),
+                ("crawl_forges_pkgs + ext", "GitLab/BB/Conda/PyPI/Julia/Spack"),
                 ("crawl_science_ai.py", "HF/Zenodo/OpenAlex/bio.tools"),
                 ("sync_refresh.py", "Fast GraphQL Live Refresh"),
             ],
@@ -629,8 +633,8 @@ def build_architecture_svg(lang: str, stats: dict[str, Any]) -> str:
             "title": "3. 去重与数理评分" if zh else "3. Dedup & Math Gate",
             "sub": "scripts/taxonomy.py",
             "items": [
-                ("Canonical Dedup" if not zh else "跨平台同态去重", "github_url + URL + (plat,id)"),
-                ("Trap Guard" if not zh else "反误收过滤边界", "Polymer / Crypto / Battery / FFT"),
+                ("Canonical Dedup" if not zh else "跨平台同态去重", "Slug + DOI + URL + Homepage"),
+                ("Trap Guard" if not zh else "反误收过滤边界", "Polymer / Crypto / CIF / OrcaSlicer"),
                 ("14-Dom / 62-Sub" if not zh else "14 域 / 62 子类", "14-bit + 27-bit Bitmasks"),
                 ("Quality [1..100]" if not zh else "质量评分 [1..100]", f"I_p + R(Δt) + Hygiene · {stats['meta']['niche_gems_count']:,} Gems"),
             ],
@@ -641,8 +645,8 @@ def build_architecture_svg(lang: str, stats: dict[str, Any]) -> str:
             "sub": "React 19 + GitHub Pages",
             "items": [
                 (f"{len(stats['rows'][0])}-Col JSON", f"{total:,} rows · {stats['repos_mb']:.2f} MB"),
-                ("Bilingual Engine" if not zh else "双语摘要引擎", f"{stats['desc_zh_count']} ZH + 62-Term Glossary"),
-                ("Sub-60ms Client" if not zh else "毫秒级客户端检索", "avg 4.2 ms · Lorenz & Hist"),
+                ("Bilingual Engine" if not zh else "双语摘要引擎", f"{stats['desc_zh_count']:,} ZH + {stats['glossary_n']}-Rule Glossary"),
+                ("Sub-60ms Client" if not zh else "毫秒级客户端检索", "<60ms Search · Operators & Syn"),
                 ("Weekly Auto-Sync" if not zh else "周一自动同步", "Actions + Verify + SVG Gen"),
             ],
         },

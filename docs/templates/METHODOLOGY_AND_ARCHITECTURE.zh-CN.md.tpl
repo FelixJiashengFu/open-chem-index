@@ -139,8 +139,8 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = {{gi
 
 [`merge_all_platforms.py`](../scripts/merge_all_platforms.py) 通过双层规范化等价映射将 13 大平台数据无重复融合：
 
-1. **GitHub Slug 规范同态**：[`extract_github_slug`](../scripts/merge_all_platforms.py#L76) 将任意形式的 GitHub URL 归一为小写 `owner/repo`，并剔除非仓库路由（`topics`、`orgs`、`marketplace`）。当 Conda、CRAN、Zenodo、bio.tools 或 OpenAlex 记录附带指向已收录 GitHub 仓库的链接时，其召回通道位掩码 (`src_mask`)、最优安装命令 (`prefer_install_cmd`)、主页链接与同行评议标志 (`flags & 8`) 自动并入主卡片，绝不重复建卡。
-2. **非 GitHub URL 与平台键等价**：对独立跨平台条目同步按规范化 `https://host/path` 与 `(platform, id)` 去重，保证全库 **{{total}}** 个条目的 `full_name` 零重复（第 15 项校验）。
+1. **GitHub Slug 规范同态**：[`extract_github_slug`](../scripts/normalizers.py) 将任意形式的 GitHub URL 归一为小写 `owner/repo`，并剔除非仓库路由（`topics`、`orgs`、`marketplace`）。当 Conda、PyPI、CRAN、Zenodo、bio.tools 或 OpenAlex 记录附带指向已收录 GitHub 仓库的链接时，其召回通道位掩码 (`src_mask`)、最优安装命令 (`prefer_install_cmd`)、主页链接与同行评议标志 (`flags & 8`) 自动并入主卡片，绝不重复建卡。
+2. **DOI、规范化 URL 与官方主页等价映射**：外部条目进一步基于标准化 DOI（[`extract_doi`](../scripts/normalizers.py)）、去除追踪参数的 URL（`https://host/path`）、非泛化科研主页与 `(platform, id)` 合并，同时由 [`normalizers.py`](../scripts/normalizers.py) 统一规范 SPDX 协议、语言别名与安全链接，保证全库 **{{total}}** 个条目的 `full_name` 零重复（第 15 项校验）。
 
 ---
 
@@ -148,23 +148,23 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = {{gi
 
 为在零后端服务器上实现全库 {{total}} 条记录的浏览器端秒开与毫秒级多面检索，[`public/data/repos.json`](../public/data/repos.json) 采用 **{{fields_n}} 元组列式压缩编码**（字典映射语言/协议索引 + 整数位掩码）：
 - **存储压缩**：`{{repos_mb}} MB`（对比等价带键名 JSON 对象数组约 `{{keyed_mb}} MB`，**压缩比 {{compression}}×**，体积直降 **{{savings_pct}}%**，Gzip 后约 `{{repos_gz_mb}} MB`）；
-- **前端加载解析**（[`hydrateCatalog`](../src/data/loadCatalog.ts#L38)）：预构建小写检索索引字符串、缓存掩码展开表并融入 `{{desc_zh_n}}` 条 [`desc_zh.json`](../public/data/desc_zh.json) 精编中文摘要，全库水合仅需 **`35.1 ms`**；
-- **位运算检索延迟**（[`filterAndSortRepos`](../src/data/searchEngine.ts#L24)）：30 组双语与跨平台查询实测 **平均 `4.21 ms`、峰值 `13.74 ms`**（严格低于 `60 ms` 门禁）。
+- **前端加载解析**（[`hydrateCatalog`](../src/data/loadCatalog.ts#L38)）：预构建统一检索字符串（`searchAllLower`）、执行安全链接过滤（`safeHttpUrl`）、缓存掩码展开表并融入 `{{desc_zh_n}}` 条 [`desc_zh.json`](../public/data/desc_zh.json) 精编中文摘要，全库水合耗时 **`67.18 ms`**（含退避重试加载保障）；
+- **位运算与结构化检索延迟**（[`filterAndSortRepos`](../src/data/searchEngine.ts#L24)）：支持 `lang:`、`license:`、`platform:`、`domain:`、`stars:>`、`-排除` 与 `"精确短语"` 结构化算子及 40 组中英化学同义词扩展，30 组双语与跨平台查询实测 **平均 `6.24 ms`、峰值 `26.22 ms`**（严格低于 `60 ms` 门禁）。
 
 ---
 
 ## 8. 容错型每周自动化同步与「理论 ↔ 代码 ↔ 校验」映射表
 
-每周一 `03:00 UTC`，[`.github/workflows/weekly-sync.yml`](../.github/workflows/weekly-sync.yml) 自动快照既有目录、并发运行多平台采集器（单个外部连接器故障时自动继承最近一次已核验快照）、执行 `merge_all_platforms.py`、通过 `verify_catalog.py` 与 `verify_methodology.py` 双重门禁、重新渲染全部确定性 SVG 图表并部署新版 GitHub Pages。
+每周一 `03:00 UTC`，[`.github/workflows/weekly-sync.yml`](../.github/workflows/weekly-sync.yml) 自动快照既有目录、并发运行多平台采集器（含 [`crawl_ecosystems_ext.py`](../scripts/crawl_ecosystems_ext.py) 对接 PyPI/Julia/MATLAB/DebiChem/Spack；单个外部连接器故障时自动继承最近一次已核验快照）、执行 `merge_all_platforms.py`（全量模式开启 `--reclassify` 并设 `>= 85%` 目录跌落熔断保护）、通过 `verify_catalog.py` 与 `verify_methodology.py` 双重门禁、重新渲染全部确定性 SVG 图表并更新 `InsightsView` 目录卫生遥测面板后部署新版 GitHub Pages。
 
 | 核心机制 / 不变量 | 数学定义 / 约束表达式 | 源码实现位置 | 自动化校验项 |
 |---|---|---|---|
 | 27 通道溯源位掩码 | $`\sigma_i = \sum_{k=0}^{26} \mathbf{1}_k 2^k`$, $`\operatorname{popcount}(\sigma_i)\ge 1`$ | [`taxonomy.py`](../scripts/taxonomy.py#L282) | [`verify_methodology.py`](../scripts/verify_methodology.py) #10, #18 |
-| 负向陷阱守卫边界 | 词边界正则 + Web/Crypto/DSP 反误收 | [`taxonomy.py`](../scripts/taxonomy.py#L435) | [`test_taxonomy.py`](../scripts/tests/test_taxonomy.py), #14 |
-| 多标签学科位掩码 | $`m_i^{\mathrm{dom}} \neq 0`$, $`(m_i^{\mathrm{dom}} \mathbin{\&} 2^{d_i^\star}) \neq 0`$ | [`taxonomy.py`](../scripts/taxonomy.py#L671) | [`verify_methodology.py`](../scripts/verify_methodology.py) #9, #17 |
-| 对数影响力饱和拐点 | $`I_{\mathrm{GH}} = \min(45, 13.5\log_{10}(s+1))`$ ($`s^\star = 2{,}153`$) | [`taxonomy.py`](../scripts/taxonomy.py#L790) | [`verify_methodology.py`](../scripts/verify_methodology.py) #1, #3 |
-| 指数活跃度半衰期 | $`R(\Delta t) = 22 e^{-\Delta t/365}`$ ($`t_{1/2} = 253\text{ 天}`$) | [`taxonomy.py`](../scripts/taxonomy.py#L816) | [`verify_methodology.py`](../scripts/verify_methodology.py) #2, #4 |
+| 负向陷阱守卫边界 | 词边界正则 + Web/Crypto/DSP/异义词守卫 | [`taxonomy.py`](../scripts/taxonomy.py#L586) | [`test_taxonomy.py`](../scripts/tests/test_taxonomy.py), #14 |
+| 多标签学科位掩码 | $`m_i^{\mathrm{dom}} \neq 0`$, $`(m_i^{\mathrm{dom}} \mathbin{\&} 2^{d_i^\star}) \neq 0`$ | [`taxonomy.py`](../scripts/taxonomy.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) #9, #17 |
+| 对数影响力饱和拐点 | $`I_{\mathrm{GH}} = \min(45, 13.5\log_{10}(s+1))`$ ($`s^\star = 2{,}153`$) | [`taxonomy.py`](../scripts/taxonomy.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) #1, #3 |
+| 指数活跃度半衰期 | $`R(\Delta t) = 22 e^{-\Delta t/365}`$ ($`t_{1/2} = 253\text{ 天}`$) | [`taxonomy.py`](../scripts/taxonomy.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) #2, #4 |
 | 星标 Lorenz 与 Gini | $`G = \frac{\sum (2i-N-1)s_{(i)}}{N\sum s_{(i)}} = {{gini}}`$ | [`InsightsView.tsx`](../src/components/InsightsView.tsx) | [`verify_methodology.py`](../scripts/verify_methodology.py) #11, #12 |
-| 全库分区守恒律 | 平台数和 = 语言数和 = 协议数和 = $`{{total_tex}}`$ | [`merge_all_platforms.py`](../scripts/merge_all_platforms.py#L702) | [`verify_methodology.py`](../scripts/verify_methodology.py) #5–#7, #15 |
-| 跨平台规范去重 | `extract_github_slug` + URL 规范映射 | [`merge_all_platforms.py`](../scripts/merge_all_platforms.py#L76) | [`test_taxonomy.py`](../scripts/tests/test_taxonomy.py), #13 |
-| 列式编码与亚 60ms 检索 | {{fields_n}} 列数组 (`{{compression}}×`) + 位掩码过滤 (`4.2 ms`) | [`loadCatalog.ts`](../src/data/loadCatalog.ts), [`searchEngine.ts`](../src/data/searchEngine.ts) | [`verify_frontend.mjs`](../scripts/verify_frontend.mjs), #19 |
+| 全库分区守恒律 | 平台数和 = 语言数和 = 协议数和 = $`{{total_tex}}`$ | [`merge_all_platforms.py`](../scripts/merge_all_platforms.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) #5–#7, #15 |
+| 跨平台规范去重 | `extract_github_slug` + DOI + URL/主页等价映射 | [`normalizers.py`](../scripts/normalizers.py), [`merge_all_platforms.py`](../scripts/merge_all_platforms.py) | [`test_merge_dedup.py`](../scripts/tests/test_merge_dedup.py), #13 |
+| 列式编码与亚 60ms 检索 | {{fields_n}} 列数组 (`{{compression}}×`) + 算子与位掩码过滤 (`6.24 ms` 均值) | [`loadCatalog.ts`](../src/data/loadCatalog.ts), [`searchEngine.ts`](../src/data/searchEngine.ts) | [`verify_frontend.mjs`](../scripts/verify_frontend.mjs), #19 |
