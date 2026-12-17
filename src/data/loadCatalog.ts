@@ -2,6 +2,7 @@ import { safeHttpUrl } from './safeUrl';
 import type {
   CatalogMeta,
   PlatformMeta,
+  RepoMetric,
   RepoRecord,
   SubcategoryMeta,
   WeeklyChangelog,
@@ -156,6 +157,13 @@ export function hydrateCatalog(
     const fallbackUrl = platformIdx === 0 ? `https://github.com/${fullName}` : homepage;
     const url = safeHttpUrl(rawUrl) || safeHttpUrl(fallbackUrl);
     const isNonGithub = (flags & 32) !== 0 || platformIdx !== 0;
+    const platformId = platformMeta.id;
+    const metric: RepoMetric =
+      platformId === 'journals' || fullName.startsWith('biotools/')
+        ? 'citations'
+        : platformId === 'huggingface'
+          ? 'likes'
+          : 'stars';
 
     const language = langNames[langIdx] || 'Other';
     const langLower = langNamesLower[langIdx] || 'other';
@@ -201,6 +209,7 @@ export function hydrateCatalog(
       desc,
       descLower,
       stars,
+      metric,
       forks,
       langIdx,
       language,
@@ -230,7 +239,7 @@ export function hydrateCatalog(
       starsDelta,
       quality,
       platformIdx,
-      platformId: platformMeta.id,
+      platformId,
       platformNameZh: platformMeta.name_zh,
       platformNameEn: platformMeta.name_en,
       url,

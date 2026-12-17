@@ -2,6 +2,16 @@
 
 All notable releases and catalog milestones of **OpenChemIndex** are documented here.
 
+## [v2.3.0] — 2026-12-17
+
+### Fixes
+- **Citations shown as GitHub stars**: journal papers and bio.tools entries keep their citation count in the `stars` column, so AutoDock Vina's paper (43,062 citations) outranked every GitHub repository with a ★ next to it. Cards, rows, the detail drawer and the weekly digest now label the number by what it is (★ stars, ❝ citations, ♥ Hugging Face likes); "Most Stars" ranks repositories only, a new "Most Cited Papers" sort ranks papers, and star filters (`stars:>500`, star buckets) no longer match citation counts.
+- **One tool listed as several papers**: GROMACS appeared five times (SoftwareX, JCC ×2, JCTC, CPC), plus CHARMM, LOBSTER, ZINC, DrugEx, ChemDataExtractor and others. The new `scripts/journal_consolidate.py` (run inside every merge) folds a paper into the tool it announces when that tool is already listed (source bits and the peer-reviewed flag move onto the tool card), collapses several papers about one unlisted tool into the most-cited one, and drops reviews, benchmarks and method studies that are not software. Homonyms are guarded: the paper and the tool must share the owner name, a long distinctive name, or a content word ("LOBSTER" the DFT bonding code is not folded into an unrelated bioinformatics agent).
+- Paper titles lose PDF artefacts ("P ACKMOL" → "PACKMOL", U+2010 hyphens → "-").
+- README: the journal list named JOSS (a separate GitHub channel) and missed Analytical Chemistry.
+- Weekly workflow: removed an `outputs` entry that pointed at a step of another job; Actions moved to Node 24 majors (`checkout@v5`, `setup-python@v6`, `setup-node@v5`, `upload-pages-artifact@v4`).
+- Codeberg connector stopped at the first HTTP 429 and returned 0 records every week; it now retries with `Retry-After` and moves on to the next query.
+
 ## [v2.2.0] — 2026-12-08
 
 ### Liquid Glass redesign of the web atlas

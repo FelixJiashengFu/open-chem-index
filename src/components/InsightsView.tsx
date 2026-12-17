@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { ArrowUpRight, Calendar, Sparkles, Star, Tag, TrendingUp } from 'lucide-react';
+import { metricGlyph } from './MetricValue';
 import { getBilingualDescription } from '../data/bilingualDesc';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { safeHttpUrl } from '../data/safeUrl';
@@ -119,7 +120,16 @@ function DigestColumn({
                   </span>
                 )}
                 {(!item.platform || item.platform === 'github' || item.stars > 0) && (
-                  <span>★ {item.stars.toLocaleString()}</span>
+                  <span>
+                    {metricGlyph(
+                      item.platform === 'journals' || item.full_name.startsWith('biotools/')
+                        ? 'citations'
+                        : item.platform === 'huggingface'
+                          ? 'likes'
+                          : 'stars',
+                    )}{' '}
+                    {item.stars.toLocaleString()}
+                  </span>
                 )}
                 {item.stars_delta > 0 && (
                   <span style={{ color: 'var(--accent-teal)' }}>+{item.stars_delta}</span>

@@ -83,7 +83,7 @@ Three strict engineering guarantees:
 | 1 | `biotools-rsd` | ELIXIR `bio.tools`, Research Software Directory (RSD), Galaxy ToolShed & cheminf/proteomics registries | **1,910** | 6.2% |
 | 2 | `huggingface` | Hugging Face chemistry foundation models, reaction/property datasets & interactive Gradio/Streamlit Spaces | **990** | 3.2% |
 | 3 | `zenodo` | DOI-minted research software archives on Zenodo and Figshare | **745** | 2.4% |
-| 4 | `journals` | 8 peer-reviewed software journals via OpenAlex (`J. Cheminformatics`, `JCIM`, `JCC`, `JCTC`, `SoftwareX`, `CPC`, `JOSS`, `Digital Discovery`) | **721** | 2.4% |
+| 4 | `journals` | 8 peer-reviewed journals via OpenAlex (`J. Cheminformatics`, `JCIM`, `JCC`, `JCTC`, `SoftwareX`, `CPC`, `Digital Discovery`, `Analytical Chemistry`); a paper about a tool already listed is folded into that tool, and paper cards show citations, not stars | **721** | 2.4% |
 | 5 | `gitlab` | `GitLab.com`, institutional forges (MPCDF, FZJ, INRIA, GSI, KTH) & Bitbucket (`ase/ase`, `OpenMolcas`, `SIESTA`, `Octopus`) | **654** | 2.1% |
 | 6 | `cran-bioc` | R CRAN ChemPhys Task View (`ChemoSpec`, `hyperSpec`, `PepsNMR`) & Bioconductor (`xcms`, `ChemmineR`, `Spectra`) | **586** | 1.9% |
 | 7 | `spectro-dir` | Vertical scientific directories: `NMRbox`, `ms-utils.org`, `AiiDA` / Materials Cloud plugins | **520** | 1.7% |

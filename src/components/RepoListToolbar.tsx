@@ -130,6 +130,7 @@ export function RepoListToolbar({
             >
               <option value="quality">{t(lang, 'sortQuality')}</option>
               <option value="stars">{t(lang, 'sortStars')}</option>
+              <option value="citations">{t(lang, 'sortCitations')}</option>
               <option value="pushed">{t(lang, 'sortPushed')}</option>
               <option value="rising">{t(lang, 'sortRising')}</option>
               <option value="created">{t(lang, 'sortCreated')}</option>

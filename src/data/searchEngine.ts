@@ -227,7 +227,9 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
     if (pq.opLang && (pq.opLang.length < 3 ? r.langLower !== pq.opLang : !r.langLower.includes(pq.opLang))) continue;
     if (licFilter && r.licenseLower !== licFilter) continue;
     if (pq.opLicense && r.licenseLower !== pq.opLicense && !r.licenseLower.includes(pq.opLicense)) continue;
-    if (hasStarOp && (r.stars < pq.starsMin || r.stars > pq.starsMax)) continue;
+    // `stars` holds citations for papers: star filters only apply to repository stars / likes.
+    const sv = r.metric === 'citations' ? -1 : r.stars;
+    if (hasStarOp && (sv < 0 || sv < pq.starsMin || sv > pq.starsMax)) continue;
 
     // Quick preset
     switch (filters.preset) {
@@ -257,16 +259,16 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
     // Star buckets
     switch (filters.stars) {
       case '500+':
-        if (r.stars < 500) continue;
+        if (sv < 500) continue;
         break;
       case '100-499':
-        if (r.stars < 100 || r.stars > 499) continue;
+        if (sv < 100 || sv > 499) continue;
         break;
       case '20-99':
-        if (r.stars < 20 || r.stars > 99) continue;
+        if (sv < 20 || sv > 99) continue;
         break;
       case '1-19':
-        if (r.stars < 1 || r.stars > 19) continue;
+        if (sv < 1 || sv > 19) continue;
         break;
     }
 
@@ -356,7 +358,12 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
       return b.quality - a.quality || b.stars - a.stars;
     });
   } else if (filters.sort === 'stars') {
-    out.sort((a, b) => b.stars - a.stars || b.quality - a.quality);
+    // Stars and citations are different units: rank repository stars/likes first, papers by citations after.
+    const starOf = (r: RepoRecord) => (r.metric === 'citations' ? -1 : r.stars);
+    out.sort((a, b) => starOf(b) - starOf(a) || b.quality - a.quality);
+  } else if (filters.sort === 'citations') {
+    const citeOf = (r: RepoRecord) => (r.metric === 'citations' ? r.stars : -1);
+    out.sort((a, b) => citeOf(b) - citeOf(a) || b.quality - a.quality);
   } else if (filters.sort === 'pushed') {
     out.sort((a, b) => a.pushedDays - b.pushedDays || b.stars - a.stars);
   } else if (filters.sort === 'rising') {

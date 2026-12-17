@@ -942,7 +942,7 @@ def crawl_codeberg(mode: str) -> list[dict[str, Any]]:
             time.sleep(1.5)
         url = f"https://codeberg.org/api/v1/repos/search?q={urllib.parse.quote(q)}&limit=50"
         try:
-            payload = http_get_json(url, timeout=10, retries=0)
+            payload = http_get_json(url, timeout=15, retries=2)
             items = payload.get("data") if isinstance(payload, dict) else []
             if not isinstance(items, list):
                 continue
@@ -983,8 +983,14 @@ def crawl_codeberg(mode: str) -> list[dict[str, Any]]:
                 records[rec["id"].lower()] = rec
         except urllib.error.HTTPError as e:
             if e.code in (429, 403):
-                print(f"  [codeberg] HTTP {e.code} rate-limited on q={q}, skipping remaining Codeberg queries gracefully.")
-                break
+                ra = e.headers.get("Retry-After", "") if e.headers else ""
+                try:
+                    wait_s = min(20.0, max(3.0, float(ra)))
+                except ValueError:
+                    wait_s = 5.0
+                print(f"  [codeberg] HTTP {e.code} on q={q}; waiting {wait_s:.0f}s and moving to the next query.")
+                time.sleep(wait_s)
+                continue
         except Exception as e:
             print(f"  [codeberg] q={q} err: {e}")
 

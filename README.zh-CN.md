@@ -83,7 +83,7 @@
 | 1 | `biotools-rsd` | ELIXIR `bio.tools` 科研工具目录、Research Software Directory (RSD) 与 Galaxy ToolShed | **1,910** | 6.2% |
 | 2 | `huggingface` | Hugging Face 化学/材料大模型、分子基准数据集与交互式 Spaces 应用 | **990** | 3.2% |
 | 3 | `zenodo` | Zenodo 与 Figshare 带 DOI 永久归档科研软件、计算脚本与随刊代码 | **745** | 2.4% |
-| 4 | `journals` | OpenAlex 8 种同行评议学术软件期刊（`J. Cheminformatics`、`JCIM`、`JCC`、`JCTC`、`SoftwareX`、`CPC`、`JOSS`、`Digital Discovery`） | **721** | 2.4% |
+| 4 | `journals` | OpenAlex 8 种同行评议期刊（`J. Cheminformatics`、`JCIM`、`JCC`、`JCTC`、`SoftwareX`、`CPC`、`Digital Discovery`、`Analytical Chemistry`）；介绍已收录工具的论文会并入该工具卡片，论文卡片显示被引数而非 Stars | **721** | 2.4% |
 | 5 | `gitlab` | `GitLab.com`、科研院所自建 GitLab（MPCDF/FZJ/INRIA/GSI/KTH）与 Bitbucket（`ase`、`OpenMolcas`、`SIESTA`） | **654** | 2.1% |
 | 6 | `cran-bioc` | R 语言 CRAN ChemPhys 视图（`ChemoSpec`、`PepsNMR`）与 Bioconductor 质谱/组学包（`xcms`、`Spectra`） | **586** | 1.9% |
 | 7 | `spectro-dir` | 垂直科研名录：`NMRbox` 核磁目录、`ms-utils.org` 质谱目录与 `AiiDA` / Materials Cloud 插件库 | **520** | 1.7% |

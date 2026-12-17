@@ -1,9 +1,10 @@
-import { ArrowUpRight, GitFork, Sparkles, Star } from 'lucide-react';
+import { ArrowUpRight, GitFork, Sparkles } from 'lucide-react';
 import { getBilingualDescription } from '../data/bilingualDesc';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { safeHttpUrl } from '../data/safeUrl';
 import { t } from '../i18n/translations';
 import type { Lang, RepoRecord } from '../types/catalog';
+import { MetricIcon, metricLabel } from './MetricValue';
 import { PlatformBadge } from './PlatformBadge';
 import { highlightText, RepoName } from './RepoRow';
 
@@ -175,11 +176,12 @@ export function RepoCard({
             <div className="flex items-center gap-2.5">
               {showStars && (
                 <span
-                  aria-label={`${repo.stars.toLocaleString()} stars`}
+                  aria-label={`${repo.stars.toLocaleString()} ${metricLabel(repo.metric, lang)}`}
+                  title={metricLabel(repo.metric, lang)}
                   className="inline-flex items-center gap-1 font-semibold"
                   style={{ color: 'var(--text-primary)' }}
                 >
-                  <Star className="w-3 h-3" style={{ color: 'var(--accent-amber)' }} aria-hidden="true" />
+                  <MetricIcon metric={repo.metric} className="w-3 h-3" />
                   {repo.stars.toLocaleString()}
                 </span>
               )}

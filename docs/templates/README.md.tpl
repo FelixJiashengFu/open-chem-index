@@ -84,7 +84,7 @@ Three strict engineering guarantees:
 | 4 | `cran-bioc` | R CRAN ChemPhys Task View (`ChemoSpec`, `hyperSpec`, `PepsNMR`) & Bioconductor (`xcms`, `ChemmineR`, `Spectra`) | **{{plat_cran_bioc}}** | {{plat_cran_bioc_pct}}% |
 | 5 | `spectro-dir` | Vertical scientific directories: `NMRbox`, `ms-utils.org`, `AiiDA` / Materials Cloud plugins | **{{plat_spectro_dir}}** | {{plat_spectro_dir_pct}}% |
 | 6 | `gitlab` | `GitLab.com`, institutional forges (MPCDF, FZJ, INRIA, GSI, KTH) & Bitbucket (`ase/ase`, `OpenMolcas`, `SIESTA`, `Octopus`) | **{{plat_gitlab}}** | {{plat_gitlab_pct}}% |
-| 7 | `journals` | 8 peer-reviewed software journals via OpenAlex (`J. Cheminformatics`, `JCIM`, `JCC`, `JCTC`, `SoftwareX`, `CPC`, `JOSS`, `Digital Discovery`) | **{{plat_journals}}** | {{plat_journals_pct}}% |
+| 7 | `journals` | 8 peer-reviewed journals via OpenAlex (`J. Cheminformatics`, `JCIM`, `JCC`, `JCTC`, `SoftwareX`, `CPC`, `Digital Discovery`, `Analytical Chemistry`); a paper about a tool already listed is folded into that tool, and paper cards show citations, not stars | **{{plat_journals}}** | {{plat_journals_pct}}% |
 | 8 | `sourceforge` | Classic open-source chemistry desktop & HPC tools (`Jmol`, `Gabedit`, `XDrawChem`, `Elk`, `MPQC`, `SciDAVis`) | **{{plat_sourceforge}}** | {{plat_sourceforge_pct}}% |
 | 9 | `maven` | Maven Central Java cheminformatics & spectroscopy artifacts (`CDK`, `OpenChemLib`, `OPSIN`) | **{{plat_maven}}** | {{plat_maven_pct}}% |
 | 10 | `conda-pypi` | Conda-Forge, Bioconda, PyPI, Debian DebiChem & Spack scientific distributions (`ambertools`, `dftbplus`, `packmol`) | **{{plat_conda_pypi}}** | {{plat_conda_pypi_pct}}% |

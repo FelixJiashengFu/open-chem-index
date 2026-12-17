@@ -40,6 +40,7 @@ CACHE_DIR = ROOT_DIR / ".cache"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from http_utils import write_json_atomic  # noqa: E402
+from journal_consolidate import consolidate_journal_records  # noqa: E402
 from normalizers import (  # noqa: E402
     extract_doi,
     extract_github_slug,
@@ -925,6 +926,19 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
                 f"[Weekly Carry-Over] Preserved {carried_over} previously verified non-GitHub records "
                 f"(purged={carried_purged})."
             )
+
+    # 6b. Fold peer-reviewed papers into the tools they describe, collapse duplicate papers about one
+    #     tool, drop reviews/benchmarks that are not software, and clean PDF title artefacts.
+    verified_records, journal_stats = consolidate_journal_records(verified_records)
+    print(
+        "[Journals] titles_cleaned={titles_cleaned} folded_into_tool={folded_into_tool} "
+        "collapsed_duplicates={collapsed_duplicates} dropped_non_software={dropped_non_software}".format(**journal_stats)
+    )
+    filtered_out += journal_stats["dropped_non_software"]
+    if journal_stats["dropped_non_software"]:
+        reject_reasons["journal_not_software"] = (
+            reject_reasons.get("journal_not_software", 0) + journal_stats["dropped_non_software"]
+        )
 
     # Update repo_history for every verified record
     for r in verified_records:
