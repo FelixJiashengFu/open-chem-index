@@ -958,8 +958,23 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
     plat_counts = [0] * len(PLATFORMS)
     channel_stats = {s: 0 for s in SOURCES}
 
+    # Fold case variants of one language (e.g. "Cython" / "cython", "FORTRAN" / "Fortran") onto a
+    # single spelling: the canonical alias if one exists, else the most frequent variant.
+    _variant_counts: dict[str, dict[str, int]] = {}
     for r in verified_records:
-        lang = r["language"] or "Other"
+        v = r["language"] or "Other"
+        bucket = _variant_counts.setdefault(v.lower(), {})
+        bucket[v] = bucket.get(v, 0) + 1
+    _lang_canon: dict[str, str] = {}
+    for low, variants in _variant_counts.items():
+        alias = normalize_language(low)
+        if alias and alias.lower() == low and alias != low:
+            _lang_canon[low] = alias
+        else:
+            _lang_canon[low] = sorted(variants.items(), key=lambda kv: (-kv[1], not kv[0][:1].isupper(), kv[0]))[0][0]
+
+    for r in verified_records:
+        lang = _lang_canon.get((r["language"] or "Other").lower(), r["language"] or "Other")
         r["language"] = lang
         lang_counts[lang] = lang_counts.get(lang, 0) + 1
         lic = r["license"] or ""
