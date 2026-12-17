@@ -1,7 +1,10 @@
 export type Lang = 'zh' | 'en';
 export type ViewTab = 'catalog' | 'weekly' | 'insights';
 export type ViewMode = 'list' | 'grid';
-export type SortKey = 'quality' | 'stars' | 'pushed' | 'rising' | 'created' | 'name';
+export type SortKey = 'quality' | 'stars' | 'citations' | 'pushed' | 'rising' | 'created' | 'name';
+
+/** What the record's `stars` number means: repository stars, paper citations, or Hugging Face likes. */
+export type RepoMetric = 'stars' | 'citations' | 'likes';
 export type QuickPreset =
   | 'all'
   | 'beyond-github'
@@ -70,6 +73,8 @@ export interface RepoRecord {
   desc: string;
   descLower: string;
   stars: number;
+  /** Meaning of `stars` for this record (citations for journal papers & bio.tools, likes on Hugging Face). */
+  metric: RepoMetric;
   forks: number;
   langIdx: number;
   language: string;

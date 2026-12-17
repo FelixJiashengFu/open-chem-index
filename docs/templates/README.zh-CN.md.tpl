@@ -84,7 +84,7 @@
 | 4 | `cran-bioc` | R 语言 CRAN ChemPhys 视图（`ChemoSpec`、`PepsNMR`）与 Bioconductor 质谱/组学包（`xcms`、`Spectra`） | **{{plat_cran_bioc}}** | {{plat_cran_bioc_pct}}% |
 | 5 | `spectro-dir` | 垂直科研名录：`NMRbox` 核磁目录、`ms-utils.org` 质谱目录与 `AiiDA` / Materials Cloud 插件库 | **{{plat_spectro_dir}}** | {{plat_spectro_dir_pct}}% |
 | 6 | `gitlab` | `GitLab.com`、科研院所自建 GitLab（MPCDF/FZJ/INRIA/GSI/KTH）与 Bitbucket（`ase`、`OpenMolcas`、`SIESTA`） | **{{plat_gitlab}}** | {{plat_gitlab_pct}}% |
-| 7 | `journals` | OpenAlex 8 种同行评议学术软件期刊（`J. Cheminformatics`、`JCIM`、`JCC`、`JCTC`、`SoftwareX`、`CPC`、`JOSS`、`Digital Discovery`） | **{{plat_journals}}** | {{plat_journals_pct}}% |
+| 7 | `journals` | OpenAlex 8 种同行评议期刊（`J. Cheminformatics`、`JCIM`、`JCC`、`JCTC`、`SoftwareX`、`CPC`、`Digital Discovery`、`Analytical Chemistry`）；介绍已收录工具的论文会并入该工具卡片，论文卡片显示被引数而非 Stars | **{{plat_journals}}** | {{plat_journals_pct}}% |
 | 8 | `sourceforge` | SourceForge 经典开源化学软件（`Jmol`、`Gabedit`、`XDrawChem`、`Elk`、`MPQC`、`SciDAVis`） | **{{plat_sourceforge}}** | {{plat_sourceforge_pct}}% |
 | 9 | `maven` | Maven Central Java 化学信息学与光谱依赖库（`CDK`、`OpenChemLib`、`OPSIN`） | **{{plat_maven}}** | {{plat_maven_pct}}% |
 | 10 | `conda-pypi` | Conda-Forge、Bioconda、PyPI、Debian DebiChem 与 Spack 科学发行包（`ambertools`、`dftbplus`、`packmol`） | **{{plat_conda_pypi}}** | {{plat_conda_pypi_pct}}% |

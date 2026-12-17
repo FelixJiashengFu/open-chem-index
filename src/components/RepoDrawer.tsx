@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUpRight, Check, Copy, ExternalLink, GitFork, Star, Terminal, X } from 'lucide-react';
+import { MetricIcon, metricGlyph, metricLabel } from './MetricValue';
 import { getBilingualDescription } from '../data/bilingualDesc';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { GlassButton } from '@/components/liquid-glass/glass-button';
@@ -242,9 +243,9 @@ export function RepoDrawer({
               <div className="min-w-0">
                 {repo.stars > 0 ? (
                   <>
-                    <div style={{ color: 'var(--text-muted)' }}>Stars</div>
+                    <div style={{ color: 'var(--text-muted)' }}>{metricLabel(repo.metric, lang)}</div>
                     <div className="mt-0.5 font-semibold flex items-center gap-1">
-                      <Star className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-amber)' }} aria-hidden="true" />
+                      <MetricIcon metric={repo.metric} className="w-3.5 h-3.5 shrink-0" />
                       {repo.stars.toLocaleString()}
                     </div>
                   </>
@@ -402,7 +403,7 @@ export function RepoDrawer({
                     </span>
                     <span className="font-mono-num text-[11px] shrink-0" style={{ color: 'var(--text-muted)' }}>
                       {!sim.isNonGithub || sim.stars > 0
-                        ? `★ ${sim.stars.toLocaleString()} · ${sim.language}`
+                        ? `${metricGlyph(sim.metric)} ${sim.stars.toLocaleString()} · ${sim.language}`
                         : `${lang === 'zh' ? sim.platformNameZh : sim.platformNameEn} · ${sim.language}`}
                     </span>
                   </div>

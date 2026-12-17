@@ -252,8 +252,10 @@ def main() -> int:
     if academic_web_count < 100:
         print(f"FAIL: Expected academic-web >= 100, got {academic_web_count}")
         return 1
-    if journals_count < 600:
-        print(f"FAIL: Expected journals >= 600, got {journals_count}")
+    # Papers about tools already in the catalog are folded into those tools (scripts/journal_consolidate.py),
+    # so the standalone journal count is lower than the raw OpenAlex paper count.
+    if journals_count < 450:
+        print(f"FAIL: Expected journals >= 450, got {journals_count}")
         return 1
 
     # 8. Zero forbidden traps (exact or platform-prefixed)
