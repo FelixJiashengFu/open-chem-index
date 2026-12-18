@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 696" role="img" lang="en" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" fill="currentColor">
 <title id="title">Chemistry fields and their overlap</title>
-<desc id="desc">Of 30,648 entries across 14 fields, 7,128 (23.3%) belong to more than one field.</desc>
+<desc id="desc">Of 31,731 entries across 14 fields, 7,393 (23.3%) belong to more than one field.</desc>
 <style>.paper{color:#fcfcfa}.ink{color:#182731}.muted{color:#536472}.axis{color:#70818c}.rule{color:#bcc7cb}.grid{color:#dee4e5}.bar{color:#405f73}.accent{color:#006d6b}.heat1{color:#e1edeb}.heat2{color:#bad9d4}.heat3{color:#80b9b1}.heat4{color:#3d9188}.heat5{color:#005c5b}@media (prefers-color-scheme:dark){.paper{color:#10151b}.ink{color:#eef2f4}.muted{color:#a7b5c1}.axis{color:#8899a8}.rule{color:#394651}.grid{color:#28333e}.bar{color:#91afc3}.accent{color:#6ed2bf}.heat1{color:#20333c}.heat2{color:#2c5057}.heat3{color:#3b797a}.heat4{color:#57a69d}.heat5{color:#90e1cd}}text{font-variant-numeric:tabular-nums}</style>
 <rect class="paper" x="0" y="0" width="1100.00" height="696"></rect>
 <text class="accent" x="32" y="53" font-size="24" text-anchor="start" font-family="Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', SimSun, serif" font-weight="600">Fig. 1</text>
 <path class="rule" d="M116 28L116 57" fill="none" stroke="currentColor" stroke-width="1.4"/>
 <text class="ink" x="139" y="55" font-size="34" text-anchor="start" font-family="Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', SimSun, serif" font-weight="600">Chemistry fields and their overlap</text>
-<text class="muted" x="1068" y="51" font-size="16" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">2026-12-14</text>
-<text class="muted" x="32" y="94" font-size="18" text-anchor="start">Of 30,648 entries across 14 fields, 7,128 (23.3%) belong to more than one field.</text>
+<text class="muted" x="1068" y="51" font-size="16" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">2026-12-18</text>
+<text class="muted" x="32" y="94" font-size="18" text-anchor="start">Of 31,731 entries across 14 fields, 7,393 (23.3%) belong to more than one field.</text>
 <path class="axis" d="M32 119L1068 119" fill="none" stroke="currentColor" stroke-width="1.3"/>
 <text class="accent" x="32" y="157" font-size="18" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-weight="600">A</text>
 <text class="ink" x="61" y="157" font-size="20" text-anchor="start" font-weight="600">Entries by field</text>
@@ -19,286 +19,286 @@
 <path class="rule" d="M299 209L299 601" fill="none" stroke="currentColor" stroke-width="1"/>
 <text class="muted" x="299" y="191" font-size="14" text-anchor="middle">0</text>
 <path class="grid" d="M390 209L390 601" fill="none" stroke="currentColor" stroke-width="1"/>
-<text class="muted" x="390" y="191" font-size="14" text-anchor="middle">4,000</text>
+<text class="muted" x="390" y="191" font-size="14" text-anchor="middle">4,500</text>
 <path class="grid" d="M481 209L481 601" fill="none" stroke="currentColor" stroke-width="1"/>
-<text class="muted" x="481" y="191" font-size="14" text-anchor="middle">8,000</text>
+<text class="muted" x="481" y="191" font-size="14" text-anchor="middle">9,000</text>
 <text class="muted" x="32" y="228" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">01</text>
 <text class="ink" x="66" y="229" font-size="16.5" text-anchor="start">Cheminformatics</text>
-<rect class="bar" x="299" y="217" width="174.13" height="12"><title>Cheminformatics &amp; Representations</title></rect>
-<text class="ink" x="555" y="229" font-size="17" text-anchor="end" font-weight="600">7,654</text>
-<text class="muted" x="644" y="229" font-size="16" text-anchor="end">25.0%</text>
+<rect class="bar" x="299" y="217" width="163.33" height="12"><title>Cheminformatics &amp; Representations</title></rect>
+<text class="ink" x="555" y="229" font-size="17" text-anchor="end" font-weight="600">8,077</text>
+<text class="muted" x="644" y="229" font-size="16" text-anchor="end">25.5%</text>
 <text class="muted" x="690" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">01</text>
 <path class="axis" d="M682 215L698 231" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat4" x="705" y="210" width="26.00" height="26"><title>Cheminformatics × Spectroscopy &amp; analysis · 263</title></rect>
-<rect class="heat4" x="733" y="210" width="26.00" height="26"><title>Cheminformatics × Quantum chemistry · 393</title></rect>
-<rect class="heat3" x="761" y="210" width="26.00" height="26"><title>Cheminformatics × Materials &amp; crystals · 223</title></rect>
-<rect class="heat3" x="789" y="210" width="26.00" height="26"><title>Cheminformatics × Molecular dynamics · 228</title></rect>
-<rect class="heat5" x="817" y="210" width="26.00" height="26"><title>Cheminformatics × Drug discovery &amp; docking · 1,065</title></rect>
-<rect class="heat2" x="845" y="210" width="26.00" height="26"><title>Cheminformatics × Chemical engineering · 38</title></rect>
-<rect class="heat4" x="873" y="210" width="26.00" height="26"><title>Cheminformatics × AI &amp; ML potentials · 320</title></rect>
-<rect class="heat2" x="901" y="210" width="26.00" height="26"><title>Cheminformatics × Education &amp; resources · 60</title></rect>
-<rect class="heat3" x="929" y="210" width="26.00" height="26"><title>Cheminformatics × Biochemistry &amp; structure · 126</title></rect>
+<rect class="heat4" x="705" y="210" width="26.00" height="26"><title>Cheminformatics × Spectroscopy &amp; analysis · 288</title></rect>
+<rect class="heat4" x="733" y="210" width="26.00" height="26"><title>Cheminformatics × Quantum chemistry · 404</title></rect>
+<rect class="heat3" x="761" y="210" width="26.00" height="26"><title>Cheminformatics × Materials &amp; crystals · 233</title></rect>
+<rect class="heat3" x="789" y="210" width="26.00" height="26"><title>Cheminformatics × Molecular dynamics · 245</title></rect>
+<rect class="heat5" x="817" y="210" width="26.00" height="26"><title>Cheminformatics × Drug discovery &amp; docking · 1,124</title></rect>
+<rect class="heat2" x="845" y="210" width="26.00" height="26"><title>Cheminformatics × Chemical engineering · 39</title></rect>
+<rect class="heat4" x="873" y="210" width="26.00" height="26"><title>Cheminformatics × AI &amp; ML potentials · 336</title></rect>
+<rect class="heat2" x="901" y="210" width="26.00" height="26"><title>Cheminformatics × Education &amp; resources · 65</title></rect>
+<rect class="heat3" x="929" y="210" width="26.00" height="26"><title>Cheminformatics × Biochemistry &amp; structure · 142</title></rect>
 <rect class="heat1" x="957" y="210" width="26.00" height="26"><title>Cheminformatics × Electrochemistry &amp; energy · 6</title></rect>
-<rect class="heat3" x="985" y="210" width="26.00" height="26"><title>Cheminformatics × Synthesis &amp; catalysis · 108</title></rect>
-<rect class="heat3" x="1013" y="210" width="26.00" height="26"><title>Cheminformatics × Molecular visualization · 196</title></rect>
-<rect class="heat2" x="1041" y="210" width="26.00" height="26"><title>Cheminformatics × Lab automation &amp; ELNs · 34</title></rect>
+<rect class="heat3" x="985" y="210" width="26.00" height="26"><title>Cheminformatics × Synthesis &amp; catalysis · 118</title></rect>
+<rect class="heat3" x="1013" y="210" width="26.00" height="26"><title>Cheminformatics × Molecular visualization · 212</title></rect>
+<rect class="heat2" x="1041" y="210" width="26.00" height="26"><title>Cheminformatics × Lab automation &amp; ELNs · 39</title></rect>
 <text class="muted" x="32" y="256" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">02</text>
 <text class="ink" x="66" y="257" font-size="16.5" text-anchor="start">Spectroscopy &amp; analysis</text>
-<rect class="bar" x="299" y="245" width="168.26" height="12"><title>Spectroscopy &amp; Analytical Chemistry</title></rect>
-<text class="ink" x="555" y="257" font-size="17" text-anchor="end" font-weight="600">7,396</text>
-<text class="muted" x="644" y="257" font-size="16" text-anchor="end">24.1%</text>
+<rect class="bar" x="299" y="245" width="152.92" height="12"><title>Spectroscopy &amp; Analytical Chemistry</title></rect>
+<text class="ink" x="555" y="257" font-size="17" text-anchor="end" font-weight="600">7,562</text>
+<text class="muted" x="644" y="257" font-size="16" text-anchor="end">23.8%</text>
 <text class="muted" x="718" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">02</text>
-<rect class="heat4" x="677" y="238" width="26.00" height="26"><title>Spectroscopy &amp; analysis × Cheminformatics · 263</title></rect>
+<rect class="heat4" x="677" y="238" width="26.00" height="26"><title>Spectroscopy &amp; analysis × Cheminformatics · 288</title></rect>
 <path class="axis" d="M710 243L726 259" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat3" x="733" y="238" width="26.00" height="26"><title>Spectroscopy &amp; analysis × Quantum chemistry · 152</title></rect>
+<rect class="heat3" x="733" y="238" width="26.00" height="26"><title>Spectroscopy &amp; analysis × Quantum chemistry · 161</title></rect>
 <rect class="heat4" x="761" y="238" width="26.00" height="26"><title>Spectroscopy &amp; analysis × Materials &amp; crystals · 492</title></rect>
-<rect class="heat3" x="789" y="238" width="26.00" height="26"><title>Spectroscopy &amp; analysis × Molecular dynamics · 148</title></rect>
-<rect class="heat4" x="817" y="238" width="26.00" height="26"><title>Spectroscopy &amp; analysis × Drug discovery &amp; docking · 315</title></rect>
-<rect class="heat2" x="845" y="238" width="26.00" height="26"><title>Spectroscopy &amp; analysis × Chemical engineering · 84</title></rect>
-<rect class="heat2" x="873" y="238" width="26.00" height="26"><title>Spectroscopy &amp; analysis × AI &amp; ML potentials · 69</title></rect>
-<rect class="heat2" x="901" y="238" width="26.00" height="26"><title>Spectroscopy &amp; analysis × Education &amp; resources · 34</title></rect>
-<rect class="heat3" x="929" y="238" width="26.00" height="26"><title>Spectroscopy &amp; analysis × Biochemistry &amp; structure · 226</title></rect>
-<rect class="heat2" x="957" y="238" width="26.00" height="26"><title>Spectroscopy &amp; analysis × Electrochemistry &amp; energy · 40</title></rect>
-<rect class="heat2" x="985" y="238" width="26.00" height="26"><title>Spectroscopy &amp; analysis × Synthesis &amp; catalysis · 30</title></rect>
-<rect class="heat2" x="1013" y="238" width="26.00" height="26"><title>Spectroscopy &amp; analysis × Molecular visualization · 89</title></rect>
-<rect class="heat2" x="1041" y="238" width="26.00" height="26"><title>Spectroscopy &amp; analysis × Lab automation &amp; ELNs · 34</title></rect>
+<rect class="heat3" x="789" y="238" width="26.00" height="26"><title>Spectroscopy &amp; analysis × Molecular dynamics · 151</title></rect>
+<rect class="heat4" x="817" y="238" width="26.00" height="26"><title>Spectroscopy &amp; analysis × Drug discovery &amp; docking · 331</title></rect>
+<rect class="heat2" x="845" y="238" width="26.00" height="26"><title>Spectroscopy &amp; analysis × Chemical engineering · 85</title></rect>
+<rect class="heat2" x="873" y="238" width="26.00" height="26"><title>Spectroscopy &amp; analysis × AI &amp; ML potentials · 71</title></rect>
+<rect class="heat2" x="901" y="238" width="26.00" height="26"><title>Spectroscopy &amp; analysis × Education &amp; resources · 38</title></rect>
+<rect class="heat3" x="929" y="238" width="26.00" height="26"><title>Spectroscopy &amp; analysis × Biochemistry &amp; structure · 231</title></rect>
+<rect class="heat2" x="957" y="238" width="26.00" height="26"><title>Spectroscopy &amp; analysis × Electrochemistry &amp; energy · 44</title></rect>
+<rect class="heat2" x="985" y="238" width="26.00" height="26"><title>Spectroscopy &amp; analysis × Synthesis &amp; catalysis · 32</title></rect>
+<rect class="heat2" x="1013" y="238" width="26.00" height="26"><title>Spectroscopy &amp; analysis × Molecular visualization · 91</title></rect>
+<rect class="heat2" x="1041" y="238" width="26.00" height="26"><title>Spectroscopy &amp; analysis × Lab automation &amp; ELNs · 39</title></rect>
 <text class="muted" x="32" y="284" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">03</text>
 <text class="ink" x="66" y="285" font-size="16.5" text-anchor="start">Quantum chemistry</text>
-<rect class="bar" x="299" y="273" width="120.69" height="12"><title>Quantum Chemistry &amp; Electronic Structure</title></rect>
-<text class="ink" x="555" y="285" font-size="17" text-anchor="end" font-weight="600">5,305</text>
-<text class="muted" x="644" y="285" font-size="16" text-anchor="end">17.3%</text>
+<rect class="bar" x="299" y="273" width="111.75" height="12"><title>Quantum Chemistry &amp; Electronic Structure</title></rect>
+<text class="ink" x="555" y="285" font-size="17" text-anchor="end" font-weight="600">5,526</text>
+<text class="muted" x="644" y="285" font-size="16" text-anchor="end">17.4%</text>
 <text class="muted" x="746" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">03</text>
-<rect class="heat4" x="677" y="266" width="26.00" height="26"><title>Quantum chemistry × Cheminformatics · 393</title></rect>
-<rect class="heat3" x="705" y="266" width="26.00" height="26"><title>Quantum chemistry × Spectroscopy &amp; analysis · 152</title></rect>
+<rect class="heat4" x="677" y="266" width="26.00" height="26"><title>Quantum chemistry × Cheminformatics · 404</title></rect>
+<rect class="heat3" x="705" y="266" width="26.00" height="26"><title>Quantum chemistry × Spectroscopy &amp; analysis · 161</title></rect>
 <path class="axis" d="M738 271L754 287" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat5" x="761" y="266" width="26.00" height="26"><title>Quantum chemistry × Materials &amp; crystals · 916</title></rect>
-<rect class="heat5" x="789" y="266" width="26.00" height="26"><title>Quantum chemistry × Molecular dynamics · 729</title></rect>
-<rect class="heat3" x="817" y="266" width="26.00" height="26"><title>Quantum chemistry × Drug discovery &amp; docking · 207</title></rect>
-<rect class="heat2" x="845" y="266" width="26.00" height="26"><title>Quantum chemistry × Chemical engineering · 52</title></rect>
-<rect class="heat3" x="873" y="266" width="26.00" height="26"><title>Quantum chemistry × AI &amp; ML potentials · 220</title></rect>
-<rect class="heat2" x="901" y="266" width="26.00" height="26"><title>Quantum chemistry × Education &amp; resources · 51</title></rect>
+<rect class="heat5" x="761" y="266" width="26.00" height="26"><title>Quantum chemistry × Materials &amp; crystals · 954</title></rect>
+<rect class="heat5" x="789" y="266" width="26.00" height="26"><title>Quantum chemistry × Molecular dynamics · 757</title></rect>
+<rect class="heat3" x="817" y="266" width="26.00" height="26"><title>Quantum chemistry × Drug discovery &amp; docking · 208</title></rect>
+<rect class="heat2" x="845" y="266" width="26.00" height="26"><title>Quantum chemistry × Chemical engineering · 51</title></rect>
+<rect class="heat3" x="873" y="266" width="26.00" height="26"><title>Quantum chemistry × AI &amp; ML potentials · 224</title></rect>
+<rect class="heat2" x="901" y="266" width="26.00" height="26"><title>Quantum chemistry × Education &amp; resources · 57</title></rect>
 <rect class="heat2" x="929" y="266" width="26.00" height="26"><title>Quantum chemistry × Biochemistry &amp; structure · 36</title></rect>
-<rect class="heat2" x="957" y="266" width="26.00" height="26"><title>Quantum chemistry × Electrochemistry &amp; energy · 62</title></rect>
-<rect class="heat2" x="985" y="266" width="26.00" height="26"><title>Quantum chemistry × Synthesis &amp; catalysis · 93</title></rect>
-<rect class="heat3" x="1013" y="266" width="26.00" height="26"><title>Quantum chemistry × Molecular visualization · 115</title></rect>
-<rect class="heat1" x="1041" y="266" width="26.00" height="26"><title>Quantum chemistry × Lab automation &amp; ELNs · 16</title></rect>
+<rect class="heat2" x="957" y="266" width="26.00" height="26"><title>Quantum chemistry × Electrochemistry &amp; energy · 65</title></rect>
+<rect class="heat2" x="985" y="266" width="26.00" height="26"><title>Quantum chemistry × Synthesis &amp; catalysis · 97</title></rect>
+<rect class="heat3" x="1013" y="266" width="26.00" height="26"><title>Quantum chemistry × Molecular visualization · 119</title></rect>
+<rect class="heat1" x="1041" y="266" width="26.00" height="26"><title>Quantum chemistry × Lab automation &amp; ELNs · 18</title></rect>
 <text class="muted" x="32" y="312" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">04</text>
 <text class="ink" x="66" y="313" font-size="16.5" text-anchor="start">Materials &amp; crystals</text>
-<rect class="bar" x="299" y="301" width="90.84" height="12"><title>Materials Science &amp; Crystallography</title></rect>
-<text class="ink" x="555" y="313" font-size="17" text-anchor="end" font-weight="600">3,993</text>
+<rect class="bar" x="299" y="301" width="83.25" height="12"><title>Materials Science &amp; Crystallography</title></rect>
+<text class="ink" x="555" y="313" font-size="17" text-anchor="end" font-weight="600">4,117</text>
 <text class="muted" x="644" y="313" font-size="16" text-anchor="end">13.0%</text>
 <text class="muted" x="774" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">04</text>
-<rect class="heat3" x="677" y="294" width="26.00" height="26"><title>Materials &amp; crystals × Cheminformatics · 223</title></rect>
+<rect class="heat3" x="677" y="294" width="26.00" height="26"><title>Materials &amp; crystals × Cheminformatics · 233</title></rect>
 <rect class="heat4" x="705" y="294" width="26.00" height="26"><title>Materials &amp; crystals × Spectroscopy &amp; analysis · 492</title></rect>
-<rect class="heat5" x="733" y="294" width="26.00" height="26"><title>Materials &amp; crystals × Quantum chemistry · 916</title></rect>
+<rect class="heat5" x="733" y="294" width="26.00" height="26"><title>Materials &amp; crystals × Quantum chemistry · 954</title></rect>
 <path class="axis" d="M766 299L782 315" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat4" x="789" y="294" width="26.00" height="26"><title>Materials &amp; crystals × Molecular dynamics · 328</title></rect>
-<rect class="heat2" x="817" y="294" width="26.00" height="26"><title>Materials &amp; crystals × Drug discovery &amp; docking · 28</title></rect>
-<rect class="heat2" x="845" y="294" width="26.00" height="26"><title>Materials &amp; crystals × Chemical engineering · 62</title></rect>
-<rect class="heat3" x="873" y="294" width="26.00" height="26"><title>Materials &amp; crystals × AI &amp; ML potentials · 156</title></rect>
+<rect class="heat4" x="789" y="294" width="26.00" height="26"><title>Materials &amp; crystals × Molecular dynamics · 343</title></rect>
+<rect class="heat2" x="817" y="294" width="26.00" height="26"><title>Materials &amp; crystals × Drug discovery &amp; docking · 30</title></rect>
+<rect class="heat2" x="845" y="294" width="26.00" height="26"><title>Materials &amp; crystals × Chemical engineering · 64</title></rect>
+<rect class="heat3" x="873" y="294" width="26.00" height="26"><title>Materials &amp; crystals × AI &amp; ML potentials · 169</title></rect>
 <rect class="heat2" x="901" y="294" width="26.00" height="26"><title>Materials &amp; crystals × Education &amp; resources · 39</title></rect>
-<rect class="heat2" x="929" y="294" width="26.00" height="26"><title>Materials &amp; crystals × Biochemistry &amp; structure · 81</title></rect>
-<rect class="heat2" x="957" y="294" width="26.00" height="26"><title>Materials &amp; crystals × Electrochemistry &amp; energy · 93</title></rect>
+<rect class="heat2" x="929" y="294" width="26.00" height="26"><title>Materials &amp; crystals × Biochemistry &amp; structure · 77</title></rect>
+<rect class="heat2" x="957" y="294" width="26.00" height="26"><title>Materials &amp; crystals × Electrochemistry &amp; energy · 97</title></rect>
 <rect class="heat2" x="985" y="294" width="26.00" height="26"><title>Materials &amp; crystals × Synthesis &amp; catalysis · 48</title></rect>
-<rect class="heat3" x="1013" y="294" width="26.00" height="26"><title>Materials &amp; crystals × Molecular visualization · 129</title></rect>
-<rect class="heat2" x="1041" y="294" width="26.00" height="26"><title>Materials &amp; crystals × Lab automation &amp; ELNs · 45</title></rect>
+<rect class="heat3" x="1013" y="294" width="26.00" height="26"><title>Materials &amp; crystals × Molecular visualization · 132</title></rect>
+<rect class="heat2" x="1041" y="294" width="26.00" height="26"><title>Materials &amp; crystals × Lab automation &amp; ELNs · 48</title></rect>
 <text class="muted" x="32" y="340" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">05</text>
 <text class="ink" x="66" y="341" font-size="16.5" text-anchor="start">Molecular dynamics</text>
-<rect class="bar" x="299" y="329" width="80.15" height="12"><title>Molecular Dynamics &amp; Statistical Mechanics</title></rect>
-<text class="ink" x="555" y="341" font-size="17" text-anchor="end" font-weight="600">3,523</text>
-<text class="muted" x="644" y="341" font-size="16" text-anchor="end">11.5%</text>
+<rect class="bar" x="299" y="329" width="73.37" height="12"><title>Molecular Dynamics &amp; Statistical Mechanics</title></rect>
+<text class="ink" x="555" y="341" font-size="17" text-anchor="end" font-weight="600">3,628</text>
+<text class="muted" x="644" y="341" font-size="16" text-anchor="end">11.4%</text>
 <text class="muted" x="802" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">05</text>
-<rect class="heat3" x="677" y="322" width="26.00" height="26"><title>Molecular dynamics × Cheminformatics · 228</title></rect>
-<rect class="heat3" x="705" y="322" width="26.00" height="26"><title>Molecular dynamics × Spectroscopy &amp; analysis · 148</title></rect>
-<rect class="heat5" x="733" y="322" width="26.00" height="26"><title>Molecular dynamics × Quantum chemistry · 729</title></rect>
-<rect class="heat4" x="761" y="322" width="26.00" height="26"><title>Molecular dynamics × Materials &amp; crystals · 328</title></rect>
+<rect class="heat3" x="677" y="322" width="26.00" height="26"><title>Molecular dynamics × Cheminformatics · 245</title></rect>
+<rect class="heat3" x="705" y="322" width="26.00" height="26"><title>Molecular dynamics × Spectroscopy &amp; analysis · 151</title></rect>
+<rect class="heat5" x="733" y="322" width="26.00" height="26"><title>Molecular dynamics × Quantum chemistry · 757</title></rect>
+<rect class="heat4" x="761" y="322" width="26.00" height="26"><title>Molecular dynamics × Materials &amp; crystals · 343</title></rect>
 <path class="axis" d="M794 327L810 343" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat3" x="817" y="322" width="26.00" height="26"><title>Molecular dynamics × Drug discovery &amp; docking · 212</title></rect>
-<rect class="heat2" x="845" y="322" width="26.00" height="26"><title>Molecular dynamics × Chemical engineering · 35</title></rect>
-<rect class="heat3" x="873" y="322" width="26.00" height="26"><title>Molecular dynamics × AI &amp; ML potentials · 187</title></rect>
+<rect class="heat3" x="817" y="322" width="26.00" height="26"><title>Molecular dynamics × Drug discovery &amp; docking · 222</title></rect>
+<rect class="heat2" x="845" y="322" width="26.00" height="26"><title>Molecular dynamics × Chemical engineering · 36</title></rect>
+<rect class="heat3" x="873" y="322" width="26.00" height="26"><title>Molecular dynamics × AI &amp; ML potentials · 189</title></rect>
 <rect class="heat1" x="901" y="322" width="26.00" height="26"><title>Molecular dynamics × Education &amp; resources · 14</title></rect>
-<rect class="heat3" x="929" y="322" width="26.00" height="26"><title>Molecular dynamics × Biochemistry &amp; structure · 109</title></rect>
-<rect class="heat2" x="957" y="322" width="26.00" height="26"><title>Molecular dynamics × Electrochemistry &amp; energy · 27</title></rect>
+<rect class="heat3" x="929" y="322" width="26.00" height="26"><title>Molecular dynamics × Biochemistry &amp; structure · 112</title></rect>
+<rect class="heat2" x="957" y="322" width="26.00" height="26"><title>Molecular dynamics × Electrochemistry &amp; energy · 28</title></rect>
 <rect class="heat1" x="985" y="322" width="26.00" height="26"><title>Molecular dynamics × Synthesis &amp; catalysis · 21</title></rect>
-<rect class="heat3" x="1013" y="322" width="26.00" height="26"><title>Molecular dynamics × Molecular visualization · 128</title></rect>
-<rect class="heat1" x="1041" y="322" width="26.00" height="26"><title>Molecular dynamics × Lab automation &amp; ELNs · 6</title></rect>
+<rect class="heat3" x="1013" y="322" width="26.00" height="26"><title>Molecular dynamics × Molecular visualization · 132</title></rect>
+<rect class="heat1" x="1041" y="322" width="26.00" height="26"><title>Molecular dynamics × Lab automation &amp; ELNs · 7</title></rect>
 <text class="muted" x="32" y="368" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">06</text>
 <text class="ink" x="66" y="369" font-size="16.5" text-anchor="start">Drug discovery &amp; docking</text>
-<rect class="bar" x="299" y="357" width="66.29" height="12"><title>Drug Discovery &amp; Molecular Docking</title></rect>
-<text class="ink" x="555" y="369" font-size="17" text-anchor="end" font-weight="600">2,914</text>
-<text class="muted" x="644" y="369" font-size="16" text-anchor="end">9.5%</text>
+<rect class="bar" x="299" y="357" width="60.38" height="12"><title>Drug Discovery &amp; Molecular Docking</title></rect>
+<text class="ink" x="555" y="369" font-size="17" text-anchor="end" font-weight="600">2,986</text>
+<text class="muted" x="644" y="369" font-size="16" text-anchor="end">9.4%</text>
 <text class="muted" x="830" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">06</text>
-<rect class="heat5" x="677" y="350" width="26.00" height="26"><title>Drug discovery &amp; docking × Cheminformatics · 1,065</title></rect>
-<rect class="heat4" x="705" y="350" width="26.00" height="26"><title>Drug discovery &amp; docking × Spectroscopy &amp; analysis · 315</title></rect>
-<rect class="heat3" x="733" y="350" width="26.00" height="26"><title>Drug discovery &amp; docking × Quantum chemistry · 207</title></rect>
-<rect class="heat2" x="761" y="350" width="26.00" height="26"><title>Drug discovery &amp; docking × Materials &amp; crystals · 28</title></rect>
-<rect class="heat3" x="789" y="350" width="26.00" height="26"><title>Drug discovery &amp; docking × Molecular dynamics · 212</title></rect>
+<rect class="heat5" x="677" y="350" width="26.00" height="26"><title>Drug discovery &amp; docking × Cheminformatics · 1,124</title></rect>
+<rect class="heat4" x="705" y="350" width="26.00" height="26"><title>Drug discovery &amp; docking × Spectroscopy &amp; analysis · 331</title></rect>
+<rect class="heat3" x="733" y="350" width="26.00" height="26"><title>Drug discovery &amp; docking × Quantum chemistry · 208</title></rect>
+<rect class="heat2" x="761" y="350" width="26.00" height="26"><title>Drug discovery &amp; docking × Materials &amp; crystals · 30</title></rect>
+<rect class="heat3" x="789" y="350" width="26.00" height="26"><title>Drug discovery &amp; docking × Molecular dynamics · 222</title></rect>
 <path class="axis" d="M822 355L838 371" fill="none" stroke="currentColor" stroke-width="1.4"/>
 <rect class="heat1" x="845" y="350" width="26.00" height="26"><title>Drug discovery &amp; docking × Chemical engineering · 14</title></rect>
-<rect class="heat4" x="873" y="350" width="26.00" height="26"><title>Drug discovery &amp; docking × AI &amp; ML potentials · 253</title></rect>
+<rect class="heat4" x="873" y="350" width="26.00" height="26"><title>Drug discovery &amp; docking × AI &amp; ML potentials · 261</title></rect>
 <rect class="heat2" x="901" y="350" width="26.00" height="26"><title>Drug discovery &amp; docking × Education &amp; resources · 28</title></rect>
-<rect class="heat3" x="929" y="350" width="26.00" height="26"><title>Drug discovery &amp; docking × Biochemistry &amp; structure · 217</title></rect>
+<rect class="heat3" x="929" y="350" width="26.00" height="26"><title>Drug discovery &amp; docking × Biochemistry &amp; structure · 229</title></rect>
 <rect class="heat1" x="957" y="350" width="26.00" height="26"><title>Drug discovery &amp; docking × Electrochemistry &amp; energy · 5</title></rect>
-<rect class="heat2" x="985" y="350" width="26.00" height="26"><title>Drug discovery &amp; docking × Synthesis &amp; catalysis · 28</title></rect>
-<rect class="heat2" x="1013" y="350" width="26.00" height="26"><title>Drug discovery &amp; docking × Molecular visualization · 80</title></rect>
-<rect class="heat1" x="1041" y="350" width="26.00" height="26"><title>Drug discovery &amp; docking × Lab automation &amp; ELNs · 8</title></rect>
+<rect class="heat2" x="985" y="350" width="26.00" height="26"><title>Drug discovery &amp; docking × Synthesis &amp; catalysis · 29</title></rect>
+<rect class="heat2" x="1013" y="350" width="26.00" height="26"><title>Drug discovery &amp; docking × Molecular visualization · 87</title></rect>
+<rect class="heat1" x="1041" y="350" width="26.00" height="26"><title>Drug discovery &amp; docking × Lab automation &amp; ELNs · 9</title></rect>
 <text class="muted" x="32" y="396" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">07</text>
 <text class="ink" x="66" y="397" font-size="16.5" text-anchor="start">Chemical engineering</text>
-<rect class="bar" x="299" y="385" width="44.16" height="12"><title>Chemical Engineering &amp; Thermodynamics</title></rect>
-<text class="ink" x="555" y="397" font-size="17" text-anchor="end" font-weight="600">1,941</text>
+<rect class="bar" x="299" y="385" width="40.16" height="12"><title>Chemical Engineering &amp; Thermodynamics</title></rect>
+<text class="ink" x="555" y="397" font-size="17" text-anchor="end" font-weight="600">1,986</text>
 <text class="muted" x="644" y="397" font-size="16" text-anchor="end">6.3%</text>
 <text class="muted" x="858" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">07</text>
-<rect class="heat2" x="677" y="378" width="26.00" height="26"><title>Chemical engineering × Cheminformatics · 38</title></rect>
-<rect class="heat2" x="705" y="378" width="26.00" height="26"><title>Chemical engineering × Spectroscopy &amp; analysis · 84</title></rect>
-<rect class="heat2" x="733" y="378" width="26.00" height="26"><title>Chemical engineering × Quantum chemistry · 52</title></rect>
-<rect class="heat2" x="761" y="378" width="26.00" height="26"><title>Chemical engineering × Materials &amp; crystals · 62</title></rect>
-<rect class="heat2" x="789" y="378" width="26.00" height="26"><title>Chemical engineering × Molecular dynamics · 35</title></rect>
+<rect class="heat2" x="677" y="378" width="26.00" height="26"><title>Chemical engineering × Cheminformatics · 39</title></rect>
+<rect class="heat2" x="705" y="378" width="26.00" height="26"><title>Chemical engineering × Spectroscopy &amp; analysis · 85</title></rect>
+<rect class="heat2" x="733" y="378" width="26.00" height="26"><title>Chemical engineering × Quantum chemistry · 51</title></rect>
+<rect class="heat2" x="761" y="378" width="26.00" height="26"><title>Chemical engineering × Materials &amp; crystals · 64</title></rect>
+<rect class="heat2" x="789" y="378" width="26.00" height="26"><title>Chemical engineering × Molecular dynamics · 36</title></rect>
 <rect class="heat1" x="817" y="378" width="26.00" height="26"><title>Chemical engineering × Drug discovery &amp; docking · 14</title></rect>
 <path class="axis" d="M850 383L866 399" fill="none" stroke="currentColor" stroke-width="1.4"/>
 <rect class="heat1" x="873" y="378" width="26.00" height="26"><title>Chemical engineering × AI &amp; ML potentials · 3</title></rect>
-<rect class="heat1" x="901" y="378" width="26.00" height="26"><title>Chemical engineering × Education &amp; resources · 19</title></rect>
+<rect class="heat1" x="901" y="378" width="26.00" height="26"><title>Chemical engineering × Education &amp; resources · 22</title></rect>
 <rect class="heat1" x="929" y="378" width="26.00" height="26"><title>Chemical engineering × Biochemistry &amp; structure · 14</title></rect>
 <rect class="heat2" x="957" y="378" width="26.00" height="26"><title>Chemical engineering × Electrochemistry &amp; energy · 38</title></rect>
-<rect class="heat2" x="985" y="378" width="26.00" height="26"><title>Chemical engineering × Synthesis &amp; catalysis · 72</title></rect>
+<rect class="heat2" x="985" y="378" width="26.00" height="26"><title>Chemical engineering × Synthesis &amp; catalysis · 76</title></rect>
 <rect class="heat1" x="1013" y="378" width="26.00" height="26"><title>Chemical engineering × Molecular visualization · 3</title></rect>
-<rect class="heat1" x="1041" y="378" width="26.00" height="26"><title>Chemical engineering × Lab automation &amp; ELNs · 11</title></rect>
+<rect class="heat1" x="1041" y="378" width="26.00" height="26"><title>Chemical engineering × Lab automation &amp; ELNs · 12</title></rect>
 <text class="muted" x="32" y="424" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">08</text>
 <text class="ink" x="66" y="425" font-size="16.5" text-anchor="start">AI &amp; ML potentials</text>
-<rect class="bar" x="299" y="413" width="32.69" height="12"><title>AI4Chem &amp; ML Potentials</title></rect>
-<text class="ink" x="555" y="425" font-size="17" text-anchor="end" font-weight="600">1,437</text>
+<rect class="bar" x="299" y="413" width="29.91" height="12"><title>AI4Chem &amp; ML Potentials</title></rect>
+<text class="ink" x="555" y="425" font-size="17" text-anchor="end" font-weight="600">1,479</text>
 <text class="muted" x="644" y="425" font-size="16" text-anchor="end">4.7%</text>
 <text class="muted" x="886" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">08</text>
-<rect class="heat4" x="677" y="406" width="26.00" height="26"><title>AI &amp; ML potentials × Cheminformatics · 320</title></rect>
-<rect class="heat2" x="705" y="406" width="26.00" height="26"><title>AI &amp; ML potentials × Spectroscopy &amp; analysis · 69</title></rect>
-<rect class="heat3" x="733" y="406" width="26.00" height="26"><title>AI &amp; ML potentials × Quantum chemistry · 220</title></rect>
-<rect class="heat3" x="761" y="406" width="26.00" height="26"><title>AI &amp; ML potentials × Materials &amp; crystals · 156</title></rect>
-<rect class="heat3" x="789" y="406" width="26.00" height="26"><title>AI &amp; ML potentials × Molecular dynamics · 187</title></rect>
-<rect class="heat4" x="817" y="406" width="26.00" height="26"><title>AI &amp; ML potentials × Drug discovery &amp; docking · 253</title></rect>
+<rect class="heat4" x="677" y="406" width="26.00" height="26"><title>AI &amp; ML potentials × Cheminformatics · 336</title></rect>
+<rect class="heat2" x="705" y="406" width="26.00" height="26"><title>AI &amp; ML potentials × Spectroscopy &amp; analysis · 71</title></rect>
+<rect class="heat3" x="733" y="406" width="26.00" height="26"><title>AI &amp; ML potentials × Quantum chemistry · 224</title></rect>
+<rect class="heat3" x="761" y="406" width="26.00" height="26"><title>AI &amp; ML potentials × Materials &amp; crystals · 169</title></rect>
+<rect class="heat3" x="789" y="406" width="26.00" height="26"><title>AI &amp; ML potentials × Molecular dynamics · 189</title></rect>
+<rect class="heat4" x="817" y="406" width="26.00" height="26"><title>AI &amp; ML potentials × Drug discovery &amp; docking · 261</title></rect>
 <rect class="heat1" x="845" y="406" width="26.00" height="26"><title>AI &amp; ML potentials × Chemical engineering · 3</title></rect>
 <path class="axis" d="M878 411L894 427" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat1" x="901" y="406" width="26.00" height="26"><title>AI &amp; ML potentials × Education &amp; resources · 15</title></rect>
-<rect class="heat2" x="929" y="406" width="26.00" height="26"><title>AI &amp; ML potentials × Biochemistry &amp; structure · 30</title></rect>
-<rect class="heat1" x="957" y="406" width="26.00" height="26"><title>AI &amp; ML potentials × Electrochemistry &amp; energy · 10</title></rect>
-<rect class="heat2" x="985" y="406" width="26.00" height="26"><title>AI &amp; ML potentials × Synthesis &amp; catalysis · 34</title></rect>
+<rect class="heat1" x="901" y="406" width="26.00" height="26"><title>AI &amp; ML potentials × Education &amp; resources · 18</title></rect>
+<rect class="heat2" x="929" y="406" width="26.00" height="26"><title>AI &amp; ML potentials × Biochemistry &amp; structure · 34</title></rect>
+<rect class="heat1" x="957" y="406" width="26.00" height="26"><title>AI &amp; ML potentials × Electrochemistry &amp; energy · 12</title></rect>
+<rect class="heat2" x="985" y="406" width="26.00" height="26"><title>AI &amp; ML potentials × Synthesis &amp; catalysis · 35</title></rect>
 <rect class="heat1" x="1013" y="406" width="26.00" height="26"><title>AI &amp; ML potentials × Molecular visualization · 13</title></rect>
 <rect class="heat1" x="1041" y="406" width="26.00" height="26"><title>AI &amp; ML potentials × Lab automation &amp; ELNs · 9</title></rect>
 <text class="muted" x="32" y="452" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">09</text>
 <text class="ink" x="66" y="453" font-size="16.5" text-anchor="start">Education &amp; resources</text>
-<rect class="bar" x="299" y="441" width="22.61" height="12"><title>Education, Calculators &amp; Curated Lists</title></rect>
-<text class="ink" x="555" y="453" font-size="17" text-anchor="end" font-weight="600">994</text>
-<text class="muted" x="644" y="453" font-size="16" text-anchor="end">3.2%</text>
+<rect class="bar" x="299" y="441" width="20.87" height="12"><title>Education, Calculators &amp; Curated Lists</title></rect>
+<text class="ink" x="555" y="453" font-size="17" text-anchor="end" font-weight="600">1,032</text>
+<text class="muted" x="644" y="453" font-size="16" text-anchor="end">3.3%</text>
 <text class="muted" x="914" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">09</text>
-<rect class="heat2" x="677" y="434" width="26.00" height="26"><title>Education &amp; resources × Cheminformatics · 60</title></rect>
-<rect class="heat2" x="705" y="434" width="26.00" height="26"><title>Education &amp; resources × Spectroscopy &amp; analysis · 34</title></rect>
-<rect class="heat2" x="733" y="434" width="26.00" height="26"><title>Education &amp; resources × Quantum chemistry · 51</title></rect>
+<rect class="heat2" x="677" y="434" width="26.00" height="26"><title>Education &amp; resources × Cheminformatics · 65</title></rect>
+<rect class="heat2" x="705" y="434" width="26.00" height="26"><title>Education &amp; resources × Spectroscopy &amp; analysis · 38</title></rect>
+<rect class="heat2" x="733" y="434" width="26.00" height="26"><title>Education &amp; resources × Quantum chemistry · 57</title></rect>
 <rect class="heat2" x="761" y="434" width="26.00" height="26"><title>Education &amp; resources × Materials &amp; crystals · 39</title></rect>
 <rect class="heat1" x="789" y="434" width="26.00" height="26"><title>Education &amp; resources × Molecular dynamics · 14</title></rect>
 <rect class="heat2" x="817" y="434" width="26.00" height="26"><title>Education &amp; resources × Drug discovery &amp; docking · 28</title></rect>
-<rect class="heat1" x="845" y="434" width="26.00" height="26"><title>Education &amp; resources × Chemical engineering · 19</title></rect>
-<rect class="heat1" x="873" y="434" width="26.00" height="26"><title>Education &amp; resources × AI &amp; ML potentials · 15</title></rect>
+<rect class="heat1" x="845" y="434" width="26.00" height="26"><title>Education &amp; resources × Chemical engineering · 22</title></rect>
+<rect class="heat1" x="873" y="434" width="26.00" height="26"><title>Education &amp; resources × AI &amp; ML potentials · 18</title></rect>
 <path class="axis" d="M906 439L922 455" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat1" x="929" y="434" width="26.00" height="26"><title>Education &amp; resources × Biochemistry &amp; structure · 11</title></rect>
-<rect class="heat1" x="957" y="434" width="26.00" height="26"><title>Education &amp; resources × Electrochemistry &amp; energy · 13</title></rect>
-<rect class="heat2" x="985" y="434" width="26.00" height="26"><title>Education &amp; resources × Synthesis &amp; catalysis · 29</title></rect>
-<rect class="heat1" x="1013" y="434" width="26.00" height="26"><title>Education &amp; resources × Molecular visualization · 18</title></rect>
+<rect class="heat1" x="929" y="434" width="26.00" height="26"><title>Education &amp; resources × Biochemistry &amp; structure · 12</title></rect>
+<rect class="heat1" x="957" y="434" width="26.00" height="26"><title>Education &amp; resources × Electrochemistry &amp; energy · 14</title></rect>
+<rect class="heat2" x="985" y="434" width="26.00" height="26"><title>Education &amp; resources × Synthesis &amp; catalysis · 32</title></rect>
+<rect class="heat1" x="1013" y="434" width="26.00" height="26"><title>Education &amp; resources × Molecular visualization · 20</title></rect>
 <rect class="heat1" x="1041" y="434" width="26.00" height="26"><title>Education &amp; resources × Lab automation &amp; ELNs · 12</title></rect>
 <text class="muted" x="32" y="480" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">10</text>
 <text class="ink" x="66" y="481" font-size="16.5" text-anchor="start">Biochemistry &amp; structure</text>
-<rect class="bar" x="299" y="469" width="21.20" height="12"><title>Biochemistry &amp; Structural Biology</title></rect>
-<text class="ink" x="555" y="481" font-size="17" text-anchor="end" font-weight="600">932</text>
-<text class="muted" x="644" y="481" font-size="16" text-anchor="end">3.0%</text>
+<rect class="bar" x="299" y="469" width="20.02" height="12"><title>Biochemistry &amp; Structural Biology</title></rect>
+<text class="ink" x="555" y="481" font-size="17" text-anchor="end" font-weight="600">990</text>
+<text class="muted" x="644" y="481" font-size="16" text-anchor="end">3.1%</text>
 <text class="muted" x="942" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">10</text>
-<rect class="heat3" x="677" y="462" width="26.00" height="26"><title>Biochemistry &amp; structure × Cheminformatics · 126</title></rect>
-<rect class="heat3" x="705" y="462" width="26.00" height="26"><title>Biochemistry &amp; structure × Spectroscopy &amp; analysis · 226</title></rect>
+<rect class="heat3" x="677" y="462" width="26.00" height="26"><title>Biochemistry &amp; structure × Cheminformatics · 142</title></rect>
+<rect class="heat3" x="705" y="462" width="26.00" height="26"><title>Biochemistry &amp; structure × Spectroscopy &amp; analysis · 231</title></rect>
 <rect class="heat2" x="733" y="462" width="26.00" height="26"><title>Biochemistry &amp; structure × Quantum chemistry · 36</title></rect>
-<rect class="heat2" x="761" y="462" width="26.00" height="26"><title>Biochemistry &amp; structure × Materials &amp; crystals · 81</title></rect>
-<rect class="heat3" x="789" y="462" width="26.00" height="26"><title>Biochemistry &amp; structure × Molecular dynamics · 109</title></rect>
-<rect class="heat3" x="817" y="462" width="26.00" height="26"><title>Biochemistry &amp; structure × Drug discovery &amp; docking · 217</title></rect>
+<rect class="heat2" x="761" y="462" width="26.00" height="26"><title>Biochemistry &amp; structure × Materials &amp; crystals · 77</title></rect>
+<rect class="heat3" x="789" y="462" width="26.00" height="26"><title>Biochemistry &amp; structure × Molecular dynamics · 112</title></rect>
+<rect class="heat3" x="817" y="462" width="26.00" height="26"><title>Biochemistry &amp; structure × Drug discovery &amp; docking · 229</title></rect>
 <rect class="heat1" x="845" y="462" width="26.00" height="26"><title>Biochemistry &amp; structure × Chemical engineering · 14</title></rect>
-<rect class="heat2" x="873" y="462" width="26.00" height="26"><title>Biochemistry &amp; structure × AI &amp; ML potentials · 30</title></rect>
-<rect class="heat1" x="901" y="462" width="26.00" height="26"><title>Biochemistry &amp; structure × Education &amp; resources · 11</title></rect>
+<rect class="heat2" x="873" y="462" width="26.00" height="26"><title>Biochemistry &amp; structure × AI &amp; ML potentials · 34</title></rect>
+<rect class="heat1" x="901" y="462" width="26.00" height="26"><title>Biochemistry &amp; structure × Education &amp; resources · 12</title></rect>
 <path class="axis" d="M934 467L950 483" fill="none" stroke="currentColor" stroke-width="1.4"/>
 <rect class="heat1" x="957" y="462" width="26.00" height="26"><title>Biochemistry &amp; structure × Electrochemistry &amp; energy · 4</title></rect>
-<rect class="heat1" x="985" y="462" width="26.00" height="26"><title>Biochemistry &amp; structure × Synthesis &amp; catalysis · 10</title></rect>
-<rect class="heat2" x="1013" y="462" width="26.00" height="26"><title>Biochemistry &amp; structure × Molecular visualization · 43</title></rect>
+<rect class="heat1" x="985" y="462" width="26.00" height="26"><title>Biochemistry &amp; structure × Synthesis &amp; catalysis · 15</title></rect>
+<rect class="heat2" x="1013" y="462" width="26.00" height="26"><title>Biochemistry &amp; structure × Molecular visualization · 50</title></rect>
 <rect class="heat1" x="1041" y="462" width="26.00" height="26"><title>Biochemistry &amp; structure × Lab automation &amp; ELNs · 5</title></rect>
 <text class="muted" x="32" y="508" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">11</text>
 <text class="ink" x="66" y="509" font-size="16.5" text-anchor="start">Electrochemistry &amp; energy</text>
-<rect class="bar" x="299" y="497" width="20.98" height="12"><title>Electrochemistry, Batteries &amp; Energy</title></rect>
-<text class="ink" x="555" y="509" font-size="17" text-anchor="end" font-weight="600">922</text>
+<rect class="bar" x="299" y="497" width="19.23" height="12"><title>Electrochemistry, Batteries &amp; Energy</title></rect>
+<text class="ink" x="555" y="509" font-size="17" text-anchor="end" font-weight="600">951</text>
 <text class="muted" x="644" y="509" font-size="16" text-anchor="end">3.0%</text>
 <text class="muted" x="970" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">11</text>
 <rect class="heat1" x="677" y="490" width="26.00" height="26"><title>Electrochemistry &amp; energy × Cheminformatics · 6</title></rect>
-<rect class="heat2" x="705" y="490" width="26.00" height="26"><title>Electrochemistry &amp; energy × Spectroscopy &amp; analysis · 40</title></rect>
-<rect class="heat2" x="733" y="490" width="26.00" height="26"><title>Electrochemistry &amp; energy × Quantum chemistry · 62</title></rect>
-<rect class="heat2" x="761" y="490" width="26.00" height="26"><title>Electrochemistry &amp; energy × Materials &amp; crystals · 93</title></rect>
-<rect class="heat2" x="789" y="490" width="26.00" height="26"><title>Electrochemistry &amp; energy × Molecular dynamics · 27</title></rect>
+<rect class="heat2" x="705" y="490" width="26.00" height="26"><title>Electrochemistry &amp; energy × Spectroscopy &amp; analysis · 44</title></rect>
+<rect class="heat2" x="733" y="490" width="26.00" height="26"><title>Electrochemistry &amp; energy × Quantum chemistry · 65</title></rect>
+<rect class="heat2" x="761" y="490" width="26.00" height="26"><title>Electrochemistry &amp; energy × Materials &amp; crystals · 97</title></rect>
+<rect class="heat2" x="789" y="490" width="26.00" height="26"><title>Electrochemistry &amp; energy × Molecular dynamics · 28</title></rect>
 <rect class="heat1" x="817" y="490" width="26.00" height="26"><title>Electrochemistry &amp; energy × Drug discovery &amp; docking · 5</title></rect>
 <rect class="heat2" x="845" y="490" width="26.00" height="26"><title>Electrochemistry &amp; energy × Chemical engineering · 38</title></rect>
-<rect class="heat1" x="873" y="490" width="26.00" height="26"><title>Electrochemistry &amp; energy × AI &amp; ML potentials · 10</title></rect>
-<rect class="heat1" x="901" y="490" width="26.00" height="26"><title>Electrochemistry &amp; energy × Education &amp; resources · 13</title></rect>
+<rect class="heat1" x="873" y="490" width="26.00" height="26"><title>Electrochemistry &amp; energy × AI &amp; ML potentials · 12</title></rect>
+<rect class="heat1" x="901" y="490" width="26.00" height="26"><title>Electrochemistry &amp; energy × Education &amp; resources · 14</title></rect>
 <rect class="heat1" x="929" y="490" width="26.00" height="26"><title>Electrochemistry &amp; energy × Biochemistry &amp; structure · 4</title></rect>
 <path class="axis" d="M962 495L978 511" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat1" x="985" y="490" width="26.00" height="26"><title>Electrochemistry &amp; energy × Synthesis &amp; catalysis · 20</title></rect>
+<rect class="heat1" x="985" y="490" width="26.00" height="26"><title>Electrochemistry &amp; energy × Synthesis &amp; catalysis · 23</title></rect>
 <rect class="heat1" x="1013" y="490" width="26.00" height="26"><title>Electrochemistry &amp; energy × Molecular visualization · 7</title></rect>
-<rect class="heat1" x="1041" y="490" width="26.00" height="26"><title>Electrochemistry &amp; energy × Lab automation &amp; ELNs · 12</title></rect>
+<rect class="heat1" x="1041" y="490" width="26.00" height="26"><title>Electrochemistry &amp; energy × Lab automation &amp; ELNs · 13</title></rect>
 <text class="muted" x="32" y="536" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">12</text>
 <text class="ink" x="66" y="537" font-size="16.5" text-anchor="start">Synthesis &amp; catalysis</text>
-<rect class="bar" x="299" y="525" width="18.61" height="12"><title>Organic Synthesis, Reactions &amp; Catalysis</title></rect>
-<text class="ink" x="555" y="537" font-size="17" text-anchor="end" font-weight="600">818</text>
+<rect class="bar" x="299" y="525" width="17.23" height="12"><title>Organic Synthesis, Reactions &amp; Catalysis</title></rect>
+<text class="ink" x="555" y="537" font-size="17" text-anchor="end" font-weight="600">852</text>
 <text class="muted" x="644" y="537" font-size="16" text-anchor="end">2.7%</text>
 <text class="muted" x="998" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">12</text>
-<rect class="heat3" x="677" y="518" width="26.00" height="26"><title>Synthesis &amp; catalysis × Cheminformatics · 108</title></rect>
-<rect class="heat2" x="705" y="518" width="26.00" height="26"><title>Synthesis &amp; catalysis × Spectroscopy &amp; analysis · 30</title></rect>
-<rect class="heat2" x="733" y="518" width="26.00" height="26"><title>Synthesis &amp; catalysis × Quantum chemistry · 93</title></rect>
+<rect class="heat3" x="677" y="518" width="26.00" height="26"><title>Synthesis &amp; catalysis × Cheminformatics · 118</title></rect>
+<rect class="heat2" x="705" y="518" width="26.00" height="26"><title>Synthesis &amp; catalysis × Spectroscopy &amp; analysis · 32</title></rect>
+<rect class="heat2" x="733" y="518" width="26.00" height="26"><title>Synthesis &amp; catalysis × Quantum chemistry · 97</title></rect>
 <rect class="heat2" x="761" y="518" width="26.00" height="26"><title>Synthesis &amp; catalysis × Materials &amp; crystals · 48</title></rect>
 <rect class="heat1" x="789" y="518" width="26.00" height="26"><title>Synthesis &amp; catalysis × Molecular dynamics · 21</title></rect>
-<rect class="heat2" x="817" y="518" width="26.00" height="26"><title>Synthesis &amp; catalysis × Drug discovery &amp; docking · 28</title></rect>
-<rect class="heat2" x="845" y="518" width="26.00" height="26"><title>Synthesis &amp; catalysis × Chemical engineering · 72</title></rect>
-<rect class="heat2" x="873" y="518" width="26.00" height="26"><title>Synthesis &amp; catalysis × AI &amp; ML potentials · 34</title></rect>
-<rect class="heat2" x="901" y="518" width="26.00" height="26"><title>Synthesis &amp; catalysis × Education &amp; resources · 29</title></rect>
-<rect class="heat1" x="929" y="518" width="26.00" height="26"><title>Synthesis &amp; catalysis × Biochemistry &amp; structure · 10</title></rect>
-<rect class="heat1" x="957" y="518" width="26.00" height="26"><title>Synthesis &amp; catalysis × Electrochemistry &amp; energy · 20</title></rect>
+<rect class="heat2" x="817" y="518" width="26.00" height="26"><title>Synthesis &amp; catalysis × Drug discovery &amp; docking · 29</title></rect>
+<rect class="heat2" x="845" y="518" width="26.00" height="26"><title>Synthesis &amp; catalysis × Chemical engineering · 76</title></rect>
+<rect class="heat2" x="873" y="518" width="26.00" height="26"><title>Synthesis &amp; catalysis × AI &amp; ML potentials · 35</title></rect>
+<rect class="heat2" x="901" y="518" width="26.00" height="26"><title>Synthesis &amp; catalysis × Education &amp; resources · 32</title></rect>
+<rect class="heat1" x="929" y="518" width="26.00" height="26"><title>Synthesis &amp; catalysis × Biochemistry &amp; structure · 15</title></rect>
+<rect class="heat1" x="957" y="518" width="26.00" height="26"><title>Synthesis &amp; catalysis × Electrochemistry &amp; energy · 23</title></rect>
 <path class="axis" d="M990 523L1006 539" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat1" x="1013" y="518" width="26.00" height="26"><title>Synthesis &amp; catalysis × Molecular visualization · 18</title></rect>
+<rect class="heat1" x="1013" y="518" width="26.00" height="26"><title>Synthesis &amp; catalysis × Molecular visualization · 22</title></rect>
 <rect class="heat1" x="1041" y="518" width="26.00" height="26"><title>Synthesis &amp; catalysis × Lab automation &amp; ELNs · 12</title></rect>
 <text class="muted" x="32" y="564" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">13</text>
 <text class="ink" x="66" y="565" font-size="16.5" text-anchor="start">Molecular visualization</text>
-<rect class="bar" x="299" y="553" width="18.59" height="12"><title>Molecular Visualization &amp; Plotting</title></rect>
-<text class="ink" x="555" y="565" font-size="17" text-anchor="end" font-weight="600">817</text>
+<rect class="bar" x="299" y="553" width="17.19" height="12"><title>Molecular Visualization &amp; Plotting</title></rect>
+<text class="ink" x="555" y="565" font-size="17" text-anchor="end" font-weight="600">850</text>
 <text class="muted" x="644" y="565" font-size="16" text-anchor="end">2.7%</text>
 <text class="muted" x="1026" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">13</text>
-<rect class="heat3" x="677" y="546" width="26.00" height="26"><title>Molecular visualization × Cheminformatics · 196</title></rect>
-<rect class="heat2" x="705" y="546" width="26.00" height="26"><title>Molecular visualization × Spectroscopy &amp; analysis · 89</title></rect>
-<rect class="heat3" x="733" y="546" width="26.00" height="26"><title>Molecular visualization × Quantum chemistry · 115</title></rect>
-<rect class="heat3" x="761" y="546" width="26.00" height="26"><title>Molecular visualization × Materials &amp; crystals · 129</title></rect>
-<rect class="heat3" x="789" y="546" width="26.00" height="26"><title>Molecular visualization × Molecular dynamics · 128</title></rect>
-<rect class="heat2" x="817" y="546" width="26.00" height="26"><title>Molecular visualization × Drug discovery &amp; docking · 80</title></rect>
+<rect class="heat3" x="677" y="546" width="26.00" height="26"><title>Molecular visualization × Cheminformatics · 212</title></rect>
+<rect class="heat2" x="705" y="546" width="26.00" height="26"><title>Molecular visualization × Spectroscopy &amp; analysis · 91</title></rect>
+<rect class="heat3" x="733" y="546" width="26.00" height="26"><title>Molecular visualization × Quantum chemistry · 119</title></rect>
+<rect class="heat3" x="761" y="546" width="26.00" height="26"><title>Molecular visualization × Materials &amp; crystals · 132</title></rect>
+<rect class="heat3" x="789" y="546" width="26.00" height="26"><title>Molecular visualization × Molecular dynamics · 132</title></rect>
+<rect class="heat2" x="817" y="546" width="26.00" height="26"><title>Molecular visualization × Drug discovery &amp; docking · 87</title></rect>
 <rect class="heat1" x="845" y="546" width="26.00" height="26"><title>Molecular visualization × Chemical engineering · 3</title></rect>
 <rect class="heat1" x="873" y="546" width="26.00" height="26"><title>Molecular visualization × AI &amp; ML potentials · 13</title></rect>
-<rect class="heat1" x="901" y="546" width="26.00" height="26"><title>Molecular visualization × Education &amp; resources · 18</title></rect>
-<rect class="heat2" x="929" y="546" width="26.00" height="26"><title>Molecular visualization × Biochemistry &amp; structure · 43</title></rect>
+<rect class="heat1" x="901" y="546" width="26.00" height="26"><title>Molecular visualization × Education &amp; resources · 20</title></rect>
+<rect class="heat2" x="929" y="546" width="26.00" height="26"><title>Molecular visualization × Biochemistry &amp; structure · 50</title></rect>
 <rect class="heat1" x="957" y="546" width="26.00" height="26"><title>Molecular visualization × Electrochemistry &amp; energy · 7</title></rect>
-<rect class="heat1" x="985" y="546" width="26.00" height="26"><title>Molecular visualization × Synthesis &amp; catalysis · 18</title></rect>
+<rect class="heat1" x="985" y="546" width="26.00" height="26"><title>Molecular visualization × Synthesis &amp; catalysis · 22</title></rect>
 <path class="axis" d="M1018 551L1034 567" fill="none" stroke="currentColor" stroke-width="1.4"/>
 <rect class="heat1" x="1041" y="546" width="26.00" height="26"><title>Molecular visualization × Lab automation &amp; ELNs · 4</title></rect>
 <text class="muted" x="32" y="592" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">14</text>
 <text class="ink" x="66" y="593" font-size="16.5" text-anchor="start">Lab automation &amp; ELNs</text>
-<rect class="bar" x="299" y="581" width="14.47" height="12"><title>Lab Automation, Robotics &amp; ELN</title></rect>
-<text class="ink" x="555" y="593" font-size="17" text-anchor="end" font-weight="600">636</text>
-<text class="muted" x="644" y="593" font-size="16" text-anchor="end">2.1%</text>
+<rect class="bar" x="299" y="581" width="14.05" height="12"><title>Lab Automation, Robotics &amp; ELN</title></rect>
+<text class="ink" x="555" y="593" font-size="17" text-anchor="end" font-weight="600">695</text>
+<text class="muted" x="644" y="593" font-size="16" text-anchor="end">2.2%</text>
 <text class="muted" x="1054" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">14</text>
-<rect class="heat2" x="677" y="574" width="26.00" height="26"><title>Lab automation &amp; ELNs × Cheminformatics · 34</title></rect>
-<rect class="heat2" x="705" y="574" width="26.00" height="26"><title>Lab automation &amp; ELNs × Spectroscopy &amp; analysis · 34</title></rect>
-<rect class="heat1" x="733" y="574" width="26.00" height="26"><title>Lab automation &amp; ELNs × Quantum chemistry · 16</title></rect>
-<rect class="heat2" x="761" y="574" width="26.00" height="26"><title>Lab automation &amp; ELNs × Materials &amp; crystals · 45</title></rect>
-<rect class="heat1" x="789" y="574" width="26.00" height="26"><title>Lab automation &amp; ELNs × Molecular dynamics · 6</title></rect>
-<rect class="heat1" x="817" y="574" width="26.00" height="26"><title>Lab automation &amp; ELNs × Drug discovery &amp; docking · 8</title></rect>
-<rect class="heat1" x="845" y="574" width="26.00" height="26"><title>Lab automation &amp; ELNs × Chemical engineering · 11</title></rect>
+<rect class="heat2" x="677" y="574" width="26.00" height="26"><title>Lab automation &amp; ELNs × Cheminformatics · 39</title></rect>
+<rect class="heat2" x="705" y="574" width="26.00" height="26"><title>Lab automation &amp; ELNs × Spectroscopy &amp; analysis · 39</title></rect>
+<rect class="heat1" x="733" y="574" width="26.00" height="26"><title>Lab automation &amp; ELNs × Quantum chemistry · 18</title></rect>
+<rect class="heat2" x="761" y="574" width="26.00" height="26"><title>Lab automation &amp; ELNs × Materials &amp; crystals · 48</title></rect>
+<rect class="heat1" x="789" y="574" width="26.00" height="26"><title>Lab automation &amp; ELNs × Molecular dynamics · 7</title></rect>
+<rect class="heat1" x="817" y="574" width="26.00" height="26"><title>Lab automation &amp; ELNs × Drug discovery &amp; docking · 9</title></rect>
+<rect class="heat1" x="845" y="574" width="26.00" height="26"><title>Lab automation &amp; ELNs × Chemical engineering · 12</title></rect>
 <rect class="heat1" x="873" y="574" width="26.00" height="26"><title>Lab automation &amp; ELNs × AI &amp; ML potentials · 9</title></rect>
 <rect class="heat1" x="901" y="574" width="26.00" height="26"><title>Lab automation &amp; ELNs × Education &amp; resources · 12</title></rect>
 <rect class="heat1" x="929" y="574" width="26.00" height="26"><title>Lab automation &amp; ELNs × Biochemistry &amp; structure · 5</title></rect>
-<rect class="heat1" x="957" y="574" width="26.00" height="26"><title>Lab automation &amp; ELNs × Electrochemistry &amp; energy · 12</title></rect>
+<rect class="heat1" x="957" y="574" width="26.00" height="26"><title>Lab automation &amp; ELNs × Electrochemistry &amp; energy · 13</title></rect>
 <rect class="heat1" x="985" y="574" width="26.00" height="26"><title>Lab automation &amp; ELNs × Synthesis &amp; catalysis · 12</title></rect>
 <rect class="heat1" x="1013" y="574" width="26.00" height="26"><title>Lab automation &amp; ELNs × Molecular visualization · 4</title></rect>
 <path class="axis" d="M1046 579L1062 595" fill="none" stroke="currentColor" stroke-width="1.4"/>
@@ -314,5 +314,5 @@
 <text class="muted" x="474" y="651" font-size="15" text-anchor="start">250–499</text>
 <rect class="heat5" x="560" y="637" width="16.00" height="16"></rect>
 <text class="muted" x="583" y="651" font-size="15" text-anchor="start">≥500</text>
-<text class="accent" x="676" y="651" font-size="16" text-anchor="start" font-weight="600">Largest overlap · 01 × 06 · 1,065 entries</text>
+<text class="accent" x="676" y="651" font-size="16" text-anchor="start" font-weight="600">Largest overlap · 01 × 06 · 1,124 entries</text>
 </svg>

@@ -6,7 +6,7 @@
 <text class="accent" x="32" y="53" font-size="24" text-anchor="start" font-family="Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', SimSun, serif" font-weight="600">Fig. 4</text>
 <path class="rule" d="M116 28L116 57" fill="none" stroke="currentColor" stroke-width="1.4"/>
 <text class="ink" x="139" y="55" font-size="34" text-anchor="start" font-family="Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', SimSun, serif" font-weight="600">How the weekly catalog is built</text>
-<text class="muted" x="1068" y="51" font-size="16" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">2026-12-14</text>
+<text class="muted" x="1068" y="51" font-size="16" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">2026-12-18</text>
 <text class="muted" x="32" y="94" font-size="18" text-anchor="start">The Monday sync is scheduled for 03:00 UTC. GitHub Pages publishes the atlas after validation.</text>
 <path class="axis" d="M32 119L1068 119" fill="none" stroke="currentColor" stroke-width="1.3"/>
 <text class="accent" x="32" y="162" font-size="18" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-weight="600">A</text>
@@ -20,7 +20,7 @@
 <text class="ink" x="32" y="220" font-size="18" text-anchor="start" font-weight="600">Code hosts</text>
 <text class="muted" x="32" y="246" font-size="16" text-anchor="start">GitHub, GitLab, SourceForge</text>
 <text class="ink" x="794" y="220" font-size="17" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">repos.json</text>
-<text class="muted" x="794" y="246" font-size="16" text-anchor="start">30,648 entries, 21 columns</text>
+<text class="muted" x="794" y="246" font-size="16" text-anchor="start">31,731 entries, 21 columns</text>
 <path class="axis" d="M274 215L314 215" fill="none" stroke="currentColor" stroke-width="1.5"/>
 <path class="axis" d="M736 215L772 215" fill="none" stroke="currentColor" stroke-width="1.5"/>
 <path class="axis" d="M764 210l8 5-8 5" fill="none" stroke="currentColor" stroke-width="1.5"/>
@@ -62,5 +62,5 @@
 <text class="ink" x="381" y="481" font-size="16.5" text-anchor="start">Generate figures and build the site.</text>
 <path class="rule" d="M32 517L1068 517" fill="none" stroke="currentColor" stroke-width="1"/>
 <text class="muted" x="32" y="554" font-size="16" text-anchor="start">13 platforms, 27 discovery channels</text>
-<text class="muted" x="1068" y="554" font-size="15" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">public/data/repos.json   9.78 MiB</text>
+<text class="muted" x="1068" y="554" font-size="15" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">public/data/repos.json   10.01 MiB</text>
 </svg>

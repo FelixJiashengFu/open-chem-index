@@ -1,276 +1,103 @@
 {
-  "generated_at": "2026-12-14T20:44:27Z",
+  "generated_at": "2026-12-18T02:14:03Z",
   "mode": "weekly",
-  "reclassified": true,
-  "total_repos": 30648,
-  "github_count": 23267,
-  "non_github_count": 7381,
-  "github_before_reclassify": 31862,
-  "github_purged_count": 8595,
-  "carried_over_non_github": 502,
-  "carried_over_purged": 8,
-  "filtered_out_count": 8683,
+  "reclassified": false,
+  "total_repos": 31731,
+  "github_count": 24399,
+  "non_github_count": 7332,
+  "github_before_reclassify": 24399,
+  "github_purged_count": 0,
+  "carried_over_non_github": 4378,
+  "carried_over_purged": 0,
+  "filtered_out_count": 71,
   "top_reject_reasons": {
-    "no_chem_evidence": 6852,
-    "awesome_non_chem": 1199,
-    "hard_blocked": 106,
-    "non_github_no_chem_evidence": 86,
-    "insufficient_evidence": 66,
-    "trap:homonym_guard": 46,
-    "trap:coding agents": 41,
-    "trap:solana": 32,
-    "trap:cybersecurity": 21,
-    "trap:mupdf": 16,
-    "trap:epub": 13,
-    "trap:sans-serif": 13,
-    "trap:typeface": 10,
-    "trap:object detection": 8,
-    "trap:3d-printing": 7,
-    "trap:slam": 7,
-    "trap:wpf": 7,
-    "trap:unity3d": 6,
-    "trap:exoplanet": 5,
-    "trap:polymer_web": 5,
-    "trap:react components": 5,
-    "trap:visual studio": 5,
-    "trap:xnalara": 5,
-    "trap:earthquake": 4,
-    "trap:imgui": 4
+    "non_github_no_chem_evidence": 36,
+    "journal_not_software": 34,
+    "trap:nmr_crypto": 1
   },
-  "top_dropped_github_samples": [
-    {
-      "full_name": "sindresorhus/awesome",
-      "stars": 552670,
-      "reason": "hard_blocked"
-    },
-    {
-      "full_name": "vinta/awesome-python",
-      "stars": 340091,
-      "reason": "hard_blocked"
-    },
-    {
-      "full_name": "practical-tutorials/project-based-learning",
-      "stars": 291537,
-      "reason": "hard_blocked"
-    },
-    {
-      "full_name": "ollama/ollama",
-      "stars": 190224,
-      "reason": "hard_blocked"
-    },
-    {
-      "full_name": "Significant-Gravitas/AutoGPT",
-      "stars": 188513,
-      "reason": "hard_blocked"
-    },
-    {
-      "full_name": "langchain-ai/langchain",
-      "stars": 150797,
-      "reason": "hard_blocked"
-    },
-    {
-      "full_name": "karpathy/autoresearch",
-      "stars": 102278,
-      "reason": "hard_blocked"
-    },
-    {
-      "full_name": "vllm-project/vllm",
-      "stars": 98876,
-      "reason": "hard_blocked"
-    },
-    {
-      "full_name": "PaddlePaddle/PaddleOCR",
-      "stars": 94440,
-      "reason": "hard_blocked"
-    },
-    {
-      "full_name": "bytedance/deer-flow",
-      "stars": 86445,
-      "reason": "hard_blocked"
-    },
-    {
-      "full_name": "opendatalab/MinerU",
-      "stars": 85197,
-      "reason": "hard_blocked"
-    },
-    {
-      "full_name": "ruvnet/ruflo",
-      "stars": 84312,
-      "reason": "hard_blocked"
-    },
-    {
-      "full_name": "awesomedata/awesome-public-datasets",
-      "stars": 80921,
-      "reason": "hard_blocked"
-    },
-    {
-      "full_name": "ocornut/imgui",
-      "stars": 77485,
-      "reason": "hard_blocked"
-    },
-    {
-      "full_name": "josephmisiti/awesome-machine-learning",
-      "stars": 75016,
-      "reason": "hard_blocked"
-    },
-    {
-      "full_name": "fffaraz/awesome-cpp",
-      "stars": 74925,
-      "reason": "hard_blocked"
-    },
-    {
-      "full_name": "docling-project/docling",
-      "stars": 71958,
-      "reason": "hard_blocked"
-    },
-    {
-      "full_name": "FoundationAgents/MetaGPT",
-      "stars": 71731,
-      "reason": "hard_blocked"
-    },
-    {
-      "full_name": "gorhill/uBlock",
-      "stars": 70239,
-      "reason": "hard_blocked"
-    },
-    {
-      "full_name": "microsoft/autogen",
-      "stars": 62002,
-      "reason": "hard_blocked"
-    },
-    {
-      "full_name": "Imbad0202/academic-research-skills",
-      "stars": 60786,
-      "reason": "awesome_non_chem"
-    },
-    {
-      "full_name": "vsouza/awesome-ios",
-      "stars": 54300,
-      "reason": "hard_blocked"
-    },
-    {
-      "full_name": "run-llama/llama_index",
-      "stars": 53263,
-      "reason": "hard_blocked"
-    },
-    {
-      "full_name": "LeCoupa/awesome-cheatsheets",
-      "stars": 46776,
-      "reason": "hard_blocked"
-    },
-    {
-      "full_name": "streamlit/streamlit",
-      "stars": 46758,
-      "reason": "no_chem_evidence"
-    },
-    {
-      "full_name": "facebookresearch/faiss",
-      "stars": 42114,
-      "reason": "no_chem_evidence"
-    },
-    {
-      "full_name": "datalab-to/marker",
-      "stars": 41263,
-      "reason": "trap:epub"
-    },
-    {
-      "full_name": "bytedance/UI-TARS-desktop",
-      "stars": 39592,
-      "reason": "hard_blocked"
-    },
-    {
-      "full_name": "jax-ml/jax",
-      "stars": 36783,
-      "reason": "awesome_non_chem"
-    },
-    {
-      "full_name": "google-research/timesfm",
-      "stars": 36341,
-      "reason": "awesome_non_chem"
-    }
-  ],
+  "top_dropped_github_samples": [],
   "hygiene": {
-    "unspecified_license_count": 12442,
-    "unspecified_license_pct": 40.6,
-    "other_language_count": 4419,
-    "other_language_pct": 14.42,
+    "unspecified_license_count": 12861,
+    "unspecified_license_pct": 40.53,
+    "other_language_count": 4476,
+    "other_language_pct": 14.11,
     "malformed_homepage_count": 0,
     "case_duplicate_licenses": 0,
     "case_duplicate_languages": 0,
-    "unique_full_names": 30648
+    "unique_full_names": 31731
   },
   "platforms": {
-    "github": 23267,
-    "gitlab": 654,
-    "huggingface": 990,
-    "zenodo": 745,
+    "github": 24399,
+    "gitlab": 664,
+    "huggingface": 1004,
+    "zenodo": 766,
     "cran-bioc": 586,
-    "conda-pypi": 425,
-    "biotools-rsd": 1910,
-    "spectro-dir": 520,
-    "journals": 721,
-    "sourceforge": 283,
+    "conda-pypi": 426,
+    "biotools-rsd": 1908,
+    "spectro-dir": 522,
+    "journals": 628,
+    "sourceforge": 281,
     "julia-matlab": 149,
     "maven": 284,
     "academic-web": 114
   },
   "domains": {
-    "quantum-chemistry": 5305,
-    "molecular-dynamics": 3523,
-    "ml-ai-chemistry": 1437,
-    "cheminformatics": 7654,
-    "drug-discovery": 2914,
-    "spectroscopy-analytical": 7396,
-    "materials-crystallography": 3993,
-    "electrochemistry-energy": 922,
-    "synthesis-catalysis": 818,
-    "chem-eng-thermo": 1941,
-    "lab-automation-eln": 636,
-    "viz-plotting": 817,
-    "biochem-structural": 932,
-    "education-curated": 994
+    "quantum-chemistry": 5526,
+    "molecular-dynamics": 3628,
+    "ml-ai-chemistry": 1479,
+    "cheminformatics": 8077,
+    "drug-discovery": 2986,
+    "spectroscopy-analytical": 7562,
+    "materials-crystallography": 4117,
+    "electrochemistry-energy": 951,
+    "synthesis-catalysis": 852,
+    "chem-eng-thermo": 1986,
+    "lab-automation-eln": 695,
+    "viz-plotting": 850,
+    "biochem-structural": 990,
+    "education-curated": 1032
   },
   "thinnest_subcategories": [
     {
       "id": "flow-microfluidics",
-      "count": 25
+      "count": 29
     },
     {
       "id": "reaction-energy-diagrams",
-      "count": 32
+      "count": 36
     },
     {
       "id": "scientific-plotting",
-      "count": 46
-    },
-    {
-      "id": "nucleic-glycans",
-      "count": 56
+      "count": 52
     },
     {
       "id": "awesome-directories",
-      "count": 58
+      "count": 59
     },
     {
       "id": "reaction-prediction",
-      "count": 65
+      "count": 69
+    },
+    {
+      "id": "nucleic-glycans",
+      "count": 73
     },
     {
       "id": "reactors-separation",
-      "count": 76
-    },
-    {
-      "id": "self-driving-labs",
-      "count": 87
+      "count": 79
     },
     {
       "id": "chem-llm-agents",
-      "count": 98
+      "count": 99
+    },
+    {
+      "id": "self-driving-labs",
+      "count": 107
     },
     {
       "id": "conformer-3d",
       "count": 113
     }
   ],
-  "repos_json_bytes": 10257421
+  "repos_json_bytes": 10491920
 }
