@@ -124,13 +124,38 @@ function paintOptions(
   walk(root)
 }
 
+export type GlassLensOptionBox = { el: HTMLElement; x: number; y: number; w: number; h: number }
+
+export function measureLensOptions(root: HTMLElement): GlassLensOptionBox[] {
+  const a = root.getBoundingClientRect()
+  return [...root.querySelectorAll<HTMLElement>('[role="radio"], [role="tab"]')].map((el) => {
+    const b = el.getBoundingClientRect()
+    return { el, x: b.left - a.left + b.width / 2, y: b.top - a.top + b.height / 2, w: b.width, h: b.height }
+  })
+}
+
+export function findNearestLensOption(x: number, y: number, list: readonly GlassLensOptionBox[]): GlassLensOptionBox | null {
+  let best: GlassLensOptionBox | null = null
+  let d = Infinity
+  for (const o of list) {
+    const dd = Math.abs(o.x - x) + Math.abs(o.y - y) * 4
+    if (dd < d) {
+      d = dd
+      best = o
+    }
+  }
+  return best
+}
+
 export type GlassLensProps = {
   /** The selected value (any change slides the lens). `null` = nothing selected. */
   value: string | number | null
+  /** CSS selector of the ancestor whose content is mirrored in the lens rim (default: the page). */
+  backdrop?: string
   disabled?: boolean
 }
 
-export function GlassLens({ value, disabled = false }: GlassLensProps) {
+export function GlassLens({ value, backdrop, disabled = false }: GlassLensProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const syncRef = useRef<((slide: boolean) => void) | null>(null)
 
@@ -196,24 +221,8 @@ export function GlassLens({ value, disabled = false }: GlassLensProps) {
       mr.x = b.r ?? Math.min(b.w, b.h) / 2
       mx.v = my.v = mw.v = mh.v = mr.v = 0
     }
-    const options = () =>
-      [...root.querySelectorAll<HTMLElement>('[role="radio"], [role="tab"]')].map((el) => {
-        const a = root.getBoundingClientRect()
-        const b = el.getBoundingClientRect()
-        return { el, x: b.left - a.left + b.width / 2, y: b.top - a.top + b.height / 2, w: b.width, h: b.height }
-      })
-    const nearest = (x: number, y: number) => {
-      let best: ReturnType<typeof options>[number] | null = null
-      let d = Infinity
-      for (const o of options()) {
-        const dd = Math.abs(o.x - x) + Math.abs(o.y - y) * 4
-        if (dd < d) {
-          d = dd
-          best = o
-        }
-      }
-      return best
-    }
+    const options = () => measureLensOptions(root)
+    const nearest = (x: number, y: number, list = options()) => findNearestLensOption(x, y, list)
     const stop = () => {
       active = false
       press.x = press.v = 0
@@ -252,7 +261,7 @@ export function GlassLens({ value, disabled = false }: GlassLensProps) {
         let goal: Box = target
         if (dragX !== null) {
           const all = options()
-          const near = nearest(dragX, dragY ?? my.x)
+          const near = nearest(dragX, dragY ?? my.x, all)
           if (near && all.length) {
             const xs = all.map((o) => o.x)
             goal = { x: clamp(dragX, Math.min(...xs), Math.max(...xs)), y: near.y, w: near.w, h: near.h, r: target.r }
@@ -354,13 +363,19 @@ export function GlassLens({ value, disabled = false }: GlassLensProps) {
           reflection: {
             height: tall,
             paint: (around, reach) => {
-              drawAround(around, document.body, { left: box.left - padX, top: box.top - padTop, width: root.offsetWidth + 2 * padX, height: root.offsetHeight + padTop + padBottom }, reach, {
-                skip: (el) => el === canvas || el.hasAttribute('data-glass-skip'),
-                onStale: () => {
-                  view.dirty = true
-                  engine.wake()
+              drawAround(
+                around,
+                (backdrop ? root.closest(backdrop) : null) ?? document.body,
+                { left: box.left - padX, top: box.top - padTop, width: root.offsetWidth + 2 * padX, height: root.offsetHeight + padTop + padBottom },
+                reach,
+                {
+                  skip: (el) => el === canvas || el.hasAttribute('data-glass-skip'),
+                  onStale: () => {
+                    view.dirty = true
+                    engine.wake()
+                  },
                 },
-              })
+              )
             },
           },
           screenX: box.left + mx.x,
@@ -449,9 +464,10 @@ export function GlassLens({ value, disabled = false }: GlassLensProps) {
       holdTimer = 0
       if (!pressed || active || !target || !view.visible) return
       const x = dragX ?? downX
-      const near = nearest(x, downY)
+      const all = options()
+      const near = nearest(x, downY, all)
       if (!near) return
-      const xs = options().map((o) => o.x)
+      const xs = all.map((o) => o.x)
       place({ x: clamp(x, Math.min(...xs), Math.max(...xs)), y: near.y, w: near.w, h: near.h, r: target.r })
       bud.x = bud.v = 0
       press.x = 1
@@ -570,7 +586,7 @@ export function GlassLens({ value, disabled = false }: GlassLensProps) {
       delete root.dataset.glassMoving
       delete root.dataset.glassTraveling
     }
-  }, [disabled])
+  }, [backdrop, disabled])
 
   useEffect(() => {
     syncRef.current?.(true)

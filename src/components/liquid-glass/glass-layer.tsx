@@ -131,7 +131,7 @@ export type GlassOptics = {
   caustic?: number
   /** Clear glass: × what the rim mirrors of the page around it, where a colourful neighbour lights the rim that faces it (default 1, 0 = nothing). Tinted glass mirrors nothing. */
   mirror?: number
-  /** The rim light leans towards the cursor (default true). */
+  /** The rim light leans towards the cursor (default false). */
   cursorLight?: boolean
   /** The drop shadow: × its strength, softness and offset (each default 1). */
   shadow?: number
@@ -593,6 +593,8 @@ export function GlassLayer({
       stale: true,
       /** The surface colour the picture was last filled with. */
       fill: '',
+      /** Theme, language and viewport dimensions when the picture was last invalidated. */
+      env: '',
       // Where the glass and the page were when the picture was taken, and what the walk found:
       // elements pinned to the viewport, and whether everything else scrolls as one piece.
       size: '',
@@ -745,6 +747,11 @@ export function GlassLayer({
       },
       lens: (refresh) => {
         if (refresh) {
+          const envKey = `${document.documentElement.className}|${document.documentElement.dataset.theme ?? ''}|${document.documentElement.lang}|${innerWidth}x${innerHeight}`
+          if (envKey !== page.env) {
+            page.env = envKey
+            page.stale = true
+          }
           w = host.offsetWidth
           h = host.offsetHeight
           // The glass takes the host's corners (`rounded-lg`); round enough is a pill.
@@ -972,7 +979,7 @@ export function GlassLayer({
           outline: clear && outline ? { ...outline, width: Math.max(0, o?.outlineWidth ?? 1) } : undefined,
           surface,
           edgeClear: 0.2,
-          cursorLight: o?.cursorLight ?? true,
+          cursorLight: o?.cursorLight ?? false,
           pointerLight: true,
           // What the rim of clear glass mirrors: the page around it. Tinted glass mirrors nothing.
           reflection: !clear ? undefined : {
@@ -1016,6 +1023,7 @@ export function GlassLayer({
                   // picture is only short of a pinned element the glass has come to since (it holds
                   // those the glass touched when it was taken, and no other).
                   const touching = page.pinned.filter((el) => {
+                    if (!root.contains(el)) return false
                     const b = el.getBoundingClientRect()
                     return b.width > 0 && b.height > 0 && b.right > region.left && b.left < region.right && b.bottom > region.top && b.top < region.bottom
                   })
@@ -1056,7 +1064,7 @@ export function GlassLayer({
                   // phone. It takes one once the scroll has ended instead, for what the scroll brought in.
                   // (Glass inside its picture takes the next one where it comes to rest, or at once
                   // when the colour of the page itself has changed: a theme.)
-                  const aged = now - page.at > (live ? 12 : 120)
+                  const aged = live && now - page.at > 12
                   const carried = rides && byScroll
                   const again = !!page.ctx && (page.stale || (holds ? recoloured : (moved && !rides) || (aged && !carried)))
                   clearTimeout(page.timer)
@@ -1104,7 +1112,7 @@ export function GlassLayer({
                       },
                       found,
                     })
-                    page.pinned = found.pinned
+                    page.pinned = found.pinned.filter((el) => root.contains(el))
                     page.rigid = !found.loose
                     page.painted = []
                     page.pins = []
@@ -1128,7 +1136,7 @@ export function GlassLayer({
                   // where it rests. One glass at a time (SETTLE). A scroll is no reason for glass with
                   // room in its picture (the page is still by its own word); other glass that a scroll
                   // carried along takes one picture after it.
-                  if (kept ? !rides || (!byScroll && now - page.at > SETTLE.after) : carried && aged && !again) {
+                  if (kept ? !rides : carried && !again) {
                     whenSettled(
                       (timer) => (page.timer = timer),
                       () => {
@@ -1222,6 +1230,7 @@ export function GlassLayer({
       dirty()
     }
     const onLeave = () => {
+      if (!pressed && !hovered) return
       pressed = false
       hovered = false
       dirty()
@@ -1238,10 +1247,14 @@ export function GlassLayer({
       dirty()
     })
     io.observe(host)
-    const ro = new ResizeObserver(dirty)
+    const invalidateBackdrop = () => {
+      page.stale = true
+      dirty()
+    }
+    const ro = new ResizeObserver(invalidateBackdrop)
     ro.observe(host)
     // The host's owner resized it by hand and says so (see the top of this file).
-    host.addEventListener('glass-measure', dirty)
+    host.addEventListener('glass-measure', invalidateBackdrop)
     // Content changes (label, selected state) re-check the droplet and colours.
     const mo = new MutationObserver(dirty)
     mo.observe(host, {
@@ -1249,6 +1262,23 @@ export function GlassLayer({
       attributes: true,
       attributeFilter: ['class', 'disabled', 'aria-pressed', 'aria-checked', 'aria-selected', 'aria-expanded', 'data-state'],
     })
+    const backdropRoot = clear && backdrop ? host.closest(backdrop) : null
+    const backdropMo = backdropRoot
+      ? new MutationObserver((records) => {
+          if (records.every((rec) => host.contains(rec.target))) return
+          page.stale = true
+          view.repaint = true
+          engine.wake()
+        })
+      : null
+    if (backdropMo && backdropRoot) {
+      backdropMo.observe(backdropRoot, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        characterData: true,
+      })
+    }
     // A scroll never changes the glass: sizes and colours are not read again. When it is the page
     // that scrolls, the glass and what lies behind it go by together (`scrolled`). A box that
     // scrolls with the glass inside it is another matter: the glass has moved in the window and
@@ -1277,8 +1307,9 @@ export function GlassLayer({
       ctx.clearRect(0, 0, canvas.width, canvas.height)
       io.disconnect()
       ro.disconnect()
-      host.removeEventListener('glass-measure', dirty)
+      host.removeEventListener('glass-measure', invalidateBackdrop)
       mo.disconnect()
+      backdropMo?.disconnect()
       removeEventListener('scroll', onScroll, { capture: true })
       target.removeEventListener('pointerdown', onDown)
       target.removeEventListener('pointerup', onUp)
