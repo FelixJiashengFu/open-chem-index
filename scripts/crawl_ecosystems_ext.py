@@ -40,6 +40,7 @@ from normalizers import (  # noqa: E402
     normalize_homepage,
     normalize_language,
     normalize_license,
+    sanitize_install_cmd,
 )
 
 RATE_LIMITER = HostRateLimiter()
@@ -208,7 +209,8 @@ def _make_record(
 
     hp = normalize_homepage(homepage)
     norm_lic = normalize_license(license_str)
-    norm_lang = normalize_language(language, platform=platform, url=url, topics=clean_topics, install_cmd=install_cmd)
+    clean_install_cmd = sanitize_install_cmd(install_cmd)
+    norm_lang = normalize_language(language, platform=platform, url=url, topics=clean_topics, install_cmd=clean_install_cmd)
 
     return {
         "id": rec_id.strip(),
@@ -228,7 +230,7 @@ def _make_record(
         "release_tag": (release_tag or "").strip()[:48],
         "created_at": _to_ymd(created_at),
         "pushed_at": _to_ymd(pushed_at),
-        "install_cmd": (install_cmd or "").strip()[:200],
+        "install_cmd": clean_install_cmd,
         "is_peer_reviewed": bool(is_peer_reviewed),
     }
 

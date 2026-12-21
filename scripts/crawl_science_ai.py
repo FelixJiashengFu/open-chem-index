@@ -41,7 +41,7 @@ DEFAULT_OUT = ROOT_DIR / ".cache" / "ext_science_ai.json"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from http_utils import write_json_atomic  # noqa: E402
-from normalizers import extract_doi, normalize_homepage  # noqa: E402
+from normalizers import extract_doi, normalize_homepage, sanitize_install_cmd  # noqa: E402
 from normalizers import normalize_language as canon_language  # noqa: E402
 from normalizers import normalize_license as canon_license  # noqa: E402
 
@@ -410,7 +410,8 @@ def make_record(
     is_peer_reviewed: bool = False,
 ) -> dict[str, Any]:
     clean_topics = norm_topics(topics or [], limit=10)
-    resolved_lang = canon_language(language, platform=platform, url=url, topics=clean_topics, install_cmd=install_cmd)
+    clean_install_cmd = sanitize_install_cmd(install_cmd)
+    resolved_lang = canon_language(language, platform=platform, url=url, topics=clean_topics, install_cmd=clean_install_cmd)
     if resolved_lang == "Other":
         resolved_lang = infer_lang_from_text(description) or "Other"
     return {
@@ -431,7 +432,7 @@ def make_record(
         "release_tag": str(release_tag or "").strip()[:32],
         "created_at": norm_date(created_at),
         "pushed_at": norm_date(pushed_at or created_at),
-        "install_cmd": str(install_cmd or "").strip()[:140],
+        "install_cmd": clean_install_cmd,
         "is_peer_reviewed": bool(is_peer_reviewed),
     }
 

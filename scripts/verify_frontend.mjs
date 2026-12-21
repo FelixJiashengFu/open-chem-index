@@ -29,7 +29,7 @@ async function importTsModule(relPath) {
 const { hydrateCatalog } = await importTsModule('src/data/loadCatalog.ts');
 const { DEFAULT_FILTERS, filterAndSortRepos } = await importTsModule('src/data/searchEngine.ts');
 const { getBilingualDescription } = await importTsModule('src/data/bilingualDesc.ts');
-const { safeHttpUrl } = await importTsModule('src/data/safeUrl.ts');
+const { safeGitCloneUrl, safeHttpUrl, safeInstallCmd } = await importTsModule('src/data/safeUrl.ts');
 
 const metaPath = path.join(root, 'public/data/meta.json');
 const reposPath = path.join(root, 'public/data/repos.json');
@@ -305,6 +305,155 @@ const safeBadTag = safeHttpUrl('<script>alert(1)</script>') === '';
 const safeSiciDoi = safeHttpUrl('https://doi.org/10.1002/(sici)1096-987x(199803)19:4<377::aid-jcc1>3.0.co;2-p').startsWith('https://doi.org/10.1002/');
 if (!safeOk || !safeLocal || !safeBadJs || !safeBadProtoRel || !safeBadAuth || !safeBadNoDot || !safeBadSpace || !safeBadTag || !safeSiciDoi) {
   fail('safeHttpUrl security/sanitization edge check failed');
+}
+
+// 12. safeInstallCmd, safeGitCloneUrl, hydrateCatalog, and RepoDrawer command injection checks
+{
+  const poisonedCmds = [
+    'pip install demo-pkg\necho INERT_MARKER_NEWLINE',
+    'pip install demo-pkg\recho INERT_MARKER_CR',
+    'pip install demo-pkg; echo INERT_MARKER_SEMI',
+    'pip install demo-pkg && echo INERT_MARKER_AND',
+    'pip install demo-pkg | cat',
+    'pip install `whoami`',
+    'pip install $(id)',
+    'pip install demo-pkg > /tmp/out',
+    'pip install demo-pkg < /etc/passwd',
+    'pip install demo-pkg\\necho evil',
+    'git clone https://gitlab.example.org/org/repo.git;echo_INERT_MARKER_SEMI',
+    'julia -e \'using Pkg; Pkg.add("Molly"); run(`id`)\'',
+    'bash -c "echo evil"',
+  ];
+  for (const bad of poisonedCmds) {
+    if (safeInstallCmd(bad) !== '') {
+      fail(`safeInstallCmd accepted poisoned input: ${JSON.stringify(bad)}`);
+    }
+  }
+  const safeCmds = [
+    'pip install pysam',
+    'conda install -c bioconda samtools',
+    'install.packages("quanteda")',
+    'BiocManager::install("DESeq2")',
+    'git clone https://gitlab.cern.ch/lhcb/Moore.git',
+    'julia -e \'using Pkg; Pkg.add("Molly")\'',
+    'DOI: 10.1021/acs.jcim.3c00100',
+  ];
+  for (const good of safeCmds) {
+    if (safeInstallCmd(good) !== good) {
+      fail(`safeInstallCmd rejected legitimate input: ${JSON.stringify(good)}`);
+    }
+  }
+
+  const badCloneUrls = [
+    'https://gitlab.example.org/biolab/seq-tool;echo_INERT_MARKER_URL',
+    'https://gitlab.example.org/biolab/seq-tool&id',
+    'https://gitlab.example.org/biolab/seq-tool|sh',
+    'https://gitlab.example.org/biolab/$(id)',
+    'https://gitlab.example.org/biolab/`id`',
+    'https://gitlab.example.org/biolab/repo "extra"',
+    'http://gitlab.example.org/biolab/seq-tool',
+  ];
+  for (const badUrl of badCloneUrls) {
+    if (safeGitCloneUrl(badUrl) !== '') {
+      fail(`safeGitCloneUrl accepted unsafe URL: ${JSON.stringify(badUrl)}`);
+    }
+  }
+  if (safeGitCloneUrl('https://gitlab.cern.ch/lhcb/Moore/') !== 'https://gitlab.cern.ch/lhcb/Moore.git') {
+    fail('safeGitCloneUrl failed on legitimate HTTPS GitLab URL');
+  }
+
+  // hydrateCatalog must clear poisoned row[20]
+  const sampleRow = [...(raw.rows.find((row) => Number(row[18] || 0) !== 0) || raw.rows[0])];
+  sampleRow[20] = 'pip install demo-pkg\necho INERT_MARKER_HYDRATE';
+  const hydratedBad = hydrateCatalog(meta, { v: 2, fields: raw.fields, rows: [sampleRow] }, {});
+  if (hydratedBad.repos[0]?.installCmd !== '') {
+    fail(`hydrateCatalog leaked unsafe installCmd: ${JSON.stringify(hydratedBad.repos[0]?.installCmd)}`);
+  }
+
+  // RepoDrawer must omit unsafe installCmd and unsafe GitLab clone URLs
+  const { build } = await import('esbuild');
+  const tmpDrawerFile = path.join(root, `node_modules/.verify-repo-drawer-${process.pid}.mjs`);
+  await build({
+    entryPoints: [path.join(root, 'src/components/RepoDrawer.tsx')],
+    bundle: true,
+    outfile: tmpDrawerFile,
+    format: 'esm',
+    platform: 'node',
+    jsx: 'automatic',
+    alias: { '@': path.join(root, 'src') },
+    external: ['react', 'react-dom', 'react/jsx-runtime', 'lucide-react'],
+  });
+  let RepoDrawer;
+  try {
+    ({ RepoDrawer } = await import(pathToFileURL(tmpDrawerFile).href));
+  } finally {
+    fs.rmSync(tmpDrawerFile, { force: true });
+  }
+  const React = await import('react');
+  const ReactDOMServer = await import('react-dom/server');
+
+  const baseRepo = catalog.repos.find((r) => r.isNonGithub) || catalog.repos[0];
+  const poisonedCmdRepo = {
+    ...baseRepo,
+    isNonGithub: true,
+    platformId: 'conda-pypi',
+    installCmd: 'pip install demo-pkg\necho INERT_MARKER_DRAWER_CMD',
+  };
+  const htmlBadCmd = ReactDOMServer.renderToStaticMarkup(
+    React.createElement(RepoDrawer, {
+      repo: poisonedCmdRepo,
+      catalog,
+      lang: 'en',
+      onClose: () => {},
+      onInspect: () => {},
+      onSelectDomain: () => {},
+    })
+  );
+  if (htmlBadCmd.includes('INERT_MARKER_DRAWER_CMD')) {
+    fail('RepoDrawer rendered unsafe installCmd');
+  }
+
+  const poisonedGitlabRepo = {
+    ...baseRepo,
+    isNonGithub: true,
+    platformId: 'gitlab',
+    installCmd: '',
+    url: 'https://gitlab.example.org/biolab/seq-tool;echo_INERT_MARKER_URL',
+  };
+  const htmlBadGitlab = ReactDOMServer.renderToStaticMarkup(
+    React.createElement(RepoDrawer, {
+      repo: poisonedGitlabRepo,
+      catalog,
+      lang: 'en',
+      onClose: () => {},
+      onInspect: () => {},
+      onSelectDomain: () => {},
+    })
+  );
+  if (htmlBadGitlab.includes('git clone')) {
+    fail('RepoDrawer rendered unsafe GitLab fallback git clone URL');
+  }
+
+  const safeGitlabRepo = {
+    ...baseRepo,
+    isNonGithub: true,
+    platformId: 'gitlab',
+    installCmd: '',
+    url: 'https://gitlab.cern.ch/lhcb/Moore',
+  };
+  const htmlSafeGitlab = ReactDOMServer.renderToStaticMarkup(
+    React.createElement(RepoDrawer, {
+      repo: safeGitlabRepo,
+      catalog,
+      lang: 'en',
+      onClose: () => {},
+      onInspect: () => {},
+      onSelectDomain: () => {},
+    })
+  );
+  if (!htmlSafeGitlab.includes('git clone https://gitlab.cern.ch/lhcb/Moore.git')) {
+    fail('RepoDrawer omitted legitimate GitLab fallback git clone command');
+  }
 }
 
 if (failures.length > 0) {

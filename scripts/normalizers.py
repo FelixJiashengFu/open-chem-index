@@ -508,3 +508,85 @@ def normalize_url(url: str | None) -> str:
         return f"https://{host}{path.lower()}{query}"
     except Exception:
         return raw.lower().rstrip("/")
+
+
+_INSTALL_CMD_CTRL_RE = re.compile(r"[\x00-\x1f\x7f]")
+_INSTALL_CMD_SHELL_META_RE = re.compile(r"[;&|`$><\\]")
+_INSTALL_CMD_EXACT_TEMPLATES = (
+    re.compile(r"""^julia -e 'using Pkg; Pkg\.add\("[A-Za-z][A-Za-z0-9_.-]*"\)'$"""),
+    re.compile(r"""^using Pkg; Pkg\.add\("[A-Za-z][A-Za-z0-9_.-]*"\)$"""),
+    re.compile(r"""^PackageManager: InstallPackage\("[A-Za-z0-9_.-]+"\);$"""),
+    re.compile(r"""^isabelle build -d '\$AFP' [A-Za-z0-9_.-]+$"""),
+)
+_INSTALL_CMD_GIT_CLONE_RE = re.compile(
+    r"^git clone https://[A-Za-z0-9.-]+(?::\d+)?/[A-Za-z0-9._~/%+-]+(?: --recursive)?$"
+)
+_INSTALL_CMD_SAFE_PREFIXES = (
+    "pip install ",
+    "pip3 install ",
+    "conda install ",
+    "spack install ",
+    "sudo apt install ",
+    "apt-get install ",
+    "apt install ",
+    "cargo add ",
+    "cargo install ",
+    "npm install ",
+    "go get ",
+    "gem install ",
+    "cabal install ",
+    "dotnet add package ",
+    "Install-Package ",
+    "ssc install ",
+    "opam install ",
+    "pkg install ",
+    "hf download ",
+    "huggingface-cli download ",
+    "nextflow run ",
+    "shed-tools install ",
+    "curl -O https://",
+    "darcs get https://",
+    "darcs get http://",
+    "install.packages(",
+    "BiocManager::install(",
+    "] add ",
+    "Pkg.add(",
+    "implementation '",
+    'implementation "',
+    'require "',
+    'needsPackage "',
+    "DOI:",
+    "Cite: https://",
+    "Download from https://",
+    "Download from http://",
+    "Install from ",
+    "Add-On Explorer",
+    "See https://",
+)
+
+
+def sanitize_install_cmd(raw: str | None) -> str:
+    """Validate and sanitize an install command string against clipboard shell injection.
+
+    Rejects ASCII control characters (including CR/LF), disallowed shell metacharacters,
+    and strings outside the known safe command prefix / template allowlist.
+    """
+    if not raw:
+        return ""
+    raw_str = str(raw)
+    if _INSTALL_CMD_CTRL_RE.search(raw_str):
+        return ""
+    s = raw_str.strip()
+    if not s or len(s) > 140:
+        return ""
+    for pat in _INSTALL_CMD_EXACT_TEMPLATES:
+        if pat.fullmatch(s):
+            return s
+    if _INSTALL_CMD_SHELL_META_RE.search(s):
+        return ""
+    if s.startswith("git clone "):
+        return s if _INSTALL_CMD_GIT_CLONE_RE.fullmatch(s) else ""
+    if any(s.startswith(prefix) for prefix in _INSTALL_CMD_SAFE_PREFIXES):
+        return s
+    return ""
+
