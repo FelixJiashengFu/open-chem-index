@@ -30,6 +30,8 @@ export type GlassTabsProps<T extends string> = {
   /** Submits the selected value under this name with the form around it. */
   name?: string
   size?: 'sm' | 'md' | 'lg'
+  /** CSS selector of the ancestor whose content is mirrored in the lens rim (default: the page). */
+  backdrop?: string
   /** Classes of the selected (resting) pill; its background colour is the lens colour. */
   highlightClassName?: string
   className?: string
@@ -47,6 +49,7 @@ export function GlassTabs<T extends string>({
   onValueChange,
   name,
   size = 'md',
+  backdrop,
   highlightClassName = 'bg-white dark:bg-neutral-700',
   className = '',
   ...aria
@@ -62,7 +65,7 @@ export function GlassTabs<T extends string>({
       data-glass-host=""
       className={`relative isolate inline-flex items-center gap-1 rounded-full bg-black/[0.05] p-1 dark:bg-white/[0.08] ${className}`}
     >
-      <GlassLens value={value} />
+      <GlassLens value={value} backdrop={backdrop} />
       {options.map((o) => {
         const selected = o.value === value
         return (

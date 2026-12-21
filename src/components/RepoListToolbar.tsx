@@ -152,16 +152,19 @@ export function RepoListToolbar({
             {t(lang, 'bilingualToggle')}
           </button>
 
-          <GlassTabs<ViewMode>
-            aria-label={`${t(lang, 'viewList')} / ${t(lang, 'viewGrid')}`}
-            size="sm"
-            value={filters.viewMode}
-            onValueChange={(mode) => onUpdate({ viewMode: mode }, false)}
-            options={[
-              { value: 'list', label: <List aria-hidden="true" />, 'aria-label': t(lang, 'viewList') },
-              { value: 'grid', label: <LayoutGrid aria-hidden="true" />, 'aria-label': t(lang, 'viewGrid') },
-            ]}
-          />
+          <div data-glass-backdrop="toolbar-tabs" className="inline-flex">
+            <GlassTabs<ViewMode>
+              aria-label={`${t(lang, 'viewList')} / ${t(lang, 'viewGrid')}`}
+              size="sm"
+              backdrop='[data-glass-backdrop="toolbar-tabs"]'
+              value={filters.viewMode}
+              onValueChange={(mode) => onUpdate({ viewMode: mode }, false)}
+              options={[
+                { value: 'list', label: <List aria-hidden="true" />, 'aria-label': t(lang, 'viewList') },
+                { value: 'grid', label: <LayoutGrid aria-hidden="true" />, 'aria-label': t(lang, 'viewGrid') },
+              ]}
+            />
+          </div>
 
           <div className="hidden sm:flex items-center gap-1">
             <button

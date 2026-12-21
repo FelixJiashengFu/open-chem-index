@@ -658,8 +658,10 @@ export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: D
     const opacity = parentOpacity * Number(style.opacity)
     if (opacity < 0.01) return
     if (!isDeferred && element !== root && (style.position === 'fixed' || style.position === 'sticky')) {
-      deferred.push({ element, opacity: parentOpacity })
-      found?.pinned.push(element)
+      if (root.contains(element)) {
+        deferred.push({ element, opacity: parentOpacity })
+        found?.pinned.push(element)
+      }
       return
     }
     const drawChildren = () => {
