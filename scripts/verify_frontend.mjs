@@ -26,22 +26,24 @@ async function importTsModule(relPath) {
   }
 }
 
-const { hydrateCatalog } = await importTsModule('src/data/loadCatalog.ts');
+const { fetchInitialCatalogData, hydrateCatalog } = await importTsModule('src/data/loadCatalog.ts');
 const { DEFAULT_FILTERS, filterAndSortRepos } = await importTsModule('src/data/searchEngine.ts');
 const { getBilingualDescription } = await importTsModule('src/data/bilingualDesc.ts');
 const { safeHttpUrl } = await importTsModule('src/data/safeUrl.ts');
 
 const metaPath = path.join(root, 'public/data/meta.json');
 const reposPath = path.join(root, 'public/data/repos.json');
+const reposTopPath = path.join(root, 'public/data/repos_top.json');
 const descZhPath = path.join(root, 'public/data/desc_zh.json');
 
-if (!fs.existsSync(metaPath) || !fs.existsSync(reposPath) || !fs.existsSync(descZhPath)) {
-  console.error('FAIL: public/data/meta.json, repos.json, or desc_zh.json is missing.');
+if (!fs.existsSync(metaPath) || !fs.existsSync(reposPath) || !fs.existsSync(reposTopPath) || !fs.existsSync(descZhPath)) {
+  console.error('FAIL: public/data/meta.json, repos.json, repos_top.json, or desc_zh.json is missing.');
   process.exit(1);
 }
 
 const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
 const raw = JSON.parse(fs.readFileSync(reposPath, 'utf8'));
+const rawTopText = fs.readFileSync(reposTopPath, 'utf8');
 const descZhMap = JSON.parse(fs.readFileSync(descZhPath, 'utf8'));
 
 const failures = [];
@@ -64,10 +66,101 @@ function fail(msg) {
   }
 }
 
-// 0b. Hydrate real v2 catalog with curated desc_zh.json
+// 0b. Hydrate Stage 1 shard (repos_top.json) and measure parse + hydration latency
+const tStage1Start = performance.now();
+const rawTop = JSON.parse(rawTopText);
+const stage1Catalog = hydrateCatalog(meta, rawTop, descZhMap);
+const stage1Ms = performance.now() - tStage1Start;
+console.log(
+  `Hydrated Stage 1 shard (repos_top.json): ${stage1Catalog.repos.length} rows in ${stage1Ms.toFixed(2)} ms (limit < 50ms)`
+);
+if (stage1Catalog.repos.length !== 200) {
+  fail(`Expected 200 rows in repos_top.json, got ${stage1Catalog.repos.length}`);
+}
+if (stage1Ms >= 50) {
+  fail(`Stage 1 parse + hydration latency >= 50ms: ${stage1Ms.toFixed(2)} ms`);
+}
+
+// 0c. Hydrate real v2 catalog with curated desc_zh.json
 const tHydrate0 = performance.now();
 const catalog = hydrateCatalog(meta, raw, descZhMap);
 const hydrateMs = performance.now() - tHydrate0;
+
+// 0d. Verify exact row parity between Stage 1 page 1 and full-catalog page 1 under DEFAULT_FILTERS
+{
+  const stage1DefaultHits = filterAndSortRepos(stage1Catalog, DEFAULT_FILTERS);
+  const fullDefaultHits = filterAndSortRepos(catalog, DEFAULT_FILTERS);
+  for (const pageSize of [30, 60, 100]) {
+    const s1Slice = stage1DefaultHits.slice(0, pageSize);
+    const fullSlice = fullDefaultHits.slice(0, pageSize);
+    if (s1Slice.length !== pageSize || fullSlice.length !== pageSize) {
+      fail(`Unexpected page 1 length for pageSize=${pageSize}: stage1=${s1Slice.length}, full=${fullSlice.length}`);
+    } else {
+      const mismatchIdx = s1Slice.findIndex(
+        (r, idx) =>
+          r.fullNameLower !== fullSlice[idx].fullNameLower ||
+          r.stars !== fullSlice[idx].stars ||
+          r.quality !== fullSlice[idx].quality ||
+          r.platformId !== fullSlice[idx].platformId
+      );
+      if (mismatchIdx !== -1) {
+        fail(
+          `Stage 1 vs full-catalog page 1 mismatch at index ${mismatchIdx} (pageSize=${pageSize}): ` +
+            `${s1Slice[mismatchIdx].fullName} != ${fullSlice[mismatchIdx].fullName}`
+        );
+      }
+    }
+  }
+  console.log('  [stage1-parity] Stage 1 page 1 matches full-catalog page 1 exactly for pageSize 30/60/100');
+}
+
+// 0e. Regression test: Stage 1 loader must NOT fetch repos.json, and must fall back cleanly on 404
+{
+  const origFetch = globalThis.fetch;
+  const requestedUrls = [];
+  const makeJsonResp = (obj) => ({ ok: true, status: 200, json: async () => obj });
+  try {
+    globalThis.fetch = async (url) => {
+      const s = String(url);
+      requestedUrls.push(s);
+      if (s.endsWith('meta.json')) return makeJsonResp(meta);
+      if (s.endsWith('repos_top.json')) return makeJsonResp(rawTop);
+      if (s.endsWith('weekly_changelog.json')) return { ok: false, status: 404, json: async () => null };
+      if (s.endsWith('desc_zh.json')) return makeJsonResp(descZhMap);
+      if (s.endsWith('repos.json')) {
+        throw new Error('Stage 1 must not request full repos.json when repos_top.json is available');
+      }
+      return { ok: false, status: 404, json: async () => null };
+    };
+    const stage1Result = await fetchInitialCatalogData();
+    if (!stage1Result.isPartial || stage1Result.catalog.repos.length !== 200) {
+      fail(`Expected Stage 1 isPartial=true with 200 rows, got isPartial=${stage1Result.isPartial}, rows=${stage1Result.catalog.repos.length}`);
+    }
+    if (requestedUrls.some((u) => u.endsWith('repos.json'))) {
+      fail('Stage 1 fetchInitialCatalogData requested repos.json despite repos_top.json being available');
+    }
+
+    const fallbackUrls = [];
+    const miniFull = { v: raw.v, fields: raw.fields, rows: raw.rows.slice(0, 50) };
+    globalThis.fetch = async (url) => {
+      const s = String(url);
+      fallbackUrls.push(s);
+      if (s.endsWith('meta.json')) return makeJsonResp(meta);
+      if (s.endsWith('repos_top.json')) return { ok: false, status: 404, json: async () => null };
+      if (s.endsWith('weekly_changelog.json')) return { ok: false, status: 404, json: async () => null };
+      if (s.endsWith('desc_zh.json')) return makeJsonResp(descZhMap);
+      if (s.endsWith('repos.json')) return makeJsonResp(miniFull);
+      return { ok: false, status: 404, json: async () => null };
+    };
+    const fallbackResult = await fetchInitialCatalogData();
+    if (fallbackResult.isPartial || fallbackResult.catalog.repos.length !== 50 || !fallbackUrls.some((u) => u.endsWith('repos.json'))) {
+      fail('Stage 1 404 fallback to repos.json failed');
+    }
+    console.log('  [stage1-loader] Stage 1 avoids repos.json and falls back cleanly on 404');
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+}
 
 const populatedPlatforms = catalog.platforms.filter((p) => p.count > 0);
 console.log(

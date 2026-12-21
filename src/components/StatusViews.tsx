@@ -49,6 +49,36 @@ export function ErrorView({ lang, message, onRetry }: { lang: Lang; message: str
   );
 }
 
+export function HydratingListView({ lang }: { lang: Lang }) {
+  return (
+    <div
+      role="status"
+      aria-busy="true"
+      className="space-y-4"
+    >
+      <div
+        className="p-6 sm:p-8 rounded-3xl border text-center space-y-2"
+        style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
+      >
+        <FlaskConical className="w-7 h-7 mx-auto animate-pulse" style={{ color: 'var(--accent-primary)' }} aria-hidden="true" />
+        <h3 className="text-sm font-semibold">{t(lang, 'hydratingFullTitle')}</h3>
+        <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
+          {t(lang, 'hydratingFullDesc')}
+        </p>
+      </div>
+      <div className="space-y-3">
+        {Array.from({ length: 4 }).map((_, i) => (
+          <div
+            key={i}
+            className="h-24 rounded-2xl border animate-pulse"
+            style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function EmptyView({ lang, onReset }: { lang: Lang; onReset: () => void }) {
   return (
     <div

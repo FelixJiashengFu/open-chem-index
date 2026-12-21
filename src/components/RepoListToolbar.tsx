@@ -11,6 +11,8 @@ interface RepoListToolbarProps {
   catalog: LoadedCatalog;
   lang: Lang;
   bilingualDesc: boolean;
+  isHydratingCount?: boolean;
+  exportPending?: boolean;
   onToggleBilingualDesc: () => void;
   mobileFiltersOpen: boolean;
   onUpdate: (patch: Partial<FilterState>, resetPage?: boolean) => void;
@@ -36,6 +38,8 @@ export function RepoListToolbar({
   catalog,
   lang,
   bilingualDesc,
+  isHydratingCount = false,
+  exportPending = false,
   onToggleBilingualDesc,
   mobileFiltersOpen,
   onUpdate,
@@ -106,11 +110,17 @@ export function RepoListToolbar({
           </button>
 
           <p aria-live="polite" className="text-[13px] sm:text-sm truncate" style={{ color: 'var(--text-muted)' }}>
-            {t(lang, 'matchingPrefix')}{' '}
-            <strong className="font-mono-num" style={{ color: 'var(--text-primary)' }}>
-              {totalMatches.toLocaleString()}
-            </strong>{' '}
-            {t(lang, 'reposUnit')}
+            {isHydratingCount ? (
+              <span>{t(lang, 'hydratingFullCount')}</span>
+            ) : (
+              <>
+                {t(lang, 'matchingPrefix')}{' '}
+                <strong className="font-mono-num" style={{ color: 'var(--text-primary)' }}>
+                  {totalMatches.toLocaleString()}
+                </strong>{' '}
+                {t(lang, 'reposUnit')}
+              </>
+            )}
           </p>
         </div>
 
@@ -167,6 +177,7 @@ export function RepoListToolbar({
             <button
               type="button"
               onClick={onExportCsv}
+              aria-busy={exportPending || undefined}
               title={totalMatches > exportLimit ? t(lang, 'exportCapped') : undefined}
               className="press inline-flex h-8 items-center gap-1.5 px-3 rounded-full border text-[13px] font-medium hover:bg-[var(--accent-primary-soft)] cursor-pointer"
               style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)', backgroundColor: 'var(--bg-surface)' }}
@@ -177,6 +188,7 @@ export function RepoListToolbar({
             <button
               type="button"
               onClick={onExportJson}
+              aria-busy={exportPending || undefined}
               title={totalMatches > exportLimit ? t(lang, 'exportCapped') : undefined}
               className="press inline-flex h-8 items-center gap-1.5 px-3 rounded-full border text-[13px] font-medium hover:bg-[var(--accent-primary-soft)] cursor-pointer"
               style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)', backgroundColor: 'var(--bg-surface)' }}

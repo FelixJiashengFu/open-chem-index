@@ -73,6 +73,22 @@ V2_FIELDS = [
     "starsDelta", "quality", "platformIdx", "url", "installCmd",
 ]
 
+TOP_SHARD_LIMIT = 200
+
+
+def build_top_rows_shard(
+    rows: list[list[Any]],
+    fields: list[str] = V2_FIELDS,
+    limit: int = TOP_SHARD_LIMIT,
+) -> dict[str, Any]:
+    """Return the first `limit` non-archived v2 rows in the exact pre-sorted catalog order."""
+    top_rows = [row for row in rows if (int(row[8]) & 1) == 0][:limit]
+    return {
+        "v": 2,
+        "fields": list(fields),
+        "rows": top_rows,
+    }
+
 _GENERIC_HOMEPAGE_HOSTS = {
     "github.com", "gitlab.com", "bitbucket.org", "codeberg.org",
     "cran.r-project.org", "bioconductor.org", "pypi.org", "anaconda.org",
@@ -1106,6 +1122,7 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
         "fields": V2_FIELDS,
         "rows": rows,
     }
+    repos_top_out = build_top_rows_shard(rows, V2_FIELDS)
 
     changelog_path = PUBLIC_DATA_DIR / "weekly_changelog.json"
     prev_history_log: list[dict[str, Any]] = []
@@ -1155,6 +1172,7 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
 
     write_json_atomic(PUBLIC_DATA_DIR / "meta.json", meta_out, compact=True)
     write_json_atomic(PUBLIC_DATA_DIR / "repos.json", repos_out, compact=True)
+    write_json_atomic(PUBLIC_DATA_DIR / "repos_top.json", repos_top_out, compact=True)
     write_json_atomic(changelog_path, changelog_out, indent=2)
     write_json_atomic(history_path, history, compact=True)
 
