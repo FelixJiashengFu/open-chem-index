@@ -1,5 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { RotateCcw, X } from 'lucide-react';
+import { useModalDialog } from '../hooks/useModalDialog';
 import { SOURCE_LABELS, t } from '../i18n/translations';
 import type {
   CatalogMeta,
@@ -37,24 +39,14 @@ export function FilterSidebar({
   const [showAllLangs, setShowAllLangs] = useState(false);
   const [showAllChannels, setShowAllChannels] = useState(false);
   const mobileCloseRef = useRef<HTMLButtonElement>(null);
+  const mobilePanelRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    if (!mobileOpen) return;
-    const prevFocus = document.activeElement as HTMLElement | null;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    mobileCloseRef.current?.focus();
-
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onCloseMobile();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKey);
-      prevFocus?.focus();
-    };
-  }, [mobileOpen, onCloseMobile]);
+  useModalDialog({
+    isOpen: mobileOpen,
+    containerRef: mobilePanelRef,
+    initialFocusRef: mobileCloseRef,
+    onClose: onCloseMobile,
+  });
 
   const presets: { id: QuickPreset; label: string }[] = [
     { id: 'all', label: t(lang, 'presetAll') },
@@ -90,7 +82,7 @@ export function FilterSidebar({
 
   const visibleLangs = showAllLangs ? meta.languages.slice(0, 40) : meta.languages.slice(0, 12);
 
-  const content = (
+  const renderContent = (isMobile: boolean) => (
     <div className="space-y-6 text-[13px]">
       <div className="flex items-center justify-between">
         <span className="px-2.5 font-semibold text-sm">{t(lang, 'filtersBtn')}</span>
@@ -104,16 +96,18 @@ export function FilterSidebar({
             <RotateCcw className="w-3 h-3" aria-hidden="true" />
             <span>{t(lang, 'resetFilters')}</span>
           </button>
-          <button
-            ref={mobileCloseRef}
-            type="button"
-            onClick={onCloseMobile}
-            aria-label={t(lang, 'close')}
-            className="lg:hidden p-1.5 rounded-full border cursor-pointer"
-            style={{ borderColor: 'var(--border-default)' }}
-          >
-            <X className="w-4 h-4" aria-hidden="true" />
-          </button>
+          {isMobile && (
+            <button
+              ref={mobileCloseRef}
+              type="button"
+              onClick={onCloseMobile}
+              aria-label={t(lang, 'close')}
+              className="lg:hidden p-1.5 rounded-full border cursor-pointer"
+              style={{ borderColor: 'var(--border-default)' }}
+            >
+              <X className="w-4 h-4" aria-hidden="true" />
+            </button>
+          )}
         </div>
       </div>
 
@@ -427,7 +421,7 @@ export function FilterSidebar({
       {/* Desktop Sticky Sidebar */}
       <aside aria-label={t(lang, 'filtersBtn')} className="hidden lg:block w-60 shrink-0">
         <div className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto pr-2 pb-4">
-          {content}
+          {renderContent(false)}
           <a
             href={`https://github.com/FelixJiashengFu/open-chem-index/releases/tag/v${version}`}
             target="_blank"
@@ -447,30 +441,34 @@ export function FilterSidebar({
       </aside>
 
       {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div
-          id="mobile-filter-drawer"
-          role="dialog"
-          aria-modal="true"
-          aria-label={t(lang, 'filtersBtn')}
-          className="fixed inset-0 z-50 lg:hidden flex"
-        >
+      {mobileOpen &&
+        createPortal(
           <div
-            className="fixed inset-0 bg-black/45"
-            onClick={onCloseMobile}
-            aria-hidden="true"
-          />
-          <div
-            className="relative w-72 max-w-[85vw] h-full p-4 overflow-y-auto border-r z-10 rounded-r-3xl"
-            style={{
-              backgroundColor: 'var(--bg-surface)',
-              borderColor: 'var(--border-default)',
-            }}
+            id="mobile-filter-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label={t(lang, 'filtersBtn')}
+            className="fixed inset-0 z-50 lg:hidden flex"
           >
-            {content}
-          </div>
-        </div>
-      )}
+            <div
+              className="fixed inset-0 bg-black/45"
+              onClick={onCloseMobile}
+              aria-hidden="true"
+            />
+            <div
+              ref={mobilePanelRef}
+              tabIndex={-1}
+              className="relative w-72 max-w-[85vw] h-full p-4 overflow-y-auto border-r z-10 rounded-r-3xl"
+              style={{
+                backgroundColor: 'var(--bg-surface)',
+                borderColor: 'var(--border-default)',
+              }}
+            >
+              {renderContent(true)}
+            </div>
+          </div>,
+          document.body
+        )}
     </>
   );
 }

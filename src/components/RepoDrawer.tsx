@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ArrowUpRight, Check, Copy, ExternalLink, GitFork, Star, Terminal, X } from 'lucide-react';
+import { useModalDialog } from '../hooks/useModalDialog';
 import { MetricIcon, metricGlyph, metricLabel } from './MetricValue';
 import { getBilingualDescription } from '../data/bilingualDesc';
 import type { LoadedCatalog } from '../data/loadCatalog';
@@ -35,41 +37,12 @@ export function RepoDrawer({
   const [copiedCmd, setCopiedCmd] = useState<string | null>(null);
   const isOpen = repo !== null;
 
-  useEffect(() => {
-    if (!isOpen) return;
-    const prevFocus = document.activeElement as HTMLElement | null;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    closeBtnRef.current?.focus();
-
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose();
-        return;
-      }
-      if (e.key === 'Tab' && panelRef.current) {
-        const focusable = panelRef.current.querySelectorAll<HTMLElement>(
-          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-        );
-        if (focusable.length === 0) return;
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKey);
-      prevFocus?.focus();
-    };
-  }, [isOpen, onClose]);
+  useModalDialog({
+    isOpen,
+    containerRef: panelRef,
+    initialFocusRef: closeBtnRef,
+    onClose,
+  });
 
   useEffect(() => {
     if (!repo) return;
@@ -118,11 +91,12 @@ export function RepoDrawer({
   const primaryDesc = lang === 'zh' ? bi.zh || bi.en : bi.en || bi.zh;
   const secondaryDesc = lang === 'zh' ? (bi.en && bi.en !== primaryDesc ? bi.en : '') : bi.zh && bi.zh !== primaryDesc ? bi.zh : '';
 
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label={repo.fullName}>
       <div className="fixed inset-0 bg-black/40 backdrop-blur-[2px]" onClick={onClose} aria-hidden="true" />
       <div
         ref={panelRef}
+        tabIndex={-1}
         className="relative z-10 w-full max-w-xl h-full overflow-y-auto border-l p-5 sm:p-7 space-y-6 sm:rounded-l-3xl"
         style={{
           backgroundColor: 'var(--bg-surface)',
@@ -416,6 +390,7 @@ export function RepoDrawer({
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
