@@ -6,7 +6,7 @@
 <text class="accent" x="32" y="53" font-size="24" text-anchor="start" font-family="Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', SimSun, serif" font-weight="600">图 4</text>
 <path class="rule" d="M116 28L116 57" fill="none" stroke="currentColor" stroke-width="1.4"/>
 <text class="ink" x="139" y="55" font-size="34" text-anchor="start" font-family="Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', SimSun, serif" font-weight="600">从数据采集到图谱发布</text>
-<text class="muted" x="1068" y="51" font-size="16" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">2026-12-18</text>
+<text class="muted" x="1068" y="51" font-size="16" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">2026-12-21</text>
 <text class="muted" x="32" y="94" font-size="18" text-anchor="start">GitHub Actions 计划于每周一 03:00 UTC 更新目录。校验通过后，GitHub Pages 发布新版图谱。</text>
 <path class="axis" d="M32 119L1068 119" fill="none" stroke="currentColor" stroke-width="1.3"/>
 <text class="accent" x="32" y="162" font-size="18" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-weight="600">A</text>
@@ -20,7 +20,7 @@
 <text class="ink" x="32" y="220" font-size="18" text-anchor="start" font-weight="600">代码托管平台</text>
 <text class="muted" x="32" y="246" font-size="16" text-anchor="start">GitHub, GitLab, SourceForge</text>
 <text class="ink" x="794" y="220" font-size="17" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">repos.json</text>
-<text class="muted" x="794" y="246" font-size="16" text-anchor="start">31,731 条记录，21 列</text>
+<text class="muted" x="794" y="246" font-size="16" text-anchor="start">32,157 条记录，21 列</text>
 <path class="axis" d="M274 215L314 215" fill="none" stroke="currentColor" stroke-width="1.5"/>
 <path class="axis" d="M736 215L772 215" fill="none" stroke="currentColor" stroke-width="1.5"/>
 <path class="axis" d="M764 210l8 5-8 5" fill="none" stroke="currentColor" stroke-width="1.5"/>
@@ -62,5 +62,5 @@
 <text class="ink" x="381" y="481" font-size="16.5" text-anchor="start">生成图表和文档，构建静态站点。</text>
 <path class="rule" d="M32 517L1068 517" fill="none" stroke="currentColor" stroke-width="1"/>
 <text class="muted" x="32" y="554" font-size="16" text-anchor="start">13 个平台，27 个发现渠道</text>
-<text class="muted" x="1068" y="554" font-size="15" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">public/data/repos.json   10.01 MiB</text>
+<text class="muted" x="1068" y="554" font-size="15" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">public/data/repos.json   10.15 MiB</text>
 </svg>

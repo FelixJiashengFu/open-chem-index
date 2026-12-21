@@ -1,61 +1,61 @@
 {
-  "generated_at": "2026-12-18T02:14:03Z",
+  "generated_at": "2026-12-21T10:44:17Z",
   "mode": "weekly",
   "reclassified": false,
-  "total_repos": 31731,
-  "github_count": 24399,
-  "non_github_count": 7332,
-  "github_before_reclassify": 24399,
+  "total_repos": 32157,
+  "github_count": 24763,
+  "non_github_count": 7394,
+  "github_before_reclassify": 24763,
   "github_purged_count": 0,
-  "carried_over_non_github": 4378,
+  "carried_over_non_github": 4302,
   "carried_over_purged": 0,
-  "filtered_out_count": 71,
+  "filtered_out_count": 38,
   "top_reject_reasons": {
     "non_github_no_chem_evidence": 36,
-    "journal_not_software": 34,
+    "journal_not_software": 1,
     "trap:nmr_crypto": 1
   },
   "top_dropped_github_samples": [],
   "hygiene": {
-    "unspecified_license_count": 12861,
-    "unspecified_license_pct": 40.53,
-    "other_language_count": 4476,
-    "other_language_pct": 14.11,
+    "unspecified_license_count": 13031,
+    "unspecified_license_pct": 40.52,
+    "other_language_count": 4534,
+    "other_language_pct": 14.1,
     "malformed_homepage_count": 0,
     "case_duplicate_licenses": 0,
     "case_duplicate_languages": 0,
-    "unique_full_names": 31731
+    "unique_full_names": 32157
   },
   "platforms": {
-    "github": 24399,
-    "gitlab": 664,
-    "huggingface": 1004,
-    "zenodo": 766,
+    "github": 24763,
+    "gitlab": 666,
+    "huggingface": 1016,
+    "zenodo": 786,
     "cran-bioc": 586,
     "conda-pypi": 426,
-    "biotools-rsd": 1908,
-    "spectro-dir": 522,
-    "journals": 628,
+    "biotools-rsd": 1919,
+    "spectro-dir": 530,
+    "journals": 637,
     "sourceforge": 281,
     "julia-matlab": 149,
     "maven": 284,
     "academic-web": 114
   },
   "domains": {
-    "quantum-chemistry": 5526,
-    "molecular-dynamics": 3628,
-    "ml-ai-chemistry": 1479,
-    "cheminformatics": 8077,
-    "drug-discovery": 2986,
-    "spectroscopy-analytical": 7562,
-    "materials-crystallography": 4117,
-    "electrochemistry-energy": 951,
-    "synthesis-catalysis": 852,
-    "chem-eng-thermo": 1986,
-    "lab-automation-eln": 695,
-    "viz-plotting": 850,
-    "biochem-structural": 990,
-    "education-curated": 1032
+    "quantum-chemistry": 5615,
+    "molecular-dynamics": 3677,
+    "ml-ai-chemistry": 1502,
+    "cheminformatics": 8187,
+    "drug-discovery": 3030,
+    "spectroscopy-analytical": 7645,
+    "materials-crystallography": 4176,
+    "electrochemistry-energy": 966,
+    "synthesis-catalysis": 866,
+    "chem-eng-thermo": 2023,
+    "lab-automation-eln": 709,
+    "viz-plotting": 864,
+    "biochem-structural": 1000,
+    "education-curated": 1046
   },
   "thinnest_subcategories": [
     {
@@ -68,7 +68,7 @@
     },
     {
       "id": "scientific-plotting",
-      "count": 52
+      "count": 55
     },
     {
       "id": "awesome-directories",
@@ -84,7 +84,7 @@
     },
     {
       "id": "reactors-separation",
-      "count": 79
+      "count": 82
     },
     {
       "id": "chem-llm-agents",
@@ -92,12 +92,12 @@
     },
     {
       "id": "self-driving-labs",
-      "count": 107
+      "count": 112
     },
     {
       "id": "conformer-3d",
-      "count": 113
+      "count": 118
     }
   ],
-  "repos_json_bytes": 10491920
+  "repos_json_bytes": 10647963
 }
