@@ -38,7 +38,14 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_OUTPUT = ROOT_DIR / ".cache" / "ext_forges_pkgs.json"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from http_utils import write_json_atomic  # noqa: E402
+from http_utils import (  # noqa: E402
+    DEFAULT_MAX_BYTES,
+    ResponseTooLargeError,
+    UnsafeURLError,
+    read_response_bytes,
+    safe_urlopen,
+    write_json_atomic,
+)
 from normalizers import normalize_license as canon_license  # noqa: E402
 from normalizers import normalize_language as canon_language  # noqa: E402
 from normalizers import normalize_homepage  # noqa: E402
@@ -454,6 +461,9 @@ def http_get(
     timeout: int = 15,
     retries: int = 1,
     extra_headers: dict[str, str] | None = None,
+    max_bytes: int = DEFAULT_MAX_BYTES,
+    allow_http: bool = False,
+    allowed_hosts: set[str] | frozenset[str] | tuple[str, ...] | None = None,
 ) -> bytes:
     headers = {"User-Agent": USER_AGENT, "Accept": "application/json, text/html, */*"}
     if extra_headers:
@@ -462,8 +472,16 @@ def http_get(
     for attempt in range(retries + 1):
         try:
             req = urllib.request.Request(url, headers=headers)
-            with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
-                return resp.read()
+            with safe_urlopen(
+                req,
+                timeout=timeout,
+                ssl_context=SSL_CTX,
+                allow_http=allow_http,
+                allowed_hosts=allowed_hosts,
+            ) as resp:
+                return read_response_bytes(resp, max_bytes=max_bytes)
+        except (UnsafeURLError, ResponseTooLargeError):
+            raise
         except urllib.error.HTTPError as e:
             if e.code in (400, 401, 403, 404, 410, 429):
                 raise
