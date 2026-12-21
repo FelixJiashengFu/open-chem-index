@@ -115,7 +115,7 @@ export function DomainAtlas({
                 }}
               >
                 <span className="truncate">{lang === 'zh' ? sub.name_zh : sub.name_en}</span>
-                <span className="font-mono-num text-[10.5px] opacity-70 shrink-0">{sub.count.toLocaleString()}</span>
+                <span className="font-mono-num text-[10.5px] opacity-85 shrink-0">{sub.count.toLocaleString()}</span>
               </button>
             );
           })}

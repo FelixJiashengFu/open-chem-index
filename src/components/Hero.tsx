@@ -36,16 +36,14 @@ function Mosaic() {
       style={{ gridTemplateColumns: `repeat(${COLS}, 44px)` }}
     >
       {Array.from({ length: COLS * ROWS }, (_, i) => {
-        const [sym, color] = ELEMENTS[(i * 7 + Math.floor(i / COLS) * 3) % ELEMENTS.length];
+        const [, color] = ELEMENTS[(i * 7 + Math.floor(i / COLS) * 3) % ELEMENTS.length];
         const o = fade(i % COLS, Math.floor(i / COLS));
         return (
           <span
             key={i}
-            className="flex size-11 items-center justify-center rounded-[11px] text-[13px] font-semibold text-white"
+            className="block size-11 rounded-[11px]"
             style={{ backgroundColor: color, opacity: o * 0.92 }}
-          >
-            {o > 0.05 ? sym : ''}
-          </span>
+          />
         );
       })}
     </div>
