@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { Search } from 'lucide-react';
 import type { InputController } from '@ui-sdk/react/input';
 import { GlassInput } from '@/components/liquid-glass/glass-input';
@@ -52,6 +53,8 @@ function Mosaic() {
   );
 }
 
+const SEARCH_DEBOUNCE_MS = 150;
+
 interface HeroProps {
   lang: Lang;
   meta: CatalogMeta;
@@ -61,6 +64,7 @@ interface HeroProps {
   onChangeTab: (tab: ViewTab) => void;
   query: string;
   onQueryChange: (q: string) => void;
+  resetVersion?: number;
   searchController: InputController;
   searchAnchorRef: React.RefObject<HTMLDivElement | null>;
   onSelectNiche: () => void;
@@ -76,11 +80,66 @@ export function Hero({
   onChangeTab,
   query,
   onQueryChange,
+  resetVersion,
   searchController,
   searchAnchorRef,
   onSelectNiche,
   onSelectBeyondGithub,
 }: HeroProps) {
+  const [draftQuery, setDraftQuery] = useState(query);
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastCommittedRef = useRef(query);
+  const onQueryChangeRef = useRef(onQueryChange);
+  onQueryChangeRef.current = onQueryChange;
+  const prevResetVersionRef = useRef(resetVersion);
+
+  const cancelPendingCommit = () => {
+    if (debounceRef.current !== null) {
+      clearTimeout(debounceRef.current);
+      debounceRef.current = null;
+    }
+  };
+
+  useEffect(() => {
+    if (query === lastCommittedRef.current) return;
+    cancelPendingCommit();
+    lastCommittedRef.current = query;
+    setDraftQuery(query);
+  }, [query]);
+
+  useEffect(() => {
+    if (resetVersion === prevResetVersionRef.current) return;
+    prevResetVersionRef.current = resetVersion;
+    cancelPendingCommit();
+    lastCommittedRef.current = '';
+    setDraftQuery('');
+  }, [resetVersion]);
+
+  useEffect(() => cancelPendingCommit, []);
+
+  const commitQueryNow = (next: string) => {
+    cancelPendingCommit();
+    lastCommittedRef.current = next;
+    onQueryChangeRef.current(next);
+  };
+
+  const handleSearchChange = (next: string) => {
+    if (activeTab !== 'catalog') onChangeTab('catalog');
+    setDraftQuery(next);
+    cancelPendingCommit();
+    if (next === '') {
+      if (query !== '' || lastCommittedRef.current !== '') {
+        lastCommittedRef.current = '';
+        onQueryChangeRef.current('');
+      }
+      return;
+    }
+    debounceRef.current = setTimeout(() => {
+      debounceRef.current = null;
+      lastCommittedRef.current = next;
+      onQueryChangeRef.current(next);
+    }, SEARCH_DEBOUNCE_MS);
+  };
   const activePlatforms = platforms.filter((p) => p.count > 0).length || platforms.length;
   const subCount = meta.domains.reduce((acc, d) => acc + d.subcategories.length, 0);
   const syncDate = meta.generated_at ? meta.generated_at.slice(0, 10) : '—';
@@ -122,20 +181,21 @@ export function Hero({
               inputMode="search"
               enterKeyHint="search"
               controller={searchController}
-              value={query}
-              onValueChange={(next) => {
-                if (activeTab !== 'catalog') onChangeTab('catalog');
-                onQueryChange(next);
-              }}
+              value={draftQuery}
+              onValueChange={handleSearchChange}
               onKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) => {
-                if (e.key === 'Escape' && !query) (e.currentTarget as HTMLInputElement).blur();
+                if (e.key === 'Enter' && debounceRef.current !== null) {
+                  commitQueryNow(draftQuery);
+                } else if (e.key === 'Escape' && !draftQuery) {
+                  (e.currentTarget as HTMLInputElement).blur();
+                }
               }}
               aria-label={t(lang, 'heroSearchLabel')}
               placeholder={t(lang, 'searchPlaceholder')}
               clearLabel={t(lang, 'clearSearch')}
               start={<Search aria-hidden="true" />}
               end={
-                query ? undefined : (
+                draftQuery ? undefined : (
                   <kbd
                     aria-hidden="true"
                     className="hidden sm:inline-flex h-6 min-w-6 items-center justify-center rounded-md border px-1.5 font-mono-num text-[11px]"
