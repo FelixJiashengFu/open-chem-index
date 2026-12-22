@@ -28,7 +28,7 @@ export function DomainAtlas({
       aria-label={t(lang, 'allDomains')}
       className="relative max-w-[1360px] w-full mx-auto px-4 sm:px-8 pt-6"
     >
-      <p className="eyebrow mb-3">{t(lang, 'filterByDomain')}</p>
+      <h2 className="eyebrow mb-3">{t(lang, 'filterByDomain')}</h2>
       <div className="flex flex-wrap gap-2">
         <button
           type="button"

@@ -180,6 +180,7 @@ export const UI_TEXT = {
     relActive365: '近一年活跃更新率',
     searchTipsTitle: '检索语法与双语同义词',
     searchTipsBody: '支持结构化操作符与中英同义词联动，例如：',
+    catalogResults: '检索结果',
   },
   en: {
     brandSubtitle: 'Global Multi-Platform Open Chemistry Atlas · 13 Forges & Registries · Auto-Updated Weekly',
@@ -360,6 +361,7 @@ export const UI_TEXT = {
     relActive365: 'Updated Within 365d',
     searchTipsTitle: 'Search Operators & Synonyms',
     searchTipsBody: 'Combine structured filters and ZH/EN terms, e.g.:',
+    catalogResults: 'Catalog Results',
   },
 } as const;
 

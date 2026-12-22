@@ -59,13 +59,15 @@ export function RepoCard({
     <article className="repo-card p-5 rounded-2xl border flex flex-col justify-between gap-3 min-w-0">
       <div className="min-w-0">
         <div className="flex items-start justify-between gap-2">
-          <button
-            type="button"
-            onClick={() => onInspect(repo)}
-            className="text-[15px] font-semibold tracking-tight hover:underline underline-offset-4 text-left cursor-pointer break-all"
-          >
-            <RepoName fullName={repo.fullName} query={query} />
-          </button>
+          <h3 className="min-w-0 text-[15px] font-semibold tracking-tight">
+            <button
+              type="button"
+              onClick={() => onInspect(repo)}
+              className="hover:underline underline-offset-4 text-left cursor-pointer break-all"
+            >
+              <RepoName fullName={repo.fullName} query={query} />
+            </button>
+          </h3>
           {href && (
             <a
               href={href}
