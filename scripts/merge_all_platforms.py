@@ -25,7 +25,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
+import socket
 import sys
 import urllib.parse
 from datetime import datetime, timedelta, timezone
@@ -65,6 +67,135 @@ from taxonomy import (  # noqa: E402
     normalize_source,
     score_chemistry_relevance,
 )
+
+_BAD_SAFE_URL_RE = re.compile(r"[\s\"'`{}\[\]\\\x00-\x1f\x7f]")
+_SAFE_URL_SCHEME_RE = re.compile(r"^[a-z][a-z0-9+.-]*:", re.IGNORECASE)
+_SAFE_URL_TRAILING_RE = re.compile(r"[),.;]+$")
+
+
+def _is_safe_http_url(raw: str | None) -> bool:
+    """Mirror src/data/safeUrl.ts safeHttpUrl() so validHomepagePct matches hydrated repos."""
+    if not raw:
+        return False
+    trimmed = raw.strip()
+    if not trimmed or trimmed.startswith("//") or _BAD_SAFE_URL_RE.search(trimmed):
+        return False
+    trimmed = _SAFE_URL_TRAILING_RE.sub("", trimmed)
+    candidate = trimmed if _SAFE_URL_SCHEME_RE.match(trimmed) else "https://" + trimmed.lstrip("/")
+    try:
+        u = urllib.parse.urlsplit(candidate)
+        if u.scheme.lower() not in ("http", "https"):
+            return False
+        if u.username or u.password:
+            return False
+        host = (u.hostname or "").lower()
+        if not host or "<" in host or ">" in host or ("." not in host and host != "localhost"):
+            return False
+        host.encode("idna")
+        # WHATWG URL: a host whose last non-empty label is numeric is parsed as IPv4 (including shorthand).
+        labels = [lbl for lbl in host.split(".") if lbl]
+        if labels and (labels[-1].isdigit() or labels[-1].startswith("0x")):
+            socket.inet_aton(host)
+        return True
+    except Exception:
+        return False
+
+
+def compute_insights_analytics(verified_records: list[dict[str, Any]]) -> dict[str, Any]:
+    """Precompute the 15 static InsightsView metrics from verified catalog records."""
+    n = len(verified_records)
+    gh_stars: list[int] = []
+    bins = [0] * 10
+    qualities: list[float] = []
+    q_sum = 0.0
+
+    licensed_count = 0
+    identified_lang_count = 0
+    valid_homepage_count = 0
+    multi_channel_count = 0
+    beyond_github_count = 0
+    active365_count = 0
+
+    for r in verified_records:
+        is_non_github = bool((int(r.get("flags", 0)) & 32) or int(r.get("platform_idx", 0)) != 0)
+        if not is_non_github:
+            gh_stars.append(int(r.get("stars", 0)))
+        else:
+            beyond_github_count += 1
+
+        q = round(float(r.get("quality", 0.0)), 1)
+        qualities.append(q)
+        q_sum += q
+        b = min(9, max(0, math.floor(q / 10.0)))
+        bins[b] += 1
+
+        lic = str(r.get("license") or "")
+        if lic and lic != "Unspecified":
+            licensed_count += 1
+        lang = str(r.get("language") or "Other")
+        if lang and lang != "Other":
+            identified_lang_count += 1
+        if _is_safe_http_url(str(r.get("homepage") or "")):
+            valid_homepage_count += 1
+        m = int(r.get("src_mask", 0))
+        if m != 0 and (m & (m - 1)) != 0:
+            multi_channel_count += 1
+        if int(r.get("pushed_days", 9999)) <= 365:
+            active365_count += 1
+
+    gh_stars.sort()
+    n_gh = len(gh_stars)
+    total_stars = sum(gh_stars)
+    weighted_sum = 0
+    niche_count = 0
+    for i, s in enumerate(gh_stars):
+        weighted_sum += (2 * (i + 1) - n_gh - 1) * s
+        if s < 60:
+            niche_count += 1
+
+    gini = weighted_sum / (n_gh * total_stars) if (n_gh > 0 and total_stars > 0) else 0.0
+    top1_count = max(1, math.floor(n_gh * 0.01))
+    top1_stars = sum(gh_stars[max(0, n_gh - top1_count) :])
+    top1_share = (top1_stars / total_stars) * 100.0 if total_stars > 0 else 0.0
+    niche_pct = (niche_count / n_gh) * 100.0 if n_gh > 0 else 0.0
+
+    lorenz_pts: list[list[float]] = [[0, 0]]
+    if n_gh > 0 and total_stars > 0:
+        running = 0
+        samples = 25
+        next_step = 1
+        for i, s in enumerate(gh_stars):
+            running += s
+            frac_x = (i + 1) / n_gh
+            if frac_x >= next_step / samples or i == n_gh - 1:
+                lorenz_pts.append([frac_x, running / total_stars])
+                next_step += 1
+    else:
+        lorenz_pts.append([1, 1])
+
+    qualities.sort()
+    mean_q = q_sum / n if n > 0 else 0.0
+    median_q = qualities[n // 2] if n > 0 else 0.0
+    max_bin = max(1, *bins)
+    denom = max(1, n)
+
+    return {
+        "gini": gini,
+        "top1Share": top1_share,
+        "nichePct": niche_pct,
+        "lorenzPts": lorenz_pts,
+        "bins": bins,
+        "maxBin": max_bin,
+        "meanQ": mean_q,
+        "medianQ": median_q,
+        "licensedPct": (licensed_count / denom) * 100.0,
+        "identifiedLangPct": (identified_lang_count / denom) * 100.0,
+        "validHomepagePct": (valid_homepage_count / denom) * 100.0,
+        "multiChannelPct": (multi_channel_count / denom) * 100.0,
+        "beyondGithubPct": (beyond_github_count / denom) * 100.0,
+        "active365Pct": (active365_count / denom) * 100.0,
+    }
+
 
 V2_FIELDS = [
     "fullName", "desc", "stars", "forks", "langIdx", "licIdx",
@@ -1099,6 +1230,7 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
         "licenses": [{"name": l or "Unspecified", "count": lic_counts.get(l, 0)} for l in lic_list],
         "sources": SOURCES,
         "channel_stats": channel_stats,
+        "insights": compute_insights_analytics(verified_records),
     }
 
     repos_out = {

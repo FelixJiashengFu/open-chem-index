@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { ArrowUpRight, Calendar, Sparkles, Star, Tag, TrendingUp } from 'lucide-react';
 import { metricGlyph } from './MetricValue';
 import { getBilingualDescription } from '../data/bilingualDesc';
+import { resolveInsightsAnalytics } from '../data/insightsAnalytics';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { safeHttpUrl } from '../data/safeUrl';
 import { SOURCE_LABELS, t } from '../i18n/translations';
@@ -283,94 +284,10 @@ export function InsightsView({
     .slice(0, 15);
   const maxSrc = Math.max(1, ...activeSources.map((s) => meta.channel_stats?.[s] || 0));
 
-  const analytics = useMemo(() => {
-    const ghStars = repos
-      .filter((r) => !r.isNonGithub)
-      .map((r) => r.stars)
-      .sort((a, b) => a - b);
-    const nGh = ghStars.length;
-    const totalStars = ghStars.reduce((acc, s) => acc + s, 0);
-    let weightedSum = 0;
-    let nicheCount = 0;
-    for (let i = 0; i < nGh; i++) {
-      weightedSum += (2 * (i + 1) - nGh - 1) * ghStars[i];
-      if (ghStars[i] < 60) nicheCount++;
-    }
-    const gini = nGh > 0 && totalStars > 0 ? weightedSum / (nGh * totalStars) : 0;
-    const top1Count = Math.max(1, Math.floor(nGh * 0.01));
-    const top1Stars = ghStars.slice(nGh - top1Count).reduce((a, b) => a + b, 0);
-    const top1Share = totalStars > 0 ? (top1Stars / totalStars) * 100 : 0;
-    const nichePct = nGh > 0 ? (nicheCount / nGh) * 100 : 0;
-
-    // 25-point Lorenz curve
-    const lorenzPts: [number, number][] = [[0, 0]];
-    if (nGh > 0 && totalStars > 0) {
-      let running = 0;
-      const samples = 25;
-      let nextStep = 1;
-      for (let i = 0; i < nGh; i++) {
-        running += ghStars[i];
-        const fracX = (i + 1) / nGh;
-        if (fracX >= nextStep / samples || i === nGh - 1) {
-          lorenzPts.push([fracX, running / totalStars]);
-          nextStep++;
-        }
-      }
-    } else {
-      lorenzPts.push([1, 1]);
-    }
-
-    // 10-bin Quality Histogram [0,10)..[90,100]
-    const bins = new Array<number>(10).fill(0);
-    let qSum = 0;
-    const qSorted = repos.map((r) => {
-      qSum += r.quality;
-      const b = Math.min(9, Math.max(0, Math.floor(r.quality / 10)));
-      bins[b]++;
-      return r.quality;
-    });
-    qSorted.sort((a, b) => a - b);
-    const meanQ = repos.length > 0 ? qSum / repos.length : 0;
-    const medianQ = repos.length > 0 ? qSorted[Math.floor(repos.length / 2)] : 0;
-    const maxBin = Math.max(1, ...bins);
-
-    // Live metadata reliability & provenance telemetry
-    let licensedCount = 0;
-    let identifiedLangCount = 0;
-    let validHomepageCount = 0;
-    let multiChannelCount = 0;
-    let beyondGithubCount = 0;
-    let active365Count = 0;
-    for (let i = 0; i < repos.length; i++) {
-      const r = repos[i];
-      if (r.license && r.license !== 'Unspecified') licensedCount++;
-      if (r.language && r.language !== 'Other') identifiedLangCount++;
-      if (r.homepage) validHomepageCount++;
-      // Popcount of srcMask >= 2
-      const m = r.srcMask;
-      if (m !== 0 && (m & (m - 1)) !== 0) multiChannelCount++;
-      if (r.isNonGithub) beyondGithubCount++;
-      if (r.pushedDays <= 365) active365Count++;
-    }
-    const denom = Math.max(1, repos.length);
-
-    return {
-      gini,
-      top1Share,
-      nichePct,
-      lorenzPts,
-      bins,
-      maxBin,
-      meanQ,
-      medianQ,
-      licensedPct: (licensedCount / denom) * 100,
-      identifiedLangPct: (identifiedLangCount / denom) * 100,
-      validHomepagePct: (validHomepageCount / denom) * 100,
-      multiChannelPct: (multiChannelCount / denom) * 100,
-      beyondGithubPct: (beyondGithubCount / denom) * 100,
-      active365Pct: (active365Count / denom) * 100,
-    };
-  }, [repos]);
+  const analytics = useMemo(
+    () => resolveInsightsAnalytics(meta, repos),
+    [meta, repos]
+  );
 
   // SVG coordinate helpers for Lorenz chart (viewBox 0 0 360 180)
   const lorenzPath = useMemo(() => {

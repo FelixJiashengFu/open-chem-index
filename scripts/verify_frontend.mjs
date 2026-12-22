@@ -30,6 +30,7 @@ const { hydrateCatalog } = await importTsModule('src/data/loadCatalog.ts');
 const { DEFAULT_FILTERS, filterAndSortRepos } = await importTsModule('src/data/searchEngine.ts');
 const { getBilingualDescription } = await importTsModule('src/data/bilingualDesc.ts');
 const { safeHttpUrl } = await importTsModule('src/data/safeUrl.ts');
+const { computeInsightsAnalytics, resolveInsightsAnalytics } = await importTsModule('src/data/insightsAnalytics.ts');
 
 const metaPath = path.join(root, 'public/data/meta.json');
 const reposPath = path.join(root, 'public/data/repos.json');
@@ -305,6 +306,96 @@ const safeBadTag = safeHttpUrl('<script>alert(1)</script>') === '';
 const safeSiciDoi = safeHttpUrl('https://doi.org/10.1002/(sici)1096-987x(199803)19:4<377::aid-jcc1>3.0.co;2-p').startsWith('https://doi.org/10.1002/');
 if (!safeOk || !safeLocal || !safeBadJs || !safeBadProtoRel || !safeBadAuth || !safeBadNoDot || !safeBadSpace || !safeBadTag || !safeSiciDoi) {
   fail('safeHttpUrl security/sanitization edge check failed');
+}
+
+// 12. Precomputed meta.insights parity and latency guardrails
+if (!meta.insights || typeof meta.insights !== 'object') {
+  fail('meta.insights is missing from public/data/meta.json');
+} else {
+  // Warm V8 JIT before measuring so timings reflect algorithm speed rather than bytecode tier-up
+  const warmupSlice = catalog.repos.slice(0, Math.min(2000, catalog.repos.length));
+  computeInsightsAnalytics(warmupSlice);
+  resolveInsightsAnalytics(meta, catalog.repos);
+
+  const tPre0 = performance.now();
+  const precomputed = resolveInsightsAnalytics(meta, catalog.repos);
+  const preMs = performance.now() - tPre0;
+
+  const metaWithoutInsights = { ...meta };
+  delete metaWithoutInsights.insights;
+
+  let fallback = null;
+  let coldMs = Infinity;
+  let lastColdRepos = null;
+  for (let run = 0; run < 3; run++) {
+    const coldRepos = catalog.repos.slice();
+    const tCold0 = performance.now();
+    const res = resolveInsightsAnalytics(metaWithoutInsights, coldRepos);
+    const dt = performance.now() - tCold0;
+    if (dt < coldMs) coldMs = dt;
+    fallback = res;
+    lastColdRepos = coldRepos;
+  }
+
+  const tWarm0 = performance.now();
+  const warm = resolveInsightsAnalytics(metaWithoutInsights, lastColdRepos);
+  const warmMs = performance.now() - tWarm0;
+
+  const direct = computeInsightsAnalytics(lastColdRepos);
+
+  console.log(
+    `  [insights analytics] precomputed=${preMs.toFixed(4)} ms (<1ms), coldFallback=${coldMs.toFixed(2)} ms (<15ms), warmFallback=${warmMs.toFixed(4)} ms (<1ms)`
+  );
+
+  if (preMs >= 1) {
+    fail(`Precomputed meta.insights resolution took ${preMs.toFixed(4)} ms (limit < 1 ms)`);
+  }
+  if (coldMs >= 15) {
+    fail(`Cold fallback computeInsightsAnalytics took ${coldMs.toFixed(2)} ms (limit < 15 ms)`);
+  }
+  if (warmMs >= 1 || warm !== fallback || direct !== fallback) {
+    fail(`WeakMap-cached fallback resolution failed (warmMs=${warmMs.toFixed(4)} ms)`);
+  }
+
+  const scalarKeys = [
+    'gini',
+    'top1Share',
+    'nichePct',
+    'maxBin',
+    'meanQ',
+    'medianQ',
+    'licensedPct',
+    'identifiedLangPct',
+    'validHomepagePct',
+    'multiChannelPct',
+    'beyondGithubPct',
+    'active365Pct',
+  ];
+  for (const key of scalarKeys) {
+    const a = precomputed[key];
+    const b = fallback[key];
+    if (typeof a !== 'number' || typeof b !== 'number' || Math.abs(a - b) > 1e-9) {
+      fail(`meta.insights.${key} mismatch: precomputed=${a}, fallback=${b}`);
+    }
+  }
+  if (
+    !Array.isArray(precomputed.bins) ||
+    precomputed.bins.length !== fallback.bins.length ||
+    precomputed.bins.some((v, idx) => v !== fallback.bins[idx])
+  ) {
+    fail(`meta.insights.bins mismatch: precomputed=${JSON.stringify(precomputed.bins)}, fallback=${JSON.stringify(fallback.bins)}`);
+  }
+  if (
+    !Array.isArray(precomputed.lorenzPts) ||
+    precomputed.lorenzPts.length !== fallback.lorenzPts.length ||
+    precomputed.lorenzPts.some(
+      (pt, idx) =>
+        Math.abs(pt[0] - fallback.lorenzPts[idx][0]) > 1e-9 ||
+        Math.abs(pt[1] - fallback.lorenzPts[idx][1]) > 1e-9
+    )
+  ) {
+    fail('meta.insights.lorenzPts diverged from fallback computation');
+  }
 }
 
 if (failures.length > 0) {
