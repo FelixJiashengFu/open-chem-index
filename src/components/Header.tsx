@@ -1,5 +1,5 @@
 import { Languages, Moon, Search, Sun } from 'lucide-react';
-import { t } from '../i18n/translations';
+import { t, toBcp47 } from '../i18n/translations';
 import type { Lang, ViewTab } from '../types/catalog';
 import { Column, Divider } from './Frame';
 
@@ -106,7 +106,9 @@ export function Header({ lang, onToggleLang, dark, onToggleTheme, activeTab, onC
           </a>
           <button type="button" onClick={onToggleLang} aria-label={t(lang, 'toggleLang')} title={t(lang, 'toggleLang')} className={iconBtn}>
             <Languages className="w-4 h-4" aria-hidden="true" />
-            <span className="hidden min-[880px]:inline">{zh ? 'EN' : '中文'}</span>
+            <span lang={toBcp47(zh ? 'en' : 'zh')} className="hidden min-[880px]:inline">
+              {zh ? 'EN' : '中文'}
+            </span>
           </button>
           <button
             type="button"

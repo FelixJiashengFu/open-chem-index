@@ -1,11 +1,12 @@
 import { Heart, Quote, Star } from 'lucide-react';
+import { t } from '../i18n/translations';
 import type { Lang, RepoMetric } from '../types/catalog';
 
 /** Localised name of a record's popularity number: GitHub-style stars, paper citations, or Hub likes. */
 export function metricLabel(metric: RepoMetric, lang: Lang): string {
   if (metric === 'citations') return lang === 'zh' ? '被引' : 'Citations';
   if (metric === 'likes') return lang === 'zh' ? '点赞' : 'Likes';
-  return 'Stars';
+  return t(lang, 'starsLabel');
 }
 
 export function MetricIcon({ metric, className }: { metric: RepoMetric; className?: string }) {

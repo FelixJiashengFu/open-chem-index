@@ -17,7 +17,7 @@ import { exportReposAsCsv, filterAndSortRepos } from './data/searchEngine';
 import { useCatalog } from './hooks/useCatalog';
 import { useTheme } from './hooks/useTheme';
 import { useUrlFilters } from './hooks/useUrlFilters';
-import { t } from './i18n/translations';
+import { t, toBcp47 } from './i18n/translations';
 import type { Lang, RepoRecord } from './types/catalog';
 
 const APP_VERSION = __APP_VERSION__;
@@ -93,7 +93,7 @@ export function App() {
   }, [bilingualDesc]);
 
   useEffect(() => {
-    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.documentElement.lang = toBcp47(lang);
     try {
       localStorage.setItem('oci_lang', lang);
     } catch {

@@ -1,4 +1,4 @@
-import { t } from '../i18n/translations';
+import { t, toBcp47 } from '../i18n/translations';
 import type { CatalogMeta, Lang, ViewTab } from '../types/catalog';
 import { Column, Divider } from './Frame';
 
@@ -115,6 +115,7 @@ export function SiteFooter({ lang, version, meta, onChangeTab, onToggleLang }: S
             <button
               key={l}
               type="button"
+              lang={toBcp47(l)}
               aria-pressed={lang === l}
               onClick={() => lang !== l && onToggleLang()}
               className="press rounded-full px-2.5 py-1 font-medium cursor-pointer"

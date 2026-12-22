@@ -85,6 +85,10 @@ export const UI_TEXT = {
     platformLabel: '托管平台',
     releaseLabel: '版本 / 标识',
     createdLabel: '发布日期',
+    starsLabel: '星标',
+    forksLabel: '复刻',
+    languageLabel: '编程语言',
+    licenseLabel: '开源协议',
     allTopics: '主题标签',
     allDomainsLabel: '所属领域与子方向',
     discoveryChannels: '采集召回通道',
@@ -265,6 +269,10 @@ export const UI_TEXT = {
     platformLabel: 'Platform',
     releaseLabel: 'Version / Tag',
     createdLabel: 'Published',
+    starsLabel: 'Stars',
+    forksLabel: 'Forks',
+    languageLabel: 'Language',
+    licenseLabel: 'License',
     allTopics: 'Topics',
     allDomainsLabel: 'Domains & Subcategories',
     discoveryChannels: 'Discovery Provenance',
@@ -394,6 +402,10 @@ export const SOURCE_LABELS: Record<string, { zh: string; en: string }> = {
 };
 
 export type TextKey = keyof typeof UI_TEXT['zh'];
+
+export function toBcp47(lang: Lang): 'zh-CN' | 'en' {
+  return lang === 'zh' ? 'zh-CN' : 'en';
+}
 
 export function t(lang: Lang, key: TextKey, vars?: Record<string, string | number>): string {
   let text: string = UI_TEXT[lang][key];

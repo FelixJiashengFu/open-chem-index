@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { ArrowUpRight, Calendar, Sparkles, Star, Tag, TrendingUp } from 'lucide-react';
 import { metricGlyph } from './MetricValue';
-import { getBilingualDescription } from '../data/bilingualDesc';
+import { BilingualDescription } from './BilingualDescription';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { safeHttpUrl } from '../data/safeUrl';
 import { SOURCE_LABELS, t } from '../i18n/translations';
@@ -76,40 +76,18 @@ function DigestColumn({
                   <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
               </div>
-              {(() => {
-                const matched = repoByName.get(item.full_name.toLowerCase());
-                const bi = matched
-                  ? getBilingualDescription(matched, catalog, catalog.descZhMap)
-                  : { zh: item.desc || '—', en: '' };
-                const primary = lang === 'zh' ? bi.zh : bi.en || bi.zh;
-                const secondary = bilingualDesc
-                  ? lang === 'zh'
-                    ? bi.en && bi.en !== bi.zh
-                      ? bi.en
-                      : ''
-                    : bi.zh && bi.zh !== bi.en
-                    ? bi.zh
-                    : ''
-                  : '';
-                return (
-                  <div className="mt-1 space-y-0.5">
-                    <p
-                      className="line-clamp-2 break-words [overflow-wrap:anywhere]"
-                      style={{ color: 'var(--text-primary)' }}
-                    >
-                      {primary || '—'}
-                    </p>
-                    {secondary && (
-                      <p
-                        className="line-clamp-1 text-[11px] break-words [overflow-wrap:anywhere]"
-                        style={{ color: 'var(--text-muted)' }}
-                      >
-                        {secondary}
-                      </p>
-                    )}
-                  </div>
-                );
-              })()}
+              <BilingualDescription
+                repo={repoByName.get(item.full_name.toLowerCase())}
+                fallbackDesc={item.desc}
+                catalog={catalog}
+                lang={lang}
+                bilingualDesc={bilingualDesc}
+                showBadge={false}
+                emptyFallback="—"
+                className="mt-1 space-y-0.5"
+                primaryClassName="line-clamp-2 break-words [overflow-wrap:anywhere]"
+                secondaryClassName="line-clamp-1 text-[11px] break-words [overflow-wrap:anywhere]"
+              />
               <div
                 className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono-num text-[11px]"
                 style={{ color: 'var(--text-muted)' }}
