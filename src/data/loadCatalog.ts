@@ -39,6 +39,27 @@ const DEFAULT_GITHUB_PLATFORM: PlatformMeta = {
 // Generic GitHub discovery channels excluded from keyword searchMetaLower to avoid noisy hits
 const GENERIC_SOURCES = new Set(['topic', 'readme', 'org', 'seed', 'awesome']);
 
+/** Parse a 10-char YYYY-MM-DD date into a sortable YYYYMMDD integer (0 for empty/malformed). */
+export function parseCreatedDateNum(s: string): number {
+  if (s.length !== 10 || s.charCodeAt(4) !== 45 || s.charCodeAt(7) !== 45) return 0;
+  const y0 = s.charCodeAt(0) - 48;
+  const y1 = s.charCodeAt(1) - 48;
+  const y2 = s.charCodeAt(2) - 48;
+  const y3 = s.charCodeAt(3) - 48;
+  const m0 = s.charCodeAt(5) - 48;
+  const m1 = s.charCodeAt(6) - 48;
+  const d0 = s.charCodeAt(8) - 48;
+  const d1 = s.charCodeAt(9) - 48;
+  if (
+    (y0 | y1 | y2 | y3 | m0 | m1 | d0 | d1) < 0 ||
+    y0 > 9 || y1 > 9 || y2 > 9 || y3 > 9 ||
+    m0 > 9 || m1 > 9 || d0 > 9 || d1 > 9
+  ) {
+    return 0;
+  }
+  return ((y0 * 1000 + y1 * 100 + y2 * 10 + y3) * 100 + (m0 * 10 + m1)) * 100 + (d0 * 10 + d1);
+}
+
 export function hydrateCatalog(
   meta: CatalogMeta,
   raw: RawReposJson,
@@ -136,6 +157,7 @@ export function hydrateCatalog(
     const licIdx = Number(row[5] || 0);
     const pushedDays = Number(row[6] ?? 9999);
     const createdDate = String(row[7] || '');
+    const createdDateNum = parseCreatedDateNum(createdDate);
     const flags = Number(row[8] || 0);
     const primaryDomIdx = Number(row[9] || 0);
     const domMask = Number(row[10] || 0);
@@ -219,6 +241,7 @@ export function hydrateCatalog(
       licenseLower,
       pushedDays,
       createdDate,
+      createdDateNum,
       flags,
       isArchived: (flags & 1) !== 0,
       isNew: (flags & 2) !== 0,

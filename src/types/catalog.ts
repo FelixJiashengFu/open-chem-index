@@ -84,6 +84,7 @@ export interface RepoRecord {
   licenseLower: string;
   pushedDays: number;
   createdDate: string;
+  createdDateNum: number;
   flags: number;
   isArchived: boolean;
   isNew: boolean;
