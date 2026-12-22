@@ -1,5 +1,5 @@
 import type { FilterState, RepoRecord } from '../types/catalog';
-import type { LoadedCatalog } from './loadCatalog';
+import type { LoadedCatalog, SearchTextChunk } from './loadCatalog';
 
 const SYSTEMS_LANGS = new Set(['rust', 'julia', 'c++', 'c', 'zig', 'fortran']);
 
@@ -176,6 +176,248 @@ export const DEFAULT_FILTERS: FilterState = {
   pageSize: 30,
 };
 
+interface CompiledTermGroup {
+  /** Variants left after dropping any that contain a shorter variant */
+  minimal: string[];
+  textHit: Uint8Array;
+  domBits: number;
+  subHit: Uint8Array;
+  anySub: boolean;
+  platHit: Uint8Array;
+  srcBits: number;
+  langHit: Uint8Array;
+  /** False when no field, subfield, platform, registry or language label matched: only textHit counts */
+  anyLabel: boolean;
+}
+
+/** Sets out[id] = 1 for every record whose own text contains needle: one native scan per chunk. */
+function markTextHits(chunks: SearchTextChunk[], needle: string, out: Uint8Array): void {
+  const wideNeedle = /[^\u0000-\u00ff]/.test(needle);
+  for (let c = 0; c < chunks.length; c++) {
+    const { text, starts, ids, wide } = chunks[c];
+    if (wideNeedle && !wide) continue;
+    const last = starts.length - 1;
+    let pos = text.indexOf(needle);
+    while (pos !== -1) {
+      let lo = 0;
+      let hi = last;
+      while (lo < hi) {
+        const mid = (lo + hi + 1) >> 1;
+        if (starts[mid] <= pos) lo = mid;
+        else hi = mid - 1;
+      }
+      out[ids[lo]] = 1;
+      if (lo === last) break;
+      pos = text.indexOf(needle, starts[lo + 1]);
+    }
+  }
+}
+
+function anyVariantIn(label: string, variants: string[]): boolean {
+  for (let v = 0; v < variants.length; v++) {
+    if (label.includes(variants[v])) return true;
+  }
+  return false;
+}
+
+/** Record id's own text, as a slice of its chunk (no copy in V8). */
+function recordTextOf(catalog: LoadedCatalog, id: number): string {
+  const chunk = catalog.searchText[catalog.textChunk[id]];
+  const k = catalog.textSlot[id];
+  const end = k + 1 < chunk.starts.length ? chunk.starts[k + 1] - 1 : chunk.text.length;
+  return chunk.text.slice(chunk.starts[k], end);
+}
+
+// Narrow to candidate records once they are under 1/6 of the catalog: per-record tests beat a full scan there
+const NARROW_SCAN_RATIO = 6;
+
+let candidateScratch = new Int32Array(0);
+function getCandidateBuffer(len: number): Int32Array {
+  if (candidateScratch.length < len) candidateScratch = new Int32Array(len);
+  return candidateScratch;
+}
+
+function collectMetadataCandidates(
+  list: RepoRecord[],
+  buf: Int32Array,
+  excludeArchived: boolean,
+  hasOtherMetaFilter: boolean,
+  domBit: number,
+  opDomainBit: number,
+  subIdx: number | undefined,
+  platIdx: number | undefined,
+  opPlatIdx: number | undefined,
+  srcBit: number,
+  langFilterIdx: number,
+  langFilterStr: string,
+  opLang: string,
+  licFilter: string,
+  opLicense: string,
+  hasStarOp: boolean,
+  starsMin: number,
+  starsMax: number,
+  preset: FilterState['preset'],
+  starsBucket: FilterState['stars'],
+  maxPushed: number,
+): number {
+  let n = 0;
+  if (!hasOtherMetaFilter) {
+    for (let i = 0; i < list.length; i++) {
+      if (!list[i].isArchived) buf[n++] = i;
+    }
+    return n;
+  }
+  for (let i = 0; i < list.length; i++) {
+    const r = list[i];
+    if (excludeArchived && r.isArchived) continue;
+    if (domBit && (r.domMask & domBit) === 0) continue;
+    if (opDomainBit && (r.domMask & opDomainBit) === 0) continue;
+    if (subIdx !== undefined && !r.subIdxs.includes(subIdx)) continue;
+    if (platIdx !== undefined && r.platformIdx !== platIdx) continue;
+    if (opPlatIdx !== undefined && r.platformIdx !== opPlatIdx) continue;
+    if (srcBit && (r.srcMask & srcBit) === 0) continue;
+    if (langFilterIdx >= 0 && r.langIdx !== langFilterIdx) continue;
+    if (langFilterStr && r.langLower !== langFilterStr) continue;
+    if (opLang && (opLang.length < 3 ? r.langLower !== opLang : !r.langLower.includes(opLang))) continue;
+    if (licFilter && r.licenseLower !== licFilter) continue;
+    if (opLicense && r.licenseLower !== opLicense && !r.licenseLower.includes(opLicense)) continue;
+    // `stars` holds citations for papers: star filters only apply to repository stars / likes.
+    const sv = r.metric === 'citations' ? -1 : r.stars;
+    if (hasStarOp && (sv < 0 || sv < starsMin || sv > starsMax)) continue;
+    if (preset !== 'all') {
+      switch (preset) {
+        case 'beyond-github':
+          if (!r.isNonGithub) continue;
+          break;
+        case 'niche':
+          if (!r.isNicheGem) continue;
+          break;
+        case 'new':
+          if (!r.isNew) continue;
+          break;
+        case 'active90':
+          if (r.pushedDays > 90 || r.isArchived) continue;
+          break;
+        case 'joss':
+          if (!r.isJoss) continue;
+          break;
+        case 'systems':
+          if (!SYSTEMS_LANGS.has(r.langLower)) continue;
+          break;
+        case 'awesome':
+          if (!r.isAwesome) continue;
+          break;
+      }
+    }
+    if (starsBucket !== 'all') {
+      switch (starsBucket) {
+        case '500+':
+          if (sv < 500) continue;
+          break;
+        case '100-499':
+          if (sv < 100 || sv > 499) continue;
+          break;
+        case '20-99':
+          if (sv < 20 || sv > 99) continue;
+          break;
+        case '1-19':
+          if (sv < 1 || sv > 19) continue;
+          break;
+      }
+    }
+    if (r.pushedDays > maxPushed) continue;
+    buf[n++] = r.id;
+  }
+  return n;
+}
+
+/** A record matches a term group through a label (field, subfield, platform, registry, language) or its text. */
+function groupMatches(cg: CompiledTermGroup, r: RepoRecord): boolean {
+  const effDom = r.domMask !== 0 ? r.domMask : 1 << r.primaryDomIdx;
+  if (
+    (cg.domBits & effDom) !== 0 ||
+    cg.platHit[r.platformIdx] === 1 ||
+    (cg.srcBits & r.srcMask) !== 0 ||
+    cg.langHit[r.langIdx] === 1
+  ) {
+    return true;
+  }
+  if (cg.anySub) {
+    for (let k = 0; k < r.subIdxs.length; k++) {
+      if (cg.subHit[r.subIdxs[k]] === 1) return true;
+    }
+  }
+  return cg.textHit[r.id] === 1;
+}
+
+function compileTermGroup(
+  variants: string[],
+  catalog: LoadedCatalog,
+  candidates: Int32Array | null,
+): CompiledTermGroup {
+  const labels = catalog.searchLabels;
+  // A variant that contains another variant only matches records the shorter one already matches
+  const minimal = variants.filter((v, i) => !variants.some((u, j) => j !== i && u !== v && v.includes(u)));
+  const textHit = new Uint8Array(catalog.repos.length);
+  if (candidates === null) {
+    for (const v of minimal) markTextHits(catalog.searchText, v, textHit);
+  } else {
+    const isWide = minimal.map((v) => /[^\u0000-\u00ff]/.test(v));
+    const chunks = catalog.searchText;
+    const textChunk = catalog.textChunk;
+    const textSlot = catalog.textSlot;
+    for (let c = 0; c < candidates.length; c++) {
+      const id = candidates[c];
+      const chunk = chunks[textChunk[id]];
+      const k = textSlot[id];
+      const end = k + 1 < chunk.starts.length ? chunk.starts[k + 1] - 1 : chunk.text.length;
+      const text = chunk.text.slice(chunk.starts[k], end);
+      for (let v = 0; v < minimal.length; v++) {
+        if (isWide[v] && !chunk.wide) continue;
+        if (text.includes(minimal[v])) {
+          textHit[id] = 1;
+          break;
+        }
+      }
+    }
+  }
+  let domBits = 0;
+  for (let i = 0; i < labels.domains.length; i++) {
+    if (anyVariantIn(labels.domains[i], variants)) domBits |= 1 << i;
+  }
+  const subHit = new Uint8Array(labels.subs.length);
+  let anySub = false;
+  for (let i = 0; i < labels.subs.length; i++) {
+    if (anyVariantIn(labels.subs[i], variants)) {
+      subHit[i] = 1;
+      anySub = true;
+    }
+  }
+  const platHit = new Uint8Array(labels.platforms.length);
+  let anyPlat = false;
+  for (let i = 0; i < labels.platforms.length; i++) {
+    if (anyVariantIn(labels.platforms[i], variants)) {
+      platHit[i] = 1;
+      anyPlat = true;
+    }
+  }
+  let srcBits = 0;
+  for (let i = 0; i < labels.registrySources.length; i++) {
+    const entry = labels.registrySources[i];
+    if (anyVariantIn(entry.token, variants)) srcBits |= entry.bit;
+  }
+  const langHit = new Uint8Array(labels.langs.length);
+  let anyLang = false;
+  for (let i = 0; i < labels.langs.length; i++) {
+    if (anyVariantIn(labels.langs[i], variants)) {
+      langHit[i] = 1;
+      anyLang = true;
+    }
+  }
+  const anyLabel = domBits !== 0 || anySub || srcBits !== 0 || anyPlat || anyLang;
+  return { minimal, textHit, domBits, subHit, anySub, platHit, srcBits, langHit, anyLabel };
+}
+
 export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState): RepoRecord[] {
   const pq = parseSearchQuery(filters.q, catalog);
   if (pq.opDomainImpossible) return [];
@@ -205,6 +447,20 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
   const srcBit = srcIdx !== undefined ? 1 << srcIdx : 0;
 
   const langFilter = filters.lang ? filters.lang.toLowerCase() : '';
+  let langFilterIdx = -1;
+  let langFilterStr = '';
+  if (langFilter) {
+    const langs = catalog.searchLabels.langs;
+    const idx = langs.indexOf(langFilter);
+    if (idx === -1) {
+      if (langFilter !== 'other') return [];
+      langFilterStr = langFilter;
+    } else if (langFilter !== 'other' && langs.lastIndexOf(langFilter) === idx) {
+      langFilterIdx = idx;
+    } else {
+      langFilterStr = langFilter;
+    }
+  }
   const licFilter = filters.license ? filters.license.toLowerCase() : '';
 
   const out: RepoRecord[] = [];
@@ -212,109 +468,160 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
   const termGroupCount = pq.termGroups.length;
   const negCount = pq.negTerms.length;
   const hasStarOp = pq.starsMin >= 0 || pq.starsMax < Infinity;
+  const excludeArchived = filters.hideArchived || pq.excludeArchivedOp;
+  const hasOtherMetaFilter =
+    domBit !== 0 ||
+    pq.opDomainBit !== 0 ||
+    subIdx !== undefined ||
+    platIdx !== undefined ||
+    opPlatIdx !== undefined ||
+    srcBit !== 0 ||
+    langFilter !== '' ||
+    pq.opLang !== '' ||
+    licFilter !== '' ||
+    pq.opLicense !== '' ||
+    hasStarOp ||
+    filters.preset !== 'all' ||
+    filters.stars !== 'all' ||
+    filters.freshness !== 'all';
+  const hasMetaFilter = excludeArchived || hasOtherMetaFilter;
 
-  for (let i = 0; i < list.length; i++) {
-    const r = list[i];
+  const preset = filters.preset;
+  const starsBucket = filters.stars;
+  const freshness = filters.freshness;
+  const maxPushed =
+    freshness === '30d' ? 30 : freshness === '180d' ? 180 : freshness === '365d' ? 365 : Infinity;
 
-    if ((filters.hideArchived || pq.excludeArchivedOp) && r.isArchived) continue;
-    if (domBit && (r.domMask & domBit) === 0) continue;
-    if (pq.opDomainBit && (r.domMask & pq.opDomainBit) === 0) continue;
-    if (subIdx !== undefined && !r.subIdxs.includes(subIdx)) continue;
-    if (platIdx !== undefined && r.platformIdx !== platIdx) continue;
-    if (opPlatIdx !== undefined && r.platformIdx !== opPlatIdx) continue;
-    if (srcBit && (r.srcMask & srcBit) === 0) continue;
-    if (langFilter && r.langLower !== langFilter) continue;
-    if (pq.opLang && (pq.opLang.length < 3 ? r.langLower !== pq.opLang : !r.langLower.includes(pq.opLang))) continue;
-    if (licFilter && r.licenseLower !== licFilter) continue;
-    if (pq.opLicense && r.licenseLower !== pq.opLicense && !r.licenseLower.includes(pq.opLicense)) continue;
-    // `stars` holds citations for papers: star filters only apply to repository stars / likes.
-    const sv = r.metric === 'citations' ? -1 : r.stars;
-    if (hasStarOp && (sv < 0 || sv < pq.starsMin || sv > pq.starsMax)) continue;
-
-    // Quick preset
-    switch (filters.preset) {
-      case 'beyond-github':
-        if (!r.isNonGithub) continue;
-        break;
-      case 'niche':
-        if (!r.isNicheGem) continue;
-        break;
-      case 'new':
-        if (!r.isNew) continue;
-        break;
-      case 'active90':
-        if (r.pushedDays > 90 || r.isArchived) continue;
-        break;
-      case 'joss':
-        if (!r.isJoss) continue;
-        break;
-      case 'systems':
-        if (!SYSTEMS_LANGS.has(r.langLower)) continue;
-        break;
-      case 'awesome':
-        if (!r.isAwesome) continue;
-        break;
+  if (termGroupCount === 0 && negCount === 0) {
+    if (!hasMetaFilter) {
+      for (let i = 0; i < list.length; i++) out.push(list[i]);
+    } else {
+      const buf = getCandidateBuffer(list.length);
+      const n = collectMetadataCandidates(
+        list, buf, excludeArchived, hasOtherMetaFilter, domBit, pq.opDomainBit, subIdx, platIdx, opPlatIdx, srcBit,
+        langFilterIdx, langFilterStr, pq.opLang, licFilter, pq.opLicense, hasStarOp, pq.starsMin, pq.starsMax,
+        preset, starsBucket, maxPushed,
+      );
+      for (let i = 0; i < n; i++) out.push(list[buf[i]]);
     }
-
-    // Star buckets
-    switch (filters.stars) {
-      case '500+':
-        if (sv < 500) continue;
-        break;
-      case '100-499':
-        if (sv < 100 || sv > 499) continue;
-        break;
-      case '20-99':
-        if (sv < 20 || sv > 99) continue;
-        break;
-      case '1-19':
-        if (sv < 1 || sv > 19) continue;
-        break;
-    }
-
-    // Freshness
-    if (filters.freshness === '30d' && r.pushedDays > 30) continue;
-    if (filters.freshness === '180d' && r.pushedDays > 180) continue;
-    if (filters.freshness === '365d' && r.pushedDays > 365) continue;
-
-    if (negCount > 0) {
-      let hitNeg = false;
-      for (let n = 0; n < negCount; n++) {
-        const neg = pq.negTerms[n];
-        if (
-          r.fullNameLower.includes(neg) ||
-          r.descLower.includes(neg) ||
-          r.topicsLower.includes(neg)
-        ) {
-          hitNeg = true;
+  } else {
+    let candidates: Int32Array | null = null;
+    const deferredArchiveOnly = excludeArchived && !hasOtherMetaFilter;
+    if (hasOtherMetaFilter) {
+      const buf = getCandidateBuffer(list.length);
+      const n = collectMetadataCandidates(
+        list, buf, excludeArchived, hasOtherMetaFilter, domBit, pq.opDomainBit, subIdx, platIdx, opPlatIdx, srcBit,
+        langFilterIdx, langFilterStr, pq.opLang, licFilter, pq.opLicense, hasStarOp, pq.starsMin, pq.starsMax,
+        preset, starsBucket, maxPushed,
+      );
+      if (n === 0) return [];
+      candidates = buf.subarray(0, n);
+    } else if (deferredArchiveOnly) {
+      let anyActive = false;
+      for (let i = 0; i < list.length; i++) {
+        if (!list[i].isArchived) {
+          anyActive = true;
           break;
         }
       }
-      if (hitNeg) continue;
+      if (!anyActive) return [];
     }
 
-    // Multi-term keyword + bilingual synonym match across pre-joined searchAllLower haystack
-    if (termGroupCount > 0) {
-      const hay = r.searchAllLower;
-      let matchedAll = true;
-      for (let g = 0; g < termGroupCount; g++) {
-        const variants = pq.termGroups[g];
-        let matchedGroup = false;
-        for (let v = 0; v < variants.length; v++) {
-          if (hay.includes(variants[v])) {
-            matchedGroup = true;
-            break;
+    for (let g = 0; g < termGroupCount; g++) {
+      const narrow = candidates !== null && candidates.length * NARROW_SCAN_RATIO < list.length;
+      const cg = compileTermGroup(pq.termGroups[g], catalog, narrow ? candidates : null);
+      if (candidates === null) {
+        const buf = getCandidateBuffer(list.length);
+        let n = 0;
+        if (!cg.anyLabel) {
+          const hit = cg.textHit;
+          if (deferredArchiveOnly) {
+            for (let id = 0; id < hit.length; id++) {
+              if (hit[id] === 1 && !list[id].isArchived) buf[n++] = id;
+            }
+          } else {
+            for (let id = 0; id < hit.length; id++) {
+              if (hit[id] === 1) buf[n++] = id;
+            }
+          }
+        } else if (deferredArchiveOnly) {
+          for (let i = 0; i < list.length; i++) {
+            const r = list[i];
+            if (!r.isArchived && groupMatches(cg, r)) buf[n++] = r.id;
+          }
+        } else {
+          for (let i = 0; i < list.length; i++) {
+            if (groupMatches(cg, list[i])) buf[n++] = list[i].id;
           }
         }
-        if (!matchedGroup) {
-          matchedAll = false;
-          break;
+        if (n === 0) return [];
+        candidates = buf.subarray(0, n);
+      } else {
+        let n = 0;
+        if (!cg.anyLabel) {
+          const hit = cg.textHit;
+          for (let c = 0; c < candidates.length; c++) {
+            const id = candidates[c];
+            if (hit[id] === 1) candidates[n++] = id;
+          }
+        } else {
+          for (let c = 0; c < candidates.length; c++) {
+            const id = candidates[c];
+            if (groupMatches(cg, list[id])) candidates[n++] = id;
+          }
         }
+        if (n === 0) return [];
+        candidates = candidates.subarray(0, n);
       }
-      if (!matchedAll) continue;
     }
 
-    out.push(r);
+    if (negCount > 0) {
+      if (candidates !== null && candidates.length * NARROW_SCAN_RATIO < list.length) {
+        let n = 0;
+        for (let c = 0; c < candidates.length; c++) {
+          const id = candidates[c];
+          const text = recordTextOf(catalog, id);
+          let excluded = false;
+          for (let k = 0; k < negCount; k++) {
+            if (text.includes(pq.negTerms[k])) {
+              excluded = true;
+              break;
+            }
+          }
+          if (!excluded) candidates[n++] = id;
+        }
+        if (n === 0) return [];
+        candidates = candidates.subarray(0, n);
+      } else {
+        const negHit = new Uint8Array(list.length);
+        for (const neg of pq.negTerms) markTextHits(catalog.searchText, neg, negHit);
+        if (candidates !== null) {
+          let n = 0;
+          for (let c = 0; c < candidates.length; c++) {
+            const id = candidates[c];
+            if (negHit[id] !== 1) candidates[n++] = id;
+          }
+          if (n === 0) return [];
+          candidates = candidates.subarray(0, n);
+        } else if (deferredArchiveOnly) {
+          for (let i = 0; i < list.length; i++) {
+            const r = list[i];
+            if (negHit[r.id] !== 1 && !r.isArchived) out.push(r);
+          }
+        } else {
+          for (let i = 0; i < list.length; i++) {
+            const r = list[i];
+            if (negHit[r.id] !== 1) out.push(r);
+          }
+        }
+      }
+    }
+
+    if (candidates !== null) {
+      for (let c = 0; c < candidates.length; c++) {
+        out.push(list[candidates[c]]);
+      }
+    }
   }
 
   // Sort

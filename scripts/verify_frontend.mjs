@@ -293,6 +293,53 @@ for (const zhQ of ['核磁', '机器学习势', '电池', '逆合成']) {
   }
 }
 
+// 10b. Metadata-first prefiltering: zero metadata candidates must perform zero searchText chunk scans,
+//      and narrowed filtered+negated queries must match the unfiltered scan filtered by metadata.
+{
+  let chunkTextReads = 0;
+  const guardedCatalog = {
+    ...catalog,
+    searchText: catalog.searchText.map((c) => ({
+      ids: c.ids,
+      starts: c.starts,
+      wide: c.wide,
+      get text() {
+        chunkTextReads++;
+        return c.text;
+      },
+    })),
+  };
+  const emptyCombo = filterAndSortRepos(guardedCatalog, {
+    ...DEFAULT_FILTERS,
+    preset: 'niche',
+    stars: '500+',
+    q: 'molecular dynamics force -awesome',
+  });
+  if (emptyCombo.length !== 0 || chunkTextReads !== 0) {
+    fail(`Zero-candidate metadata query performed ${chunkTextReads} chunk text scan(s) (expected 0)`);
+  }
+  const lang5 = meta.languages[5]?.name || 'JavaScript';
+  const filteredIds = filterAndSortRepos(catalog, {
+    ...DEFAULT_FILTERS,
+    lang: lang5,
+    q: 'molecular dynamics -awesome',
+  }).map((r) => r.id);
+  const unfilteredIds = filterAndSortRepos(catalog, {
+    ...DEFAULT_FILTERS,
+    q: 'molecular dynamics -awesome',
+  })
+    .filter((r) => r.langLower === lang5.toLowerCase())
+    .map((r) => r.id);
+  if (
+    filteredIds.length !== unfilteredIds.length ||
+    filteredIds.some((id, idx) => id !== unfilteredIds[idx])
+  ) {
+    fail(`Metadata-first filtered search diverged from unfiltered scan (${filteredIds.length} vs ${unfilteredIds.length})`);
+  } else {
+    console.log(`  [metadata-first prefilter] 0 scans on empty metadata; exact match (${filteredIds.length} hits for lang=${lang5})`);
+  }
+}
+
 // 11. safeHttpUrl hardening edge cases
 const safeOk = safeHttpUrl('https://rdkit.org/docs/') === 'https://rdkit.org/docs/';
 const safeLocal = safeHttpUrl('http://localhost:3000/app') === 'http://localhost:3000/app';
