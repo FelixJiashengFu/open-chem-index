@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createInputController } from '@ui-sdk/react/input';
 import { DomainAtlas } from './components/DomainAtlas';
 import { FilterSidebar } from './components/FilterSidebar';
@@ -54,11 +54,17 @@ export function App() {
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [searchController] = useState(createInputController);
   const searchAnchorRef = useRef<HTMLDivElement>(null);
+  const [searchResetVersion, setSearchResetVersion] = useState(0);
 
-  const openSearch = () => {
+  const handleResetFilters = useCallback(() => {
+    setSearchResetVersion((v) => v + 1);
+    resetFilters();
+  }, [resetFilters]);
+
+  const openSearch = useCallback(() => {
     searchAnchorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     searchController.focus();
-  };
+  }, [searchController]);
 
   // "/" or Ctrl/Cmd+K focuses the hero search from anywhere
   useEffect(() => {
@@ -72,7 +78,7 @@ export function App() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  });
+  }, [openSearch]);
   const [inspectedRepo, setInspectedRepo] = useState<RepoRecord | null>(null);
   const [bilingualDesc, setBilingualDesc] = useState<boolean>(() => {
     try {
@@ -101,10 +107,55 @@ export function App() {
     }
   }, [lang]);
 
+  const {
+    q: filterQ,
+    domain: filterDomain,
+    sub: filterSub,
+    platform: filterPlatform,
+    preset: filterPreset,
+    lang: filterLang,
+    stars: filterStars,
+    freshness: filterFreshness,
+    hideArchived: filterHideArchived,
+    source: filterSource,
+    license: filterLicense,
+    sort: filterSort,
+  } = filters;
+
   const filteredRepos = useMemo(() => {
     if (!catalog) return [];
-    return filterAndSortRepos(catalog, filters);
-  }, [catalog, filters]);
+    return filterAndSortRepos(catalog, {
+      q: filterQ,
+      domain: filterDomain,
+      sub: filterSub,
+      platform: filterPlatform,
+      preset: filterPreset,
+      lang: filterLang,
+      stars: filterStars,
+      freshness: filterFreshness,
+      hideArchived: filterHideArchived,
+      source: filterSource,
+      license: filterLicense,
+      sort: filterSort,
+      viewMode: 'list',
+      page: 1,
+      pageSize: 30,
+    });
+  }, [
+    catalog,
+    filterQ,
+    filterDomain,
+    filterSub,
+    filterPlatform,
+    filterPreset,
+    filterLang,
+    filterStars,
+    filterFreshness,
+    filterHideArchived,
+    filterSource,
+    filterLicense,
+    filterSort,
+  ]);
 
   const totalPages = Math.max(1, Math.ceil(filteredRepos.length / filters.pageSize));
   const safePage = Math.min(filters.page, totalPages);
@@ -155,7 +206,7 @@ export function App() {
 
   const goHome = () => {
     setActiveTab('catalog');
-    resetFilters();
+    handleResetFilters();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -203,6 +254,7 @@ export function App() {
             onChangeTab={setActiveTab}
             query={filters.q}
             onQueryChange={(q) => updateFilters({ q })}
+            resetVersion={searchResetVersion}
             searchController={searchController}
             searchAnchorRef={searchAnchorRef}
             onSelectNiche={() => {
@@ -239,7 +291,7 @@ export function App() {
                   lang={lang}
                   version={APP_VERSION}
                   onUpdate={(patch) => updateFilters(patch)}
-                  onReset={resetFilters}
+                  onReset={handleResetFilters}
                   mobileOpen={mobileFiltersOpen}
                   onCloseMobile={() => setMobileFiltersOpen(false)}
                 />
@@ -261,7 +313,7 @@ export function App() {
                   />
 
                   {pageSlice.length === 0 ? (
-                    <EmptyView lang={lang} onReset={resetFilters} />
+                    <EmptyView lang={lang} onReset={handleResetFilters} />
                   ) : filters.viewMode === 'list' ? (
                     <div className="space-y-3">
                       {pageSlice.map((repo) => (
