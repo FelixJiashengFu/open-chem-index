@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { ArrowUpRight, Calendar, Sparkles, Star, Tag, TrendingUp } from 'lucide-react';
-import { metricGlyph } from './MetricValue';
+import { MetricCounter, weeklyDeltaLabel } from './MetricValue';
 import { getBilingualDescription } from '../data/bilingualDesc';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { safeHttpUrl } from '../data/safeUrl';
@@ -119,21 +119,31 @@ function DigestColumn({
                     {item.platform}
                   </span>
                 )}
-                {(!item.platform || item.platform === 'github' || item.stars > 0) && (
-                  <span>
-                    {metricGlyph(
-                      item.platform === 'journals' || item.full_name.startsWith('biotools/')
-                        ? 'citations'
-                        : item.platform === 'huggingface'
-                          ? 'likes'
-                          : 'stars',
-                    )}{' '}
-                    {item.stars.toLocaleString()}
-                  </span>
-                )}
-                {item.stars_delta > 0 && (
-                  <span style={{ color: 'var(--accent-teal)' }}>+{item.stars_delta}</span>
-                )}
+                {(() => {
+                  const digestMetric =
+                    item.platform === 'journals' || item.full_name.startsWith('biotools/')
+                      ? 'citations'
+                      : item.platform === 'huggingface'
+                        ? 'likes'
+                        : 'stars';
+                  if (!item.platform || item.platform === 'github' || item.stars > 0) {
+                    return (
+                      <MetricCounter
+                        metric={digestMetric}
+                        value={item.stars}
+                        delta={item.stars_delta}
+                        lang={lang}
+                        display="glyph"
+                      />
+                    );
+                  }
+                  return item.stars_delta > 0 ? (
+                    <span style={{ color: 'var(--accent-teal)' }}>
+                      +{item.stars_delta.toLocaleString()}
+                      <span className="sr-only"> {weeklyDeltaLabel(digestMetric, lang, item.stars_delta)}</span>
+                    </span>
+                  ) : null;
+                })()}
                 {item.release_tag && (
                   <span className="px-1 rounded border" style={{ borderColor: 'var(--border-default)' }}>
                     {item.release_tag}
