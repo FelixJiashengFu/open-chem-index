@@ -176,7 +176,7 @@ export function RepoDrawer({
             onClick={onClose}
             aria-label={t(lang, 'close')}
             className="press p-2 rounded-full border shrink-0 cursor-pointer hover:bg-[var(--accent-primary-soft)]"
-            style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)' }}
+            style={{ borderColor: 'var(--border-control)', color: 'var(--text-secondary)' }}
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -204,7 +204,7 @@ export function RepoDrawer({
               target="_blank"
               rel="noopener noreferrer"
               className="press inline-flex items-center gap-1.5 h-10 px-4 rounded-full text-[13px] font-semibold border hover:bg-[var(--accent-primary-soft)]"
-              style={{ borderColor: 'var(--border-default)', color: 'var(--text-primary)' }}
+              style={{ borderColor: 'var(--border-control)', color: 'var(--text-primary)' }}
             >
               <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{t(lang, 'openHomepage')}</span>
@@ -294,7 +294,7 @@ export function RepoDrawer({
                   aria-label={`${t(lang, 'copy')}: ${item.cmd}`}
                   onClick={() => copy(item.cmd, item.kind)}
                   className="press shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] cursor-pointer hover:bg-[var(--accent-primary-soft)]"
-                  style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)' }}
+                  style={{ borderColor: 'var(--border-control)', color: 'var(--text-secondary)' }}
                 >
                   {copiedCmd === item.kind ? (
                     <Check className="w-3 h-3" aria-hidden="true" />
