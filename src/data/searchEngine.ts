@@ -1,5 +1,6 @@
 import type { FilterState, RepoRecord } from '../types/catalog';
 import type { LoadedCatalog } from './loadCatalog';
+import { safeHttpUrl } from './safeUrl';
 
 const SYSTEMS_LANGS = new Set(['rust', 'julia', 'c++', 'c', 'zig', 'fortran']);
 
@@ -416,7 +417,7 @@ export function exportReposAsCsv(catalog: LoadedCatalog, repos: RepoRecord[]): s
       [
         esc(r.fullName),
         esc(r.platformId),
-        esc(r.url),
+        esc(safeHttpUrl(r.url)),
         r.stars,
         r.forks,
         esc(r.language),

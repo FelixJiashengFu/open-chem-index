@@ -21,3 +21,25 @@ export function safeHttpUrl(raw: string | undefined | null): string {
     return '';
   }
 }
+
+const DISALLOWED_URL_CHARS = /[\s"'`{}\[\]\\\x00-\x1f\x7f]/;
+
+/**
+ * Fast startup-time URL check for catalog hydration. Accepts trimmed http(s):// strings
+ * without disallowed characters directly (avoiding `new URL()`), and falls back to
+ * `safeHttpUrl` only when a non-empty string fails the fast check.
+ * Output boundaries (render, export, telemetry) still enforce full `safeHttpUrl` validation.
+ */
+export function fastHttpUrl(raw: string | undefined | null): string {
+  if (!raw) return '';
+  const trimmed = raw.trim();
+  if (!trimmed) return '';
+  if (
+    ((trimmed.startsWith('https://') && trimmed.length > 8) ||
+      (trimmed.startsWith('http://') && trimmed.length > 7)) &&
+    !DISALLOWED_URL_CHARS.test(trimmed)
+  ) {
+    return trimmed;
+  }
+  return safeHttpUrl(trimmed);
+}

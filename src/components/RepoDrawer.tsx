@@ -84,6 +84,9 @@ export function RepoDrawer({
   const platformLabel = lang === 'zh' ? repo.platformNameZh : repo.platformNameEn;
   const openPlatformLabel = `${t(lang, 'openOnPlatformPrefix')}${platformLabel}${t(lang, 'openOnPlatformSuffix')}`;
 
+  const repoHref = safeHttpUrl(repo.url);
+  const homepageHref = safeHttpUrl(repo.homepage);
+
   const commands: { kind: string; cmd: string }[] = [];
   if (!repo.isNonGithub) {
     commands.push({ kind: 'git', cmd: `git clone https://github.com/${repo.fullName}.git` });
@@ -94,8 +97,8 @@ export function RepoDrawer({
   } else {
     if (repo.installCmd) {
       commands.push({ kind: 'install', cmd: repo.installCmd });
-    } else if (repo.platformId === 'gitlab' && repo.url) {
-      commands.push({ kind: 'git', cmd: `git clone ${repo.url.replace(/\/$/, '')}.git` });
+    } else if (repo.platformId === 'gitlab' && repoHref) {
+      commands.push({ kind: 'git', cmd: `git clone ${repoHref.replace(/\/$/, '')}.git` });
     }
   }
 
@@ -111,8 +114,6 @@ export function RepoDrawer({
 
   const matchedDomains = catalog.meta.domains.filter((_, i) => (repo.domMask & (1 << i)) !== 0);
   const matchedSources = catalog.meta.sources.filter((_, i) => (repo.srcMask & (1 << i)) !== 0);
-  const repoHref = safeHttpUrl(repo.url);
-  const homepageHref = safeHttpUrl(repo.homepage);
   const showHomepage = Boolean(homepageHref) && homepageHref.replace(/\/$/, '') !== repoHref.replace(/\/$/, '');
   const bi = getBilingualDescription(repo, catalog, catalog.descZhMap);
   const primaryDesc = lang === 'zh' ? bi.zh || bi.en : bi.en || bi.zh;

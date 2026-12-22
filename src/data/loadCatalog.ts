@@ -1,4 +1,4 @@
-import { safeHttpUrl } from './safeUrl';
+import { fastHttpUrl } from './safeUrl';
 import type {
   CatalogMeta,
   PlatformMeta,
@@ -143,7 +143,7 @@ export function hydrateCatalog(
     const srcMask = Number(row[12] || 0);
     const topics = Array.isArray(row[13]) ? (row[13] as string[]) : [];
     const rawHomepage = String(row[14] || '');
-    const homepage = safeHttpUrl(rawHomepage);
+    const homepage = rawHomepage.trim();
     const releaseTag = String(row[15] || '');
     const starsDelta = Number(row[16] || 0);
     const quality = Number(row[17] || 0);
@@ -154,8 +154,9 @@ export function hydrateCatalog(
     const platformMeta = platforms[platformIdx] || DEFAULT_GITHUB_PLATFORM;
     const rawUrl = row.length > 19 ? String(row[19] || '') : '';
     const installCmd = row.length > 20 ? String(row[20] || '') : '';
-    const fallbackUrl = platformIdx === 0 ? `https://github.com/${fullName}` : homepage;
-    const url = safeHttpUrl(rawUrl) || safeHttpUrl(fallbackUrl);
+    const url =
+      (rawUrl ? fastHttpUrl(rawUrl) : '') ||
+      (platformIdx === 0 ? `https://github.com/${fullName}` : fastHttpUrl(homepage));
     const isNonGithub = (flags & 32) !== 0 || platformIdx !== 0;
     const platformId = platformMeta.id;
     const metric: RepoMetric =
