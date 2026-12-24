@@ -21,6 +21,83 @@ export interface LoadedCatalog {
   platformIdxById: Record<string, number>;
   subIdxById: Record<string, number>;
   sourceIdxById: Record<string, number>;
+  /** Lower-cased label tables a query is matched against once, instead of once per record */
+  searchLabels: SearchLabels;
+  /** Each record's own text (name, description, topics, curated Chinese) packed for native indexOf scans */
+  searchText: SearchTextChunk[];
+  /** Where record id's text sits: chunk searchText[textChunk[id]], slot textSlot[id] within it */
+  textChunk: Int32Array;
+  textSlot: Int32Array;
+}
+
+/** Records ids[k] joined by NUL; starts[k] is record k's offset in text. wide: holds chars above U+00FF. */
+export interface SearchTextChunk {
+  ids: Int32Array;
+  starts: Int32Array;
+  text: string;
+  wide: boolean;
+}
+
+const SEARCH_CHUNK_SIZE = 1024;
+const WIDE_CHAR_RE = /[^\u0000-\u00ff]/;
+const TYPOGRAPHIC_RE = /[\u2010-\u2015\u2018\u2019\u201c\u201d\u2026\u2122]/g;
+const TYPOGRAPHIC_ASCII: Record<string, string> = {
+  '\u2018': "'",
+  '\u2019': "'",
+  '\u201c': '"',
+  '\u201d': '"',
+  '\u2026': '...',
+  '\u2122': '',
+};
+
+/** Curly quotes and dashes would make a chunk two-byte in V8, which slows every indexOf over it. */
+function asciiPunctuation(text: string): string {
+  if (!WIDE_CHAR_RE.test(text)) return text;
+  return text.replace(TYPOGRAPHIC_RE, (ch) => TYPOGRAPHIC_ASCII[ch] ?? '-');
+}
+
+function buildSearchChunks(recordText: string[]): {
+  chunks: SearchTextChunk[];
+  textChunk: Int32Array;
+  textSlot: Int32Array;
+} {
+  const textChunk = new Int32Array(recordText.length);
+  const textSlot = new Int32Array(recordText.length);
+  const narrow: number[] = [];
+  const wide: number[] = [];
+  for (let i = 0; i < recordText.length; i++) {
+    recordText[i] = asciiPunctuation(recordText[i]);
+    (WIDE_CHAR_RE.test(recordText[i]) ? wide : narrow).push(i);
+  }
+  const chunks: SearchTextChunk[] = [];
+  for (const [group, isWide] of [
+    [narrow, false],
+    [wide, true],
+  ] as const) {
+    for (let first = 0; first < group.length; first += SEARCH_CHUNK_SIZE) {
+      const ids = Int32Array.from(group.slice(first, first + SEARCH_CHUNK_SIZE));
+      const starts = new Int32Array(ids.length);
+      const parts: string[] = new Array(ids.length);
+      let offset = 0;
+      for (let k = 0; k < ids.length; k++) {
+        parts[k] = recordText[ids[k]];
+        starts[k] = offset;
+        textChunk[ids[k]] = chunks.length;
+        textSlot[ids[k]] = k;
+        offset += parts[k].length + 1;
+      }
+      chunks.push({ ids, starts, text: parts.join('\u0000'), wide: isWide });
+    }
+  }
+  return { chunks, textChunk, textSlot };
+}
+
+export interface SearchLabels {
+  domains: string[];
+  subs: string[];
+  platforms: string[];
+  registrySources: { bit: number; token: string }[];
+  langs: string[];
 }
 
 export interface RawReposJson {
@@ -166,6 +243,7 @@ export function hydrateCatalog(
     return joined;
   };
 
+  const recordText: string[] = new Array(raw.rows.length);
   const repos: RepoRecord[] = raw.rows.map((row, idx) => {
     const fullName = String(row[0] || '');
     const desc = String(row[1] || '');
@@ -240,10 +318,13 @@ export function hydrateCatalog(
     const descLower = desc.toLowerCase();
     const topicsLower = topics.join(' ').toLowerCase();
     const curatedZh = descZhMap[fullNameLower];
-    if (curatedZh) {
-      searchMetaLower = searchMetaLower ? `${searchMetaLower} ${curatedZh.toLowerCase()}` : curatedZh.toLowerCase();
+    const curatedZhLower = curatedZh ? curatedZh.toLowerCase() : '';
+    if (curatedZhLower) {
+      searchMetaLower = searchMetaLower ? `${searchMetaLower} ${curatedZhLower}` : curatedZhLower;
     }
-    const searchAllLower = `${fullNameLower} ${descLower} ${topicsLower} ${searchMetaLower}`;
+    recordText[idx] = curatedZhLower
+      ? `${fullNameLower} ${descLower} ${topicsLower} ${curatedZhLower}`
+      : `${fullNameLower} ${descLower} ${topicsLower}`;
 
     return {
       id: idx,
@@ -277,7 +358,6 @@ export function hydrateCatalog(
       topics,
       topicsLower,
       searchMetaLower,
-      searchAllLower,
       homepage,
       releaseTag,
       starsDelta,
@@ -294,6 +374,9 @@ export function hydrateCatalog(
   const repoByNameLower = new Map<string, RepoRecord>();
   for (const r of repos) repoByNameLower.set(r.fullNameLower, r);
 
+  // Records with CJK or other wide characters get their own chunks so the rest stays one-byte in V8
+  const { chunks: searchText, textChunk, textSlot } = buildSearchChunks(recordText);
+
   return {
     meta,
     repos,
@@ -306,6 +389,16 @@ export function hydrateCatalog(
     platformIdxById,
     subIdxById,
     sourceIdxById,
+    searchLabels: {
+      domains: domainSearchStrings,
+      subs: subSearchStrings,
+      platforms: platformSearchStrings,
+      registrySources: registrySourceIndices,
+      langs: langNamesLower,
+    },
+    searchText,
+    textChunk,
+    textSlot,
   };
 }
 
