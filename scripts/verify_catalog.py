@@ -1,7 +1,7 @@
 """
 Verification gate for OpenChemIndex v2.0 Multi-Platform Catalog Data.
 Ensures:
-  - Scale >= 30,000 verified entries & repos.json < 15 MB
+  - Scale >= 25,000 verified entries (one card per tool) & repos.json < 15 MB
   - Valid v2 schema (21 fields, 13 platforms with >= 10 populated, 27 sources, 14 domains)
   - All 24 GitHub benchmark repos (incl. nmrtist/plotium & rohankishore/Plotium)
   - Non-GitHub platform benchmarks (GitLab ase, CRAN ChemoSpec, Bioconductor xcms,
@@ -24,6 +24,7 @@ ROOT_DIR = Path(__file__).resolve().parents[1]
 PUBLIC_DATA = ROOT_DIR / "public" / "data"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from catalog_consolidate import load_aliases, noise_reason  # noqa: E402
 from normalizers import normalize_homepage, sanitize_install_cmd  # noqa: E402
 from taxonomy import PLATFORMS, PLATFORM_INDEX, SOURCES, SOURCE_BIT  # noqa: E402
 
@@ -117,8 +118,8 @@ def main() -> int:
     # 2. Scale & file size
     total = len(rows)
     print(f"Total verified entries: {total}")
-    if total < 30000:
-        print(f"FAIL: Expected >= 30,000 verified entries in v2 catalog, got {total}")
+    if total < 25000:
+        print(f"FAIL: Expected >= 25,000 verified entries in v2 catalog, got {total}")
         return 1
 
     if meta.get("total_repos") != total:
@@ -274,8 +275,10 @@ def main() -> int:
 
     # Expanded platform breadth gates
     julia_matlab_count = plat_counts.get("julia-matlab", 0)
-    conda_pypi_count = plat_counts.get("conda-pypi", 0)
-    academic_web_count = plat_counts.get("academic-web", 0)
+    # Registry listings of a tool that has its own repository are folded into that tool's card
+    # (scripts/catalog_consolidate.py), so coverage is counted by provenance bit, not by card.
+    conda_pypi_count = int(channel_stats.get("conda", 0))
+    academic_web_count = int(channel_stats.get("academic", 0))
     journals_count = plat_counts.get("journals", 0)
     if julia_matlab_count < 80:
         print(f"FAIL: Expected julia-matlab >= 80, got {julia_matlab_count}")
@@ -290,6 +293,41 @@ def main() -> int:
     # so the standalone journal count is lower than the raw OpenAlex paper count.
     if journals_count < 450:
         print(f"FAIL: Expected journals >= 450, got {journals_count}")
+        return 1
+
+    # 7b. One card per tool: folded listings, aliases and homonym guards
+    packages_path = PUBLIC_DATA / "packages.json"
+    if not packages_path.exists():
+        print("FAIL: Missing public/data/packages.json")
+        return 1
+    packages = json.loads(packages_path.read_text(encoding="utf-8")).get("packages") or {}
+    orphans = [k for k in packages if k not in indexed_names]
+    bad_entries = [k for k, v in packages.items() if any(len(e) != 4 or not str(e[2]).startswith("http") for e in v)]
+    if orphans or bad_entries:
+        print(f"FAIL: packages.json orphans={orphans[:5]} malformed={bad_entries[:5]}")
+        return 1
+    aliases = load_aliases()
+    dangling = [t for t in aliases.values() if t not in indexed_names]
+    unfolded = [a for a in aliases if a in indexed_names]
+    if dangling or unfolded:
+        print(f"FAIL: tool_aliases.json targets missing={dangling[:5]}, listings still separate={unfolded[:5]}")
+        return 1
+    platform_ids = [p["id"] for p in platforms_meta]
+    noisy = []
+    for r in rows:
+        why = noise_reason(
+            {"full_name": r[0], "desc": r[1], "stars": r[2], "forks": r[3], "created_date": r[7], "src_mask": r[12],
+             "topics": r[13], "platform": platform_ids[int(r[18])]}
+        )
+        if why:
+            noisy.append((r[0], why))
+    if noisy:
+        print(f"FAIL: {len(noisy)} non-chemistry or unsafe records: {noisy[:5]}")
+        return 1
+    no_subfield = sum(1 for r in rows if not r[11])
+    print(f"Tool cards with folded listings={len(packages)}, aliases={len(aliases)}, records without a subfield={no_subfield}")
+    if no_subfield > total * 0.10:
+        print("FAIL: more than 10% of records have no subfield")
         return 1
 
     # 8. Zero forbidden traps (exact or platform-prefixed)

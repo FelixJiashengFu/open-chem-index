@@ -2855,5 +2855,1026 @@
       "scientific-plotting"
     ],
     "note": "Periodic table heatmap plotting script for elemental and chemical descriptor trends"
+  },
+  {
+    "repo": "txie-93/cgcnn",
+    "domains": [
+      "ml-ai-chemistry",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "property-gnn",
+      "ht-materials-informatics"
+    ],
+    "note": "Crystal graph convolutional neural networks for predicting material properties",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "txie-93/cdvae",
+    "domains": [
+      "ml-ai-chemistry",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "generative-design",
+      "crystal-cif"
+    ],
+    "note": "SE(3)-invariant variational autoencoder that generates periodic crystal structures",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "jiaor17/DiffCSP",
+    "domains": [
+      "ml-ai-chemistry",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "generative-design",
+      "crystal-cif"
+    ],
+    "note": "Crystal structure prediction by joint equivariant diffusion over lattice and fractional coordinates",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "i-pi/i-pi",
+    "domains": [
+      "molecular-dynamics",
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "md-engines",
+      "enhanced-sampling-fe"
+    ],
+    "note": "Universal force engine for path-integral and advanced molecular dynamics driven by external codes",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "RosettaCommons/RFdiffusion",
+    "domains": [
+      "biochem-structural",
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "protein-ligand-folding",
+      "generative-design"
+    ],
+    "note": "Diffusion model for de novo protein backbone and binder design",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "Pyomo/pyomo",
+    "domains": [
+      "chem-eng-thermo"
+    ],
+    "subcategories": [
+      "process-simulation"
+    ],
+    "note": "Algebraic modelling language for optimisation, the foundation of IDAES process models",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "e3nn/e3nn",
+    "domains": [
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "mlip-potentials",
+      "property-gnn"
+    ],
+    "note": "Euclidean (E(3)-equivariant) neural network framework behind NequIP, MACE and Allegro",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "lmfit/lmfit-py",
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "chemometrics-peaks"
+    ],
+    "note": "Non-linear least-squares fitting with constrained parameters and built-in peak models",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "volkamerlab/teachopencadd",
+    "domains": [
+      "drug-discovery",
+      "education-curated"
+    ],
+    "subcategories": [
+      "virtual-screening",
+      "courseware-labs"
+    ],
+    "note": "Teaching platform for computer-aided drug design with open-source packages and data",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "google-deepmind/ferminet",
+    "domains": [
+      "quantum-chemistry",
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "wavefunction-abinitio"
+    ],
+    "note": "Fermionic neural network wavefunctions for ab initio electronic structure",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "libAtoms/matscipy",
+    "domains": [
+      "materials-crystallography",
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "solidstate-calphad",
+      "ht-materials-informatics"
+    ],
+    "note": "Atomic-scale materials science toolbox: elasticity, fracture, dislocations and fast neighbour lists",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "microsoft/syntheseus",
+    "domains": [
+      "synthesis-catalysis",
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "retrosynthesis"
+    ],
+    "note": "Benchmarking framework for single-step and multi-step retrosynthetic planning",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "pyxem/pyxem",
+    "domains": [
+      "spectroscopy-analytical",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "xray-diffraction",
+      "crystal-cif"
+    ],
+    "note": "Multi-dimensional diffraction microscopy (4D-STEM, precession electron diffraction) analysis",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "iRASPA/RASPA3",
+    "domains": [
+      "molecular-dynamics",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "coarse-grained-mc",
+      "mofs-zeolites"
+    ],
+    "note": "Monte Carlo and molecular dynamics of adsorption and diffusion in nanoporous materials",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "baker-laboratory/RoseTTAFold-All-Atom",
+    "domains": [
+      "biochem-structural"
+    ],
+    "subcategories": [
+      "protein-ligand-folding"
+    ],
+    "note": "All-atom prediction of protein, nucleic acid, small-molecule and covalent-modification complexes",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "jcmgray/quimb",
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "quantum-computing-chem",
+      "wavefunction-abinitio"
+    ],
+    "note": "Quantum information and many-body tensor-network calculations",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "ehoogeboom/e3_diffusion_for_molecules",
+    "domains": [
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "generative-design"
+    ],
+    "note": "E(3)-equivariant diffusion model (EDM) for 3D molecule generation",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "mantidproject/mantid",
+    "domains": [
+      "spectroscopy-analytical",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "xray-diffraction"
+    ],
+    "note": "Data reduction and analysis framework for neutron scattering and muon experiments",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "abacusmodeling/abacus-develop",
+    "domains": [
+      "quantum-chemistry",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "dft-electronic"
+    ],
+    "note": "ABACUS: DFT package with plane-wave and numerical atomic-orbital bases",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "SasView/sasview",
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "xray-diffraction"
+    ],
+    "note": "Small-angle X-ray and neutron scattering analysis application",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "refnx/refnx",
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "xray-diffraction"
+    ],
+    "note": "Neutron and X-ray reflectometry analysis in Python",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "cvignac/DiGress",
+    "domains": [
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "generative-design"
+    ],
+    "note": "Discrete denoising diffusion for molecular graph generation",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "gomesgroup/coscientist",
+    "domains": [
+      "ml-ai-chemistry",
+      "lab-automation-eln"
+    ],
+    "subcategories": [
+      "chem-llm-agents",
+      "self-driving-labs"
+    ],
+    "note": "Code accompanying the Coscientist LLM agent for autonomous chemical research",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "theochem/horton",
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "dft-electronic",
+      "wavefunction-abinitio"
+    ],
+    "note": "Helpful open-source research tool for N-fermion systems: HF/DFT, charges and conceptual DFT",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "WagnerGroup/pyqmc",
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "wavefunction-abinitio"
+    ],
+    "note": "Real-space quantum Monte Carlo in Python on top of PySCF",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "schorschinho/osprey",
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "nmr-spectroscopy"
+    ],
+    "note": "All-in-one processing and quantification of in-vivo magnetic resonance spectroscopy",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "bruceravel/demeter",
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "xray-diffraction"
+    ],
+    "note": "Athena, Artemis and Hephaestus: XAS processing and EXAFS fitting",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "zincware/ZnDraw",
+    "domains": [
+      "viz-plotting",
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "3d-mol-viewers"
+    ],
+    "note": "Display and edit molecules in the browser, shared live between Python sessions",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "BoothGroup/Vayesta",
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "wavefunction-abinitio"
+    ],
+    "note": "Wavefunction-based quantum embedding on top of PySCF",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "JeschkeLab/DeerLab",
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "nmr-spectroscopy",
+      "chemometrics-peaks"
+    ],
+    "note": "Dipolar EPR (DEER/PELDOR) spectroscopy data analysis",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "JacksonBurns/mordred-community",
+    "domains": [
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "core-toolkits",
+      "fingerprints-similarity"
+    ],
+    "note": "Community-maintained fork of the Mordred molecular descriptor calculator",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "libAtoms/extxyz",
+    "domains": [
+      "cheminformatics",
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "format-converters"
+    ],
+    "note": "Extended XYZ specification and fast parsers in C, Python, Fortran and Julia",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "Z2PackDev/Z2Pack",
+    "domains": [
+      "quantum-chemistry",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "dft-electronic",
+      "solidstate-calphad"
+    ],
+    "note": "Topological invariants from hybrid Wannier charge centres",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "patrickfuller/imolecule",
+    "domains": [
+      "viz-plotting"
+    ],
+    "subcategories": [
+      "3d-mol-viewers"
+    ],
+    "note": "Embeddable WebGL molecule viewer and file converter for Jupyter",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "pybop-team/PyBOP",
+    "domains": [
+      "electrochemistry-energy"
+    ],
+    "subcategories": [
+      "battery-modeling"
+    ],
+    "note": "Parameterisation and design optimisation of battery models built on PyBaMM",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "prisms-center/phaseField",
+    "domains": [
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "solidstate-calphad"
+    ],
+    "note": "Finite-element phase-field modelling of microstructure evolution",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "uowoolab/MOSAEC",
+    "domains": [
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "mofs-zeolites",
+      "crystal-cif"
+    ],
+    "note": "Oxidation-state check that flags structural errors in MOF crystal databases",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "FAIRmat-NFDI/nomad",
+    "domains": [
+      "materials-crystallography",
+      "lab-automation-eln"
+    ],
+    "subcategories": [
+      "ht-materials-informatics",
+      "eln-lims-mining"
+    ],
+    "note": "FAIR materials-science data management: the software behind the NOMAD repository",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "openkinome/kinoml",
+    "domains": [
+      "drug-discovery",
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "qsar-admet",
+      "property-gnn"
+    ],
+    "note": "Structure-informed machine learning for kinase inhibitor modelling",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "ZimmermanGroup/pyGSM",
+    "domains": [
+      "quantum-chemistry",
+      "synthesis-catalysis"
+    ],
+    "subcategories": [
+      "qc-parsers-workflows",
+      "catalysis-microkinetics"
+    ],
+    "note": "Growing-string method for reaction paths and transition states",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "jiaor17/DiffCSP-PP",
+    "domains": [
+      "ml-ai-chemistry",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "generative-design",
+      "crystal-cif"
+    ],
+    "note": "Space-group-constrained crystal generation",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "facebookresearch/flowmm",
+    "domains": [
+      "ml-ai-chemistry",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "generative-design",
+      "crystal-cif"
+    ],
+    "note": "Riemannian flow matching for crystal generation",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "EasyScience/diffraction-lib",
+    "domains": [
+      "spectroscopy-analytical",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "xray-diffraction",
+      "crystal-cif"
+    ],
+    "note": "Python library for powder and single-crystal diffraction refinement (EasyDiffraction)",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "aoterodelaroza/postg",
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "dft-electronic"
+    ],
+    "note": "Post-SCF exchange-hole dipole-moment (XDM) dispersion energies",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "bytedance/LapNet",
+    "domains": [
+      "quantum-chemistry",
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "wavefunction-abinitio"
+    ],
+    "note": "Neural-network wavefunction with an efficient forward-Laplacian scheme",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "jcmgray/cotengra",
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "quantum-computing-chem"
+    ],
+    "note": "Contraction trees for large tensor networks",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "atomgptlab/atomgpt",
+    "domains": [
+      "ml-ai-chemistry",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "chem-llm-agents",
+      "generative-design"
+    ],
+    "note": "Generative pre-trained transformer for forward and inverse materials design",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "divelab/AIRS",
+    "domains": [
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "property-gnn",
+      "generative-design"
+    ],
+    "note": "Open-source software and datasets for AI in quantum, atomistic and continuum science",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "mir-group/pair_nequip_allegro",
+    "domains": [
+      "ml-ai-chemistry",
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "mlip-potentials",
+      "md-engines"
+    ],
+    "note": "LAMMPS pair style for Allegro machine-learned potentials",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "HICAI-ZJU/KANO",
+    "domains": [
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "property-gnn"
+    ],
+    "note": "Knowledge-graph-enhanced molecular contrastive learning",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "pengxingang/Pocket2Mol",
+    "domains": [
+      "ml-ai-chemistry",
+      "drug-discovery"
+    ],
+    "subcategories": [
+      "generative-design",
+      "sbdd-peptides"
+    ],
+    "note": "Pocket-conditioned autoregressive 3D molecule generation",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "luost26/3D-Generative-SBDD",
+    "domains": [
+      "ml-ai-chemistry",
+      "drug-discovery"
+    ],
+    "subcategories": [
+      "generative-design",
+      "sbdd-peptides"
+    ],
+    "note": "3D generative model for structure-based drug design",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "coleygroup/Graph2SMILES",
+    "domains": [
+      "synthesis-catalysis",
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "reaction-prediction",
+      "retrosynthesis"
+    ],
+    "note": "Graph-to-sequence model for reaction outcome and retrosynthesis prediction",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "connorcoley/retrosim",
+    "domains": [
+      "synthesis-catalysis"
+    ],
+    "subcategories": [
+      "retrosynthesis"
+    ],
+    "note": "Retrosynthesis based on molecular similarity",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "connorcoley/scscore",
+    "domains": [
+      "synthesis-catalysis",
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "retrosynthesis"
+    ],
+    "note": "Synthetic complexity score learned from reaction data",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "jensengroup/ReactionDiscovery",
+    "domains": [
+      "synthesis-catalysis",
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "catalysis-microkinetics",
+      "semiempirical-xtb"
+    ],
+    "note": "Automated reaction discovery with xTB meta-dynamics",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "tencent-ailab/DrugOOD",
+    "domains": [
+      "ml-ai-chemistry",
+      "drug-discovery"
+    ],
+    "subcategories": [
+      "datasets-benchmarks",
+      "qsar-admet"
+    ],
+    "note": "Out-of-distribution benchmark and dataset curator for drug discovery",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "ValeevGroup/SeQuant",
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "wavefunction-abinitio"
+    ],
+    "note": "Symbolic tensor algebra for deriving and evaluating many-body methods",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "edeprince3/pdaggerq",
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "wavefunction-abinitio"
+    ],
+    "note": "Bring strings of creation and annihilation operators to normal order and derive coupled-cluster equations",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "BoothGroup/ebcc",
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "wavefunction-abinitio"
+    ],
+    "note": "Coupled-cluster methods for coupled electron-boson systems",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "BoothGroup/momentGW",
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "wavefunction-abinitio"
+    ],
+    "note": "GW via moment-conserving solutions of the self-energy",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "dftlibs/xcfun",
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "dft-electronic"
+    ],
+    "note": "Exchange-correlation functionals with arbitrary-order derivatives by automatic differentiation",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "TREX-CoE/qmckl",
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "wavefunction-abinitio"
+    ],
+    "note": "High-performance kernels for quantum Monte Carlo",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "filippi-claudia/champ",
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "wavefunction-abinitio"
+    ],
+    "note": "Cornell-Holland quantum Monte Carlo package for ground and excited states",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "susilehtola/erkale",
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "wavefunction-abinitio",
+      "dft-electronic"
+    ],
+    "note": "HF/DFT program specialised in x-ray spectroscopy and momentum densities",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "susilehtola/HelFEM",
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "wavefunction-abinitio"
+    ],
+    "note": "Finite-element electronic structure of atoms and diatomic molecules at the basis-set limit",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "ITensor/ITensors.jl",
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "wavefunction-abinitio"
+    ],
+    "note": "Tensor-network library with DMRG for quantum many-body problems",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "gomesgroup/simg",
+    "domains": [
+      "ml-ai-chemistry",
+      "cheminformatics"
+    ],
+    "subcategories": [
+      "property-gnn"
+    ],
+    "note": "Stereoelectronics-infused molecular graphs",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "NMRLipids/FAIRMD_lipids",
+    "domains": [
+      "molecular-dynamics",
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "trajectory-analysis",
+      "nmr-spectroscopy"
+    ],
+    "note": "Membrane simulation databank evaluated against NMR and scattering experiments",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "bmrb-io/PyNMRSTAR",
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "nmr-spectroscopy"
+    ],
+    "note": "Read, write and query NMR-STAR files from the BMRB",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "deepanshs/csdmpy",
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "nmr-spectroscopy"
+    ],
+    "note": "Core scientific dataset model for NMR and other multi-dimensional signals",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "scikit-beam/scikit-beam",
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "xray-diffraction"
+    ],
+    "note": "Data analysis tools for X-ray, neutron and electron facilities",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "jkitchin/pycse",
+    "domains": [
+      "chem-eng-thermo",
+      "education-curated"
+    ],
+    "subcategories": [
+      "reactors-separation",
+      "courseware-labs"
+    ],
+    "note": "Python computations in science and (chemical) engineering",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "SPARC-X/SPARC-X-API",
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "dft-electronic"
+    ],
+    "note": "ASE-compatible Python API for the SPARC real-space DFT code",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "ekwan/PyQuiver",
+    "domains": [
+      "synthesis-catalysis",
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "catalysis-microkinetics"
+    ],
+    "note": "Kinetic isotope effects from quantum-chemistry frequency jobs",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "akohlmey/topotools",
+    "domains": [
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "trajectory-analysis",
+      "force-fields"
+    ],
+    "note": "VMD plugin for editing topologies and writing LAMMPS data files",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "CitrineInformatics/lolo",
+    "domains": [
+      "ml-ai-chemistry",
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "property-gnn",
+      "ht-materials-informatics"
+    ],
+    "note": "Random forests with uncertainty estimates for materials data",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "uw-cmg/MAST-ML",
+    "domains": [
+      "materials-crystallography",
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "ht-materials-informatics"
+    ],
+    "note": "Materials simulation toolkit for machine learning workflows",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "AccelerationConsortium/ac-dev-lab",
+    "domains": [
+      "lab-automation-eln"
+    ],
+    "subcategories": [
+      "self-driving-labs"
+    ],
+    "note": "Training lab for autonomous experimentation",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "kaaiian/CBFV",
+    "domains": [
+      "materials-crystallography",
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "ht-materials-informatics"
+    ],
+    "note": "Composition-based feature vectors for materials",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "scipp/scipp",
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "xray-diffraction"
+    ],
+    "note": "Multi-dimensional labelled arrays with units and binned event data for neutron scattering",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "easyscience/reflectometry-lib",
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "xray-diffraction"
+    ],
+    "note": "Reflectometry modelling and fitting library (EasyReflectometry)",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "reflectometry/refl1d",
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "xray-diffraction"
+    ],
+    "note": "1-D reflectometry modelling and uncertainty analysis",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "SasView/sasmodels",
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "xray-diffraction"
+    ],
+    "note": "Form and structure factor models for small-angle scattering",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "bumps/bumps",
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "chemometrics-peaks"
+    ],
+    "note": "Bayesian fitting and uncertainty analysis for scattering models",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "mccode-dev/McCode",
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "xray-diffraction"
+    ],
+    "note": "McStas and McXtrace: ray-tracing simulation of neutron and X-ray instruments",
+    "added": "2026-12-23"
   }
 ]

@@ -2,102 +2,123 @@
   "generated_at": "2026-12-21T10:44:17Z",
   "mode": "weekly",
   "reclassified": false,
-  "total_repos": 32157,
-  "github_count": 24763,
-  "non_github_count": 7394,
-  "github_before_reclassify": 24763,
+  "total_repos": 30088,
+  "github_count": 23964,
+  "non_github_count": 6124,
+  "github_before_reclassify": 23964,
   "github_purged_count": 0,
-  "carried_over_non_github": 4302,
+  "carried_over_non_github": 6124,
   "carried_over_purged": 0,
-  "filtered_out_count": 38,
-  "top_reject_reasons": {
-    "non_github_no_chem_evidence": 36,
-    "journal_not_software": 1,
-    "trap:nmr_crypto": 1
-  },
+  "filtered_out_count": 1245,
+  "top_reject_reasons": {},
   "top_dropped_github_samples": [],
   "hygiene": {
-    "unspecified_license_count": 13031,
-    "unspecified_license_pct": 40.52,
-    "other_language_count": 4534,
-    "other_language_pct": 14.1,
+    "unspecified_license_count": 12050,
+    "unspecified_license_pct": 40.05,
+    "other_language_count": 4113,
+    "other_language_pct": 13.67,
     "malformed_homepage_count": 0,
     "case_duplicate_licenses": 0,
     "case_duplicate_languages": 0,
-    "unique_full_names": 32157
+    "unique_full_names": 30088,
+    "no_subfield_count": 1697
+  },
+  "tool_consolidation": {
+    "noise": {
+      "homonym:orca_software": 332,
+      "off_topic_in_mixed_org": 177,
+      "hf_account_name_match": 113,
+      "api_company_profile": 68,
+      "homonym:xps_laptop": 67,
+      "hf_quantised_reupload": 57,
+      "org_plumbing": 46,
+      "profile_page": 44,
+      "homonym:ark_survival": 41,
+      "homonym:threat_intel_cif": 13,
+      "download_bait": 12,
+      "homonym:topspin_game": 11,
+      "homonym:ansible_molecule": 7,
+      "homonym:ab_initio_etl": 2,
+      "homonym:torrent_combustion": 1
+    },
+    "unofficial_copies": 216,
+    "copy_samples": [],
+    "model_family_members": 84,
+    "packages_folded": 546,
+    "maven_modules": 261
   },
   "platforms": {
-    "github": 24763,
-    "gitlab": 666,
-    "huggingface": 1016,
+    "github": 23964,
+    "gitlab": 456,
+    "huggingface": 762,
     "zenodo": 786,
-    "cran-bioc": 586,
-    "conda-pypi": 426,
-    "biotools-rsd": 1919,
-    "spectro-dir": 530,
-    "journals": 637,
-    "sourceforge": 281,
-    "julia-matlab": 149,
-    "maven": 284,
-    "academic-web": 114
+    "cran-bioc": 584,
+    "conda-pypi": 273,
+    "biotools-rsd": 1720,
+    "spectro-dir": 406,
+    "journals": 636,
+    "sourceforge": 256,
+    "julia-matlab": 129,
+    "maven": 17,
+    "academic-web": 99
   },
   "domains": {
-    "quantum-chemistry": 5615,
-    "molecular-dynamics": 3677,
-    "ml-ai-chemistry": 1502,
-    "cheminformatics": 8187,
-    "drug-discovery": 3030,
-    "spectroscopy-analytical": 7645,
-    "materials-crystallography": 4176,
-    "electrochemistry-energy": 966,
-    "synthesis-catalysis": 866,
-    "chem-eng-thermo": 2023,
-    "lab-automation-eln": 709,
-    "viz-plotting": 864,
-    "biochem-structural": 1000,
-    "education-curated": 1046
+    "quantum-chemistry": 5102,
+    "molecular-dynamics": 3681,
+    "ml-ai-chemistry": 2072,
+    "cheminformatics": 5591,
+    "drug-discovery": 3160,
+    "spectroscopy-analytical": 7234,
+    "materials-crystallography": 4144,
+    "electrochemistry-energy": 960,
+    "synthesis-catalysis": 936,
+    "chem-eng-thermo": 2182,
+    "lab-automation-eln": 819,
+    "viz-plotting": 935,
+    "biochem-structural": 1164,
+    "education-curated": 1633
   },
   "thinnest_subcategories": [
     {
       "id": "flow-microfluidics",
-      "count": 29
+      "count": 30
     },
     {
       "id": "reaction-energy-diagrams",
-      "count": 36
-    },
-    {
-      "id": "scientific-plotting",
-      "count": 55
-    },
-    {
-      "id": "awesome-directories",
-      "count": 59
+      "count": 41
     },
     {
       "id": "reaction-prediction",
-      "count": 69
-    },
-    {
-      "id": "nucleic-glycans",
-      "count": 73
+      "count": 86
     },
     {
       "id": "reactors-separation",
-      "count": 82
+      "count": 90
     },
     {
-      "id": "chem-llm-agents",
-      "count": 99
+      "id": "scientific-plotting",
+      "count": 95
     },
     {
-      "id": "self-driving-labs",
-      "count": 112
+      "id": "awesome-directories",
+      "count": 101
+    },
+    {
+      "id": "nucleic-glycans",
+      "count": 120
+    },
+    {
+      "id": "potentiostat-parsers",
+      "count": 123
     },
     {
       "id": "conformer-3d",
-      "count": 118
+      "count": 153
+    },
+    {
+      "id": "self-driving-labs",
+      "count": 160
     }
   ],
-  "repos_json_bytes": 10647963
+  "repos_json_bytes": 9884542
 }
