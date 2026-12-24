@@ -27,9 +27,9 @@ async function importTsModule(relPath) {
 }
 
 const { hydrateCatalog } = await importTsModule('src/data/loadCatalog.ts');
-const { DEFAULT_FILTERS, filterAndSortRepos } = await importTsModule('src/data/searchEngine.ts');
+const { DEFAULT_FILTERS, exportReposAsCsv, filterAndSortRepos } = await importTsModule('src/data/searchEngine.ts');
 const { getBilingualDescription } = await importTsModule('src/data/bilingualDesc.ts');
-const { safeHttpUrl } = await importTsModule('src/data/safeUrl.ts');
+const { fastHttpUrl, safeHttpUrl } = await importTsModule('src/data/safeUrl.ts');
 
 const metaPath = path.join(root, 'public/data/meta.json');
 const reposPath = path.join(root, 'public/data/repos.json');
@@ -305,6 +305,42 @@ const safeBadTag = safeHttpUrl('<script>alert(1)</script>') === '';
 const safeSiciDoi = safeHttpUrl('https://doi.org/10.1002/(sici)1096-987x(199803)19:4<377::aid-jcc1>3.0.co;2-p').startsWith('https://doi.org/10.1002/');
 if (!safeOk || !safeLocal || !safeBadJs || !safeBadProtoRel || !safeBadAuth || !safeBadNoDot || !safeBadSpace || !safeBadTag || !safeSiciDoi) {
   fail('safeHttpUrl security/sanitization edge check failed');
+}
+
+// 11b. fastHttpUrl & hydration fallback / boundary sanitization regression checks
+{
+  const fastOk = fastHttpUrl('https://rdkit.org/docs/') === 'https://rdkit.org/docs/';
+  const fastSchemeless = fastHttpUrl('example.org/docs') === 'https://example.org/docs';
+  const fastBadJs = fastHttpUrl('javascript:alert(1)') === '';
+  const fastBadSpace = fastHttpUrl('http://bad url.com') === '';
+  if (!fastOk || !fastSchemeless || !fastBadJs || !fastBadSpace) {
+    fail('fastHttpUrl prefix/fallback check failed');
+  }
+
+  const regRows = [
+    ['org/bad-js', 'desc', 10, 1, 0, 0, 5, '2025-01-01', 0, 0, 1, [], 1, [], 'https://example.org/home', '', 0, 50, 0, 'javascript:alert(1)', ''],
+    ['org/bad-space', 'desc', 10, 1, 0, 0, 5, '2025-01-01', 0, 0, 1, [], 1, [], '', '', 0, 50, 0, 'http://bad url.com', ''],
+    ['gitlab:org/bad-non-gh', 'desc', 10, 1, 0, 0, 5, '2025-01-01', 32, 0, 1, [], 1, [], 'https://example.org/project', '', 0, 50, 1, 'javascript:alert(1)', ''],
+    ['org/cred-url', 'desc', 10, 1, 0, 0, 5, '2025-01-01', 0, 0, 1, [], 1, [], 'https://user:pass@example.com/home', '', 0, 50, 0, 'https://user:pass@example.com/repo', ''],
+  ];
+  const regCat = hydrateCatalog(meta, { v: 2, fields: [], rows: regRows });
+  const [rBadJs, rBadSpace, rBadNonGh, rCred] = regCat.repos;
+  if (rBadJs.url !== 'https://github.com/org/bad-js') {
+    fail(`Malformed GitHub rawUrl (javascript:) did not fall back to GitHub URL: got ${rBadJs.url}`);
+  }
+  if (rBadSpace.url !== 'https://github.com/org/bad-space') {
+    fail(`Malformed GitHub rawUrl (whitespace) did not fall back to GitHub URL: got ${rBadSpace.url}`);
+  }
+  if (rBadNonGh.url !== 'https://example.org/project') {
+    fail(`Malformed non-GitHub rawUrl did not fall back to homepage: got ${rBadNonGh.url}`);
+  }
+  if (safeHttpUrl(rCred.url) !== '' || safeHttpUrl(rCred.homepage) !== '') {
+    fail('Unsafe credential URLs were not stripped by safeHttpUrl at output boundary');
+  }
+  const csvLines = exportReposAsCsv(regCat, [rCred]).split('\r\n');
+  if (!csvLines[1] || !csvLines[1].startsWith('"org/cred-url","github","",')) {
+    fail(`exportReposAsCsv did not strip unsafe credential URL: ${csvLines[1]}`);
+  }
 }
 
 if (failures.length > 0) {

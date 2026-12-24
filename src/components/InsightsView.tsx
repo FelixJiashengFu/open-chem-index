@@ -345,7 +345,7 @@ export function InsightsView({
       const r = repos[i];
       if (r.license && r.license !== 'Unspecified') licensedCount++;
       if (r.language && r.language !== 'Other') identifiedLangCount++;
-      if (r.homepage) validHomepageCount++;
+      if (r.homepage && safeHttpUrl(r.homepage)) validHomepageCount++;
       // Popcount of srcMask >= 2
       const m = r.srcMask;
       if (m !== 0 && (m & (m - 1)) !== 0) multiChannelCount++;
