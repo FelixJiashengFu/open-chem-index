@@ -1,12 +1,14 @@
 import { GitFork, Sparkles, Tag } from 'lucide-react';
-import { getBilingualDescription } from '../data/bilingualDesc';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { safeHttpUrl } from '../data/safeUrl';
 import { t } from '../i18n/translations';
 import type { Lang, RepoRecord } from '../types/catalog';
 import { ExternalIconLink } from './ExternalIconLink';
+import { BilingualDescription, highlightText } from './BilingualDescription';
 import { MetricIcon, metricLabel } from './MetricValue';
 import { PlatformBadge } from './PlatformBadge';
+
+export { highlightText };
 
 interface RepoRowProps {
   repo: RepoRecord;
@@ -17,31 +19,6 @@ interface RepoRowProps {
   onInspect: (repo: RepoRecord) => void;
   onSelectDomain: (domId: string) => void;
   onSelectPlatform?: (platformId: string) => void;
-}
-
-export function highlightText(text: string, query: string): React.ReactNode {
-  const terms = query
-    .trim()
-    .split(/\s+/)
-    .filter((w) => w.length >= 2)
-    .slice(0, 8);
-  if (terms.length === 0 || !text) return text;
-  const escaped = terms.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-  const re = new RegExp(`(${escaped.join('|')})`, 'gi');
-  const parts = text.split(re);
-  return parts.map((part, idx) =>
-    idx % 2 === 1 ? (
-      <mark
-        key={idx}
-        className="px-0.5 rounded-sm"
-        style={{ backgroundColor: 'var(--highlight-bg)', color: 'var(--highlight-text)' }}
-      >
-        {part}
-      </mark>
-    ) : (
-      part
-    )
-  );
 }
 
 /** owner/ in muted weight, the repo name in full ink (both highlighted for the query). */
@@ -68,17 +45,6 @@ export function RepoRow({
   onSelectDomain,
   onSelectPlatform,
 }: RepoRowProps) {
-  const biDesc = getBilingualDescription(repo, catalog, catalog.descZhMap);
-  const primaryDesc = lang === 'zh' ? biDesc.zh : biDesc.en || biDesc.zh;
-  const secondaryDesc = bilingualDesc
-    ? lang === 'zh'
-      ? biDesc.en && biDesc.en !== biDesc.zh
-        ? { tag: 'EN', text: biDesc.en }
-        : null
-      : biDesc.zh && biDesc.zh !== biDesc.en
-      ? { tag: '中', text: biDesc.zh }
-      : null
-    : null;
   const primaryDomain = catalog.meta.domains[repo.primaryDomIdx];
   const platformLabel = lang === 'zh' ? repo.platformNameZh : repo.platformNameEn;
   const href = safeHttpUrl(repo.url);
@@ -175,26 +141,13 @@ export function RepoRow({
             )}
           </div>
 
-          <p
-            className="mt-1.5 text-[13px] sm:text-sm leading-relaxed break-words [overflow-wrap:anywhere]"
-            style={{ color: 'var(--text-primary)' }}
-          >
-            {primaryDesc ? highlightText(primaryDesc, query) : <span className="italic opacity-60">{t(lang, 'noDescription')}</span>}
-          </p>
-          {secondaryDesc && (
-            <p
-              className="mt-0.5 text-[11px] sm:text-xs leading-relaxed break-words [overflow-wrap:anywhere] flex items-baseline gap-1.5"
-              style={{ color: 'var(--text-muted)' }}
-            >
-              <span
-                className="px-1 py-px rounded text-[9px] font-mono-num shrink-0 border"
-                style={{ borderColor: 'var(--border-default)', color: 'var(--text-muted)' }}
-              >
-                {secondaryDesc.tag}
-              </span>
-              <span>{highlightText(secondaryDesc.text, query)}</span>
-            </p>
-          )}
+          <BilingualDescription
+            repo={repo}
+            catalog={catalog}
+            lang={lang}
+            bilingualDesc={bilingualDesc}
+            query={query}
+          />
 
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
             {primaryDomain && (

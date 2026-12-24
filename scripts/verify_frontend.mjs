@@ -492,6 +492,14 @@ if (!safeOk || !safeLocal || !safeBadJs || !safeBadProtoRel || !safeBadAuth || !
   }
 }
 
+// 12. BCP 47 lang attributes and localized RepoDrawer labels
+try {
+  const { verifyLangAttributes } = await import('./verify_lang_attrs.mjs');
+  await verifyLangAttributes();
+} catch (err) {
+  fail(err instanceof Error ? err.message : String(err));
+}
+
 if (failures.length > 0) {
   console.error(`\nFAILED: ${failures.length} frontend v2 verification check(s) failed.`);
   process.exit(1);
