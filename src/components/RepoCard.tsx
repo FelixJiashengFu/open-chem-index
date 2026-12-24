@@ -1,11 +1,11 @@
-import { GitFork, Sparkles } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { safeHttpUrl } from '../data/safeUrl';
 import { t } from '../i18n/translations';
 import type { Lang, RepoRecord } from '../types/catalog';
 import { ExternalIconLink } from './ExternalIconLink';
 import { BilingualDescription } from './BilingualDescription';
-import { MetricIcon, metricLabel } from './MetricValue';
+import { MetricCounter } from './MetricValue';
 import { PlatformBadge } from './PlatformBadge';
 import { RepoName } from './RepoRow';
 
@@ -147,21 +147,25 @@ export function RepoCard({
           {(showStars || showForks) ? (
             <div className="flex items-center gap-2.5">
               {showStars && (
-                <span
-                  aria-label={`${repo.stars.toLocaleString()} ${metricLabel(repo.metric, lang)}`}
-                  title={metricLabel(repo.metric, lang)}
-                  className="inline-flex items-center gap-1 font-semibold"
+                <MetricCounter
+                  metric={repo.metric}
+                  value={repo.stars}
+                  lang={lang}
+                  display="icon"
+                  iconClassName="w-3 h-3"
+                  showTitle
+                  className="font-semibold"
                   style={{ color: 'var(--text-primary)' }}
-                >
-                  <MetricIcon metric={repo.metric} className="w-3 h-3" />
-                  {repo.stars.toLocaleString()}
-                </span>
+                />
               )}
               {showForks && (
-                <span aria-label={`${repo.forks.toLocaleString()} forks`} className="inline-flex items-center gap-1">
-                  <GitFork className="w-3 h-3" aria-hidden="true" />
-                  {repo.forks.toLocaleString()}
-                </span>
+                <MetricCounter
+                  metric="forks"
+                  value={repo.forks}
+                  lang={lang}
+                  display="icon"
+                  iconClassName="w-3 h-3"
+                />
               )}
             </div>
           ) : (
