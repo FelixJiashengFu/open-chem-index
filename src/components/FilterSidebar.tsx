@@ -151,7 +151,7 @@ export function FilterSidebar({
           <h3 className="mb-1.5 px-2.5 text-[12px] font-medium" style={{ color: 'var(--text-muted)' }}>
             {t(lang, 'platformFacet')}
           </h3>
-          <div className="space-y-1 max-h-60 overflow-y-auto pr-1">
+          <div className="space-y-1 max-h-60 overflow-y-auto scroll-py-3 pr-1">
             <button
               type="button"
               aria-pressed={!filters.platform}
@@ -261,7 +261,7 @@ export function FilterSidebar({
         <h3 className="mb-1.5 px-2.5 text-[12px] font-medium" style={{ color: 'var(--text-muted)' }}>
           {t(lang, 'languageFacet')}
         </h3>
-        <div className="space-y-1 max-h-60 overflow-y-auto pr-1">
+        <div className="space-y-1 max-h-60 overflow-y-auto scroll-py-3 pr-1">
           <button
             type="button"
             aria-pressed={!filters.lang}
@@ -316,7 +316,7 @@ export function FilterSidebar({
         <h3 className="mb-1.5 px-2.5 text-[12px] font-medium" style={{ color: 'var(--text-muted)' }}>
           {t(lang, 'channelFacet')}
         </h3>
-        <div className="space-y-1 max-h-60 overflow-y-auto pr-1">
+        <div className="space-y-1 max-h-60 overflow-y-auto scroll-py-3 pr-1">
           <button
             type="button"
             aria-pressed={!filters.source}
@@ -426,7 +426,7 @@ export function FilterSidebar({
     <>
       {/* Desktop Sticky Sidebar */}
       <aside aria-label={t(lang, 'filtersBtn')} className="hidden lg:block w-60 shrink-0">
-        <div className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto pr-2 pb-4">
+        <div className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto scroll-py-3 pr-2 pb-4">
           {content}
           <a
             href={`https://github.com/FelixJiashengFu/open-chem-index/releases/tag/v${version}`}
@@ -461,7 +461,7 @@ export function FilterSidebar({
             aria-hidden="true"
           />
           <div
-            className="relative w-72 max-w-[85vw] h-full p-4 overflow-y-auto border-r z-10 rounded-r-3xl"
+            className="relative w-72 max-w-[85vw] h-full p-4 overflow-y-auto scroll-py-3 border-r z-10 rounded-r-3xl"
             style={{
               backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border-default)',

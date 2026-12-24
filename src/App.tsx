@@ -182,12 +182,12 @@ export function App() {
       />
 
       {loading && (
-        <main id="main-content" className="relative flex-1">
+        <main id="main-content" className="relative flex-1 scroll-mt-[var(--header-offset)]">
           <LoadingView lang={lang} />
         </main>
       )}
       {!loading && error && (
-        <main id="main-content" className="relative flex-1">
+        <main id="main-content" className="relative flex-1 scroll-mt-[var(--header-offset)]">
           <ErrorView lang={lang} message={error} onRetry={reload} />
         </main>
       )}
@@ -230,7 +230,7 @@ export function App() {
 
               <main
                 id="main-content"
-                className="relative max-w-[1360px] w-full mx-auto px-4 sm:px-8 py-6 flex gap-8 flex-1 min-w-0"
+                className="relative max-w-[1360px] w-full mx-auto px-4 sm:px-8 py-6 flex gap-8 flex-1 min-w-0 scroll-mt-[var(--header-offset)]"
               >
                 <FilterSidebar
                   meta={catalog.meta}
@@ -313,7 +313,7 @@ export function App() {
           )}
 
           {activeTab === 'weekly' && (
-            <main id="main-content" className="relative flex-1 min-w-0">
+            <main id="main-content" className="relative flex-1 min-w-0 scroll-mt-[var(--header-offset)]">
               <WeeklyView
                 changelog={changelog}
                 catalog={catalog}
@@ -325,7 +325,7 @@ export function App() {
           )}
 
           {activeTab === 'insights' && (
-            <main id="main-content" className="relative flex-1 min-w-0">
+            <main id="main-content" className="relative flex-1 min-w-0 scroll-mt-[var(--header-offset)]">
               <InsightsView
                 catalog={catalog}
                 lang={lang}

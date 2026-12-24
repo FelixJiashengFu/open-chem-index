@@ -115,7 +115,7 @@ export function Hero({
         {/* Glass over the mosaic: the search field bends the element tiles behind it */}
         <div className="relative isolate mx-auto mt-10 flex h-[15.5rem] max-w-3xl items-center justify-center overflow-hidden sm:overflow-visible">
           <Mosaic />
-          <div ref={searchAnchorRef} className="w-full max-w-xl px-1 scroll-mt-28">
+          <div ref={searchAnchorRef} className="w-full max-w-xl px-1 scroll-mt-[calc(var(--header-offset)+2rem)]">
             <GlassInput
               size="lg"
               type="text"
