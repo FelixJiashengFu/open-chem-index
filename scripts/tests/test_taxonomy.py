@@ -465,5 +465,108 @@ class TaxonomyTestCase(unittest.TestCase):
         self.assertTrue(ok, f"Expected pure chem org repo custodian to pass even with awesome signal, got score={score}, reason={reason}")
 
 
+class _ForbiddenSubcategoryPatterns:
+    def items(self):
+        raise AssertionError("classify_repo must use the inverted index, not SUBCATEGORY_PATTERNS")
+
+    def __iter__(self):
+        raise AssertionError("classify_repo must use the inverted index, not SUBCATEGORY_PATTERNS")
+
+    def __getitem__(self, key):
+        raise AssertionError("classify_repo must use the inverted index, not SUBCATEGORY_PATTERNS")
+
+
+class InvertedIndexParityAndRegressionTests(unittest.TestCase):
+    @staticmethod
+    def _reference_score_subcategories(taxonomy_mod, topic_set, full_name, desc, query_hints, readme):
+        sub_scores = {}
+        for sub_id, pat_list in taxonomy_mod.SUBCATEGORY_PATTERNS.items():
+            pts = 0
+            for kw, pat in pat_list:
+                if kw in topic_set:
+                    pts += 5
+                elif pat.search(full_name):
+                    pts += 4
+                elif pat.search(desc) or pat.search(query_hints):
+                    pts += 3
+                elif pat.search(readme):
+                    pts += 2
+            if pts > 0:
+                sub_scores[sub_id] = pts
+        return sub_scores
+
+    def test_inverted_index_parity_with_reference_loop_on_catalog_and_edge_cases(self):
+        import json
+        import taxonomy as taxonomy_mod
+
+        repos_path = Path(__file__).resolve().parents[2] / "public" / "data" / "repos.json"
+        with repos_path.open("r", encoding="utf-8") as f:
+            payload = json.load(f)
+        fields = payload["fields"]
+        idx = {name: i for i, name in enumerate(fields)}
+        rows = payload["rows"][:500]
+        self.assertGreaterEqual(len(rows), 500)
+
+        cases = [
+            (
+                {
+                    "full_name": row[idx["fullName"]],
+                    "description": row[idx["desc"]],
+                    "topics": row[idx["topics"]] or [],
+                    "url": row[idx["url"]],
+                    "readme_snippet": "",
+                },
+                set(),
+            )
+            for row in rows
+        ]
+        # Edge cases: trailing punctuation (dftb+, zeo++), boundary rejections, #sat, Chinese text, readme/query_hints
+        cases.extend([
+            (
+                {"full_name": "org/dftb+-zeo++", "description": "Tight-binding dftb+ and zeo++ porous analysis (not dftb+2) #sat 数学建模",
+                 "topics": ["dftb+", "cheminformatics"], "readme_snippet": "molecular dynamics with gromacs"},
+                {"topic:quantum-chemistry"},
+            ),
+            (
+                {"full_name": "ase/ase", "description": "Atomic Simulation Environment",
+                 "topics": ["ase"], "readme_snippet": "density functional theory calculations"},
+                {"readme:dft"},
+            ),
+        ])
+
+        for repo, signals in cases:
+            full_name = (repo.get("full_name") or "").lower()
+            desc = (repo.get("description") or "").lower()
+            topic_set = {t.lower() for t in (repo.get("topics") or [])}
+            readme = (repo.get("readme_snippet") or "").lower()
+            query_hints = " ".join(s for s in signals if ":" in s).lower()
+
+            got = taxonomy_mod._score_subcategories(topic_set, full_name, desc, query_hints, readme)
+            want = self._reference_score_subcategories(taxonomy_mod, topic_set, full_name, desc, query_hints, readme)
+            self.assertEqual(got, want, f"Subcategory score mismatch for {repo['full_name']}")
+
+    def test_classify_repo_uses_inverted_index_not_linear_patterns_loop(self):
+        from unittest import mock
+        import taxonomy as taxonomy_mod
+
+        self.assertTrue(taxonomy_mod._SUBCATEGORY_TOKEN_INDEX)
+        self.assertTrue(taxonomy_mod._TOPIC_TO_ENTRIES)
+        self.assertEqual(set(taxonomy_mod.SUBCATEGORY_PATTERNS.keys()), set(taxonomy_mod.SUBCATEGORY_RULES.keys()))
+
+        with mock.patch.object(taxonomy_mod, "SUBCATEGORY_PATTERNS", _ForbiddenSubcategoryPatterns()):
+            primary, doms, subs, _ = classify_repo(
+                {
+                    "full_name": "rdkit/rdkit",
+                    "description": "Cheminformatics and machine learning software with dftb+ support",
+                    "topics": ["cheminformatics"],
+                    "readme_snippet": "Open-source molecular toolkit",
+                },
+                {"topic:cheminformatics"},
+            )
+        self.assertTrue(primary)
+        self.assertTrue(doms)
+        self.assertTrue(subs)
+
+
 if __name__ == "__main__":
     unittest.main()

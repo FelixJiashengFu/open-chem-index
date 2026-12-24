@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { Download, LayoutGrid, List, SlidersHorizontal, X } from 'lucide-react';
 import { GlassTabs } from '@/components/liquid-glass/glass-tabs';
 import type { LoadedCatalog } from '../data/loadCatalog';
@@ -11,6 +12,8 @@ interface RepoListToolbarProps {
   catalog: LoadedCatalog;
   lang: Lang;
   bilingualDesc: boolean;
+  isHydratingCount?: boolean;
+  exportPending?: boolean;
   onToggleBilingualDesc: () => void;
   mobileFiltersOpen: boolean;
   onUpdate: (patch: Partial<FilterState>, resetPage?: boolean) => void;
@@ -36,6 +39,8 @@ export function RepoListToolbar({
   catalog,
   lang,
   bilingualDesc,
+  isHydratingCount = false,
+  exportPending = false,
   onToggleBilingualDesc,
   mobileFiltersOpen,
   onUpdate,
@@ -43,6 +48,8 @@ export function RepoListToolbar({
   onExportCsv,
   onExportJson,
 }: RepoListToolbarProps) {
+  const exportCapId = useId();
+  const isExportCapped = totalMatches > exportLimit;
   const chips: { key: string; label: string; clear: () => void }[] = [];
   if (filters.q) chips.push({ key: 'q', label: `"${filters.q}"`, clear: () => onUpdate({ q: '' }) });
   if (filters.domain) {
@@ -105,12 +112,18 @@ export function RepoListToolbar({
             <span>{t(lang, 'filtersBtn')}</span>
           </button>
 
-          <p aria-live="polite" className="text-[13px] sm:text-sm truncate" style={{ color: 'var(--text-muted)' }}>
-            {t(lang, 'matchingPrefix')}{' '}
-            <strong className="font-mono-num" style={{ color: 'var(--text-primary)' }}>
-              {totalMatches.toLocaleString()}
-            </strong>{' '}
-            {t(lang, 'reposUnit')}
+          <p aria-live="polite" aria-atomic="true" className="text-[13px] sm:text-sm truncate" style={{ color: 'var(--text-muted)' }}>
+            {isHydratingCount ? (
+              <span>{t(lang, 'hydratingFullCount')}</span>
+            ) : (
+              <>
+                {t(lang, 'matchingPrefix')}{' '}
+                <strong className="font-mono-num" style={{ color: 'var(--text-primary)' }}>
+                  {totalMatches.toLocaleString()}
+                </strong>{' '}
+                {t(lang, 'reposUnit')}
+              </>
+            )}
           </p>
         </div>
 
@@ -167,7 +180,8 @@ export function RepoListToolbar({
             <button
               type="button"
               onClick={onExportCsv}
-              title={totalMatches > exportLimit ? t(lang, 'exportCapped') : undefined}
+              aria-describedby={isExportCapped ? exportCapId : undefined}
+              aria-busy={exportPending || undefined}
               className="press inline-flex h-8 items-center gap-1.5 px-3 rounded-full border text-[13px] font-medium hover:bg-[var(--accent-primary-soft)] cursor-pointer"
               style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)', backgroundColor: 'var(--bg-surface)' }}
             >
@@ -177,13 +191,19 @@ export function RepoListToolbar({
             <button
               type="button"
               onClick={onExportJson}
-              title={totalMatches > exportLimit ? t(lang, 'exportCapped') : undefined}
+              aria-describedby={isExportCapped ? exportCapId : undefined}
+              aria-busy={exportPending || undefined}
               className="press inline-flex h-8 items-center gap-1.5 px-3 rounded-full border text-[13px] font-medium hover:bg-[var(--accent-primary-soft)] cursor-pointer"
               style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)', backgroundColor: 'var(--bg-surface)' }}
             >
               <Download className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{t(lang, 'exportJson')}</span>
             </button>
+            {isExportCapped && (
+              <span id={exportCapId} className="sr-only">
+                {t(lang, 'exportCapped')}
+              </span>
+            )}
           </div>
         </div>
       </div>

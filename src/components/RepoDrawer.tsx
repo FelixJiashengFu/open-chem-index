@@ -1,128 +1,170 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, Check, Copy, ExternalLink, GitFork, Star, Terminal, X } from 'lucide-react';
-import { MetricIcon, metricGlyph, metricLabel } from './MetricValue';
-import { getBilingualDescription } from '../data/bilingualDesc';
+import { createPortal } from 'react-dom';
+import { ArrowUpRight, Check, Copy, ExternalLink, GitFork, Link2, Map as MapIcon, Package, Star, Terminal, X } from 'lucide-react';
+import { useModalDialog } from '../hooks/useModalDialog';
+import { MetricCounter, MetricIcon, metricLabel } from './MetricValue';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { GlassButton } from '@/components/liquid-glass/glass-button';
-import { safeHttpUrl } from '../data/safeUrl';
+import { safeGitCloneUrl, safeHttpUrl, safeInstallCmd } from '../data/safeUrl';
 import { findSimilarRepos } from '../data/searchEngine';
+import { guidesForTool, loadPackages } from '../data/guides';
 import { SOURCE_LABELS, t } from '../i18n/translations';
-import type { Lang, RepoRecord } from '../types/catalog';
+import type { Guide, Lang, PackageListing, RepoRecord } from '../types/catalog';
+import { BilingualDescription } from './BilingualDescription';
 import { PlatformBadge } from './PlatformBadge';
 import { RepoName } from './RepoRow';
+import { useLiveAnnouncer } from './LiveAnnouncer';
 
 interface RepoDrawerProps {
   repo: RepoRecord | null;
   catalog: LoadedCatalog;
   lang: Lang;
+  isHydratingFull?: boolean;
   onClose: () => void;
   onInspect: (repo: RepoRecord) => void;
   onSelectDomain: (domId: string) => void;
   onSelectPlatform?: (platformId: string) => void;
+  /** Loaded task guides, to list the ones that recommend this tool. */
+  guides?: Guide[] | null;
+  onOpenGuide?: (guideId: string) => void;
 }
 
 export function RepoDrawer({
   repo,
   catalog,
   lang,
+  isHydratingFull = false,
   onClose,
   onInspect,
   onSelectDomain,
   onSelectPlatform,
+  guides = null,
+  onOpenGuide,
 }: RepoDrawerProps) {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const copyTimerRef = useRef<number | null>(null);
   const [copiedCmd, setCopiedCmd] = useState<string | null>(null);
+  const { announce } = useLiveAnnouncer();
   const isOpen = repo !== null;
+  const [packageMap, setPackageMap] = useState<Map<string, PackageListing[]> | null>(null);
 
+  // Registry listings are a separate, small file: fetch it the first time a drawer opens.
   useEffect(() => {
-    if (!isOpen) return;
-    const prevFocus = document.activeElement as HTMLElement | null;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    closeBtnRef.current?.focus();
-
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose();
-        return;
-      }
-      if (e.key === 'Tab' && panelRef.current) {
-        const focusable = panelRef.current.querySelectorAll<HTMLElement>(
-          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-        );
-        if (focusable.length === 0) return;
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
-    };
-    window.addEventListener('keydown', onKey);
+    if (!isOpen || packageMap) return;
+    let alive = true;
+    loadPackages()
+      .then((map) => {
+        if (alive) setPackageMap(map);
+      })
+      .catch(() => {
+        // optional data: the drawer simply shows no "also published on" section
+      });
     return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKey);
-      prevFocus?.focus();
+      alive = false;
     };
-  }, [isOpen, onClose]);
+  }, [isOpen, packageMap]);
+
+  useModalDialog({
+    isOpen,
+    containerRef: panelRef,
+    initialFocusRef: closeBtnRef,
+    onClose,
+  });
 
   useEffect(() => {
     if (!repo) return;
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = null;
+    }
     setCopiedCmd(null);
     panelRef.current?.scrollTo({ top: 0 });
   }, [repo?.id]);
 
-  const similar = useMemo(() => (repo ? findSimilarRepos(catalog, repo, 6) : []), [catalog, repo]);
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
+  const similar = useMemo(
+    () => (repo && !isHydratingFull ? findSimilarRepos(catalog, repo, 6) : []),
+    [catalog, repo, isHydratingFull]
+  );
 
   if (!repo) return null;
+
+  const listings = (packageMap?.get(repo.fullNameLower) ?? [])
+    .map(([registry, name, url, cmd]) => ({ registry, name, href: safeHttpUrl(url), cmd: safeInstallCmd(cmd) }))
+    .filter((p) => p.href);
+  const featuredIn = guides ? guidesForTool(guides, repo.fullNameLower) : [];
+  const shareUrl =
+    typeof window === 'undefined'
+      ? ''
+      : `${window.location.origin}${window.location.pathname}?repo=${encodeURIComponent(repo.fullName)}`;
 
   const platformLabel = lang === 'zh' ? repo.platformNameZh : repo.platformNameEn;
   const openPlatformLabel = `${t(lang, 'openOnPlatformPrefix')}${platformLabel}${t(lang, 'openOnPlatformSuffix')}`;
 
+  const repoHref = safeHttpUrl(repo.url);
+  const homepageHref = safeHttpUrl(repo.homepage);
+
   const commands: { kind: string; cmd: string }[] = [];
+  const cleanInstallCmd = safeInstallCmd(repo.installCmd);
   if (!repo.isNonGithub) {
-    commands.push({ kind: 'git', cmd: `git clone https://github.com/${repo.fullName}.git` });
-    commands.push({ kind: 'gh', cmd: `gh repo clone ${repo.fullName}` });
-    if (repo.installCmd) {
-      commands.push({ kind: 'install', cmd: repo.installCmd });
+    const ghClone = safeInstallCmd(`git clone https://github.com/${repo.fullName}.git`);
+    if (ghClone) {
+      commands.push({ kind: 'git', cmd: ghClone });
+    }
+    if (/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo.fullName)) {
+      commands.push({ kind: 'gh', cmd: `gh repo clone ${repo.fullName}` });
+    }
+    if (cleanInstallCmd) {
+      commands.push({ kind: 'install', cmd: cleanInstallCmd });
     }
   } else {
-    if (repo.installCmd) {
-      commands.push({ kind: 'install', cmd: repo.installCmd });
+    if (cleanInstallCmd) {
+      commands.push({ kind: 'install', cmd: cleanInstallCmd });
     } else if (repo.platformId === 'gitlab' && repo.url) {
-      commands.push({ kind: 'git', cmd: `git clone ${repo.url.replace(/\/$/, '')}.git` });
+      const cloneUrl = safeGitCloneUrl(repo.url);
+      const cloneCmd = cloneUrl ? safeInstallCmd(`git clone ${cloneUrl}`) : '';
+      if (cloneCmd) {
+        commands.push({ kind: 'git', cmd: cloneCmd });
+      }
     }
   }
 
   const copy = async (text: string, kind: string) => {
+    if (/[\x00-\x1f\x7f]/.test(text)) return;
     try {
       await navigator.clipboard.writeText(text);
       setCopiedCmd(kind);
-      setTimeout(() => setCopiedCmd(null), 1500);
+      announce(t(lang, 'copySuccessAnnouncement', { cmd: text }), 'polite');
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        copyTimerRef.current = null;
+        setCopiedCmd(null);
+      }, 1500);
     } catch {
-      // ignore
+      announce(t(lang, 'copyErrorAnnouncement'), 'assertive');
     }
   };
 
   const matchedDomains = catalog.meta.domains.filter((_, i) => (repo.domMask & (1 << i)) !== 0);
   const matchedSources = catalog.meta.sources.filter((_, i) => (repo.srcMask & (1 << i)) !== 0);
-  const repoHref = safeHttpUrl(repo.url);
-  const homepageHref = safeHttpUrl(repo.homepage);
   const showHomepage = Boolean(homepageHref) && homepageHref.replace(/\/$/, '') !== repoHref.replace(/\/$/, '');
-  const bi = getBilingualDescription(repo, catalog, catalog.descZhMap);
-  const primaryDesc = lang === 'zh' ? bi.zh || bi.en : bi.en || bi.zh;
-  const secondaryDesc = lang === 'zh' ? (bi.en && bi.en !== primaryDesc ? bi.en : '') : bi.zh && bi.zh !== primaryDesc ? bi.zh : '';
 
-  return (
+  const dialog = (
     <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label={repo.fullName}>
       <div className="fixed inset-0 bg-black/40 backdrop-blur-[2px]" onClick={onClose} aria-hidden="true" />
       <div
         ref={panelRef}
+        tabIndex={-1}
         className="relative z-10 w-full max-w-xl h-full overflow-y-auto border-l p-5 sm:p-7 space-y-6 sm:rounded-l-3xl"
         style={{
           backgroundColor: 'var(--bg-surface)',
@@ -153,22 +195,17 @@ export function RepoDrawer({
                 />
               )}
             </div>
-            <div className="mt-2 space-y-1.5">
-              <p className="text-sm leading-relaxed break-words [overflow-wrap:anywhere]" style={{ color: 'var(--text-primary)' }}>
-                {primaryDesc || t(lang, 'noDescription')}
-              </p>
-              {secondaryDesc && (
-                <p
-                  className="text-xs leading-relaxed break-words [overflow-wrap:anywhere] flex items-baseline gap-1.5"
-                  style={{ color: 'var(--text-muted)' }}
-                >
-                  <span className="px-1 py-px rounded text-[9px] font-mono-num shrink-0 border" style={{ borderColor: 'var(--border-default)' }}>
-                    {lang === 'zh' ? 'EN' : '中'}
-                  </span>
-                  <span>{secondaryDesc}</span>
-                </p>
-              )}
-            </div>
+            <BilingualDescription
+              repo={repo}
+              catalog={catalog}
+              lang={lang}
+              bilingualDesc
+              emptyFallback={t(lang, 'noDescription')}
+              className="mt-2 space-y-1.5"
+              primaryClassName="text-sm leading-relaxed break-words [overflow-wrap:anywhere]"
+              secondaryClassName="text-xs leading-relaxed break-words [overflow-wrap:anywhere] flex items-baseline gap-1.5"
+              badgeStyle={{ borderColor: 'var(--border-default)' }}
+            />
           </div>
           <button
             ref={closeBtnRef}
@@ -210,6 +247,31 @@ export function RepoDrawer({
               <span>{t(lang, 'openHomepage')}</span>
             </a>
           )}
+
+          {shareUrl && (
+            <button
+              type="button"
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(shareUrl);
+                  setCopiedCmd('link');
+                  announce(t(lang, 'linkCopiedAnnouncement'), 'polite');
+                  if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+                  copyTimerRef.current = window.setTimeout(() => {
+                    copyTimerRef.current = null;
+                    setCopiedCmd(null);
+                  }, 1500);
+                } catch {
+                  announce(t(lang, 'copyErrorAnnouncement'), 'assertive');
+                }
+              }}
+              className="press inline-flex items-center gap-1.5 h-10 px-4 rounded-full text-[13px] font-semibold border cursor-pointer hover:bg-[var(--accent-primary-soft)]"
+              style={{ borderColor: 'var(--border-default)', color: 'var(--text-primary)' }}
+            >
+              {copiedCmd === 'link' ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Link2 className="w-3.5 h-3.5" aria-hidden="true" />}
+              <span>{copiedCmd === 'link' ? t(lang, 'linkCopied') : t(lang, 'copyLink')}</span>
+            </button>
+          )}
         </div>
 
         {/* Metrics */}
@@ -220,14 +282,14 @@ export function RepoDrawer({
           {!repo.isNonGithub ? (
             <>
               <div className="min-w-0">
-                <div style={{ color: 'var(--text-muted)' }}>Stars</div>
+                <div style={{ color: 'var(--text-muted)' }}>{t(lang, 'starsLabel')}</div>
                 <div className="mt-0.5 font-semibold flex items-center gap-1">
                   <Star className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-amber)' }} aria-hidden="true" />
                   {repo.stars.toLocaleString()}
                 </div>
               </div>
               <div className="min-w-0">
-                <div style={{ color: 'var(--text-muted)' }}>Forks</div>
+                <div style={{ color: 'var(--text-muted)' }}>{t(lang, 'forksLabel')}</div>
                 <div className="mt-0.5 font-semibold flex items-center gap-1">
                   <GitFork className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   {repo.forks.toLocaleString()}
@@ -264,11 +326,11 @@ export function RepoDrawer({
             </>
           )}
           <div className="min-w-0">
-            <div style={{ color: 'var(--text-muted)' }}>Language</div>
+            <div style={{ color: 'var(--text-muted)' }}>{t(lang, 'languageLabel')}</div>
             <div className="mt-0.5 font-semibold truncate">{repo.language}</div>
           </div>
           <div className="min-w-0">
-            <div style={{ color: 'var(--text-muted)' }}>License</div>
+            <div style={{ color: 'var(--text-muted)' }}>{t(lang, 'licenseLabel')}</div>
             <div className="mt-0.5 font-semibold truncate">{repo.license || '—'}</div>
           </div>
         </div>
@@ -291,7 +353,11 @@ export function RepoDrawer({
                 </div>
                 <button
                   type="button"
-                  aria-label={`${t(lang, 'copy')}: ${item.cmd}`}
+                  aria-label={
+                    copiedCmd === item.kind
+                      ? `${t(lang, 'copied')}: ${item.cmd}`
+                      : `${t(lang, 'copy')}: ${item.cmd}`
+                  }
                   onClick={() => copy(item.cmd, item.kind)}
                   className="press shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] cursor-pointer hover:bg-[var(--accent-primary-soft)]"
                   style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)' }}
@@ -305,6 +371,71 @@ export function RepoDrawer({
                 </button>
               </div>
             ))}
+          </div>
+        )}
+
+        {/* The same tool on package registries and directories (folded into this card) */}
+        {listings.length > 0 && (
+          <div className="space-y-2">
+            <h3 className="eyebrow">{t(lang, 'alsoAvailable')}</h3>
+            <ul className="space-y-1.5">
+              {listings.map((p) => (
+                <li
+                  key={p.href}
+                  className="flex flex-wrap items-center gap-x-2 gap-y-1 px-3.5 py-2 rounded-xl border text-xs min-w-0"
+                  style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--border-default)' }}
+                >
+                  <Package className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
+                  <span className="font-semibold shrink-0">{p.registry}</span>
+                  <a
+                    href={p.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono-num truncate min-w-0 hover:underline underline-offset-4"
+                    style={{ color: 'var(--text-secondary)' }}
+                  >
+                    {p.name}
+                  </a>
+                  {p.cmd && (
+                    <button
+                      type="button"
+                      onClick={() => copy(p.cmd, `pkg:${p.href}`)}
+                      aria-label={`${copiedCmd === `pkg:${p.href}` ? t(lang, 'copied') : t(lang, 'copy')}: ${p.cmd}`}
+                      title={p.cmd}
+                      className="press ml-auto inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border text-[11px] font-mono-num max-w-full cursor-pointer hover:bg-[var(--accent-primary-soft)]"
+                      style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)' }}
+                    >
+                      {copiedCmd === `pkg:${p.href}` ? <Check className="w-3 h-3 shrink-0" aria-hidden="true" /> : <Copy className="w-3 h-3 shrink-0" aria-hidden="true" />}
+                      <span className="truncate">{p.cmd}</span>
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {/* Task guides that recommend this tool */}
+        {featuredIn.length > 0 && onOpenGuide && (
+          <div>
+            <h3 className="eyebrow mb-2.5">{t(lang, 'guidesInDrawer')}</h3>
+            <div className="flex flex-wrap gap-1.5">
+              {featuredIn.map((g) => (
+                <button
+                  key={g.id}
+                  type="button"
+                  onClick={() => {
+                    onOpenGuide(g.id);
+                    onClose();
+                  }}
+                  className="press inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border cursor-pointer hover:bg-[var(--accent-primary-soft)]"
+                  style={{ borderColor: 'var(--border-default)', color: 'var(--text-primary)' }}
+                >
+                  <MapIcon className="w-3 h-3" aria-hidden="true" />
+                  {g.title[lang]}
+                </button>
+              ))}
+            </div>
           </div>
         )}
 
@@ -383,11 +514,16 @@ export function RepoDrawer({
         )}
 
         {/* Similar Repos */}
-        {similar.length > 0 && (
+        {(isHydratingFull || similar.length > 0) && (
           <div>
             <h3 className="eyebrow mb-2.5">
               {t(lang, 'similarRepos')}
             </h3>
+            {isHydratingFull ? (
+              <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
+                {t(lang, 'hydratingSimilar')}
+              </p>
+            ) : (
             <div className="space-y-2">
               {similar.map((sim) => (
                 <button
@@ -402,9 +538,14 @@ export function RepoDrawer({
                       <RepoName fullName={sim.fullName} query="" />
                     </span>
                     <span className="font-mono-num text-[11px] shrink-0" style={{ color: 'var(--text-muted)' }}>
-                      {!sim.isNonGithub || sim.stars > 0
-                        ? `${metricGlyph(sim.metric)} ${sim.stars.toLocaleString()} · ${sim.language}`
-                        : `${lang === 'zh' ? sim.platformNameZh : sim.platformNameEn} · ${sim.language}`}
+                      {!sim.isNonGithub || sim.stars > 0 ? (
+                        <>
+                          <MetricCounter metric={sim.metric} value={sim.stars} lang={lang} display="glyph" />
+                          {` · ${sim.language}`}
+                        </>
+                      ) : (
+                        `${lang === 'zh' ? sim.platformNameZh : sim.platformNameEn} · ${sim.language}`
+                      )}
                     </span>
                   </div>
                   <p className="mt-1 text-xs line-clamp-1" style={{ color: 'var(--text-secondary)' }}>
@@ -413,9 +554,13 @@ export function RepoDrawer({
                 </button>
               ))}
             </div>
+            )}
           </div>
         )}
       </div>
     </div>
   );
+
+  // scripts/verify_*.mjs render this on the server, where there is no document to portal into.
+  return typeof document === 'undefined' ? dialog : createPortal(dialog, document.body);
 }

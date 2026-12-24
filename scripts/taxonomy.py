@@ -864,13 +864,140 @@ SUBCATEGORY_RULES: dict[str, list[str]] = {
     "awesome-directories": ["awesome-chemistry", "awesome-cheminformatics", "awesome-python-chemistry", "awesome-quantum", "awesome-materials", "awesome-drug", "awesome-spectra", "curated list"],
 }
 
-SUBCATEGORY_PATTERNS: dict[str, list[tuple[str, re.Pattern[str]]]] = {
-    sub_id: [
-        (kw, re.compile(rf"(?<![a-z0-9]){re.escape(kw)}(?![a-z0-9])"))
-        for kw in keywords
-    ]
-    for sub_id, keywords in SUBCATEGORY_RULES.items()
-}
+_TOKEN_RE = re.compile(r"[a-z0-9]+")
+_ASCII_ALNUM = frozenset("abcdefghijklmnopqrstuvwxyz0123456789")
+
+
+def _build_subcategory_patterns() -> dict[str, list[tuple[str, re.Pattern[str]]]]:
+    return {
+        sub_id: [
+            (kw, re.compile(rf"(?<![a-z0-9]){re.escape(kw)}(?![a-z0-9])"))
+            for kw in keywords
+        ]
+        for sub_id, keywords in SUBCATEGORY_RULES.items()
+    }
+
+
+def __getattr__(name: str) -> Any:
+    if name == "SUBCATEGORY_PATTERNS":
+        patterns = _build_subcategory_patterns()
+        globals()["SUBCATEGORY_PATTERNS"] = patterns
+        return patterns
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
+def _build_subcategory_index(
+    rules: dict[str, list[str]],
+    topic_only: set[str] | frozenset[str],
+    *,
+    lowercase_patterns: bool,
+) -> tuple[
+    dict[str, list[tuple[int, str, str, int, int, bool, bool]]],
+    list[tuple[int, str, re.Pattern[str], bool]],
+    dict[str, list[tuple[int, str]]],
+]:
+    """Build first-token inverted index, non-ASCII-alnum fallback list, and O(1) topic map."""
+    token_index: dict[str, list[tuple[int, str, str, int, int, bool, bool]]] = {}
+    fallback_entries: list[tuple[int, str, re.Pattern[str], bool]] = []
+    topic_to_entries: dict[str, list[tuple[int, str]]] = {}
+
+    entry_id = 0
+    for sub_id, keywords in rules.items():
+        for kw in keywords:
+            pat_kw = kw.lower() if lowercase_patterns else kw
+            is_topic_only = kw in topic_only
+            if kw == kw.lower():
+                topic_to_entries.setdefault(kw, []).append((entry_id, sub_id))
+
+            m = _TOKEN_RE.search(pat_kw)
+            if m is None:
+                pat = re.compile(rf"(?<![a-z0-9]){re.escape(pat_kw)}(?![a-z0-9])")
+                fallback_entries.append((entry_id, sub_id, pat, is_topic_only))
+            else:
+                first_token = m.group(0)
+                token_offset = m.start()
+                kw_len = len(pat_kw)
+                is_single_token = token_offset == 0 and len(first_token) == kw_len
+                token_index.setdefault(first_token, []).append(
+                    (entry_id, sub_id, pat_kw, token_offset, kw_len, is_topic_only, is_single_token)
+                )
+            entry_id += 1
+
+    return token_index, fallback_entries, topic_to_entries
+
+
+_SUBCATEGORY_TOKEN_INDEX, _SUBCATEGORY_FALLBACK_ENTRIES, _TOPIC_TO_ENTRIES = _build_subcategory_index(
+    SUBCATEGORY_RULES, frozenset(), lowercase_patterns=False
+)
+
+
+def _scan_field(
+    text: str,
+    matched: set[int],
+    sub_scores: dict[str, int],
+    weight: int,
+) -> None:
+    if not text:
+        return
+    token_index = _SUBCATEGORY_TOKEN_INDEX
+    ascii_alnum = _ASCII_ALNUM
+    text_len = len(text)
+    for m in _TOKEN_RE.finditer(text):
+        candidates = token_index.get(m.group(0))
+        if not candidates:
+            continue
+        tok_start = m.start()
+        for entry_id, sub_id, kw_pat, token_offset, kw_len, _is_topic_only, is_single_token in candidates:
+            if entry_id in matched:
+                continue
+            if not is_single_token:
+                start = tok_start - token_offset
+                end = start + kw_len
+                if start < 0 or end > text_len:
+                    continue
+                if text[start:end] != kw_pat:
+                    continue
+                if start > 0 and text[start - 1] in ascii_alnum:
+                    continue
+                if end < text_len and text[end] in ascii_alnum:
+                    continue
+            matched.add(entry_id)
+            sub_scores[sub_id] = sub_scores.get(sub_id, 0) + weight
+
+    if _SUBCATEGORY_FALLBACK_ENTRIES:
+        for entry_id, sub_id, pat, _is_topic_only in _SUBCATEGORY_FALLBACK_ENTRIES:
+            if entry_id in matched:
+                continue
+            if pat.search(text):
+                matched.add(entry_id)
+                sub_scores[sub_id] = sub_scores.get(sub_id, 0) + weight
+
+
+def _score_subcategories(
+    topic_set: set[str],
+    full_name: str,
+    desc: str,
+    query_hints: str,
+    readme: str,
+) -> dict[str, int]:
+    matched: set[int] = set()
+    sub_scores: dict[str, int] = {}
+    topic_to_entries = _TOPIC_TO_ENTRIES
+
+    for t in topic_set:
+        entries = topic_to_entries.get(t)
+        if entries:
+            for entry_id, sub_id in entries:
+                if entry_id not in matched:
+                    matched.add(entry_id)
+                    sub_scores[sub_id] = sub_scores.get(sub_id, 0) + 5
+
+    _scan_field(full_name, matched, sub_scores, 4)
+    _scan_field(desc, matched, sub_scores, 3)
+    _scan_field(query_hints, matched, sub_scores, 3)
+    _scan_field(readme, matched, sub_scores, 2)
+
+    return sub_scores
 
 _FALLBACK_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("spectroscopy-analytical", re.compile(r"(?<![a-z0-9])(spectro\w*|nmr|mass spectrom\w*|xrd|raman|ftir|chromatog\w*)(?![a-z0-9])")),
@@ -889,6 +1016,99 @@ _FALLBACK_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
 ]
 
 
+# Second pass, used only when no SUBCATEGORY_RULES keyword matches. The words are too broad to rank
+# records that already have a subfield, but they are right far more often than "no subfield at all".
+# Matched on text with hyphens and underscores turned into spaces, so topics such as `drug-discovery` count.
+_BROAD_RULES: dict[str, str] = {
+    "wavefunction-abinitio": r"quantum monte carlo|basis sets?|electron correlation|dmrg|density matrix renormali[sz]ation|molecular orbitals?|many body perturbation|self consistent field|molecular integrals?",
+    "dft-electronic": r"quantum espresso|pseudopotentials?|first principles|exchange correlation|tight binding|fermi surface|berry (?:phase|curvature)|green'?s function|bandgaps?|band gaps?|topological (?:insulator|material)s?|hamiltonians?",
+    "qc-parsers-workflows": r"computational chemistry|theoretical chemistry|geometry optimi[sz]ations?|reaction paths?|quantum chemical|quantum chem|atomic simulation|gaussian (?:log|output|input)",
+    "quantum-computing-chem": r"quantum algorithms?|qubits?|quantum circuits?|quantum simulat\w+",
+    "md-engines": r"md simulations?|molecular simulations?|molecular mechanics|atomistic simulations?|atomistic model\w*|folding ?(?:@|at) ?home|particle simulations?|lennard jones",
+    "force-fields": r"force ?fields?|partial charges|water models?",
+    "enhanced-sampling-fe": r"rare events?|collective variables?|markov state models?|binding free energ\w+|replica exchange",
+    "trajectory-analysis": r"trajectories|conformational (?:analysis|ensembles?|dynamics)",
+    "coarse-grained-mc": r"brownian dynamics|langevin|lattice models?|ising",
+    "mlip-potentials": r"interatomic potentials?|machine learn(?:ing|ed) potentials?|neural network potentials?|atomic cluster expansion|atomistic foundation|machine learning force|learned force|equivariant",
+    "property-gnn": r"(?:molecular |material |chemical )?property prediction|molecular (?:property|properties)|graph neural networks?|graph convolution\w*|molecular representations?|representation learning|molecular graphs?|graph ml|molecular embeddings?|message passing",
+    "generative-design": r"molecule generation|molecular (?:generation|design|optimi[sz]ation)|generative (?:ai|models?|design|chemistry)|inverse (?:molecular |materials? )?design|flow matching|diffusion models?|crystal generation|de novo design",
+    "chem-llm-agents": r"large language models?|llms?|ai (?:co )?scientists?|ai for science|ai4s\w*|language models?|ai agents?|agentic|mcp(?: server)?|model context protocol|agent skills?|text generation|rag|retrieval augmented|chatbot|copilot|claude|gpt",
+    "datasets-benchmarks": r"datasets?|data sets?|benchmark\w*|leaderboard|hf dataset",
+    "core-toolkits": r"molecular descriptors?|chemical compounds?|chemical structures?|structure search|chemical data|open phacts|chemical information|molecular modell?ing|small molecules?",
+    "format-converters": r"file (?:format|parser|converter)s?|parsers?|convert(?:er|s|ing)?\b.*\b(?:files?|formats?)",
+    "conformer-3d": r"molecular geometr\w+|3d (?:molecul\w+|structures?)|chiral\w*|symmetry of molecules|point groups?",
+    "docking-scoring": r"binding (?:affinit\w+|sites?|modes?)|protein ligand|ligand binding",
+    "virtual-screening": r"drug repurposing|drug target interactions?|drug target|compound protein|hit identification|drug screening|high throughput screening|drug combinations?|target identification",
+    "qsar-admet": r"toxicit\w+|toxicology|drug likeness|pharmacokinetics?|pkpd|pbpk|pka\b|lipophilicity|structure activity|bioavailability|dissolution|drug side effects?|drug drug interactions?",
+    "sbdd-peptides": r"structure based (?:drug )?design|drug design|binders?|antibod(?:y|ies)|protein design|medicinal chemistry|fragments? (?:library|screening)",
+    "bioactivity-clients": r"bioactivit\w+|drug (?:databases?|information|labels?)|opentargets|open targets|pharmacolog\w+|natural products?|herbal|medicines?|clinical trials?|knowledge graphs?",
+    "nmr-spectroscopy": r"magnetic resonance|relaxation dispersion|spin (?:dynamics|relaxation)|\bfid\b|chemical shifts?",
+    "mass-spectrometry": r"mass spec\w*|mass spectra|isotop\w+ (?:patterns?|distributions?)|m/z|ion mobility|\bms\d\b|\bmgf\b|tandem mass|spectral librar\w+|mzidentml|itraq|tmt\b",
+    "optical-spectroscopy": r"infrared|\bir spectr\w+|ultraviolet|uv ?vis\w*|fluorescence|absorption spectr\w+|photoluminescence|near infrared|\bnirs?\b|terahertz|hyperspectral|libs\b|gamma ray|gamma spectr\w+|optical spectr\w+|spectrophotomet\w+|spectromet\w+|spectrograph|stellar spectr\w+|exoplanets?|hitran|line ?lists?|rovibration\w+|photoemission|arpes|emission lines?",
+    "xray-diffraction": r"x ?ray|diffraction|diffract\w+|neutrons?|reflectometry|scattering|beamlines?|electron microscop\w+|\beels\b|\bedx\b|xrf|\bpdf\b analysis|ptychography",
+    "chromatography-separation": r"chromatogra\w+|\bgc\b.*\bms\b|separations?|electrophoresis",
+    "chemometrics-peaks": r"spectral (?:data|analysis|processing|fitting|unmixing)|spectra\b.*\b(?:fit\w*|process\w*|analy\w*)|curve fitting|smoothing|peaks?|spectroscop\w+ data|multivariate|spectra viewer|spectroscop\w+",
+    "crystal-cif": r"crystal structures?|crystals?|crystallograph\w+|unit cells?|lattices?|structure prediction|supercells?|miller indices",
+    "ht-materials-informatics": r"materials? (?:science|discovery|informatics|data\w*|design|properties|research|genome)|alloys?|materials? models?|ceramics?|nanomaterials?|nanoparticles?|microstructures?|concrete|steel",
+    "mofs-zeolites": r"metal organic frameworks?|mofs\b|adsorption|adsorbents?|porous|gas storage|carbon capture|zeolit\w+",
+    "solidstate-calphad": r"thermal conductivity|phase (?:diagram|transition|field)s?|semiconductors?|superconduct\w+|solid state|defects?|magneti(?:c|sm)|piezo\w+|photovoltaics?|solar cells?|2d materials|graphene",
+    "polymers-softmatter": r"polymers?|colloid\w*|surfactants?|plastics?|rheolog\w+|gels?\b|membranes?",
+    "battery-modeling": r"batter(?:y|ies)|energy storage|lithium|supercapacitors?",
+    "cv-eis": r"electroanaly\w+|impedance|cyclic volt\w+",
+    "fuelcell-electrocatalysis": r"electrochem\w+|hydrogen (?:production|storage|fuel)|electroly[sz]\w+",
+    "retrosynthesis": r"synthetic routes?|retrosynthe\w+|synthesis routes?|synthesi[sz]ability",
+    "reaction-prediction": r"reaction (?:conditions?|yields?|outcomes?|optimi[sz]ation|templates?)|chemical reactions?|reaction data",
+    "catalysis-microkinetics": r"cataly\w+|adsorbates?|surface chemistry|surface reactions?",
+    "reaction-db-mech": r"organic chemistry|organic synthesis|reaction mechanisms?|named reactions?|organic reactions?|inorganic chemistry|coordination chemistry|reactions?\b",
+    "process-simulation": r"chemical engineering|process (?:engineering|simulation|control|design|optimi[sz]ation)|refinery|heat pumps?|wastewater|water treatment|p&id|bioprocess\w*|chemical plant|techno economic",
+    "eos-fluids": r"thermodynamic\w*|thermophysical|steam tables?|phase equilibri\w+|vapor|enthalpy|entropy|fluid properties|refrigerants?|humidity|psychrometric\w*|geochem\w+|aqueous|ocean chemistry|carbonate|speciation|water chemistry",
+    "kinetics-combustion": r"chemical kinetics|kinetics?|atmospheric chemi\w+|atmospheric (?:composition|model\w*|science)|geos chem|air quality|aerosols?|ozone|photolysis|astrochem\w+|interstellar|flames?|rate constants?|reaction networks?|explosi\w+|chemical mechanism|gillespie|stochastic simulation",
+    "reactors-separation": r"reactors?|heat transfer|computational fluid dynamics|cfd|crystalli[sz]ation|bioreactors?|adsorption columns?",
+    "liquid-handling": r"lab(?:oratory)? automation|laboratory (?:robots?|equipment|instruments?|devices?)|syringe pumps?|pipett\w+|well plates?|robotic\w*|instrument control|arduino|raspberry pi|spectrometer control|open hardware|microplate",
+    "self-driving-labs": r"bayesian|design of experiments|experimental design|active learning|autonomous (?:experiment\w*|laborator\w+|discovery)|closed loop|optimi[sz]ation of experiments",
+    "flow-microfluidics": r"microfluidic\w*|droplets?",
+    "eln-lims-mining": r"lab(?:oratory)? (?:notebooks?|management|information|inventory|data)|chemical inventory|reagents?|research data|fair data|text mining|literature mining|patents?|named entity|ontolog\w+|metadata|safety data|\bsds\b|\bghs\b|electronic notebook|sample management",
+    "3d-mol-viewers": r"molecular (?:visuali[sz]ation|visuali[sz]er|viewer|graphics|animations?)|molecule viewer|3d (?:viewer|visuali[sz]ation|chemistry)|visuali[sz]\w+ (?:of )?(?:molecul\w+|atoms?|proteins?|crystals?)|virtual reality|augmented reality|blender",
+    "2d-editors-chemdraw": r"(?:draw|sketch|edit)\w* (?:of )?(?:chemical |molecular )?(?:structures?|molecules?)|structure (?:drawing|editor)|molecule (?:editor|drawing|sketcher)|chemical drawing|chemical formula\w* render\w*",
+    "scientific-plotting": r"plotting|publication quality|scientific figures?|graphing|data visuali[sz]ation|figures? for|icons?|illustrations?",
+    "reaction-energy-diagrams": r"energy (?:levels?|landscapes?|surfaces?)|latex chem\w*|tikz",
+    "protein-ligand-folding": r"proteins?|structural biology|macromolecul\w+|cryo ?em|biomolecul\w+|\bpdb files?|folding",
+    "enzymology-metabolism": r"enzymes?|enzymatic|metaboli\w+|biochem\w*|systems biology|chemical biology|biosynthe\w+|genome scale|pathways?|biotech\w*|bioinformatics|molecular biology",
+    "nucleic-glycans": r"\brna\b|\bdna\b|oligos?|carbohydrates?|sugars?|glyc\w+|nucleotides?|lipids?",
+    "periodic-stoichiometry": r"chemical elements?|elements? (?:table|data|info\w*)|molecular (?:weight|mass|formula)|molar|chemical (?:formula|equation)s?|balanc\w+|dilution|concentration|\bph\b|titrations?|buffers?|unit conversion|calculators?|solution prepar\w+|half life|radioactiv\w+|isotopes?|valence|oxidation",
+    "courseware-labs": r"education\w*|teach\w+|learn(?:ing)? chemistry|students?|courses?|courseware|tutorials?|lectures?|class(?:room)?|high school|quiz\w*|games?|lab(?:oratory)? simulat\w+|virtual (?:lab\w*|chemistry)|interactive chemistry|exams?|homework|workshops?|notebooks? for|stem\b|textbook|undergraduate|puzzle|simulators?",
+    "awesome-directories": r"awesome|curated|list of|resources|directory of|papers? list|reading list|collection of (?:links|papers|resources)",
+}
+_BROAD_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    (sub_id, re.compile(rf"(?<![a-z0-9])(?:{pat})(?![a-z0-9])")) for sub_id, pat in _BROAD_RULES.items()
+]
+# Hits that say what a record *is about* outweigh hits that only say what *kind of thing* it is.
+_BROAD_WEAK = {"datasets-benchmarks", "chem-llm-agents", "courseware-labs", "format-converters", "scientific-plotting",
+               "awesome-directories", "eln-lims-mining", "core-toolkits", "periodic-stoichiometry"}
+
+
+def broad_text(*parts: str) -> str:
+    joined = " ".join(p for p in parts if p)
+    joined = re.sub(r"([a-z])([A-Z])", r"\1 \2", joined)
+    return re.sub(r"[-_/.:]+", " ", joined).lower()
+
+
+def broad_subcategories(name: str, desc: str, topics: list[str]) -> list[str]:
+    """Best one or two subfields for a record that no specific keyword describes."""
+    text = broad_text(name, desc, " , ".join(topics or []))
+    # Hugging Face tag noise ("librarydatasets", "modalitytext") says nothing about the subject.
+    text = re.sub(r"\b(?:library|modality|format|language|task categories)\w*", " ", text)
+    scored: list[tuple[float, str]] = []
+    for sub_id, pat in _BROAD_PATTERNS:
+        hits = {m.group(0) for m in pat.finditer(text)}
+        if hits:
+            scored.append((len(hits) * (1.0 if sub_id in _BROAD_WEAK else 1.6), sub_id))
+    scored.sort(key=lambda t: (-t[0], t[1]))
+    if not scored:
+        return []
+    return [sub for pts, sub in scored[:2] if pts >= scored[0][0] * 0.6]
+
+
 def classify_repo(
     repo: dict[str, Any],
     signals: set[str],
@@ -897,7 +1117,8 @@ def classify_repo(
     """
     Assign (primary_domain, domains_list, subcategories_list, is_awesome_list).
     """
-    full_name = (repo.get("full_name") or "").lower()
+    full_name_raw = repo.get("full_name") or ""
+    full_name = full_name_raw.lower()
     desc = (repo.get("description") or "").lower()
     topics = [t.lower() for t in (repo.get("topics") or [])]
     topic_set = set(topics)
@@ -913,20 +1134,7 @@ def classify_repo(
             is_awesome = "awesome" in full_name or "awesome-directories" in subs
             return doms[0], doms[:3], subs[:4], is_awesome
 
-    sub_scores: dict[str, int] = {}
-    for sub_id, pat_list in SUBCATEGORY_PATTERNS.items():
-        pts = 0
-        for kw, pat in pat_list:
-            if kw in topic_set:
-                pts += 5
-            elif pat.search(full_name):
-                pts += 4
-            elif pat.search(desc) or pat.search(query_hints):
-                pts += 3
-            elif pat.search(readme):
-                pts += 2
-        if pts > 0:
-            sub_scores[sub_id] = pts
+    sub_scores = _score_subcategories(topic_set, full_name, desc, query_hints, readme)
 
     # Explicit exact topic/basename matches for 'ase' without substring bleed
     if "ase" in topic_set or full_name in ("ase/ase", "gitlab:ase/ase"):
@@ -938,10 +1146,16 @@ def classify_repo(
         dom_id = SUBCATEGORY_LIST[SUBCATEGORY_INDEX[sub_id]]["domain_id"]
         dom_scores[dom_id] = dom_scores.get(dom_id, 0) + pts
 
-    # Fallback domain mapping if no specific subcategory hit (word-boundary only)
+    # Nothing specific matched: try the broad subfield vocabulary, then the domain-level patterns
     if not dom_scores:
+        for rank, sub_id in enumerate(broad_subcategories(full_name_raw, desc, topics)):
+            sub_scores[sub_id] = 2 - rank
+            dom_id = SUBCATEGORY_LIST[SUBCATEGORY_INDEX[sub_id]]["domain_id"]
+            dom_scores[dom_id] = max(dom_scores.get(dom_id, 0), 2 - rank)
+    if not dom_scores:
+        spaced = text.replace("-", " ")
         for dom_id, pat in _FALLBACK_PATTERNS:
-            if pat.search(text):
+            if pat.search(text) or pat.search(spaced):
                 dom_scores[dom_id] = 2
                 break
         if not dom_scores:

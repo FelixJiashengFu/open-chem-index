@@ -1,11 +1,14 @@
-import { ArrowUpRight, GitFork, Sparkles, Tag } from 'lucide-react';
-import { getBilingualDescription } from '../data/bilingualDesc';
+import { Sparkles, Tag } from 'lucide-react';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { safeHttpUrl } from '../data/safeUrl';
 import { t } from '../i18n/translations';
 import type { Lang, RepoRecord } from '../types/catalog';
-import { MetricIcon, metricLabel } from './MetricValue';
+import { ExternalIconLink } from './ExternalIconLink';
+import { BilingualDescription, highlightText } from './BilingualDescription';
+import { MetricCounter } from './MetricValue';
 import { PlatformBadge } from './PlatformBadge';
+
+export { highlightText };
 
 interface RepoRowProps {
   repo: RepoRecord;
@@ -16,31 +19,6 @@ interface RepoRowProps {
   onInspect: (repo: RepoRecord) => void;
   onSelectDomain: (domId: string) => void;
   onSelectPlatform?: (platformId: string) => void;
-}
-
-export function highlightText(text: string, query: string): React.ReactNode {
-  const terms = query
-    .trim()
-    .split(/\s+/)
-    .filter((w) => w.length >= 2)
-    .slice(0, 8);
-  if (terms.length === 0 || !text) return text;
-  const escaped = terms.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-  const re = new RegExp(`(${escaped.join('|')})`, 'gi');
-  const parts = text.split(re);
-  return parts.map((part, idx) =>
-    idx % 2 === 1 ? (
-      <mark
-        key={idx}
-        className="px-0.5 rounded-sm"
-        style={{ backgroundColor: 'var(--highlight-bg)', color: 'var(--highlight-text)' }}
-      >
-        {part}
-      </mark>
-    ) : (
-      part
-    )
-  );
 }
 
 /** owner/ in muted weight, the repo name in full ink (both highlighted for the query). */
@@ -67,17 +45,6 @@ export function RepoRow({
   onSelectDomain,
   onSelectPlatform,
 }: RepoRowProps) {
-  const biDesc = getBilingualDescription(repo, catalog, catalog.descZhMap);
-  const primaryDesc = lang === 'zh' ? biDesc.zh : biDesc.en || biDesc.zh;
-  const secondaryDesc = bilingualDesc
-    ? lang === 'zh'
-      ? biDesc.en && biDesc.en !== biDesc.zh
-        ? { tag: 'EN', text: biDesc.en }
-        : null
-      : biDesc.zh && biDesc.zh !== biDesc.en
-      ? { tag: '中', text: biDesc.zh }
-      : null
-    : null;
   const primaryDomain = catalog.meta.domains[repo.primaryDomIdx];
   const platformLabel = lang === 'zh' ? repo.platformNameZh : repo.platformNameEn;
   const href = safeHttpUrl(repo.url);
@@ -98,26 +65,18 @@ export function RepoRow({
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 min-w-0">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => onInspect(repo)}
-              className="text-[15px] font-semibold tracking-tight hover:underline underline-offset-4 text-left cursor-pointer break-all"
-            >
-              <RepoName fullName={repo.fullName} query={query} />
-            </button>
+            <h3 className="min-w-0 text-[15px] font-semibold tracking-tight">
+              <button
+                type="button"
+                onClick={() => onInspect(repo)}
+                className="hover:underline underline-offset-4 text-left cursor-pointer break-all"
+              >
+                <RepoName fullName={repo.fullName} query={query} />
+              </button>
+            </h3>
 
             {href && (
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={openLabel}
-                title={openLabel}
-                className="p-0.5 rounded hover:opacity-75"
-                style={{ color: 'var(--text-muted)' }}
-              >
-                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </a>
+              <ExternalIconLink href={href} label={openLabel} title={openLabel} />
             )}
 
             {repo.isNonGithub && (
@@ -182,26 +141,13 @@ export function RepoRow({
             )}
           </div>
 
-          <p
-            className="mt-1.5 text-[13px] sm:text-sm leading-relaxed break-words [overflow-wrap:anywhere]"
-            style={{ color: 'var(--text-primary)' }}
-          >
-            {primaryDesc ? highlightText(primaryDesc, query) : <span className="italic opacity-60">{t(lang, 'noDescription')}</span>}
-          </p>
-          {secondaryDesc && (
-            <p
-              className="mt-0.5 text-[11px] sm:text-xs leading-relaxed break-words [overflow-wrap:anywhere] flex items-baseline gap-1.5"
-              style={{ color: 'var(--text-muted)' }}
-            >
-              <span
-                className="px-1 py-px rounded text-[9px] font-mono-num shrink-0 border"
-                style={{ borderColor: 'var(--border-default)', color: 'var(--text-muted)' }}
-              >
-                {secondaryDesc.tag}
-              </span>
-              <span>{highlightText(secondaryDesc.text, query)}</span>
-            </p>
-          )}
+          <BilingualDescription
+            repo={repo}
+            catalog={catalog}
+            lang={lang}
+            bilingualDesc={bilingualDesc}
+            query={query}
+          />
 
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
             {primaryDomain && (
@@ -209,14 +155,14 @@ export function RepoRow({
                 type="button"
                 aria-label={`${t(lang, 'filterByDomain')}: ${lang === 'zh' ? primaryDomain.name_zh : primaryDomain.name_en}`}
                 onClick={() => onSelectDomain(primaryDomain.id)}
-                className="press px-2.5 py-0.5 rounded-full text-[11.5px] font-medium cursor-pointer max-w-full truncate border"
+                className="press inline-flex items-center min-h-6 min-w-6 px-2.5 py-1 rounded-full text-[11.5px] font-medium cursor-pointer max-w-full border"
                 style={{
                   backgroundColor: 'var(--accent-primary-soft)',
                   borderColor: 'transparent',
                   color: 'var(--text-primary)',
                 }}
               >
-                {lang === 'zh' ? primaryDomain.name_zh : primaryDomain.name_en}
+                <span className="truncate">{lang === 'zh' ? primaryDomain.name_zh : primaryDomain.name_en}</span>
               </button>
             )}
 
@@ -260,30 +206,28 @@ export function RepoRow({
           {(showStars || showForks) && (
             <div className="flex items-center gap-3">
               {showStars && (
-                <span
-                  aria-label={`${repo.stars.toLocaleString()} ${metricLabel(repo.metric, lang)}`}
-                  title={metricLabel(repo.metric, lang)}
-                  className="inline-flex items-center gap-1 font-semibold"
+                <MetricCounter
+                  metric={repo.metric}
+                  value={repo.stars}
+                  delta={repo.starsDelta}
+                  lang={lang}
+                  display="icon"
+                  iconClassName="w-3.5 h-3.5"
+                  showTitle
+                  className="font-semibold"
+                  deltaClassName="text-[10px]"
                   style={{ color: 'var(--text-primary)' }}
-                >
-                  <MetricIcon metric={repo.metric} className="w-3.5 h-3.5" />
-                  {repo.stars.toLocaleString()}
-                  {repo.starsDelta > 0 && (
-                    <span className="text-[10px]" style={{ color: 'var(--accent-teal)' }}>
-                      +{repo.starsDelta}
-                    </span>
-                  )}
-                </span>
+                />
               )}
               {showForks && (
-                <span
-                  aria-label={`${repo.forks.toLocaleString()} forks`}
-                  className="inline-flex items-center gap-1"
+                <MetricCounter
+                  metric="forks"
+                  value={repo.forks}
+                  lang={lang}
+                  display="icon"
+                  iconClassName="w-3 h-3"
                   style={{ color: 'var(--text-muted)' }}
-                >
-                  <GitFork className="w-3 h-3" aria-hidden="true" />
-                  {repo.forks.toLocaleString()}
-                </span>
+                />
               )}
             </div>
           )}

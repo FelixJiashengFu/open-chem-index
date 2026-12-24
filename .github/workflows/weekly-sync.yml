@@ -18,33 +18,33 @@ on:
           - full
           - build-only
 
-permissions:
-  contents: write
-  pages: write
-  id-token: write
+permissions: {}
 
 concurrency:
   group: pages-and-sync
   cancel-in-progress: false
 
 jobs:
-  sync-and-build:
+  crawl:
+    if: github.event_name != 'push' && inputs.crawl_mode != 'build-only'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
         with:
           fetch-depth: 1
+          persist-credentials: false
 
       - name: Setup Python
-        if: github.event_name != 'push' && inputs.crawl_mode != 'build-only'
         uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
       - name: Run Multi-Platform Chemistry Crawlers & Merger
-        if: github.event_name != 'push' && inputs.crawl_mode != 'build-only'
         env:
+          # Receives either a read-only CRAWLER_TOKEN secret or this job's read-only github.token.
           CRAWLER_TOKEN: ${{ secrets.CRAWLER_TOKEN || github.token }}
         run: |
           MODE="${{ inputs.crawl_mode || 'weekly' }}"
@@ -79,9 +79,70 @@ jobs:
           # 5. Re-render README & methodology numbers from the fresh catalog
           python scripts/render_docs.py
 
-      - name: Commit and push updated catalog data
-        if: github.event_name != 'push' && inputs.crawl_mode != 'build-only'
+      - name: Upload catalog outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: catalog-outputs
+          path: |
+            public/data
+            data/state
+            docs
+            README.md
+            README.zh-CN.md
+          retention-days: 1
+          if-no-files-found: error
+
+  commit-data:
+    needs: crawl
+    if: needs.crawl.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      head_sha: ${{ steps.commit.outputs.head_sha }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+
+      - name: Download catalog outputs
+        uses: actions/download-artifact@v4
+        with:
+          name: catalog-outputs
+          path: /tmp/catalog-outputs
+
+      - name: Validate, commit, and push updated catalog data
+        id: commit
         run: |
+          STAGE_DIR="/tmp/catalog-outputs"
+          if [ -n "$(find "$STAGE_DIR" -type l)" ]; then
+            echo "::error::Unexpected symlink in catalog-outputs artifact"
+            exit 1
+          fi
+          file_count=0
+          while IFS= read -r -d '' file; do
+            rel="${file#"$STAGE_DIR"/}"
+            case "$rel" in
+              /*|*../*|*/..|..)
+                echo "::error::Invalid artifact path: $rel"
+                exit 1
+                ;;
+              public/data/*|data/state/*|docs/*|README.md|README.zh-CN.md)
+                file_count=$((file_count + 1))
+                ;;
+              *)
+                echo "::error::Unexpected artifact path: $rel"
+                exit 1
+                ;;
+            esac
+          done < <(find "$STAGE_DIR" -type f -print0)
+          if [ "$file_count" -eq 0 ]; then
+            echo "::error::catalog-outputs artifact contained no files"
+            exit 1
+          fi
+          cp -a "$STAGE_DIR/." .
+
           git config user.name "openchemindex-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           if [[ -n "$(git status --porcelain public/data data/state docs README.md README.zh-CN.md)" ]]; then
@@ -91,6 +152,21 @@ jobs:
           else
             echo "No catalog changes detected."
           fi
+          echo "head_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: [crawl, commit-data]
+    if: always() && !cancelled() && (needs.crawl.result == 'skipped' || (needs.crawl.result == 'success' && needs.commit-data.result == 'success'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.commit-data.outputs.head_sha || github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v5
@@ -109,8 +185,11 @@ jobs:
           path: dist
 
   deploy:
-    needs: sync-and-build
+    needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

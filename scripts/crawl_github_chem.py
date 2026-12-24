@@ -50,7 +50,13 @@ from taxonomy import (  # noqa: E402
     days_since,
     score_chemistry_relevance,
 )
-from http_utils import write_json_atomic  # noqa: E402
+from http_utils import (  # noqa: E402
+    ResponseTooLargeError,
+    UnsafeURLError,
+    read_response_bytes,
+    safe_urlopen,
+    write_json_atomic,
+)
 from normalizers import (  # noqa: E402
     normalize_homepage as canon_homepage,
     normalize_language as canon_language,
@@ -158,9 +164,11 @@ class HttpClient:
         for attempt in range(retries):
             req = urllib.request.Request(url, data=data, headers=headers, method=method)
             try:
-                with urllib.request.urlopen(req, timeout=25) as resp:
-                    raw = resp.read().decode("utf-8", errors="replace")
+                with safe_urlopen(req, timeout=25) as resp:
+                    raw = read_response_bytes(resp).decode("utf-8", errors="replace")
                     return json.loads(raw)
+            except (UnsafeURLError, ResponseTooLargeError):
+                return None
             except urllib.error.HTTPError as e:
                 status = e.code
                 if status in (404, 410, 451):

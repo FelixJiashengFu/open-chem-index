@@ -1,7 +1,15 @@
-import { useMemo } from 'react';
-import { ArrowUpRight, Calendar, Sparkles, Star, Tag, TrendingUp } from 'lucide-react';
-import { metricGlyph } from './MetricValue';
-import { getBilingualDescription } from '../data/bilingualDesc';
+import { useId, useMemo } from 'react';
+import { Calendar, Sparkles, Star, Tag, TrendingUp } from 'lucide-react';
+import {
+  AccessibleChartData,
+  buildHistogramTableData,
+  formatChartPercent,
+  sampleLorenzDeciles,
+} from './AccessibleChartData';
+import { ExternalIconLink } from './ExternalIconLink';
+import { MetricCounter, weeklyDeltaLabel } from './MetricValue';
+import { BilingualDescription } from './BilingualDescription';
+import { resolveInsightsAnalytics } from '../data/insightsAnalytics';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { safeHttpUrl } from '../data/safeUrl';
 import { SOURCE_LABELS, t } from '../i18n/translations';
@@ -65,51 +73,23 @@ function DigestColumn({
                 >
                   {item.full_name}
                 </button>
-                <a
+                <ExternalIconLink
                   href={safeHttpUrl(item.url) || `https://github.com/${item.full_name}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Open ${item.full_name}`}
-                  className="shrink-0 p-0.5 rounded hover:opacity-75"
-                  style={{ color: 'var(--text-muted)' }}
-                >
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </a>
+                  label={`Open ${item.full_name}`}
+                />
               </div>
-              {(() => {
-                const matched = repoByName.get(item.full_name.toLowerCase());
-                const bi = matched
-                  ? getBilingualDescription(matched, catalog, catalog.descZhMap)
-                  : { zh: item.desc || '—', en: '' };
-                const primary = lang === 'zh' ? bi.zh : bi.en || bi.zh;
-                const secondary = bilingualDesc
-                  ? lang === 'zh'
-                    ? bi.en && bi.en !== bi.zh
-                      ? bi.en
-                      : ''
-                    : bi.zh && bi.zh !== bi.en
-                    ? bi.zh
-                    : ''
-                  : '';
-                return (
-                  <div className="mt-1 space-y-0.5">
-                    <p
-                      className="line-clamp-2 break-words [overflow-wrap:anywhere]"
-                      style={{ color: 'var(--text-primary)' }}
-                    >
-                      {primary || '—'}
-                    </p>
-                    {secondary && (
-                      <p
-                        className="line-clamp-1 text-[11px] break-words [overflow-wrap:anywhere]"
-                        style={{ color: 'var(--text-muted)' }}
-                      >
-                        {secondary}
-                      </p>
-                    )}
-                  </div>
-                );
-              })()}
+              <BilingualDescription
+                repo={repoByName.get(item.full_name.toLowerCase())}
+                fallbackDesc={item.desc}
+                catalog={catalog}
+                lang={lang}
+                bilingualDesc={bilingualDesc}
+                showBadge={false}
+                emptyFallback="—"
+                className="mt-1 space-y-0.5"
+                primaryClassName="line-clamp-2 break-words [overflow-wrap:anywhere]"
+                secondaryClassName="line-clamp-1 text-[11px] break-words [overflow-wrap:anywhere]"
+              />
               <div
                 className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono-num text-[11px]"
                 style={{ color: 'var(--text-muted)' }}
@@ -119,21 +99,31 @@ function DigestColumn({
                     {item.platform}
                   </span>
                 )}
-                {(!item.platform || item.platform === 'github' || item.stars > 0) && (
-                  <span>
-                    {metricGlyph(
-                      item.platform === 'journals' || item.full_name.startsWith('biotools/')
-                        ? 'citations'
-                        : item.platform === 'huggingface'
-                          ? 'likes'
-                          : 'stars',
-                    )}{' '}
-                    {item.stars.toLocaleString()}
-                  </span>
-                )}
-                {item.stars_delta > 0 && (
-                  <span style={{ color: 'var(--accent-teal)' }}>+{item.stars_delta}</span>
-                )}
+                {(() => {
+                  const digestMetric =
+                    item.platform === 'journals' || item.full_name.startsWith('biotools/')
+                      ? 'citations'
+                      : item.platform === 'huggingface'
+                        ? 'likes'
+                        : 'stars';
+                  if (!item.platform || item.platform === 'github' || item.stars > 0) {
+                    return (
+                      <MetricCounter
+                        metric={digestMetric}
+                        value={item.stars}
+                        delta={item.stars_delta}
+                        lang={lang}
+                        display="glyph"
+                      />
+                    );
+                  }
+                  return item.stars_delta > 0 ? (
+                    <span style={{ color: 'var(--accent-teal)' }}>
+                      +{item.stars_delta.toLocaleString()}
+                      <span className="sr-only"> {weeklyDeltaLabel(digestMetric, lang, item.stars_delta)}</span>
+                    </span>
+                  ) : null;
+                })()}
                 {item.release_tag && (
                   <span className="px-1 rounded border" style={{ borderColor: 'var(--border-default)' }}>
                     {item.release_tag}
@@ -162,7 +152,7 @@ export function WeeklyView({ changelog, catalog, lang, bilingualDesc, onJumpToRe
     <div className="relative max-w-[1360px] mx-auto px-4 sm:px-8 py-10 space-y-6">
       <div>
         <p className="eyebrow">Weekly · {changelog.generated_at?.slice(0, 10)}</p>
-        <h1 className="font-display mt-2 text-3xl sm:text-[2.75rem] leading-tight">{t(lang, 'weeklyTitle')}</h1>
+        <h2 className="font-display mt-2 text-3xl sm:text-[2.75rem] leading-tight">{t(lang, 'weeklyTitle')}</h2>
         <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
           {t(lang, 'weeklySubtitle')}
         </p>
@@ -283,94 +273,10 @@ export function InsightsView({
     .slice(0, 15);
   const maxSrc = Math.max(1, ...activeSources.map((s) => meta.channel_stats?.[s] || 0));
 
-  const analytics = useMemo(() => {
-    const ghStars = repos
-      .filter((r) => !r.isNonGithub)
-      .map((r) => r.stars)
-      .sort((a, b) => a - b);
-    const nGh = ghStars.length;
-    const totalStars = ghStars.reduce((acc, s) => acc + s, 0);
-    let weightedSum = 0;
-    let nicheCount = 0;
-    for (let i = 0; i < nGh; i++) {
-      weightedSum += (2 * (i + 1) - nGh - 1) * ghStars[i];
-      if (ghStars[i] < 60) nicheCount++;
-    }
-    const gini = nGh > 0 && totalStars > 0 ? weightedSum / (nGh * totalStars) : 0;
-    const top1Count = Math.max(1, Math.floor(nGh * 0.01));
-    const top1Stars = ghStars.slice(nGh - top1Count).reduce((a, b) => a + b, 0);
-    const top1Share = totalStars > 0 ? (top1Stars / totalStars) * 100 : 0;
-    const nichePct = nGh > 0 ? (nicheCount / nGh) * 100 : 0;
-
-    // 25-point Lorenz curve
-    const lorenzPts: [number, number][] = [[0, 0]];
-    if (nGh > 0 && totalStars > 0) {
-      let running = 0;
-      const samples = 25;
-      let nextStep = 1;
-      for (let i = 0; i < nGh; i++) {
-        running += ghStars[i];
-        const fracX = (i + 1) / nGh;
-        if (fracX >= nextStep / samples || i === nGh - 1) {
-          lorenzPts.push([fracX, running / totalStars]);
-          nextStep++;
-        }
-      }
-    } else {
-      lorenzPts.push([1, 1]);
-    }
-
-    // 10-bin Quality Histogram [0,10)..[90,100]
-    const bins = new Array<number>(10).fill(0);
-    let qSum = 0;
-    const qSorted = repos.map((r) => {
-      qSum += r.quality;
-      const b = Math.min(9, Math.max(0, Math.floor(r.quality / 10)));
-      bins[b]++;
-      return r.quality;
-    });
-    qSorted.sort((a, b) => a - b);
-    const meanQ = repos.length > 0 ? qSum / repos.length : 0;
-    const medianQ = repos.length > 0 ? qSorted[Math.floor(repos.length / 2)] : 0;
-    const maxBin = Math.max(1, ...bins);
-
-    // Live metadata reliability & provenance telemetry
-    let licensedCount = 0;
-    let identifiedLangCount = 0;
-    let validHomepageCount = 0;
-    let multiChannelCount = 0;
-    let beyondGithubCount = 0;
-    let active365Count = 0;
-    for (let i = 0; i < repos.length; i++) {
-      const r = repos[i];
-      if (r.license && r.license !== 'Unspecified') licensedCount++;
-      if (r.language && r.language !== 'Other') identifiedLangCount++;
-      if (r.homepage) validHomepageCount++;
-      // Popcount of srcMask >= 2
-      const m = r.srcMask;
-      if (m !== 0 && (m & (m - 1)) !== 0) multiChannelCount++;
-      if (r.isNonGithub) beyondGithubCount++;
-      if (r.pushedDays <= 365) active365Count++;
-    }
-    const denom = Math.max(1, repos.length);
-
-    return {
-      gini,
-      top1Share,
-      nichePct,
-      lorenzPts,
-      bins,
-      maxBin,
-      meanQ,
-      medianQ,
-      licensedPct: (licensedCount / denom) * 100,
-      identifiedLangPct: (identifiedLangCount / denom) * 100,
-      validHomepagePct: (validHomepageCount / denom) * 100,
-      multiChannelPct: (multiChannelCount / denom) * 100,
-      beyondGithubPct: (beyondGithubCount / denom) * 100,
-      active365Pct: (active365Count / denom) * 100,
-    };
-  }, [repos]);
+  const analytics = useMemo(
+    () => resolveInsightsAnalytics(meta, repos),
+    [meta, repos]
+  );
 
   // SVG coordinate helpers for Lorenz chart (viewBox 0 0 360 180)
   const lorenzPath = useMemo(() => {
@@ -387,11 +293,48 @@ export function InsightsView({
     return { lineD, areaD, x0, y0, w, h };
   }, [analytics.lorenzPts]);
 
+  const lorenzHeadingId = useId();
+  const lorenzSummaryId = useId();
+  const qualityHeadingId = useId();
+  const qualitySummaryId = useId();
+  const locale = lang === 'zh' ? 'zh-CN' : 'en-US';
+
+  const lorenzTableRows = useMemo(
+    () =>
+      sampleLorenzDeciles(analytics.lorenzPts).map(([fx, fy], idx) => ({
+        key: `decile-${idx}`,
+        cells: [formatChartPercent(fx), formatChartPercent(fy)],
+      })),
+    [analytics.lorenzPts],
+  );
+
+  const lorenzSummary = t(lang, 'lorenzSummary', {
+    gini: analytics.gini.toFixed(3),
+    top1: analytics.top1Share.toFixed(1),
+    niche: analytics.nichePct.toFixed(1),
+  });
+
+  // The bins may come precomputed for the whole catalog while only the first shard is loaded,
+  // so the population is the bins' own total, not repos.length.
+  const histPopulation = useMemo(() => analytics.bins.reduce((sum, n) => sum + n, 0), [analytics.bins]);
+  const histogramTable = useMemo(
+    () => buildHistogramTableData(analytics.bins, histPopulation, locale),
+    [analytics.bins, histPopulation, locale],
+  );
+
+  const qualityHistSummary = t(lang, 'qualityHistSummary', {
+    total: histPopulation,
+    mean: analytics.meanQ.toFixed(1),
+    median: analytics.medianQ.toFixed(1),
+    peakRange: histogramTable.peakRange,
+    peakCount: histogramTable.peakCount,
+  });
+
   return (
     <div className="relative max-w-[1360px] mx-auto px-4 sm:px-8 py-10 space-y-6">
       <div>
         <p className="eyebrow">Insights · {meta.generated_at?.slice(0, 10)}</p>
-        <h1 className="font-display mt-2 text-3xl sm:text-[2.75rem] leading-tight">{t(lang, 'insightsTitle')}</h1>
+        <h2 className="font-display mt-2 text-3xl sm:text-[2.75rem] leading-tight">{t(lang, 'insightsTitle')}</h2>
         <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
           {t(lang, 'insightsSubtitle')}
         </p>
@@ -574,7 +517,7 @@ export function InsightsView({
           style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
         >
           <div>
-            <h2 className="text-sm font-semibold">{t(lang, 'lorenzCardTitle')}</h2>
+            <h2 id={lorenzHeadingId} className="text-sm font-semibold">{t(lang, 'lorenzCardTitle')}</h2>
             <p className="text-[11px] mt-0.5" style={{ color: 'var(--text-muted)' }}>
               {t(lang, 'lorenzSubtitle')}
             </p>
@@ -605,58 +548,70 @@ export function InsightsView({
               </div>
             </div>
           </div>
-          <svg
-            viewBox="0 0 360 180"
-            className="w-full h-auto"
-            role="img"
-            aria-label={t(lang, 'lorenzCardTitle')}
+          <AccessibleChartData
+            summaryId={lorenzSummaryId}
+            summary={lorenzSummary}
+            caption={t(lang, 'lorenzTableCaption')}
+            columns={[
+              { key: 'repoShare', label: t(lang, 'lorenzRepoShareCol') },
+              { key: 'starShare', label: t(lang, 'lorenzStarShareCol') },
+            ]}
+            rows={lorenzTableRows}
           >
-            <line
-              x1={lorenzPath.x0}
-              y1={lorenzPath.y0}
-              x2={lorenzPath.x0 + lorenzPath.w}
-              y2={lorenzPath.y0 - lorenzPath.h}
-              stroke="var(--border-strong)"
-              strokeDasharray="4 3"
-              strokeWidth="1.2"
-            />
-            <line
-              x1={lorenzPath.x0}
-              y1={lorenzPath.y0}
-              x2={lorenzPath.x0 + lorenzPath.w}
-              y2={lorenzPath.y0}
-              stroke="var(--border-default)"
-              strokeWidth="1"
-            />
-            <line
-              x1={lorenzPath.x0}
-              y1={lorenzPath.y0 - lorenzPath.h}
-              x2={lorenzPath.x0}
-              y2={lorenzPath.y0}
-              stroke="var(--border-default)"
-              strokeWidth="1"
-            />
-            <path d={lorenzPath.areaD} fill="var(--accent-teal)" fillOpacity="0.16" />
-            <path d={lorenzPath.lineD} fill="none" stroke="var(--accent-teal)" strokeWidth="2.4" />
-            <text x={lorenzPath.x0} y="164" fontSize="9.5" fill="var(--text-muted)">
-              0%
-            </text>
-            <text x={lorenzPath.x0 + lorenzPath.w - 18} y="164" fontSize="9.5" fill="var(--text-muted)">
-              100%
-            </text>
-            <text x="8" y={lorenzPath.y0 - lorenzPath.h + 8} fontSize="9.5" fill="var(--text-muted)">
-              100%
-            </text>
-            <text x="16" y={lorenzPath.y0} fontSize="9.5" fill="var(--text-muted)">
-              0%
-            </text>
-            <text x="140" y="54" fontSize="9.5" fill="var(--text-muted)">
-              {t(lang, 'equalityLine')}
-            </text>
-            <text x="176" y="136" fontSize="9.5" fontWeight="600" fill="var(--accent-teal)">
-              {t(lang, 'empiricalCurve')}
-            </text>
-          </svg>
+            <svg
+              viewBox="0 0 360 180"
+              className="w-full h-auto"
+              role="img"
+              aria-labelledby={lorenzHeadingId}
+              aria-describedby={lorenzSummaryId}
+            >
+              <line
+                x1={lorenzPath.x0}
+                y1={lorenzPath.y0}
+                x2={lorenzPath.x0 + lorenzPath.w}
+                y2={lorenzPath.y0 - lorenzPath.h}
+                stroke="var(--border-strong)"
+                strokeDasharray="4 3"
+                strokeWidth="1.2"
+              />
+              <line
+                x1={lorenzPath.x0}
+                y1={lorenzPath.y0}
+                x2={lorenzPath.x0 + lorenzPath.w}
+                y2={lorenzPath.y0}
+                stroke="var(--border-default)"
+                strokeWidth="1"
+              />
+              <line
+                x1={lorenzPath.x0}
+                y1={lorenzPath.y0 - lorenzPath.h}
+                x2={lorenzPath.x0}
+                y2={lorenzPath.y0}
+                stroke="var(--border-default)"
+                strokeWidth="1"
+              />
+              <path d={lorenzPath.areaD} fill="var(--accent-teal)" fillOpacity="0.16" />
+              <path d={lorenzPath.lineD} fill="none" stroke="var(--accent-teal)" strokeWidth="2.4" />
+              <text x={lorenzPath.x0} y="164" fontSize="9.5" fill="var(--text-muted)">
+                0%
+              </text>
+              <text x={lorenzPath.x0 + lorenzPath.w - 18} y="164" fontSize="9.5" fill="var(--text-muted)">
+                100%
+              </text>
+              <text x="8" y={lorenzPath.y0 - lorenzPath.h + 8} fontSize="9.5" fill="var(--text-muted)">
+                100%
+              </text>
+              <text x="16" y={lorenzPath.y0} fontSize="9.5" fill="var(--text-muted)">
+                0%
+              </text>
+              <text x="140" y="54" fontSize="9.5" fill="var(--text-muted)">
+                {t(lang, 'equalityLine')}
+              </text>
+              <text x="176" y="136" fontSize="9.5" fontWeight="600" fill="var(--accent-teal)">
+                {t(lang, 'empiricalCurve')}
+              </text>
+            </svg>
+          </AccessibleChartData>
         </div>
 
         {/* Quality Distribution Histogram */}
@@ -665,7 +620,7 @@ export function InsightsView({
           style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
         >
           <div>
-            <h2 className="text-sm font-semibold">{t(lang, 'qualityHistTitle')}</h2>
+            <h2 id={qualityHeadingId} className="text-sm font-semibold">{t(lang, 'qualityHistTitle')}</h2>
             <p className="text-[11px] mt-0.5" style={{ color: 'var(--text-muted)' }}>
               {t(lang, 'qualityHistSubtitle')}
             </p>
@@ -688,48 +643,61 @@ export function InsightsView({
               </div>
             </div>
           </div>
-          <svg
-            viewBox="0 0 360 180"
-            className="w-full h-auto"
-            role="img"
-            aria-label={t(lang, 'qualityHistTitle')}
+          <AccessibleChartData
+            summaryId={qualitySummaryId}
+            summary={qualityHistSummary}
+            caption={t(lang, 'qualityHistTableCaption')}
+            columns={[
+              { key: 'scoreRange', label: t(lang, 'qualityScoreRangeCol') },
+              { key: 'repoCount', label: t(lang, 'qualityRepoCountCol') },
+              { key: 'catalogShare', label: t(lang, 'qualityCatalogShareCol') },
+            ]}
+            rows={histogramTable.rows}
           >
-            {analytics.bins.map((cnt, idx) => {
-              const barW = 24;
-              const gap = 7;
-              const x = 24 + idx * (barW + gap);
-              const maxH = 122;
-              const barH = Math.max(2, (cnt / analytics.maxBin) * maxH);
-              const y = 148 - barH;
-              const fill = idx >= 7 ? 'var(--accent-teal)' : 'var(--accent-primary)';
-              return (
-                <g key={idx}>
-                  <rect x={x} y={y} width={barW} height={barH} rx="3" fill={fill} fillOpacity="0.88" />
-                  <text
-                    x={x + barW / 2}
-                    y="164"
-                    textAnchor="middle"
-                    fontSize="8.5"
-                    fill="var(--text-muted)"
-                  >
-                    {idx * 10}
-                  </text>
-                  {cnt > 0 && (
+            <svg
+              viewBox="0 0 360 180"
+              className="w-full h-auto"
+              role="img"
+              aria-labelledby={qualityHeadingId}
+              aria-describedby={qualitySummaryId}
+            >
+              {analytics.bins.map((cnt, idx) => {
+                const barW = 24;
+                const gap = 7;
+                const x = 24 + idx * (barW + gap);
+                const maxH = 122;
+                const barH = Math.max(2, (cnt / analytics.maxBin) * maxH);
+                const y = 148 - barH;
+                const fill = idx >= 7 ? 'var(--accent-teal)' : 'var(--accent-primary)';
+                return (
+                  <g key={idx}>
+                    <rect x={x} y={y} width={barW} height={barH} rx="3" fill={fill} fillOpacity="0.88" />
                     <text
                       x={x + barW / 2}
-                      y={y - 4}
+                      y="164"
                       textAnchor="middle"
-                      fontSize="8"
-                      fill="var(--text-secondary)"
+                      fontSize="8.5"
+                      fill="var(--text-muted)"
                     >
-                      {cnt >= 1000 ? `${(cnt / 1000).toFixed(1)}k` : cnt}
+                      {idx * 10}
                     </text>
-                  )}
-                </g>
-              );
-            })}
-            <line x1="20" y1="148" x2="342" y2="148" stroke="var(--border-default)" strokeWidth="1" />
-          </svg>
+                    {cnt > 0 && (
+                      <text
+                        x={x + barW / 2}
+                        y={y - 4}
+                        textAnchor="middle"
+                        fontSize="8"
+                        fill="var(--text-secondary)"
+                      >
+                        {cnt >= 1000 ? `${(cnt / 1000).toFixed(1)}k` : cnt}
+                      </text>
+                    )}
+                  </g>
+                );
+              })}
+              <line x1="20" y1="148" x2="342" y2="148" stroke="var(--border-default)" strokeWidth="1" />
+            </svg>
+          </AccessibleChartData>
         </div>
 
         {/* Open-Source Licenses */}

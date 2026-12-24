@@ -38,10 +38,17 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_OUTPUT = ROOT_DIR / ".cache" / "ext_forges_pkgs.json"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from http_utils import write_json_atomic  # noqa: E402
+from http_utils import (  # noqa: E402
+    DEFAULT_MAX_BYTES,
+    ResponseTooLargeError,
+    UnsafeURLError,
+    read_response_bytes,
+    safe_urlopen,
+    write_json_atomic,
+)
 from normalizers import normalize_license as canon_license  # noqa: E402
 from normalizers import normalize_language as canon_language  # noqa: E402
-from normalizers import normalize_homepage  # noqa: E402
+from normalizers import normalize_homepage, sanitize_install_cmd  # noqa: E402
 
 SSL_CTX = ssl.create_default_context()
 USER_AGENT = "OpenChemIndex-Bot/2.0 (+https://github.com/FelixJiashengFu/open-chem-index)"
@@ -426,6 +433,7 @@ def make_record(
             if len(clean_topics) >= 12:
                 break
 
+    clean_install_cmd = sanitize_install_cmd(install_cmd)
     return {
         "id": rec_id.strip(),
         "full_name": full_name.strip(),
@@ -437,14 +445,14 @@ def make_record(
         "stars": max(0, int(stars or 0)),
         "forks": max(0, int(forks or 0)),
         "downloads": max(0, int(downloads or 0)),
-        "language": canon_language(language, platform=platform, url=url, topics=clean_topics, install_cmd=install_cmd),
+        "language": canon_language(language, platform=platform, url=url, topics=clean_topics, install_cmd=clean_install_cmd),
         "license": normalize_license(license_str),
         "topics": clean_topics,
         "homepage": normalize_homepage(homepage)[:300],
         "release_tag": (release_tag or "").strip()[:48],
         "created_at": to_ymd(created_at),
         "pushed_at": to_ymd(pushed_at),
-        "install_cmd": (install_cmd or "").strip()[:200],
+        "install_cmd": clean_install_cmd,
         "is_peer_reviewed": bool(is_peer_reviewed),
     }
 
@@ -454,6 +462,9 @@ def http_get(
     timeout: int = 15,
     retries: int = 1,
     extra_headers: dict[str, str] | None = None,
+    max_bytes: int = DEFAULT_MAX_BYTES,
+    allow_http: bool = False,
+    allowed_hosts: set[str] | frozenset[str] | tuple[str, ...] | None = None,
 ) -> bytes:
     headers = {"User-Agent": USER_AGENT, "Accept": "application/json, text/html, */*"}
     if extra_headers:
@@ -462,8 +473,16 @@ def http_get(
     for attempt in range(retries + 1):
         try:
             req = urllib.request.Request(url, headers=headers)
-            with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
-                return resp.read()
+            with safe_urlopen(
+                req,
+                timeout=timeout,
+                ssl_context=SSL_CTX,
+                allow_http=allow_http,
+                allowed_hosts=allowed_hosts,
+            ) as resp:
+                return read_response_bytes(resp, max_bytes=max_bytes)
+        except (UnsafeURLError, ResponseTooLargeError):
+            raise
         except urllib.error.HTTPError as e:
             if e.code in (400, 401, 403, 404, 410, 429):
                 raise

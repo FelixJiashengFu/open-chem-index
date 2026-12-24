@@ -108,7 +108,7 @@ def main() -> int:
     def check(num: int, name: str, ok: bool, detail: str) -> None:
         nonlocal passed, failed
         status = "PASS" if ok else "FAIL"
-        print(f"[{num:02d}/20] {status} | {name:<44s} | {detail}")
+        print(f"[{num:02d}/21] {status} | {name:<44s} | {detail}")
         if ok:
             passed += 1
         else:
@@ -347,17 +347,102 @@ def main() -> int:
         f"compression={ratio:.2f}x (-{savings_pct:.1f}% vs keyed JSON), repos.json={repos_mb:.2f} MB",
     )
 
-    # 20. 100% seed recall & 39 flagship benchmark verification
-    all_seed_hits = sum(1 for s in seeds if s["repo"].lower() in seen_names)
-    bench_missing = [b for b in BENCHMARK_TOOLS if b.lower() not in seen_names]
+    # 20. Seed recall & 39 flagship benchmark verification.
+    # A seed carries the day it was curated ("added"); one that is newer than the snapshot
+    # can only arrive with the next crawl, so it is reported as pending instead of missing.
+    # Up to 1% may be absent, because an upstream rename or deletion must not stop the sync.
+    snapshot_day = str(meta.get("generated_at") or "")[:10]
+    absent = [s for s in seeds if s["repo"].lower() not in seen_names]
+    pending_seeds = [s["repo"] for s in absent if str(s.get("added") or "") > snapshot_day]
+    missing_seeds = [s["repo"] for s in absent if str(s.get("added") or "") <= snapshot_day]
+    settled = len(seeds) - len(pending_seeds)
+    # A benchmark may live on inside another card once its registry listing is folded into the
+    # tool's own repository, e.g. JuliaHub's Clapeyron.jl -> ClapeyronThermo/Clapeyron.jl.
+    packages = json.loads((PUBLIC_DATA / "packages.json").read_text(encoding="utf-8"))["packages"]
+    folded_names = {str(entry[1]).lower() for entries in packages.values() for entry in entries}
+    bench_missing = [
+        b for b in BENCHMARK_TOOLS
+        if b.lower() not in seen_names and b.split(":", 1)[-1].lower() not in folded_names
+    ]
     check(
         20,
-        "100% seed recall & 39 flagship benchmarks",
-        all_seed_hits == len(seeds) and len(bench_missing) == 0,
-        f"seeds={all_seed_hits}/{len(seeds)}, benchmarks={len(BENCHMARK_TOOLS)-len(bench_missing)}/{len(BENCHMARK_TOOLS)}, missing={bench_missing}",
+        "Seed recall (>= 99%) & 39 flagship benchmarks",
+        len(missing_seeds) <= settled * 0.01 and len(bench_missing) == 0,
+        f"seeds={settled - len(missing_seeds)}/{settled} (+{len(pending_seeds)} pending next crawl, absent={missing_seeds}), benchmarks={len(BENCHMARK_TOOLS)-len(bench_missing)}/{len(BENCHMARK_TOOLS)}, missing={bench_missing}",
     )
 
-    print(f"\nSUMMARY: {passed}/20 passed, {failed} failed.")
+    # 21. Precomputed meta.insights parity with public/data/repos.json
+    lang_names = [entry["name"] for entry in meta["languages"]]
+    lic_names = [entry["name"] for entry in meta["licenses"]]
+    reconstructed = [
+        {
+            "stars": int(r[2] or 0),
+            "language": lang_names[int(r[4])] if 0 <= int(r[4] or 0) < len(lang_names) else "Other",
+            "license": lic_names[int(r[5])] if int(r[5] or 0) > 0 and int(r[5] or 0) < len(lic_names) else "",
+            "pushed_days": int(r[6]) if r[6] is not None else 9999,
+            "flags": int(r[8] or 0),
+            "src_mask": int(r[12] or 0),
+            "homepage": str(r[14] or ""),
+            "quality": float(r[17] or 0.0),
+            "platform_idx": int(r[18] or 0) if len(r) > 18 else 0,
+        }
+        for r in rows
+    ]
+    expected_insights = map_mod.compute_insights_analytics(reconstructed)
+    actual_insights = meta.get("insights")
+    insights_ok = isinstance(actual_insights, dict)
+    insights_bytes = len(json.dumps(actual_insights, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) if insights_ok else 0
+    if insights_ok:
+        scalar_keys = (
+            "gini",
+            "top1Share",
+            "nichePct",
+            "maxBin",
+            "meanQ",
+            "medianQ",
+            "licensedPct",
+            "identifiedLangPct",
+            "validHomepagePct",
+            "multiChannelPct",
+            "beyondGithubPct",
+            "active365Pct",
+        )
+        for key in scalar_keys:
+            if key not in actual_insights or not isinstance(actual_insights[key], (int, float)):
+                insights_ok = False
+                break
+            if abs(float(actual_insights[key]) - float(expected_insights[key])) > 1e-9:
+                insights_ok = False
+                break
+        if insights_ok and actual_insights.get("bins") != expected_insights["bins"]:
+            insights_ok = False
+        actual_pts = actual_insights.get("lorenzPts") if insights_ok else None
+        expected_pts = expected_insights["lorenzPts"]
+        if (
+            insights_ok
+            and (
+                not isinstance(actual_pts, list)
+                or len(actual_pts) != len(expected_pts)
+                or any(
+                    not isinstance(pt, list)
+                    or len(pt) != 2
+                    or abs(float(pt[0]) - float(exp_pt[0])) > 1e-9
+                    or abs(float(pt[1]) - float(exp_pt[1])) > 1e-9
+                    for pt, exp_pt in zip(actual_pts, expected_pts)
+                )
+            )
+        ):
+            insights_ok = False
+        if insights_ok and insights_bytes > 2048:
+            insights_ok = False
+    check(
+        21,
+        "Precomputed meta.insights parity & size",
+        insights_ok,
+        f"present={isinstance(actual_insights, dict)}, bytes={insights_bytes}, lorenz_pts={len(expected_insights['lorenzPts'])}, gini={expected_insights['gini']:.4f}",
+    )
+
+    print(f"\nSUMMARY: {passed}/21 passed, {failed} failed.")
     return 0 if failed == 0 else 1
 
 

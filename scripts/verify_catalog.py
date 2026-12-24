@@ -1,7 +1,7 @@
 """
 Verification gate for OpenChemIndex v2.0 Multi-Platform Catalog Data.
 Ensures:
-  - Scale >= 30,000 verified entries & repos.json < 15 MB
+  - Scale >= 25,000 verified entries (one card per tool) & repos.json < 15 MB
   - Valid v2 schema (21 fields, 13 platforms with >= 10 populated, 27 sources, 14 domains)
   - All 24 GitHub benchmark repos (incl. nmrtist/plotium & rohankishore/Plotium)
   - Non-GitHub platform benchmarks (GitLab ase, CRAN ChemoSpec, Bioconductor xcms,
@@ -11,15 +11,21 @@ Ensures:
 
 from __future__ import annotations
 
+import gzip
 import json
 import sys
 from pathlib import Path
+
+TOP_SHARD_ROWS = 200
+MAX_TOP_RAW_KB = 150.0
+MAX_TOP_GZIP_KB = 50.0
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 PUBLIC_DATA = ROOT_DIR / "public" / "data"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from normalizers import normalize_homepage  # noqa: E402
+from catalog_consolidate import load_aliases, noise_reason, npm_claim_is_unrelated  # noqa: E402
+from normalizers import normalize_homepage, sanitize_install_cmd  # noqa: E402
 from taxonomy import PLATFORMS, PLATFORM_INDEX, SOURCES, SOURCE_BIT  # noqa: E402
 
 REQUIRED_BENCHMARKS = [
@@ -78,9 +84,10 @@ FORBIDDEN_TRAPS = [
 def main() -> int:
     meta_path = PUBLIC_DATA / "meta.json"
     repos_path = PUBLIC_DATA / "repos.json"
+    repos_top_path = PUBLIC_DATA / "repos_top.json"
     changelog_path = PUBLIC_DATA / "weekly_changelog.json"
 
-    for p in (meta_path, repos_path, changelog_path):
+    for p in (meta_path, repos_path, repos_top_path, changelog_path):
         if not p.exists():
             print(f"FAIL: Missing required output file {p}")
             return 1
@@ -111,8 +118,8 @@ def main() -> int:
     # 2. Scale & file size
     total = len(rows)
     print(f"Total verified entries: {total}")
-    if total < 30000:
-        print(f"FAIL: Expected >= 30,000 verified entries in v2 catalog, got {total}")
+    if total < 25000:
+        print(f"FAIL: Expected >= 25,000 verified entries in v2 catalog, got {total}")
         return 1
 
     if meta.get("total_repos") != total:
@@ -123,6 +130,34 @@ def main() -> int:
     print(f"repos.json size: {size_mb:.2f} MB")
     if size_mb > 15.0:
         print(f"FAIL: repos.json too large ({size_mb:.2f} MB > 15 MB)")
+        return 1
+
+    # 2b. Progressive Stage 1 shard (repos_top.json)
+    top_raw_bytes = repos_top_path.read_bytes()
+    top_raw_kb = len(top_raw_bytes) / 1024
+    top_gz_kb = len(gzip.compress(top_raw_bytes, compresslevel=6, mtime=0)) / 1024
+    print(f"repos_top.json size: {top_raw_kb:.2f} KiB raw, {top_gz_kb:.2f} KiB gzip")
+    if top_raw_kb > MAX_TOP_RAW_KB or top_gz_kb > MAX_TOP_GZIP_KB:
+        print(
+            f"FAIL: repos_top.json too large ({top_raw_kb:.2f} KiB raw / {top_gz_kb:.2f} KiB gzip; "
+            f"limits {MAX_TOP_RAW_KB:.0f} / {MAX_TOP_GZIP_KB:.0f} KiB)"
+        )
+        return 1
+    top_data = json.loads(top_raw_bytes.decode("utf-8"))
+    top_rows = top_data.get("rows") or []
+    top_fields = top_data.get("fields") or []
+    if top_data.get("v") != 2 or top_fields != fields:
+        print(f"FAIL: repos_top.json schema mismatch (v={top_data.get('v')}, fields={len(top_fields)})")
+        return 1
+    expected_top_rows = [r for r in rows if (int(r[8]) & 1) == 0][:TOP_SHARD_ROWS]
+    if len(top_rows) != TOP_SHARD_ROWS:
+        print(f"FAIL: Expected {TOP_SHARD_ROWS} non-archived rows in repos_top.json, got {len(top_rows)}")
+        return 1
+    if any((int(r[8]) & 1) != 0 for r in top_rows):
+        print("FAIL: repos_top.json contains archived rows")
+        return 1
+    if top_rows != expected_top_rows:
+        print("FAIL: repos_top.json rows do not match the top non-archived prefix of repos.json")
         return 1
 
     # 3. Platforms coverage (>= 10 populated)
@@ -240,8 +275,10 @@ def main() -> int:
 
     # Expanded platform breadth gates
     julia_matlab_count = plat_counts.get("julia-matlab", 0)
-    conda_pypi_count = plat_counts.get("conda-pypi", 0)
-    academic_web_count = plat_counts.get("academic-web", 0)
+    # Registry listings of a tool that has its own repository are folded into that tool's card
+    # (scripts/catalog_consolidate.py), so coverage is counted by provenance bit, not by card.
+    conda_pypi_count = int(channel_stats.get("conda", 0))
+    academic_web_count = int(channel_stats.get("academic", 0))
     journals_count = plat_counts.get("journals", 0)
     if julia_matlab_count < 80:
         print(f"FAIL: Expected julia-matlab >= 80, got {julia_matlab_count}")
@@ -256,6 +293,59 @@ def main() -> int:
     # so the standalone journal count is lower than the raw OpenAlex paper count.
     if journals_count < 450:
         print(f"FAIL: Expected journals >= 450, got {journals_count}")
+        return 1
+
+    # 7b. One card per tool: folded listings, aliases and homonym guards
+    packages_path = PUBLIC_DATA / "packages.json"
+    if not packages_path.exists():
+        print("FAIL: Missing public/data/packages.json")
+        return 1
+    packages = json.loads(packages_path.read_text(encoding="utf-8")).get("packages") or {}
+    orphans = [k for k in packages if k not in indexed_names]
+    bad_entries = [k for k, v in packages.items() if any(len(e) != 4 or not str(e[2]).startswith("http") for e in v)]
+    if orphans or bad_entries:
+        print(f"FAIL: packages.json orphans={orphans[:5]} malformed={bad_entries[:5]}")
+        return 1
+    aliases = load_aliases()
+    dangling = [t for t in aliases.values() if t not in indexed_names]
+    unfolded = [a for a in aliases if a in indexed_names]
+    if dangling or unfolded:
+        print(f"FAIL: tool_aliases.json targets missing={dangling[:5]}, listings still separate={unfolded[:5]}")
+        return 1
+    platform_ids = [p["id"] for p in platforms_meta]
+    noisy = []
+    for r in rows:
+        why = noise_reason(
+            {"full_name": r[0], "desc": r[1], "stars": r[2], "forks": r[3], "created_date": r[7], "src_mask": r[12],
+             "topics": r[13], "platform": platform_ids[int(r[18])]}
+        )
+        if why:
+            noisy.append((r[0], why))
+    if noisy:
+        print(f"FAIL: {len(noisy)} non-chemistry or unsafe records: {noisy[:5]}")
+        return 1
+    no_subfield = sum(1 for r in rows if not r[11])
+    print(f"Tool cards with folded listings={len(packages)}, aliases={len(aliases)}, records without a subfield={no_subfield}")
+
+    unrelated_npm = [f"{r[0]}: {r[20]}" for r in rows if npm_claim_is_unrelated(str(r[0]), str(r[20] or ""))]
+    if unrelated_npm:
+        print(f"FAIL: npm packages that only claim a repository are shown as its install command: {unrelated_npm[:5]}")
+        sys.exit(1)
+
+    # 7c. Task guides (data/guides.json). A weekly crawl may drop or rename a tool, which must not stop
+    # the sync: the site skips missing tools, and the unit tests ask for a fix on the next pull request.
+    guides_path = ROOT_DIR / "data" / "guides.json"
+    if guides_path.exists():
+        guide_tools = [s["tool"] for g in json.loads(guides_path.read_text(encoding="utf-8"))["guides"] for s in g["steps"]]
+        absent = [tool for tool in guide_tools if tool.lower() not in indexed_names]
+        if len(absent) > max(3, len(guide_tools) // 20):
+            print(f"FAIL: {len(absent)}/{len(guide_tools)} guide tools are missing from the catalog: {absent[:8]}")
+            sys.exit(1)
+        if absent:
+            print(f"WARN: guide tools missing from this snapshot (shown as unavailable): {absent}")
+        print(f"Task guides: {len(guide_tools) - len(absent)}/{len(guide_tools)} tool references resolve")
+    if no_subfield > total * 0.10:
+        print("FAIL: more than 10% of records have no subfield")
         return 1
 
     # 8. Zero forbidden traps (exact or platform-prefixed)
@@ -274,6 +364,14 @@ def main() -> int:
     bad_homepages = [r[0] for r in rows if r[14] and not normalize_homepage(r[14])]
     if bad_homepages:
         print(f"FAIL: Found {len(bad_homepages)} malformed homepages: {bad_homepages[:10]}")
+        return 1
+    bad_install_cmds = [
+        (r[0], r[20])
+        for r in rows
+        if len(r) > 20 and r[20] and sanitize_install_cmd(str(r[20])) != str(r[20])
+    ]
+    if bad_install_cmds:
+        print(f"FAIL: Found {len(bad_install_cmds)} unsafe installCmd value(s): {bad_install_cmds[:10]}")
         return 1
 
     lic_names = [str(x.get("name") or "") for x in (meta.get("licenses") or []) if x.get("name")]

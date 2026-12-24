@@ -1,12 +1,13 @@
-import { ArrowUpRight, GitFork, Sparkles } from 'lucide-react';
-import { getBilingualDescription } from '../data/bilingualDesc';
+import { Sparkles } from 'lucide-react';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { safeHttpUrl } from '../data/safeUrl';
 import { t } from '../i18n/translations';
 import type { Lang, RepoRecord } from '../types/catalog';
-import { MetricIcon, metricLabel } from './MetricValue';
+import { ExternalIconLink } from './ExternalIconLink';
+import { BilingualDescription } from './BilingualDescription';
+import { MetricCounter } from './MetricValue';
 import { PlatformBadge } from './PlatformBadge';
-import { highlightText, RepoName } from './RepoRow';
+import { RepoName } from './RepoRow';
 
 interface RepoCardProps {
   repo: RepoRecord;
@@ -29,17 +30,6 @@ export function RepoCard({
   onSelectDomain,
   onSelectPlatform,
 }: RepoCardProps) {
-  const biDesc = getBilingualDescription(repo, catalog, catalog.descZhMap);
-  const primaryDesc = lang === 'zh' ? biDesc.zh : biDesc.en || biDesc.zh;
-  const secondaryDesc = bilingualDesc
-    ? lang === 'zh'
-      ? biDesc.en && biDesc.en !== biDesc.zh
-        ? { tag: 'EN', text: biDesc.en }
-        : null
-      : biDesc.zh && biDesc.zh !== biDesc.en
-      ? { tag: '中', text: biDesc.zh }
-      : null
-    : null;
   const primaryDomain = catalog.meta.domains[repo.primaryDomIdx];
   const platformLabel = lang === 'zh' ? repo.platformNameZh : repo.platformNameEn;
   const href = safeHttpUrl(repo.url);
@@ -59,25 +49,17 @@ export function RepoCard({
     <article className="repo-card p-5 rounded-2xl border flex flex-col justify-between gap-3 min-w-0">
       <div className="min-w-0">
         <div className="flex items-start justify-between gap-2">
-          <button
-            type="button"
-            onClick={() => onInspect(repo)}
-            className="text-[15px] font-semibold tracking-tight hover:underline underline-offset-4 text-left cursor-pointer break-all"
-          >
-            <RepoName fullName={repo.fullName} query={query} />
-          </button>
-          {href && (
-            <a
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={openLabel}
-              title={openLabel}
-              className="p-0.5 rounded hover:opacity-75 shrink-0"
-              style={{ color: 'var(--text-muted)' }}
+          <h3 className="min-w-0 text-[15px] font-semibold tracking-tight">
+            <button
+              type="button"
+              onClick={() => onInspect(repo)}
+              className="hover:underline underline-offset-4 text-left cursor-pointer break-all"
             >
-              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </a>
+              <RepoName fullName={repo.fullName} query={query} />
+            </button>
+          </h3>
+          {href && (
+            <ExternalIconLink href={href} label={openLabel} title={openLabel} />
           )}
         </div>
 
@@ -134,26 +116,16 @@ export function RepoCard({
           )}
         </div>
 
-        <p
-          className="mt-2 text-[13px] leading-relaxed line-clamp-3 break-words [overflow-wrap:anywhere]"
-          style={{ color: 'var(--text-primary)' }}
-        >
-          {primaryDesc ? highlightText(primaryDesc, query) : <span className="italic opacity-60">{t(lang, 'noDescription')}</span>}
-        </p>
-        {secondaryDesc && (
-          <p
-            className="mt-1 text-[11px] leading-relaxed line-clamp-2 break-words [overflow-wrap:anywhere] flex items-baseline gap-1"
-            style={{ color: 'var(--text-muted)' }}
-          >
-            <span
-              className="px-1 py-px rounded text-[9px] font-mono-num shrink-0 border"
-              style={{ borderColor: 'var(--border-default)' }}
-            >
-              {secondaryDesc.tag}
-            </span>
-            <span>{highlightText(secondaryDesc.text, query)}</span>
-          </p>
-        )}
+        <BilingualDescription
+          repo={repo}
+          catalog={catalog}
+          lang={lang}
+          bilingualDesc={bilingualDesc}
+          query={query}
+          primaryClassName="mt-2 text-[13px] leading-relaxed line-clamp-3 break-words [overflow-wrap:anywhere]"
+          secondaryClassName="mt-1 text-[11px] leading-relaxed line-clamp-2 break-words [overflow-wrap:anywhere] flex items-baseline gap-1"
+          badgeStyle={{ borderColor: 'var(--border-default)' }}
+        />
       </div>
 
       <div className="space-y-2 pt-2 border-t" style={{ borderColor: 'var(--border-default)' }}>
@@ -163,10 +135,10 @@ export function RepoCard({
               type="button"
               aria-label={`${t(lang, 'filterByDomain')}: ${lang === 'zh' ? primaryDomain.name_zh : primaryDomain.name_en}`}
               onClick={() => onSelectDomain(primaryDomain.id)}
-              className="press px-2.5 py-0.5 rounded-full text-[11.5px] font-medium cursor-pointer max-w-full truncate"
+              className="press inline-flex items-center min-h-6 min-w-6 px-2.5 py-1 rounded-full text-[11.5px] font-medium cursor-pointer max-w-full"
               style={{ backgroundColor: 'var(--accent-primary-soft)', color: 'var(--text-primary)' }}
             >
-              {lang === 'zh' ? primaryDomain.name_zh : primaryDomain.name_en}
+              <span className="truncate">{lang === 'zh' ? primaryDomain.name_zh : primaryDomain.name_en}</span>
             </button>
           )}
         </div>
@@ -175,21 +147,25 @@ export function RepoCard({
           {(showStars || showForks) ? (
             <div className="flex items-center gap-2.5">
               {showStars && (
-                <span
-                  aria-label={`${repo.stars.toLocaleString()} ${metricLabel(repo.metric, lang)}`}
-                  title={metricLabel(repo.metric, lang)}
-                  className="inline-flex items-center gap-1 font-semibold"
+                <MetricCounter
+                  metric={repo.metric}
+                  value={repo.stars}
+                  lang={lang}
+                  display="icon"
+                  iconClassName="w-3 h-3"
+                  showTitle
+                  className="font-semibold"
                   style={{ color: 'var(--text-primary)' }}
-                >
-                  <MetricIcon metric={repo.metric} className="w-3 h-3" />
-                  {repo.stars.toLocaleString()}
-                </span>
+                />
               )}
               {showForks && (
-                <span aria-label={`${repo.forks.toLocaleString()} forks`} className="inline-flex items-center gap-1">
-                  <GitFork className="w-3 h-3" aria-hidden="true" />
-                  {repo.forks.toLocaleString()}
-                </span>
+                <MetricCounter
+                  metric="forks"
+                  value={repo.forks}
+                  lang={lang}
+                  display="icon"
+                  iconClassName="w-3 h-3"
+                />
               )}
             </div>
           ) : (

@@ -25,7 +25,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
+import socket
 import sys
 import urllib.parse
 from datetime import datetime, timedelta, timezone
@@ -39,6 +41,7 @@ PUBLIC_DATA_DIR = ROOT_DIR / "public" / "data"
 CACHE_DIR = ROOT_DIR / ".cache"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from catalog_consolidate import add_package, consolidate_catalog  # noqa: E402
 from http_utils import write_json_atomic  # noqa: E402
 from journal_consolidate import consolidate_journal_records  # noqa: E402
 from normalizers import (  # noqa: E402
@@ -48,6 +51,7 @@ from normalizers import (  # noqa: E402
     normalize_language,
     normalize_license,
     normalize_url,
+    sanitize_install_cmd,
 )
 from taxonomy import (  # noqa: E402
     DOMAINS,
@@ -66,12 +70,157 @@ from taxonomy import (  # noqa: E402
     score_chemistry_relevance,
 )
 
+_BAD_SAFE_URL_RE = re.compile(r"[\s\"'`{}\[\]\\\x00-\x1f\x7f]")
+_SAFE_URL_SCHEME_RE = re.compile(r"^[a-z][a-z0-9+.-]*:", re.IGNORECASE)
+_SAFE_URL_TRAILING_RE = re.compile(r"[),.;]+$")
+
+
+def _is_safe_http_url(raw: str | None) -> bool:
+    """Mirror src/data/safeUrl.ts safeHttpUrl() so validHomepagePct matches hydrated repos."""
+    if not raw:
+        return False
+    trimmed = raw.strip()
+    if not trimmed or trimmed.startswith("//") or _BAD_SAFE_URL_RE.search(trimmed):
+        return False
+    trimmed = _SAFE_URL_TRAILING_RE.sub("", trimmed)
+    candidate = trimmed if _SAFE_URL_SCHEME_RE.match(trimmed) else "https://" + trimmed.lstrip("/")
+    try:
+        u = urllib.parse.urlsplit(candidate)
+        if u.scheme.lower() not in ("http", "https"):
+            return False
+        if u.username or u.password:
+            return False
+        host = (u.hostname or "").lower()
+        if not host or "<" in host or ">" in host or ("." not in host and host != "localhost"):
+            return False
+        host.encode("idna")
+        # WHATWG URL: a host whose last non-empty label is numeric is parsed as IPv4 (including shorthand).
+        labels = [lbl for lbl in host.split(".") if lbl]
+        if labels and (labels[-1].isdigit() or labels[-1].startswith("0x")):
+            socket.inet_aton(host)
+        return True
+    except Exception:
+        return False
+
+
+def compute_insights_analytics(verified_records: list[dict[str, Any]]) -> dict[str, Any]:
+    """Precompute the 15 static InsightsView metrics from verified catalog records."""
+    n = len(verified_records)
+    gh_stars: list[int] = []
+    bins = [0] * 10
+    qualities: list[float] = []
+    q_sum = 0.0
+
+    licensed_count = 0
+    identified_lang_count = 0
+    valid_homepage_count = 0
+    multi_channel_count = 0
+    beyond_github_count = 0
+    active365_count = 0
+
+    for r in verified_records:
+        is_non_github = bool((int(r.get("flags", 0)) & 32) or int(r.get("platform_idx", 0)) != 0)
+        if not is_non_github:
+            gh_stars.append(int(r.get("stars", 0)))
+        else:
+            beyond_github_count += 1
+
+        q = round(float(r.get("quality", 0.0)), 1)
+        qualities.append(q)
+        q_sum += q
+        b = min(9, max(0, math.floor(q / 10.0)))
+        bins[b] += 1
+
+        lic = str(r.get("license") or "")
+        if lic and lic != "Unspecified":
+            licensed_count += 1
+        lang = str(r.get("language") or "Other")
+        if lang and lang != "Other":
+            identified_lang_count += 1
+        if _is_safe_http_url(str(r.get("homepage") or "")):
+            valid_homepage_count += 1
+        m = int(r.get("src_mask", 0))
+        if m != 0 and (m & (m - 1)) != 0:
+            multi_channel_count += 1
+        if int(r.get("pushed_days", 9999)) <= 365:
+            active365_count += 1
+
+    gh_stars.sort()
+    n_gh = len(gh_stars)
+    total_stars = sum(gh_stars)
+    weighted_sum = 0
+    niche_count = 0
+    for i, s in enumerate(gh_stars):
+        weighted_sum += (2 * (i + 1) - n_gh - 1) * s
+        if s < 60:
+            niche_count += 1
+
+    gini = weighted_sum / (n_gh * total_stars) if (n_gh > 0 and total_stars > 0) else 0.0
+    top1_count = max(1, math.floor(n_gh * 0.01))
+    top1_stars = sum(gh_stars[max(0, n_gh - top1_count) :])
+    top1_share = (top1_stars / total_stars) * 100.0 if total_stars > 0 else 0.0
+    niche_pct = (niche_count / n_gh) * 100.0 if n_gh > 0 else 0.0
+
+    lorenz_pts: list[list[float]] = [[0, 0]]
+    if n_gh > 0 and total_stars > 0:
+        running = 0
+        samples = 25
+        next_step = 1
+        for i, s in enumerate(gh_stars):
+            running += s
+            frac_x = (i + 1) / n_gh
+            if frac_x >= next_step / samples or i == n_gh - 1:
+                lorenz_pts.append([frac_x, running / total_stars])
+                next_step += 1
+    else:
+        lorenz_pts.append([1, 1])
+
+    qualities.sort()
+    mean_q = q_sum / n if n > 0 else 0.0
+    median_q = qualities[n // 2] if n > 0 else 0.0
+    max_bin = max(1, *bins)
+    denom = max(1, n)
+
+    return {
+        "gini": gini,
+        "top1Share": top1_share,
+        "nichePct": niche_pct,
+        "lorenzPts": lorenz_pts,
+        "bins": bins,
+        "maxBin": max_bin,
+        "meanQ": mean_q,
+        "medianQ": median_q,
+        "licensedPct": (licensed_count / denom) * 100.0,
+        "identifiedLangPct": (identified_lang_count / denom) * 100.0,
+        "validHomepagePct": (valid_homepage_count / denom) * 100.0,
+        "multiChannelPct": (multi_channel_count / denom) * 100.0,
+        "beyondGithubPct": (beyond_github_count / denom) * 100.0,
+        "active365Pct": (active365_count / denom) * 100.0,
+    }
+
+
 V2_FIELDS = [
     "fullName", "desc", "stars", "forks", "langIdx", "licIdx",
     "pushedDays", "createdDate", "flags", "primaryDomIdx", "domMask",
     "subIdxs", "srcMask", "topics", "homepage", "releaseTag",
     "starsDelta", "quality", "platformIdx", "url", "installCmd",
 ]
+
+TOP_SHARD_LIMIT = 200
+
+
+def build_top_rows_shard(
+    rows: list[list[Any]],
+    fields: list[str] = V2_FIELDS,
+    limit: int = TOP_SHARD_LIMIT,
+) -> dict[str, Any]:
+    """Return the first `limit` non-archived v2 rows in the exact pre-sorted catalog order."""
+    top_rows = [row for row in rows if (int(row[8]) & 1) == 0][:limit]
+    return {
+        "v": 2,
+        "fields": list(fields),
+        "rows": top_rows,
+    }
 
 _GENERIC_HOMEPAGE_HOSTS = {
     "github.com", "gitlab.com", "bitbucket.org", "codeberg.org",
@@ -101,31 +250,31 @@ def _homepage_dedup_key(raw_homepage: str | None) -> str:
 
 
 def prefer_install_cmd(existing: str, incoming: str) -> str:
-    existing = (existing or "").strip()
-    incoming = (incoming or "").strip()
+    existing = sanitize_install_cmd(existing)
+    incoming = sanitize_install_cmd(incoming)
     if not incoming:
         return existing
     if not existing:
-        return incoming[:140]
+        return incoming
     # Prefer executable package manager commands over plain DOI strings
     if existing.startswith("DOI:") and not incoming.startswith("DOI:"):
-        return incoming[:140]
+        return incoming
     if existing.startswith("git clone") and (
         incoming.startswith(("conda ", "pip ", "install.packages", "BiocManager::", "julia ", "cargo ", "npm "))
     ):
-        return incoming[:140]
-    return existing[:140]
+        return incoming
+    return existing
 
 
 def infer_install_cmd(rec: dict[str, Any], platform: str, url: str) -> str:
-    cmd = (rec.get("install_cmd") or "").strip()
+    cmd = sanitize_install_cmd(rec.get("install_cmd"))
     if cmd:
-        return cmd[:140]
+        return cmd
     if platform == "gitlab" and url.startswith("https://") and "/projects/" not in url:
         clean = url.rstrip("/")
         if not clean.endswith(".git"):
             clean += ".git"
-        return f"git clone {clean}"[:140]
+        return sanitize_install_cmd(f"git clone {clean}")
     return ""
 
 
@@ -196,7 +345,7 @@ def _load_existing_catalog(
                     new_src_mask |= SOURCE_BIT[ns]
 
         url = str(row[19]) if len(row) > 19 and row[19] else ""
-        install_cmd = str(row[20]) if len(row) > 20 and row[20] else ""
+        install_cmd = sanitize_install_cmd(str(row[20])) if len(row) > 20 and row[20] else ""
         topics = [str(t) for t in (row[13] or [])[:10]]
         homepage = normalize_homepage(str(row[14] or ""))
 
@@ -434,7 +583,52 @@ def _reclassify_existing_record(
     return True, "accepted", updated
 
 
-def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> None:
+def fill_missing_subfields(records: list[dict[str, Any]]) -> int:
+    """Classify records that carry no subfield with the current vocabulary; never touch the others."""
+    filled = 0
+    for r in records:
+        if r.get("sub_idxs"):
+            continue
+        primary, doms, subs, _ = classify_repo(
+            {"full_name": r["full_name"], "description": r.get("desc") or "", "topics": r.get("topics") or []}, set()
+        )
+        if not subs and primary == "cheminformatics":
+            continue  # nothing better known: keep the crawler's domain, it may have seen the README
+        r["primary_dom_idx"] = DOMAIN_INDEX[primary]
+        r["dom_mask"] = sum(1 << DOMAIN_INDEX[d] for d in dict.fromkeys(doms))
+        r["sub_idxs"] = [SUBCATEGORY_INDEX[s] for s in subs]
+        filled += bool(subs)
+    return filled
+
+
+def load_packages(records: list[dict[str, Any]], path: Path) -> None:
+    """Re-attach known registry listings, so one failed connector does not empty a tool's install options."""
+    if not path.exists():
+        return
+    known = json.loads(path.read_text(encoding="utf-8")).get("packages") or {}
+    for r in records:
+        for entry in known.get(r["full_name"].lower(), []):
+            add_package(r, [str(x) for x in entry])
+
+
+def add_tool_stats(before: dict[str, Any], now: dict[str, Any]) -> dict[str, Any]:
+    """Sum two consolidation reports, so repeated rebuilds of one snapshot still tell the whole story."""
+    total = dict(now)
+    for key, value in before.items():
+        if isinstance(value, int):
+            total[key] = value + int(now.get(key) or 0)
+        elif isinstance(value, dict):
+            merged = dict(value)
+            for reason, n in (now.get(key) or {}).items():
+                merged[reason] = merged.get(reason, 0) + n
+            total[key] = dict(sorted(merged.items(), key=lambda kv: (-kv[1], kv[0])))
+        else:
+            total[key] = value or now.get(key)
+    return total
+
+
+def merge_all_platforms(mode: str = "full", reclassify: bool | None = None, rebuild: bool = False) -> None:
+    """`rebuild` re-applies the merge rules to the published snapshot without claiming a new crawl."""
     if reclassify is None:
         reclassify = mode == "full"
     now = datetime.now(timezone.utc)
@@ -453,6 +647,9 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
             chem_orgs = {str(o).strip().lower() for o in (cfg.get("chem_orgs") or []) if o}
         except Exception as e:
             print(f"  [Warn] Failed reading {sources_cfg_path}: {e}")
+
+    if rebuild and (CACHE_DIR / "prev_public_repos.json").exists():
+        raise SystemExit("--rebuild works on the published snapshot; remove .cache/prev_public_*.json first")
 
     # 1. Load existing GitHub catalog from public/data/ (and previous snapshot on weekly runs)
     gh_records, existing_non_gh = _load_existing_catalog(
@@ -498,7 +695,7 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
                         refreshed_keys.add(key)
                 # Reset stale weekly deltas/new-flags on unrefreshed carry-overs so weekly changelog stays accurate
                 for k, old_rec in gh_records.items():
-                    if k not in refreshed_keys:
+                    if k not in refreshed_keys and not rebuild:
                         old_rec["stars_delta"] = 0
                         c_date = str(old_rec.get("created_date") or "")
                         if c_date:
@@ -568,6 +765,11 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
     raw_eco = _load_json_list(CACHE_DIR / "ext_ecosystems.json")
     raw_science = _load_json_list(CACHE_DIR / "ext_science_ai.json")
     raw_seeds = _load_json_list(DATA_DIR / "non_github_seeds.json")
+    if rebuild:  # the snapshot already holds these records with fresher numbers
+        raw_forges, raw_eco, raw_science = [], [], []
+        raw_seeds_to_merge: list[dict[str, Any]] = []
+    else:
+        raw_seeds_to_merge = raw_seeds
 
     ng_seeds_by_name: dict[str, dict[str, Any]] = {}
     ng_seeds_by_url: dict[str, dict[str, Any]] = {}
@@ -592,7 +794,7 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
         rec["_is_seed"] = False
         all_ext.append(rec)
 
-    for seed in raw_seeds:
+    for seed in raw_seeds_to_merge:
         rec = dict(seed)
         if not rec.get("full_name"):
             rec["full_name"] = rec.get("name") or rec.get("id") or ""
@@ -940,6 +1142,21 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
             reject_reasons.get("journal_not_software", 0) + journal_stats["dropped_non_software"]
         )
 
+    # 6c. One card per tool: drop homonyms, fake installers and unofficial copies; fold registry listings
+    #     into `packages`; then give the remaining unclassified records a subfield.
+    load_packages(verified_records, PUBLIC_DATA_DIR / "packages.json")
+    verified_records, tool_stats = consolidate_catalog(verified_records)
+    filled_subfields = fill_missing_subfields(verified_records)
+    dropped_noise = sum(tool_stats["noise"].values())
+    filtered_out += dropped_noise + tool_stats["unofficial_copies"]
+    for why, n in tool_stats["noise"].items():
+        reject_reasons[why] = reject_reasons.get(why, 0) + n
+    print(
+        f"[Tools] noise={dropped_noise} unofficial_copies={tool_stats['unofficial_copies']} "
+        f"model_family_members={tool_stats['model_family_members']} packages_folded={tool_stats['packages_folded']} "
+        f"maven_modules={tool_stats['maven_modules']} subfields_filled={filled_subfields}"
+    )
+
     # Update repo_history for every verified record
     for r in verified_records:
         hkey = r["full_name"].lower()
@@ -1024,7 +1241,7 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
                 round(float(r["quality"]), 1),
                 pidx,
                 "" if pidx == 0 else r["url"],
-                r["install_cmd"],
+                sanitize_install_cmd(r["install_cmd"]),
             ]
         )
 
@@ -1099,6 +1316,7 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
         "licenses": [{"name": l or "Unspecified", "count": lic_counts.get(l, 0)} for l in lic_list],
         "sources": SOURCES,
         "channel_stats": channel_stats,
+        "insights": compute_insights_analytics(verified_records),
     }
 
     repos_out = {
@@ -1106,6 +1324,7 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
         "fields": V2_FIELDS,
         "rows": rows,
     }
+    repos_top_out = build_top_rows_shard(rows, V2_FIELDS)
 
     changelog_path = PUBLIC_DATA_DIR / "weekly_changelog.json"
     prev_history_log: list[dict[str, Any]] = []
@@ -1124,6 +1343,20 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
         "rising_count": len(rising_repos),
     }
     sync_history = ([sync_entry] + [h for h in prev_history_log if h.get("date") != today_str])[:24]
+    if rebuild and prev_history_log:
+        # Same crawl, new rules: keep the crawl date and correct the totals of its log entry.
+        prev_meta = json.loads((PUBLIC_DATA_DIR / "meta.json").read_text(encoding="utf-8"))
+        for field in ("generated_at", "next_scheduled_sync", "run_mode", "total_candidates_scanned"):
+            meta_out[field] = prev_meta.get(field, meta_out[field])
+        # What the rebuild removes comes on top of what the crawl itself had rejected.
+        filtered_out += int(prev_meta.get("filtered_out_count") or 0)
+        meta_out["filtered_out_count"] = filtered_out
+        report_path = STATE_DIR / "quality_report.json"
+        prev_report = json.loads(report_path.read_text(encoding="utf-8")) if report_path.exists() else {}
+        tool_stats = add_tool_stats(prev_report.get("tool_consolidation") or {}, tool_stats)
+        now_iso, mode = meta_out["generated_at"], meta_out["run_mode"]
+        sync_entry = {**sync_entry, "date": prev_history_log[0]["date"], "mode": prev_history_log[0]["mode"]}
+        sync_history = [sync_entry] + prev_history_log[1:]
 
     def compact_digest(r: dict[str, Any]) -> dict[str, Any]:
         return {
@@ -1155,6 +1388,13 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
 
     write_json_atomic(PUBLIC_DATA_DIR / "meta.json", meta_out, compact=True)
     write_json_atomic(PUBLIC_DATA_DIR / "repos.json", repos_out, compact=True)
+    write_json_atomic(PUBLIC_DATA_DIR / "repos_top.json", repos_top_out, compact=True)
+    packages_out = {r["full_name"].lower(): r["packages"] for r in verified_records if r.get("packages")}
+    write_json_atomic(
+        PUBLIC_DATA_DIR / "packages.json",
+        {"v": 1, "fields": ["registry", "name", "url", "installCmd"], "packages": dict(sorted(packages_out.items()))},
+        compact=True,
+    )
     write_json_atomic(changelog_path, changelog_out, indent=2)
     write_json_atomic(history_path, history, compact=True)
 
@@ -1198,7 +1438,9 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
             "case_duplicate_licenses": lic_lower_dups,
             "case_duplicate_languages": lang_lower_dups,
             "unique_full_names": len({r["full_name"].lower() for r in verified_records}),
+            "no_subfield_count": sum(1 for r in verified_records if not r["sub_idxs"]),
         },
+        "tool_consolidation": tool_stats,
         "platforms": {p["id"]: p["count"] for p in platforms_meta},
         "domains": {d["id"]: d["count"] for d in domains_meta},
         "thinnest_subcategories": [{"id": sid, "count": cnt} for sid, cnt in thinnest_subs[:10]],
@@ -1229,8 +1471,17 @@ def main() -> None:
         default=None,
         help="Re-run taxonomy relevance, classification, and normalizers across existing & carried-over rows",
     )
+    parser.add_argument(
+        "--rebuild",
+        action="store_true",
+        help="Re-apply the merge rules to the published snapshot (no new crawl; keeps its sync date)",
+    )
     args = parser.parse_args()
-    merge_all_platforms(mode=args.mode, reclassify=args.reclassify)
+    merge_all_platforms(
+        mode="weekly" if args.rebuild else args.mode,
+        reclassify=False if args.rebuild and args.reclassify is None else args.reclassify,
+        rebuild=args.rebuild,
+    )
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@
 
 OpenChemIndex is a deterministic, multi-platform chemistry discovery, deduplication, and retrieval system spanning **13 global hosting platforms**, **27 discovery channels**, **14 primary chemistry domains**, and **62 granular subcategories**. Rather than relying on raw GitHub star counts or fragile single-tag queries, every record in [`public/data/repos.json`](../public/data/repos.json) passes explicit statistical, bitmask-algebraic, and deduplication invariants implemented across [`scripts/`](../scripts/) and [`src/`](../src/).
 
-All numerical formulas, thresholds, and empirical measurements below are independently verified by **20 automated checks** in [`scripts/verify_methodology.py`](../scripts/verify_methodology.py), with every mathematical expression checked by MathJax via [`scripts/check_math.mjs`](../scripts/check_math.mjs).
+All numerical formulas, thresholds, and empirical measurements below are independently verified by **{{methodology_checks_n}} automated checks** in [`scripts/verify_methodology.py`](../scripts/verify_methodology.py), with every mathematical expression checked by MathJax via [`scripts/check_math.mjs`](../scripts/check_math.mjs).
 
 ---
 
