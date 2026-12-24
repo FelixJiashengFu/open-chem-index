@@ -149,7 +149,7 @@ For non-GitHub repositories, the activity horizon extends to $`\Delta t \le 540`
 ## 7. Columnar Bitmask Encoding & Sub-60ms Client-Side Retrieval (`loadCatalog.ts`, `searchEngine.ts`)
 
 To deliver instant filtering across 30,079 entries in the browser with zero backend servers, `public/data/repos.json` packs each record into a compact **21-element columnar tuple** with dictionary-encoded language (`langIdx`) and license (`licIdx`) indices plus integer bitmasks (`flags`, `domMask`, `srcMask`). Measured across the entire live catalog:
-- Columnar `repos.json`: **`9.42 MB`** vs equivalent keyed object JSON (**`15.8 MB`**) — a **1.68× compression ratio** (**40.5% payload reduction**, ~`3.2 MB` over gzip).
+- Columnar `repos.json`: **`9.42 MB`** vs equivalent keyed object JSON (**`15.8 MB`**) — a **1.68× compression ratio** (**40.5% payload reduction**, ~`3 MB` over gzip).
 - Client hydration ([`hydrateCatalog`](../src/data/loadCatalog.ts#L38)): pre-lowers strings, builds unified search haystacks (`searchAllLower`), sanitizes URLs (`safeHttpUrl`), caches mask-to-metadata expansion maps (`domMetaCache`, `srcMetaCache`), and merges `public/data/desc_zh.json` (`1,153` curated entries) in **`67.18 ms`** (with retry-backoff fetch resilience).
 - Query execution ([`filterAndSortRepos`](../src/data/searchEngine.ts#L24)): parses structured operators (`lang:`, `license:`, `platform:`, `domain:`, `stars:>`, `-negation`, `"exact"`) and 40 ZH↔EN chemistry synonym groups alongside bitwise `AND` predicates (`domMask & domBit`, `srcMask & srcBit`) in **`6.24 ms` average (`26.22 ms` max)** across 30 benchmark queries (Check gate: `< 60 ms`).
 

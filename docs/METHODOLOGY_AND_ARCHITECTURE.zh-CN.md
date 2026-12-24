@@ -149,7 +149,7 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.89
 ## 7. 21 列紧凑编码与客户端亚 60 ms 检索引擎（`loadCatalog.ts`, `searchEngine.ts`）
 
 为在零后端服务器上实现全库 30,079 条记录的浏览器端秒开与毫秒级多面检索，[`public/data/repos.json`](../public/data/repos.json) 采用 **21 元组列式压缩编码**（字典映射语言/协议索引 + 整数位掩码）：
-- **存储压缩**：`9.42 MB`（对比等价带键名 JSON 对象数组约 `15.8 MB`，**压缩比 1.68×**，体积直降 **40.5%**，Gzip 后约 `3.2 MB`）；
+- **存储压缩**：`9.42 MB`（对比等价带键名 JSON 对象数组约 `15.8 MB`，**压缩比 1.68×**，体积直降 **40.5%**，Gzip 后约 `3 MB`）；
 - **前端加载解析**（[`hydrateCatalog`](../src/data/loadCatalog.ts#L38)）：预构建统一检索字符串（`searchAllLower`）、执行安全链接过滤（`safeHttpUrl`）、缓存掩码展开表并融入 `1,153` 条 [`desc_zh.json`](../public/data/desc_zh.json) 精编中文摘要，全库水合耗时 **`67.18 ms`**（含退避重试加载保障）；
 - **位运算与结构化检索延迟**（[`filterAndSortRepos`](../src/data/searchEngine.ts#L24)）：支持 `lang:`、`license:`、`platform:`、`domain:`、`stars:>`、`-排除` 与 `"精确短语"` 结构化算子及 40 组中英化学同义词扩展，30 组双语与跨平台查询实测 **平均 `6.24 ms`、峰值 `26.22 ms`**（严格低于 `60 ms` 门禁）。
 
