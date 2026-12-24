@@ -1,5 +1,11 @@
-import { useMemo } from 'react';
+import { useId, useMemo } from 'react';
 import { Calendar, Sparkles, Star, Tag, TrendingUp } from 'lucide-react';
+import {
+  AccessibleChartData,
+  buildHistogramTableData,
+  formatChartPercent,
+  sampleLorenzDeciles,
+} from './AccessibleChartData';
 import { ExternalIconLink } from './ExternalIconLink';
 import { MetricCounter, weeklyDeltaLabel } from './MetricValue';
 import { BilingualDescription } from './BilingualDescription';
@@ -370,6 +376,40 @@ export function InsightsView({
     return { lineD, areaD, x0, y0, w, h };
   }, [analytics.lorenzPts]);
 
+  const lorenzHeadingId = useId();
+  const lorenzSummaryId = useId();
+  const qualityHeadingId = useId();
+  const qualitySummaryId = useId();
+  const locale = lang === 'zh' ? 'zh-CN' : 'en-US';
+
+  const lorenzTableRows = useMemo(
+    () =>
+      sampleLorenzDeciles(analytics.lorenzPts).map(([fx, fy], idx) => ({
+        key: `decile-${idx}`,
+        cells: [formatChartPercent(fx), formatChartPercent(fy)],
+      })),
+    [analytics.lorenzPts],
+  );
+
+  const lorenzSummary = t(lang, 'lorenzSummary', {
+    gini: analytics.gini.toFixed(3),
+    top1: analytics.top1Share.toFixed(1),
+    niche: analytics.nichePct.toFixed(1),
+  });
+
+  const histogramTable = useMemo(
+    () => buildHistogramTableData(analytics.bins, repos.length, locale),
+    [analytics.bins, repos.length, locale],
+  );
+
+  const qualityHistSummary = t(lang, 'qualityHistSummary', {
+    total: repos.length,
+    mean: analytics.meanQ.toFixed(1),
+    median: analytics.medianQ.toFixed(1),
+    peakRange: histogramTable.peakRange,
+    peakCount: histogramTable.peakCount,
+  });
+
   return (
     <div className="relative max-w-[1360px] mx-auto px-4 sm:px-8 py-10 space-y-6">
       <div>
@@ -557,7 +597,7 @@ export function InsightsView({
           style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
         >
           <div>
-            <h2 className="text-sm font-semibold">{t(lang, 'lorenzCardTitle')}</h2>
+            <h2 id={lorenzHeadingId} className="text-sm font-semibold">{t(lang, 'lorenzCardTitle')}</h2>
             <p className="text-[11px] mt-0.5" style={{ color: 'var(--text-muted)' }}>
               {t(lang, 'lorenzSubtitle')}
             </p>
@@ -588,58 +628,70 @@ export function InsightsView({
               </div>
             </div>
           </div>
-          <svg
-            viewBox="0 0 360 180"
-            className="w-full h-auto"
-            role="img"
-            aria-label={t(lang, 'lorenzCardTitle')}
+          <AccessibleChartData
+            summaryId={lorenzSummaryId}
+            summary={lorenzSummary}
+            caption={t(lang, 'lorenzTableCaption')}
+            columns={[
+              { key: 'repoShare', label: t(lang, 'lorenzRepoShareCol') },
+              { key: 'starShare', label: t(lang, 'lorenzStarShareCol') },
+            ]}
+            rows={lorenzTableRows}
           >
-            <line
-              x1={lorenzPath.x0}
-              y1={lorenzPath.y0}
-              x2={lorenzPath.x0 + lorenzPath.w}
-              y2={lorenzPath.y0 - lorenzPath.h}
-              stroke="var(--border-strong)"
-              strokeDasharray="4 3"
-              strokeWidth="1.2"
-            />
-            <line
-              x1={lorenzPath.x0}
-              y1={lorenzPath.y0}
-              x2={lorenzPath.x0 + lorenzPath.w}
-              y2={lorenzPath.y0}
-              stroke="var(--border-default)"
-              strokeWidth="1"
-            />
-            <line
-              x1={lorenzPath.x0}
-              y1={lorenzPath.y0 - lorenzPath.h}
-              x2={lorenzPath.x0}
-              y2={lorenzPath.y0}
-              stroke="var(--border-default)"
-              strokeWidth="1"
-            />
-            <path d={lorenzPath.areaD} fill="var(--accent-teal)" fillOpacity="0.16" />
-            <path d={lorenzPath.lineD} fill="none" stroke="var(--accent-teal)" strokeWidth="2.4" />
-            <text x={lorenzPath.x0} y="164" fontSize="9.5" fill="var(--text-muted)">
-              0%
-            </text>
-            <text x={lorenzPath.x0 + lorenzPath.w - 18} y="164" fontSize="9.5" fill="var(--text-muted)">
-              100%
-            </text>
-            <text x="8" y={lorenzPath.y0 - lorenzPath.h + 8} fontSize="9.5" fill="var(--text-muted)">
-              100%
-            </text>
-            <text x="16" y={lorenzPath.y0} fontSize="9.5" fill="var(--text-muted)">
-              0%
-            </text>
-            <text x="140" y="54" fontSize="9.5" fill="var(--text-muted)">
-              {t(lang, 'equalityLine')}
-            </text>
-            <text x="176" y="136" fontSize="9.5" fontWeight="600" fill="var(--accent-teal)">
-              {t(lang, 'empiricalCurve')}
-            </text>
-          </svg>
+            <svg
+              viewBox="0 0 360 180"
+              className="w-full h-auto"
+              role="img"
+              aria-labelledby={lorenzHeadingId}
+              aria-describedby={lorenzSummaryId}
+            >
+              <line
+                x1={lorenzPath.x0}
+                y1={lorenzPath.y0}
+                x2={lorenzPath.x0 + lorenzPath.w}
+                y2={lorenzPath.y0 - lorenzPath.h}
+                stroke="var(--border-strong)"
+                strokeDasharray="4 3"
+                strokeWidth="1.2"
+              />
+              <line
+                x1={lorenzPath.x0}
+                y1={lorenzPath.y0}
+                x2={lorenzPath.x0 + lorenzPath.w}
+                y2={lorenzPath.y0}
+                stroke="var(--border-default)"
+                strokeWidth="1"
+              />
+              <line
+                x1={lorenzPath.x0}
+                y1={lorenzPath.y0 - lorenzPath.h}
+                x2={lorenzPath.x0}
+                y2={lorenzPath.y0}
+                stroke="var(--border-default)"
+                strokeWidth="1"
+              />
+              <path d={lorenzPath.areaD} fill="var(--accent-teal)" fillOpacity="0.16" />
+              <path d={lorenzPath.lineD} fill="none" stroke="var(--accent-teal)" strokeWidth="2.4" />
+              <text x={lorenzPath.x0} y="164" fontSize="9.5" fill="var(--text-muted)">
+                0%
+              </text>
+              <text x={lorenzPath.x0 + lorenzPath.w - 18} y="164" fontSize="9.5" fill="var(--text-muted)">
+                100%
+              </text>
+              <text x="8" y={lorenzPath.y0 - lorenzPath.h + 8} fontSize="9.5" fill="var(--text-muted)">
+                100%
+              </text>
+              <text x="16" y={lorenzPath.y0} fontSize="9.5" fill="var(--text-muted)">
+                0%
+              </text>
+              <text x="140" y="54" fontSize="9.5" fill="var(--text-muted)">
+                {t(lang, 'equalityLine')}
+              </text>
+              <text x="176" y="136" fontSize="9.5" fontWeight="600" fill="var(--accent-teal)">
+                {t(lang, 'empiricalCurve')}
+              </text>
+            </svg>
+          </AccessibleChartData>
         </div>
 
         {/* Quality Distribution Histogram */}
@@ -648,7 +700,7 @@ export function InsightsView({
           style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
         >
           <div>
-            <h2 className="text-sm font-semibold">{t(lang, 'qualityHistTitle')}</h2>
+            <h2 id={qualityHeadingId} className="text-sm font-semibold">{t(lang, 'qualityHistTitle')}</h2>
             <p className="text-[11px] mt-0.5" style={{ color: 'var(--text-muted)' }}>
               {t(lang, 'qualityHistSubtitle')}
             </p>
@@ -671,48 +723,61 @@ export function InsightsView({
               </div>
             </div>
           </div>
-          <svg
-            viewBox="0 0 360 180"
-            className="w-full h-auto"
-            role="img"
-            aria-label={t(lang, 'qualityHistTitle')}
+          <AccessibleChartData
+            summaryId={qualitySummaryId}
+            summary={qualityHistSummary}
+            caption={t(lang, 'qualityHistTableCaption')}
+            columns={[
+              { key: 'scoreRange', label: t(lang, 'qualityScoreRangeCol') },
+              { key: 'repoCount', label: t(lang, 'qualityRepoCountCol') },
+              { key: 'catalogShare', label: t(lang, 'qualityCatalogShareCol') },
+            ]}
+            rows={histogramTable.rows}
           >
-            {analytics.bins.map((cnt, idx) => {
-              const barW = 24;
-              const gap = 7;
-              const x = 24 + idx * (barW + gap);
-              const maxH = 122;
-              const barH = Math.max(2, (cnt / analytics.maxBin) * maxH);
-              const y = 148 - barH;
-              const fill = idx >= 7 ? 'var(--accent-teal)' : 'var(--accent-primary)';
-              return (
-                <g key={idx}>
-                  <rect x={x} y={y} width={barW} height={barH} rx="3" fill={fill} fillOpacity="0.88" />
-                  <text
-                    x={x + barW / 2}
-                    y="164"
-                    textAnchor="middle"
-                    fontSize="8.5"
-                    fill="var(--text-muted)"
-                  >
-                    {idx * 10}
-                  </text>
-                  {cnt > 0 && (
+            <svg
+              viewBox="0 0 360 180"
+              className="w-full h-auto"
+              role="img"
+              aria-labelledby={qualityHeadingId}
+              aria-describedby={qualitySummaryId}
+            >
+              {analytics.bins.map((cnt, idx) => {
+                const barW = 24;
+                const gap = 7;
+                const x = 24 + idx * (barW + gap);
+                const maxH = 122;
+                const barH = Math.max(2, (cnt / analytics.maxBin) * maxH);
+                const y = 148 - barH;
+                const fill = idx >= 7 ? 'var(--accent-teal)' : 'var(--accent-primary)';
+                return (
+                  <g key={idx}>
+                    <rect x={x} y={y} width={barW} height={barH} rx="3" fill={fill} fillOpacity="0.88" />
                     <text
                       x={x + barW / 2}
-                      y={y - 4}
+                      y="164"
                       textAnchor="middle"
-                      fontSize="8"
-                      fill="var(--text-secondary)"
+                      fontSize="8.5"
+                      fill="var(--text-muted)"
                     >
-                      {cnt >= 1000 ? `${(cnt / 1000).toFixed(1)}k` : cnt}
+                      {idx * 10}
                     </text>
-                  )}
-                </g>
-              );
-            })}
-            <line x1="20" y1="148" x2="342" y2="148" stroke="var(--border-default)" strokeWidth="1" />
-          </svg>
+                    {cnt > 0 && (
+                      <text
+                        x={x + barW / 2}
+                        y={y - 4}
+                        textAnchor="middle"
+                        fontSize="8"
+                        fill="var(--text-secondary)"
+                      >
+                        {cnt >= 1000 ? `${(cnt / 1000).toFixed(1)}k` : cnt}
+                      </text>
+                    )}
+                  </g>
+                );
+              })}
+              <line x1="20" y1="148" x2="342" y2="148" stroke="var(--border-default)" strokeWidth="1" />
+            </svg>
+          </AccessibleChartData>
         </div>
 
         {/* Open-Source Licenses */}
