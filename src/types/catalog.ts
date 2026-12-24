@@ -47,6 +47,23 @@ export interface CountEntry {
   count: number;
 }
 
+export interface InsightsAnalytics {
+  gini: number;
+  top1Share: number;
+  nichePct: number;
+  lorenzPts: [number, number][];
+  bins: number[];
+  maxBin: number;
+  meanQ: number;
+  medianQ: number;
+  licensedPct: number;
+  identifiedLangPct: number;
+  validHomepagePct: number;
+  multiChannelPct: number;
+  beyondGithubPct: number;
+  active365Pct: number;
+}
+
 export interface CatalogMeta {
   v: number;
   generated_at: string;
@@ -64,6 +81,7 @@ export interface CatalogMeta {
   licenses: CountEntry[];
   sources: string[];
   channel_stats: Record<string, number>;
+  insights?: InsightsAnalytics;
 }
 
 export interface RepoRecord {
