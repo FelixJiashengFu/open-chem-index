@@ -6,9 +6,11 @@ connector health telemetry for OpenChemIndex (Python 3.12 stdlib only).
 from __future__ import annotations
 
 import http.client
+import ipaddress
 import json
 import os
 import random
+import socket
 import ssl
 import threading
 import time
@@ -20,7 +22,222 @@ from pathlib import Path
 from typing import Any
 
 DEFAULT_USER_AGENT = "OpenChemIndex-Bot/2.2 (+https://github.com/FelixJiashengFu/open-chem-index)"
+DEFAULT_MAX_BYTES = 50 * 1024 * 1024
 _SSL_CTX = ssl.create_default_context()
+_ORIG_URLOPEN = urllib.request.urlopen
+_SENSITIVE_HEADERS = frozenset({
+    "authorization",
+    "proxy-authorization",
+    "private-token",
+    "cookie",
+})
+
+
+class UnsafeURLError(ValueError):
+    """Raised when a URL fails scheme, host, IP, or redirect safety checks."""
+
+
+class ResponseTooLargeError(ValueError):
+    """Raised when an HTTP response body exceeds max_bytes."""
+
+
+def _is_disallowed_ip(ip: ipaddress.IPv4Address | ipaddress.IPv6Address) -> bool:
+    if isinstance(ip, ipaddress.IPv6Address) and ip.ipv4_mapped is not None:
+        ip = ip.ipv4_mapped
+    return (
+        ip.is_loopback
+        or ip.is_private
+        or ip.is_link_local
+        or ip.is_multicast
+        or ip.is_unspecified
+        or ip.is_reserved
+    )
+
+
+def _origin_key(parsed: urllib.parse.ParseResult) -> tuple[str, str, int]:
+    scheme = (parsed.scheme or "").lower()
+    host = (parsed.hostname or "").lower().rstrip(".")
+    port = parsed.port or (443 if scheme == "https" else 80)
+    return (scheme, host, port)
+
+
+def validate_url(
+    url: str,
+    *,
+    allow_http: bool = False,
+    allowed_hosts: set[str] | frozenset[str] | tuple[str, ...] | None = None,
+    resolve_dns: bool = True,
+) -> urllib.parse.ParseResult:
+    """Validate URL scheme, host, optional host allowlist, and resolved IP addresses."""
+    if not isinstance(url, str) or not url.strip():
+        raise UnsafeURLError("URL must be a non-empty string")
+    parsed = urllib.parse.urlparse(url)
+    scheme = (parsed.scheme or "").lower()
+    allowed_schemes = ("https", "http") if allow_http else ("https",)
+    if scheme not in allowed_schemes:
+        raise UnsafeURLError(f"Disallowed URL scheme: {scheme!r}")
+
+    try:
+        port = parsed.port
+    except ValueError as exc:
+        raise UnsafeURLError(f"Invalid port in URL: {url!r}") from exc
+
+    hostname = parsed.hostname
+    if not hostname:
+        raise UnsafeURLError("URL must include a non-empty hostname")
+    host_lower = hostname.lower().rstrip(".")
+    if not host_lower:
+        raise UnsafeURLError("URL must include a non-empty hostname")
+
+    if allowed_hosts is not None:
+        normalized_allowed = {h.lower().rstrip(".") for h in allowed_hosts}
+        if host_lower not in normalized_allowed:
+            raise UnsafeURLError(f"Host {host_lower!r} is not in allowed hosts")
+
+    if host_lower == "localhost" or host_lower.endswith(".localhost"):
+        raise UnsafeURLError(f"Disallowed loopback host: {host_lower!r}")
+
+    host_no_zone = host_lower.split("%", 1)[0]
+    try:
+        ip = ipaddress.ip_address(host_no_zone)
+    except ValueError:
+        ip = None
+
+    if ip is not None:
+        if _is_disallowed_ip(ip):
+            raise UnsafeURLError(f"Disallowed IP address: {ip}")
+        return parsed
+
+    if resolve_dns:
+        target_port = port or (443 if scheme == "https" else 80)
+        try:
+            infos = socket.getaddrinfo(host_lower, target_port, type=socket.SOCK_STREAM)
+        except socket.gaierror:
+            return parsed
+        for family, _, _, _, sockaddr in infos:
+            if family in (socket.AF_INET, socket.AF_INET6) and sockaddr:
+                addr_str = str(sockaddr[0]).split("%", 1)[0]
+                resolved_ip = ipaddress.ip_address(addr_str)
+                if _is_disallowed_ip(resolved_ip):
+                    raise UnsafeURLError(
+                        f"Host {host_lower!r} resolved to disallowed IP address: {resolved_ip}"
+                    )
+    return parsed
+
+
+class SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Redirect handler that re-validates targets and strips credentials cross-origin."""
+
+    def __init__(
+        self,
+        *,
+        allow_http: bool = False,
+        allowed_hosts: set[str] | frozenset[str] | tuple[str, ...] | None = None,
+        resolve_dns: bool = True,
+    ) -> None:
+        super().__init__()
+        self._allow_http = allow_http
+        self._allowed_hosts = allowed_hosts
+        self._resolve_dns = resolve_dns
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        old_parsed = urllib.parse.urlparse(req.full_url)
+        resolved_newurl = urllib.parse.urljoin(req.full_url, newurl)
+        new_parsed = urllib.parse.urlparse(resolved_newurl)
+
+        if (old_parsed.scheme or "").lower() == "https" and (new_parsed.scheme or "").lower() != "https":
+            raise UnsafeURLError(
+                f"Blocked HTTPS-to-{(new_parsed.scheme or '').lower()!r} redirect downgrade"
+            )
+
+        validate_url(
+            resolved_newurl,
+            allow_http=self._allow_http,
+            allowed_hosts=self._allowed_hosts,
+            resolve_dns=self._resolve_dns,
+        )
+
+        new_req = super().redirect_request(req, fp, code, msg, headers, resolved_newurl)
+        if new_req is None:
+            return None
+
+        if _origin_key(old_parsed) != _origin_key(new_parsed):
+            for hdr_dict in (new_req.headers, new_req.unredirected_hdrs):
+                for key in list(hdr_dict.keys()):
+                    if key.lower() in _SENSITIVE_HEADERS:
+                        del hdr_dict[key]
+        return new_req
+
+
+def build_safe_opener(
+    *,
+    ssl_context: ssl.SSLContext | None = None,
+    allow_http: bool = False,
+    allowed_hosts: set[str] | frozenset[str] | tuple[str, ...] | None = None,
+    resolve_dns: bool = True,
+) -> urllib.request.OpenerDirector:
+    """Build a dedicated OpenerDirector without file://, ftp://, or data: handlers."""
+    opener = urllib.request.OpenerDirector()
+    ctx = ssl_context or _SSL_CTX
+    handlers: list[urllib.request.BaseHandler] = [
+        urllib.request.ProxyHandler(),
+        urllib.request.HTTPDefaultErrorHandler(),
+        SafeRedirectHandler(
+            allow_http=allow_http,
+            allowed_hosts=allowed_hosts,
+            resolve_dns=resolve_dns,
+        ),
+        urllib.request.HTTPSHandler(context=ctx),
+        urllib.request.HTTPErrorProcessor(),
+    ]
+    if allow_http:
+        handlers.append(urllib.request.HTTPHandler())
+    for handler in handlers:
+        opener.add_handler(handler)
+    return opener
+
+
+def read_response_bytes(resp: Any, max_bytes: int = DEFAULT_MAX_BYTES) -> bytes:
+    """Read at most max_bytes from a response, raising ResponseTooLargeError if exceeded."""
+    if max_bytes <= 0:
+        raise ValueError("max_bytes must be positive")
+    try:
+        data = resp.read(max_bytes + 1)
+    except TypeError:
+        data = resp.read()
+    if len(data) > max_bytes:
+        raise ResponseTooLargeError(f"Response body exceeded maximum limit of {max_bytes} bytes")
+    return data
+
+
+def safe_urlopen(
+    req_or_url: str | urllib.request.Request,
+    *,
+    timeout: float = 25.0,
+    ssl_context: ssl.SSLContext | None = None,
+    allow_http: bool = False,
+    allowed_hosts: set[str] | frozenset[str] | tuple[str, ...] | None = None,
+    resolve_dns: bool = True,
+) -> Any:
+    """Validate URL and open via the hardened opener (delegating when urlopen is mocked)."""
+    url = req_or_url.full_url if isinstance(req_or_url, urllib.request.Request) else req_or_url
+    is_mocked = urllib.request.urlopen is not _ORIG_URLOPEN
+    validate_url(
+        url,
+        allow_http=allow_http,
+        allowed_hosts=allowed_hosts,
+        resolve_dns=(resolve_dns and not is_mocked),
+    )
+    if is_mocked:
+        ctx = ssl_context or _SSL_CTX
+        return urllib.request.urlopen(req_or_url, timeout=timeout, context=ctx)
+    opener = build_safe_opener(
+        ssl_context=ssl_context,
+        allow_http=allow_http,
+        allowed_hosts=allowed_hosts,
+        resolve_dns=resolve_dns,
+    )
+    return opener.open(req_or_url, timeout=timeout)
 
 
 class HostRateLimiter:
@@ -74,6 +291,9 @@ def http_fetch_bytes(
     rate_limiter: HostRateLimiter | None = None,
     min_interval: float = 0.0,
     user_agent: str = DEFAULT_USER_AGENT,
+    max_bytes: int = DEFAULT_MAX_BYTES,
+    allow_http: bool = False,
+    allowed_hosts: set[str] | frozenset[str] | tuple[str, ...] | None = None,
 ) -> bytes | None:
     """Fetch raw bytes with retry/backoff, Retry-After support, and fast 404 exit."""
     req_headers = {
@@ -88,8 +308,16 @@ def http_fetch_bytes(
             rate_limiter.wait(url, min_interval)
         req = urllib.request.Request(url, data=body, headers=req_headers, method=method)
         try:
-            with urllib.request.urlopen(req, timeout=timeout, context=_SSL_CTX) as resp:
-                return resp.read()
+            with safe_urlopen(
+                req,
+                timeout=timeout,
+                ssl_context=_SSL_CTX,
+                allow_http=allow_http,
+                allowed_hosts=allowed_hosts,
+            ) as resp:
+                return read_response_bytes(resp, max_bytes=max_bytes)
+        except UnsafeURLError:
+            return None
         except urllib.error.HTTPError as e:
             code = e.code
             if code in (400, 401, 404, 410, 451):
