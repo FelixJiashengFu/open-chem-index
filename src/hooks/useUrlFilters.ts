@@ -24,7 +24,7 @@ const VALID_PRESETS = new Set<QuickPreset>([
 ]);
 const VALID_STARS = new Set<StarBucket>(['all', '500+', '100-499', '20-99', '1-19']);
 const VALID_FRESHNESS = new Set<FreshnessFilter>(['all', '30d', '180d', '365d']);
-const VALID_SORTS = new Set<SortKey>(['quality', 'stars', 'pushed', 'rising', 'created', 'name']);
+const VALID_SORTS = new Set<SortKey>(['quality', 'stars', 'citations', 'pushed', 'rising', 'created', 'name']);
 const VALID_VIEWS = new Set<ViewMode>(['list', 'grid']);
 const VALID_TABS = new Set<ViewTab>(['catalog', 'weekly', 'insights']);
 

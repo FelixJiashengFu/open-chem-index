@@ -43,6 +43,13 @@ const DEFAULT_GITHUB_PLATFORM: PlatformMeta = {
 };
 
 // Generic GitHub discovery channels excluded from keyword searchMetaLower to avoid noisy hits
+/**
+ * These registries publish no star count. A number on one of their records was merged in from
+ * bio.tools or OpenAlex, where it counts paper citations.
+ */
+const STARLESS_PLATFORMS = new Set(['cran-bioc', 'conda-pypi', 'sourceforge', 'maven', 'zenodo', 'spectro-dir', 'academic-web']);
+const CITATION_SOURCES = ['biotools', 'openalex'];
+
 const GENERIC_SOURCES = new Set(['topic', 'readme', 'org', 'seed', 'awesome']);
 
 /** Parse a 10-char YYYY-MM-DD date into a sortable YYYYMMDD integer (0 for empty/malformed). */
@@ -138,6 +145,11 @@ export function hydrateCatalog(
       registrySourceIndices.push({ bit: 1 << si, token: srcId });
     }
   }
+  let citationSourceMask = 0;
+  for (const srcId of CITATION_SOURCES) {
+    const si = meta.sources.indexOf(srcId);
+    if (si >= 0) citationSourceMask |= 1 << si;
+  }
   const srcMetaCache = new Map<number, string>();
   const getRegistrySourcesLower = (mask: number): string => {
     const cached = srcMetaCache.get(mask);
@@ -188,7 +200,9 @@ export function hydrateCatalog(
     const isNonGithub = (flags & 32) !== 0 || platformIdx !== 0;
     const platformId = platformMeta.id;
     const metric: RepoMetric =
-      platformId === 'journals' || fullName.startsWith('biotools/')
+      platformId === 'journals' ||
+      fullName.startsWith('biotools/') ||
+      (STARLESS_PLATFORMS.has(platformId) && (srcMask & citationSourceMask) !== 0)
         ? 'citations'
         : platformId === 'huggingface'
           ? 'likes'

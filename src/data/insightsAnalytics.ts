@@ -1,5 +1,5 @@
 import type { CatalogMeta, InsightsAnalytics, RepoRecord } from '../types/catalog';
-import { fastHttpUrl } from './safeUrl';
+import { safeHttpUrl } from './safeUrl';
 
 const analyticsCache = new WeakMap<RepoRecord[], InsightsAnalytics>();
 
@@ -79,7 +79,7 @@ export function computeInsightsAnalytics(repos: RepoRecord[]): InsightsAnalytics
 
     if (r.license && r.license !== 'Unspecified') licensedCount++;
     if (r.language && r.language !== 'Other') identifiedLangCount++;
-    if (fastHttpUrl(r.homepage)) validHomepageCount++;
+    if (safeHttpUrl(r.homepage)) validHomepageCount++;
     const m = r.srcMask;
     if (m !== 0 && (m & (m - 1)) !== 0) multiChannelCount++;
     if (r.pushedDays <= 365) active365Count++;
