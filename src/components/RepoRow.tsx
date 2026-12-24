@@ -1,9 +1,10 @@
-import { ArrowUpRight, GitFork, Sparkles, Tag } from 'lucide-react';
+import { GitFork, Sparkles, Tag } from 'lucide-react';
 import { getBilingualDescription } from '../data/bilingualDesc';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { safeHttpUrl } from '../data/safeUrl';
 import { t } from '../i18n/translations';
 import type { Lang, RepoRecord } from '../types/catalog';
+import { ExternalIconLink } from './ExternalIconLink';
 import { MetricIcon, metricLabel } from './MetricValue';
 import { PlatformBadge } from './PlatformBadge';
 
@@ -107,17 +108,7 @@ export function RepoRow({
             </button>
 
             {href && (
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={openLabel}
-                title={openLabel}
-                className="p-0.5 rounded hover:opacity-75"
-                style={{ color: 'var(--text-muted)' }}
-              >
-                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </a>
+              <ExternalIconLink href={href} label={openLabel} title={openLabel} />
             )}
 
             {repo.isNonGithub && (
@@ -209,14 +200,14 @@ export function RepoRow({
                 type="button"
                 aria-label={`${t(lang, 'filterByDomain')}: ${lang === 'zh' ? primaryDomain.name_zh : primaryDomain.name_en}`}
                 onClick={() => onSelectDomain(primaryDomain.id)}
-                className="press px-2.5 py-0.5 rounded-full text-[11.5px] font-medium cursor-pointer max-w-full truncate border"
+                className="press inline-flex items-center min-h-6 min-w-6 px-2.5 py-1 rounded-full text-[11.5px] font-medium cursor-pointer max-w-full border"
                 style={{
                   backgroundColor: 'var(--accent-primary-soft)',
                   borderColor: 'transparent',
                   color: 'var(--text-primary)',
                 }}
               >
-                {lang === 'zh' ? primaryDomain.name_zh : primaryDomain.name_en}
+                <span className="truncate">{lang === 'zh' ? primaryDomain.name_zh : primaryDomain.name_en}</span>
               </button>
             )}
 

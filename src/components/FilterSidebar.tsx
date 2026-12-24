@@ -303,7 +303,7 @@ export function FilterSidebar({
             type="button"
             aria-expanded={showAllLangs}
             onClick={() => setShowAllLangs((v) => !v)}
-            className="mt-1.5 px-2.5 text-[12px] font-medium cursor-pointer hover:underline underline-offset-4"
+            className="mt-1.5 inline-flex items-center min-h-6 min-w-6 px-2.5 py-1 text-[12px] font-medium cursor-pointer hover:underline underline-offset-4"
             style={{ color: 'var(--text-secondary)' }}
           >
             {showAllLangs ? t(lang, 'showLess') : t(lang, 'showAll')}
@@ -360,7 +360,7 @@ export function FilterSidebar({
             type="button"
             aria-expanded={showAllChannels}
             onClick={() => setShowAllChannels((v) => !v)}
-            className="mt-1.5 px-2.5 text-[12px] font-medium cursor-pointer hover:underline underline-offset-4"
+            className="mt-1.5 inline-flex items-center min-h-6 min-w-6 px-2.5 py-1 text-[12px] font-medium cursor-pointer hover:underline underline-offset-4"
             style={{ color: 'var(--text-secondary)' }}
           >
             {showAllChannels ? t(lang, 'showLess') : t(lang, 'showAll')}
@@ -405,13 +405,13 @@ export function FilterSidebar({
           {t(lang, 'searchTipsTitle')}
         </div>
         <p className="leading-relaxed">{t(lang, 'searchTipsBody')}</p>
-        <div className="flex flex-wrap gap-1 font-mono-num text-[10px]">
+        <div className="flex flex-wrap gap-1.5 font-mono-num text-[10px]">
           {['lang:python', 'stars:>500', 'license:mit', 'platform:gitlab', '-archived', '核磁 / NMR'].map((ex) => (
             <button
               key={ex}
               type="button"
               onClick={() => onUpdate({ q: ex.includes('/') ? '核磁' : ex })}
-              className="px-1.5 py-0.5 rounded border hover:bg-[var(--accent-primary-soft)] cursor-pointer"
+              className="inline-flex items-center min-h-6 min-w-6 px-2 py-1 rounded border hover:bg-[var(--accent-primary-soft)] cursor-pointer"
               style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)' }}
             >
               {ex}
