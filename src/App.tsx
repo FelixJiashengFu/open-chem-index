@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { createInputController } from '@ui-sdk/react/input';
 import { DomainAtlas } from './components/DomainAtlas';
 import { FilterSidebar } from './components/FilterSidebar';
+import { GuidesView } from './components/GuidesView';
 import { Divider, Rails } from './components/Frame';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
@@ -14,13 +15,14 @@ import { RepoListToolbar } from './components/RepoListToolbar';
 import { RepoRow } from './components/RepoRow';
 import { SiteFooter } from './components/SiteFooter';
 import { EmptyView, ErrorView, HydratingListView, LoadingView } from './components/StatusViews';
+import { loadGuides } from './data/guides';
 import { safeHttpUrl } from './data/safeUrl';
 import { exportReposAsCsv, filterAndSortRepos } from './data/searchEngine';
 import { useCatalog } from './hooks/useCatalog';
 import { useTheme } from './hooks/useTheme';
 import { useUrlFilters } from './hooks/useUrlFilters';
 import { t, toBcp47 } from './i18n/translations';
-import type { Lang, RepoRecord } from './types/catalog';
+import type { Guide, Lang, RepoRecord } from './types/catalog';
 
 const APP_VERSION = __APP_VERSION__;
 const EXPORT_LIMIT = 5000;
@@ -41,7 +43,8 @@ function triggerDownload(content: string, filename: string, mime: string) {
 function AppContent() {
   const { dark, toggleTheme } = useTheme();
   const { catalog, changelog, loading, isHydratingFull, error, reload } = useCatalog();
-  const { filters, activeTab, setActiveTab, updateFilters, resetFilters } = useUrlFilters();
+  const { filters, activeTab, setActiveTab, updateFilters, resetFilters, guide, setGuide, repoParam, setRepoParam } =
+    useUrlFilters();
   const { announce } = useLiveAnnouncer();
   const [retryingLoad, setRetryingLoad] = useState(false);
 
@@ -57,6 +60,12 @@ function AppContent() {
   });
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [inspectedRepo, setInspectedRepo] = useState<RepoRecord | null>(null);
+  const [guides, setGuides] = useState<Guide[] | null>(null);
+  const [guidesFailed, setGuidesFailed] = useState(false);
+  const [guidesAttempt, setGuidesAttempt] = useState(0);
+  // ?repo= opens that tool's drawer once the catalog has it, so a tool can be shared by link.
+  const linkedRepoRef = useRef(repoParam);
+  const [repoLinkSettled, setRepoLinkSettled] = useState(!repoParam);
   const [searchController] = useState(createInputController);
   const searchAnchorRef = useRef<HTMLDivElement>(null);
   const isModalOpen = mobileFiltersOpen || inspectedRepo !== null;
@@ -267,6 +276,47 @@ function AppContent() {
     return catalog?.repoByNameLower.get(inspectedRepo.fullNameLower) ?? inspectedRepo;
   }, [inspectedRepo, catalog]);
 
+  // Guides are a separate chunk: load them for the Guides tab, or for the drawer's "featured in" list.
+  const needGuides = activeTab === 'guides' || inspectedRepo !== null;
+  useEffect(() => {
+    if (!needGuides || guides || guidesFailed) return;
+    let alive = true;
+    loadGuides()
+      .then((list) => {
+        if (alive) setGuides(list);
+      })
+      .catch(() => {
+        if (alive) setGuidesFailed(true);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [needGuides, guides, guidesFailed, guidesAttempt]);
+
+  useEffect(() => {
+    if (repoLinkSettled || !catalog) return;
+    const found = catalog.repoByNameLower.get(linkedRepoRef.current.toLowerCase());
+    if (found) {
+      setInspectedRepo(found);
+      setRepoLinkSettled(true);
+    } else if (!isHydratingFull) {
+      setRepoLinkSettled(true);
+    }
+  }, [catalog, isHydratingFull, repoLinkSettled]);
+
+  useEffect(() => {
+    if (repoLinkSettled) setRepoParam(activeInspectedRepo?.fullName ?? '');
+  }, [repoLinkSettled, activeInspectedRepo, setRepoParam]);
+
+  const scrollToMain = () => {
+    document.getElementById('main-content')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const openGuide = (guideId: string) => {
+    setGuide(guideId);
+    requestAnimationFrame(scrollToMain);
+  };
+
   const goHome = () => {
     setActiveTab('catalog');
     resetFilters();
@@ -430,6 +480,31 @@ function AppContent() {
             </>
           )}
 
+          {activeTab === 'guides' && (
+            <main id="main-content" tabIndex={-1} className="relative flex-1 min-w-0 scroll-mt-[var(--header-offset)]">
+              <GuidesView
+                guides={guides}
+                failed={guidesFailed}
+                catalog={catalog}
+                lang={lang}
+                bilingualDesc={bilingualDesc}
+                isHydratingFull={isHydratingFull}
+                selectedId={guide}
+                onSelectGuide={openGuide}
+                onInspect={setInspectedRepo}
+                onBrowseDomain={(domId) => {
+                  setActiveTab('catalog');
+                  updateFilters({ domain: domId, sub: '' });
+                  requestAnimationFrame(scrollToMain);
+                }}
+                onRetry={() => {
+                  setGuidesFailed(false);
+                  setGuidesAttempt((n) => n + 1);
+                }}
+              />
+            </main>
+          )}
+
           {activeTab === 'weekly' && (
             <main id="main-content" tabIndex={-1} className="relative flex-1 min-w-0 scroll-mt-[var(--header-offset)]">
               <WeeklyView
@@ -478,6 +553,8 @@ function AppContent() {
             isHydratingFull={isHydratingFull}
             onClose={() => setInspectedRepo(null)}
             onInspect={setInspectedRepo}
+            guides={guides}
+            onOpenGuide={openGuide}
             onSelectDomain={(domId) => {
               setActiveTab('catalog');
               updateFilters({ domain: domId, sub: '' });

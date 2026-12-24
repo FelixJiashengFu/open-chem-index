@@ -19,6 +19,8 @@ export { RepoDrawer } from './src/components/RepoDrawer.tsx';
 export { WeeklyView } from './src/components/InsightsView.tsx';
 export { SiteFooter } from './src/components/SiteFooter.tsx';
 export { Header } from './src/components/Header.tsx';
+export { GuidesView } from './src/components/GuidesView.tsx';
+export { guidesForTool } from './src/data/guides.ts';
 `;
 
 export async function verifyLangAttributes() {
@@ -58,6 +60,8 @@ export async function verifyLangAttributes() {
       WeeklyView,
       SiteFooter,
       Header,
+      GuidesView,
+      guidesForTool,
     } = mod;
 
     // 1. toBcp47 helper
@@ -336,6 +340,23 @@ export async function verifyLangAttributes() {
         })
       );
       assert(/<span[^>]*\blang="zh-CN"[^>]*>中文<\/span>/.test(headerEn), 'Header (en) missing lang="zh-CN" on 中文 toggle span');
+    }
+
+    // 8. Task guides: every tool hydrates, and the other language is marked in bilingual mode
+    {
+      const guides = JSON.parse(fs.readFileSync(path.join(root, 'data/guides.json'), 'utf8')).guides;
+      const missing = guides.flatMap((g) => g.steps.filter((s) => !catalog.repoByNameLower.get(s.tool.toLowerCase())).map((s) => `${g.id}:${s.tool}`));
+      assert(missing.length === 0, `Guide tools missing from the hydrated catalog: ${missing.slice(0, 5).join(', ')}`);
+      assert(guidesForTool(guides, 'rdkit/rdkit').length >= 1, 'guidesForTool found no guide for rdkit/rdkit');
+      const props = { guides, failed: false, catalog, bilingualDesc: true, isHydratingFull: false, onSelectGuide: noop, onInspect: noop, onBrowseDomain: noop, onRetry: noop };
+      for (const lang of ['zh', 'en']) {
+        const listHtml = renderToStaticMarkup(React.createElement(GuidesView, { ...props, lang, selectedId: '' }));
+        assert(listHtml.includes(guides[0].title[lang]), `GuidesView (${lang}) list lacks the first guide title`);
+        const detailHtml = renderToStaticMarkup(React.createElement(GuidesView, { ...props, lang, selectedId: 'docking' }));
+        const otherTag = lang === 'zh' ? 'en' : 'zh-CN';
+        assert(new RegExp(`<p[^>]*\\blang="${otherTag}"`).test(detailHtml), `GuidesView (${lang}) missing lang="${otherTag}" on the second-language text`);
+        assert((detailHtml.match(/<li /g) || []).length === guides.find((g) => g.id === 'docking').steps.length, `GuidesView (${lang}) step count mismatch`);
+      }
     }
   } finally {
     fs.rmSync(tmpBundle, { force: true });

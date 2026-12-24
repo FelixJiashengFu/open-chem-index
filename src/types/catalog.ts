@@ -1,5 +1,5 @@
 export type Lang = 'zh' | 'en';
-export type ViewTab = 'catalog' | 'weekly' | 'insights';
+export type ViewTab = 'catalog' | 'guides' | 'weekly' | 'insights';
 export type ViewMode = 'list' | 'grid';
 export type SortKey = 'quality' | 'stars' | 'citations' | 'pushed' | 'rising' | 'created' | 'name';
 
@@ -182,3 +182,30 @@ export interface FilterState {
   page: number;
   pageSize: number;
 }
+
+/** A pair of texts, one per interface language. */
+export interface BiText {
+  zh: string;
+  en: string;
+}
+
+export interface GuideStep {
+  stage: BiText;
+  /** full_name of a catalog record */
+  tool: string;
+  why: BiText;
+}
+
+/** A curated, task-first route through the catalog (data/guides.json). */
+export interface Guide {
+  id: string;
+  domain: string;
+  title: BiText;
+  ask: BiText;
+  summary: BiText;
+  tip?: BiText;
+  steps: GuideStep[];
+}
+
+/** The same tool published by a package registry or directory: [registry, name, url, installCmd]. */
+export type PackageListing = [string, string, string, string];

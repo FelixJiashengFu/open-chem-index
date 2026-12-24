@@ -24,7 +24,7 @@ ROOT_DIR = Path(__file__).resolve().parents[1]
 PUBLIC_DATA = ROOT_DIR / "public" / "data"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from catalog_consolidate import load_aliases, noise_reason  # noqa: E402
+from catalog_consolidate import load_aliases, noise_reason, npm_claim_is_unrelated  # noqa: E402
 from normalizers import normalize_homepage, sanitize_install_cmd  # noqa: E402
 from taxonomy import PLATFORMS, PLATFORM_INDEX, SOURCES, SOURCE_BIT  # noqa: E402
 
@@ -326,6 +326,24 @@ def main() -> int:
         return 1
     no_subfield = sum(1 for r in rows if not r[11])
     print(f"Tool cards with folded listings={len(packages)}, aliases={len(aliases)}, records without a subfield={no_subfield}")
+
+    unrelated_npm = [f"{r[0]}: {r[20]}" for r in rows if npm_claim_is_unrelated(str(r[0]), str(r[20] or ""))]
+    if unrelated_npm:
+        print(f"FAIL: npm packages that only claim a repository are shown as its install command: {unrelated_npm[:5]}")
+        sys.exit(1)
+
+    # 7c. Task guides (data/guides.json). A weekly crawl may drop or rename a tool, which must not stop
+    # the sync: the site skips missing tools, and the unit tests ask for a fix on the next pull request.
+    guides_path = ROOT_DIR / "data" / "guides.json"
+    if guides_path.exists():
+        guide_tools = [s["tool"] for g in json.loads(guides_path.read_text(encoding="utf-8"))["guides"] for s in g["steps"]]
+        absent = [tool for tool in guide_tools if tool.lower() not in indexed_names]
+        if len(absent) > max(3, len(guide_tools) // 20):
+            print(f"FAIL: {len(absent)}/{len(guide_tools)} guide tools are missing from the catalog: {absent[:8]}")
+            sys.exit(1)
+        if absent:
+            print(f"WARN: guide tools missing from this snapshot (shown as unavailable): {absent}")
+        print(f"Task guides: {len(guide_tools) - len(absent)}/{len(guide_tools)} tool references resolve")
     if no_subfield > total * 0.10:
         print("FAIL: more than 10% of records have no subfield")
         return 1

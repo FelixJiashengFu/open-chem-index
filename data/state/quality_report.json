@@ -7,7 +7,7 @@
   "non_github_count": 6115,
   "github_before_reclassify": 23964,
   "github_purged_count": 0,
-  "carried_over_non_github": 6124,
+  "carried_over_non_github": 6115,
   "carried_over_purged": 0,
   "filtered_out_count": 1245,
   "top_reject_reasons": {},
@@ -24,6 +24,12 @@
     "no_subfield_count": 1696
   },
   "tool_consolidation": {
+    "unrelated_npm_installs": 3,
+    "unrelated_npm_samples": [
+      "rdkit/rdkit: npm install debugdebug",
+      "project-gemmi/gemmi: npm install mtz",
+      "xingwang0/chemometrics-agent-skill: npm install dsh-research-ml-modeling"
+    ],
     "noise": {
       "homonym:orca_software": 332,
       "off_topic_in_mixed_org": 177,
@@ -120,5 +126,5 @@
       "count": 160
     }
   ],
-  "repos_json_bytes": 9881495
+  "repos_json_bytes": 9881422
 }

@@ -477,6 +477,40 @@ def collapse_model_families(records: list[dict[str, Any]], min_size: int = 4) ->
     return [r for r in records if id(r) not in removed], len(removed)
 
 
+_NPM_CMD_RE = re.compile(r"^npm install (@[a-z0-9._-]+/)?([a-z0-9._-]+)$", re.I)
+
+
+def _name_tokens(text: str) -> set[str]:
+    text = re.sub(r"([a-z])([A-Z])", r"\1 \2", text).lower()
+    return {t for t in re.split(r"[^a-z0-9]+", text) if len(t) >= 3}
+
+
+def npm_claim_is_unrelated(full_name: str, install_cmd: str) -> bool:
+    """An npm package may name any repository in its metadata; 'npm install debugdebug' was RDKit's
+    install command. Trust a claim only when the package is published under the owner's scope or its
+    name shares something with the repository."""
+    m = _NPM_CMD_RE.match(install_cmd or "")
+    if not m or "/" not in full_name:
+        return False
+    scope, pkg = (m.group(1) or "").strip("@/").lower(), m.group(2).lower()
+    owner, _, repo = full_name.partition("/")
+    o, r, p = _norm_text(owner), _norm_text(repo), _norm_text(pkg)
+    if scope and (_norm_text(scope) in (o, r) or o in _norm_text(scope)):
+        return False
+    if p and (p in r or r in p or (len(p) >= 5 and len(r) >= 5 and p[:5] == r[:5]) or (len(o) >= 4 and o in p)):
+        return False
+    return not (_name_tokens(pkg) & (_name_tokens(repo) | _name_tokens(owner)))
+
+
+def drop_unrelated_npm_claims(records: list[dict[str, Any]]) -> list[str]:
+    dropped = []
+    for r in records:
+        if (r.get("platform") or "github") == "github" and npm_claim_is_unrelated(str(r.get("full_name") or ""), str(r.get("install_cmd") or "")):
+            dropped.append(f"{r['full_name']}: {r['install_cmd']}")
+            r["install_cmd"] = ""
+    return dropped
+
+
 def consolidate_catalog(records: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     reasons: dict[str, int] = {}
     kept = []
@@ -491,7 +525,9 @@ def consolidate_catalog(records: list[dict[str, Any]]) -> tuple[list[dict[str, A
     kept, maven = collapse_maven_modules(kept)
     kept, aliased = fold_aliases(kept, load_aliases())
     kept, folded = fold_packages(kept)
+    bad_installs = drop_unrelated_npm_claims(kept)
     return kept, {
+        "unrelated_npm_installs": len(bad_installs), "unrelated_npm_samples": bad_installs[:12],
         "noise": reasons, "unofficial_copies": len(copies), "copy_samples": copies[:12],
         "model_family_members": families, "packages_folded": folded + aliased, "maven_modules": maven,
     }

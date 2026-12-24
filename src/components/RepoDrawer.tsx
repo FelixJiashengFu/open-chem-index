@@ -1,14 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowUpRight, Check, Copy, ExternalLink, GitFork, Star, Terminal, X } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, ExternalLink, GitFork, Link2, Map as MapIcon, Package, Star, Terminal, X } from 'lucide-react';
 import { useModalDialog } from '../hooks/useModalDialog';
 import { MetricCounter, MetricIcon, metricLabel } from './MetricValue';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { safeGitCloneUrl, safeHttpUrl, safeInstallCmd } from '../data/safeUrl';
 import { findSimilarRepos } from '../data/searchEngine';
+import { guidesForTool, loadPackages } from '../data/guides';
 import { SOURCE_LABELS, t } from '../i18n/translations';
-import type { Lang, RepoRecord } from '../types/catalog';
+import type { Guide, Lang, PackageListing, RepoRecord } from '../types/catalog';
 import { BilingualDescription } from './BilingualDescription';
 import { PlatformBadge } from './PlatformBadge';
 import { RepoName } from './RepoRow';
@@ -23,6 +24,9 @@ interface RepoDrawerProps {
   onInspect: (repo: RepoRecord) => void;
   onSelectDomain: (domId: string) => void;
   onSelectPlatform?: (platformId: string) => void;
+  /** Loaded task guides, to list the ones that recommend this tool. */
+  guides?: Guide[] | null;
+  onOpenGuide?: (guideId: string) => void;
 }
 
 export function RepoDrawer({
@@ -34,6 +38,8 @@ export function RepoDrawer({
   onInspect,
   onSelectDomain,
   onSelectPlatform,
+  guides = null,
+  onOpenGuide,
 }: RepoDrawerProps) {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -41,6 +47,23 @@ export function RepoDrawer({
   const [copiedCmd, setCopiedCmd] = useState<string | null>(null);
   const { announce } = useLiveAnnouncer();
   const isOpen = repo !== null;
+  const [packageMap, setPackageMap] = useState<Map<string, PackageListing[]> | null>(null);
+
+  // Registry listings are a separate, small file: fetch it the first time a drawer opens.
+  useEffect(() => {
+    if (!isOpen || packageMap) return;
+    let alive = true;
+    loadPackages()
+      .then((map) => {
+        if (alive) setPackageMap(map);
+      })
+      .catch(() => {
+        // optional data: the drawer simply shows no "also published on" section
+      });
+    return () => {
+      alive = false;
+    };
+  }, [isOpen, packageMap]);
 
   useModalDialog({
     isOpen,
@@ -73,6 +96,15 @@ export function RepoDrawer({
   );
 
   if (!repo) return null;
+
+  const listings = (packageMap?.get(repo.fullNameLower) ?? [])
+    .map(([registry, name, url, cmd]) => ({ registry, name, href: safeHttpUrl(url), cmd: safeInstallCmd(cmd) }))
+    .filter((p) => p.href);
+  const featuredIn = guides ? guidesForTool(guides, repo.fullNameLower) : [];
+  const shareUrl =
+    typeof window === 'undefined'
+      ? ''
+      : `${window.location.origin}${window.location.pathname}?repo=${encodeURIComponent(repo.fullName)}`;
 
   const platformLabel = lang === 'zh' ? repo.platformNameZh : repo.platformNameEn;
   const openPlatformLabel = `${t(lang, 'openOnPlatformPrefix')}${platformLabel}${t(lang, 'openOnPlatformSuffix')}`;
@@ -215,6 +247,31 @@ export function RepoDrawer({
               <span>{t(lang, 'openHomepage')}</span>
             </a>
           )}
+
+          {shareUrl && (
+            <button
+              type="button"
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(shareUrl);
+                  setCopiedCmd('link');
+                  announce(t(lang, 'linkCopiedAnnouncement'), 'polite');
+                  if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+                  copyTimerRef.current = window.setTimeout(() => {
+                    copyTimerRef.current = null;
+                    setCopiedCmd(null);
+                  }, 1500);
+                } catch {
+                  announce(t(lang, 'copyErrorAnnouncement'), 'assertive');
+                }
+              }}
+              className="press inline-flex items-center gap-1.5 h-10 px-4 rounded-full text-[13px] font-semibold border cursor-pointer hover:bg-[var(--accent-primary-soft)]"
+              style={{ borderColor: 'var(--border-default)', color: 'var(--text-primary)' }}
+            >
+              {copiedCmd === 'link' ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Link2 className="w-3.5 h-3.5" aria-hidden="true" />}
+              <span>{copiedCmd === 'link' ? t(lang, 'linkCopied') : t(lang, 'copyLink')}</span>
+            </button>
+          )}
         </div>
 
         {/* Metrics */}
@@ -314,6 +371,71 @@ export function RepoDrawer({
                 </button>
               </div>
             ))}
+          </div>
+        )}
+
+        {/* The same tool on package registries and directories (folded into this card) */}
+        {listings.length > 0 && (
+          <div className="space-y-2">
+            <h3 className="eyebrow">{t(lang, 'alsoAvailable')}</h3>
+            <ul className="space-y-1.5">
+              {listings.map((p) => (
+                <li
+                  key={p.href}
+                  className="flex flex-wrap items-center gap-x-2 gap-y-1 px-3.5 py-2 rounded-xl border text-xs min-w-0"
+                  style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--border-default)' }}
+                >
+                  <Package className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
+                  <span className="font-semibold shrink-0">{p.registry}</span>
+                  <a
+                    href={p.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono-num truncate min-w-0 hover:underline underline-offset-4"
+                    style={{ color: 'var(--text-secondary)' }}
+                  >
+                    {p.name}
+                  </a>
+                  {p.cmd && (
+                    <button
+                      type="button"
+                      onClick={() => copy(p.cmd, `pkg:${p.href}`)}
+                      aria-label={`${copiedCmd === `pkg:${p.href}` ? t(lang, 'copied') : t(lang, 'copy')}: ${p.cmd}`}
+                      title={p.cmd}
+                      className="press ml-auto inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border text-[11px] font-mono-num max-w-full cursor-pointer hover:bg-[var(--accent-primary-soft)]"
+                      style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)' }}
+                    >
+                      {copiedCmd === `pkg:${p.href}` ? <Check className="w-3 h-3 shrink-0" aria-hidden="true" /> : <Copy className="w-3 h-3 shrink-0" aria-hidden="true" />}
+                      <span className="truncate">{p.cmd}</span>
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {/* Task guides that recommend this tool */}
+        {featuredIn.length > 0 && onOpenGuide && (
+          <div>
+            <h3 className="eyebrow mb-2.5">{t(lang, 'guidesInDrawer')}</h3>
+            <div className="flex flex-wrap gap-1.5">
+              {featuredIn.map((g) => (
+                <button
+                  key={g.id}
+                  type="button"
+                  onClick={() => {
+                    onOpenGuide(g.id);
+                    onClose();
+                  }}
+                  className="press inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border cursor-pointer hover:bg-[var(--accent-primary-soft)]"
+                  style={{ borderColor: 'var(--border-default)', color: 'var(--text-primary)' }}
+                >
+                  <MapIcon className="w-3 h-3" aria-hidden="true" />
+                  {g.title[lang]}
+                </button>
+              ))}
+            </div>
           </div>
         )}
 

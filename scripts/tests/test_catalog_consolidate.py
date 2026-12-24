@@ -18,6 +18,7 @@ from catalog_consolidate import (  # noqa: E402
     is_download_bait,
     load_aliases,
     noise_reason,
+    npm_claim_is_unrelated,
     tool_key,
 )
 from taxonomy import SOURCE_BIT, broad_subcategories  # noqa: E402
@@ -132,6 +133,22 @@ class Noise(unittest.TestCase):
         real = rec("hf:dataset/lab/raman-spectra", "huggingface", "Dataset for raman \u2014 tags: raman", src="huggingface")
         self.assertEqual(noise_reason(hit), "hf_account_name_match")
         self.assertEqual(noise_reason(real), "")
+
+
+class InstallClaims(unittest.TestCase):
+    def test_unrelated_npm_package_is_not_an_install_command(self):
+        self.assertTrue(npm_claim_is_unrelated("rdkit/rdkit", "npm install debugdebug"))
+        self.assertTrue(npm_claim_is_unrelated("x/chemometrics-agent-skill", "npm install dsh-research-ml-modeling"))
+
+    def test_related_or_owner_scoped_packages_stay(self):
+        for full_name, cmd in (
+            ("epam/Indigo", "npm install indigo-ketcher"),
+            ("chemistry/chemical-libraries", "npm install @chemistry/molecule"),
+            ("zbc0315/dsh-synomega", "npm install @tom2012/dsh-synomega"),
+            ("Membrizard/ml_conformer_generator", "npm install mlconfgen"),
+            ("rdkit/rdkit", "pip install rdkit"),
+        ):
+            self.assertFalse(npm_claim_is_unrelated(full_name, cmd), cmd)
 
 
 class WholePass(unittest.TestCase):

@@ -23,6 +23,7 @@ export function SiteFooter({ lang, version, meta, onChangeTab, onToggleLang }: S
       title: t(lang, 'footerExplore'),
       links: [
         { label: t(lang, 'tabCatalog'), onClick: go('catalog') },
+        { label: t(lang, 'tabGuides'), onClick: go('guides') },
         { label: t(lang, 'tabWeekly'), onClick: go('weekly') },
         { label: t(lang, 'tabInsights'), onClick: go('insights') },
       ],
@@ -33,6 +34,9 @@ export function SiteFooter({ lang, version, meta, onChangeTab, onToggleLang }: S
         { label: 'repos.json', href: `${REPO}/blob/main/public/data/repos.json` },
         { label: 'meta.json', href: `${REPO}/blob/main/public/data/meta.json` },
         { label: 'desc_zh.json', href: `${REPO}/blob/main/public/data/desc_zh.json` },
+        { label: 'packages.json', href: `${REPO}/blob/main/public/data/packages.json` },
+        { label: 'guides.json', href: `${REPO}/blob/main/data/guides.json` },
+        { label: t(lang, 'feedLink'), href: './feed.xml' },
         { label: t(lang, 'methodologyLink'), href: `${REPO}/blob/main/docs/METHODOLOGY_AND_ARCHITECTURE${zh ? '.zh-CN' : ''}.md` },
       ],
     },

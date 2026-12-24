@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Search } from 'lucide-react';
 import type { InputController } from '@ui-sdk/react/input';
 import { GlassInput } from '@/components/liquid-glass/glass-input';
@@ -52,6 +53,24 @@ function Mosaic() {
   );
 }
 
+type TabSize = 'sm' | 'md' | 'lg';
+
+function pickTabSize(): TabSize {
+  if (typeof window === 'undefined') return 'lg';
+  return window.innerWidth < 420 ? 'sm' : window.innerWidth < 600 ? 'md' : 'lg';
+}
+
+/** Four views must fit one row on a 360 px phone. */
+function useTabSize(): TabSize {
+  const [size, setSize] = useState<TabSize>(pickTabSize);
+  useEffect(() => {
+    const onResize = () => setSize(pickTabSize());
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+  return size;
+}
+
 interface HeroProps {
   lang: Lang;
   meta: CatalogMeta;
@@ -81,6 +100,7 @@ export function Hero({
   onSelectNiche,
   onSelectBeyondGithub,
 }: HeroProps) {
+  const tabSize = useTabSize();
   const activePlatforms = platforms.filter((p) => p.count > 0).length || platforms.length;
   const subCount = meta.domains.reduce((acc, d) => acc + d.subcategories.length, 0);
   const syncDate = meta.generated_at ? meta.generated_at.slice(0, 10) : '—';
@@ -152,15 +172,16 @@ export function Hero({
           </div>
         </div>
 
-        {/* The view switch: a glass lens that travels between the three views */}
+        {/* The view switch: a glass lens that travels between the four views */}
         <div className="mt-7 flex justify-center">
           <GlassTabs<ViewTab>
             aria-label={t(lang, 'viewSwitchLabel')}
-            size="lg"
+            size={tabSize}
             value={activeTab}
             onValueChange={onChangeTab}
             options={[
               { value: 'catalog', label: t(lang, 'tabCatalog') },
+              { value: 'guides', label: t(lang, 'tabGuides') },
               { value: 'weekly', label: t(lang, 'tabWeekly') },
               { value: 'insights', label: t(lang, 'tabInsights') },
             ]}
