@@ -75,6 +75,15 @@
     "biotools/AmberTools": "conda-forge:ambertools",
     "maven:net.sourceforge.jmol:jmol": "sf:jmol",
     "DebiChem:jmol": "sf:jmol",
-    "rsd/compareMS2": "524D/compareMS2"
+    "rsd/compareMS2": "524D/compareMS2",
+    "debichem:mmass": "xxao/mmass",
+    "pypi:parmed": "parmed/parmed",
+    "biotools/molcraftdiffusion": "lcmd-epfl/molcraftdiffusion",
+    "aiida-cp2k": "aiidateam/aiida-cp2k",
+    "biotools/biotransformer": "wishartlab-openscience/biotransformer",
+    "sf:pymca": "silx-kit/pymca",
+    "biotools/pyascore": "villen-lab/pyascore",
+    "ms-utils/multiplierz": "blaisproteomics/multiplierz",
+    "gitlab-desy:thomas.white/crystfel": "taw10/crystfel"
   }
 }

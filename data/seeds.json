@@ -3876,5 +3876,313 @@
     ],
     "note": "McStas and McXtrace: ray-tracing simulation of neutron and X-ray instruments",
     "added": "2026-12-23"
+  },
+  {
+    "repo": "sokrypton/ColabFold",
+    "domains": [
+      "biochem-structural"
+    ],
+    "subcategories": [
+      "protein-ligand-folding"
+    ],
+    "note": "Protein structure prediction with AlphaFold 2 and fast MMseqs2 alignments, in Colab or locally",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "Biohub/esm",
+    "domains": [
+      "biochem-structural"
+    ],
+    "subcategories": [
+      "protein-ligand-folding"
+    ],
+    "note": "ESM protein language models for sequence, structure and function",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "martinpacesa/BindCraft",
+    "domains": [
+      "biochem-structural"
+    ],
+    "subcategories": [
+      "protein-ligand-folding"
+    ],
+    "note": "One-shot design of protein binders by AlphaFold 2 backpropagation",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "aqlaboratory/openfold",
+    "domains": [
+      "biochem-structural"
+    ],
+    "subcategories": [
+      "protein-ligand-folding"
+    ],
+    "note": "Trainable PyTorch reproduction of AlphaFold 2",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "Discngine/fpocket",
+    "domains": [
+      "drug-discovery"
+    ],
+    "subcategories": [
+      "docking-scoring"
+    ],
+    "note": "Protein pocket detection based on Voronoi tessellation",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "Dioptas/Dioptas",
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "xray-diffraction"
+    ],
+    "note": "Fast reduction and exploration of two-dimensional X-ray diffraction images",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "nanalysis/nmrfx",
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "nmr-spectroscopy"
+    ],
+    "note": "NMR data processing, analysis and structure calculation in one desktop program",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "binghong-ml/retro_star",
+    "domains": [
+      "synthesis-catalysis"
+    ],
+    "subcategories": [
+      "retrosynthesis"
+    ],
+    "note": "Retro*: A*-like neural search for multi-step retrosynthesis",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "sgbaird/honegumi",
+    "domains": [
+      "lab-automation-eln"
+    ],
+    "subcategories": [
+      "self-driving-labs"
+    ],
+    "note": "Interactive template builder for Bayesian optimization scripts in chemistry and materials",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "doyle-lab-ucla/edboplus",
+    "domains": [
+      "lab-automation-eln"
+    ],
+    "subcategories": [
+      "self-driving-labs"
+    ],
+    "note": "EDBO+: multi-objective Bayesian reaction optimization",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "bluesky/bluesky",
+    "domains": [
+      "lab-automation-eln"
+    ],
+    "subcategories": [
+      "self-driving-labs"
+    ],
+    "note": "Experiment orchestration and data collection, widely used at synchrotron beamlines",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "pymeasure/pymeasure",
+    "domains": [
+      "lab-automation-eln"
+    ],
+    "subcategories": [
+      "self-driving-labs"
+    ],
+    "note": "Python library for laboratory instrument control and measurement procedures",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "machineagency/science-jubilee",
+    "domains": [
+      "lab-automation-eln"
+    ],
+    "subcategories": [
+      "liquid-handling"
+    ],
+    "note": "Control of the open-hardware Jubilee platform for laboratory automation",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "scinote-eln/scinote-web",
+    "domains": [
+      "lab-automation-eln"
+    ],
+    "subcategories": [
+      "eln-lims-mining"
+    ],
+    "note": "SciNote open-source electronic lab notebook",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "dkriegner/xrayutilities",
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "xray-diffraction"
+    ],
+    "note": "Reciprocal-space conversion and simulation for X-ray diffraction experiments",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "DanPorter/Dans_Diffraction",
+    "domains": [
+      "spectroscopy-analytical"
+    ],
+    "subcategories": [
+      "xray-diffraction"
+    ],
+    "note": "Read CIF files and calculate X-ray, neutron and resonant diffraction",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "Battery-Intelligence-Lab/galv",
+    "domains": [
+      "electrochemistry-energy"
+    ],
+    "subcategories": [
+      "potentiostat-parsers"
+    ],
+    "note": "Galv: storage and metadata platform for battery cycler data",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "libAtoms/workflow",
+    "domains": [
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "mlip-potentials"
+    ],
+    "note": "wfl: parallel atomistic workflows for building and testing machine-learning potentials",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "Sangwon91/PORMAKE",
+    "domains": [
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "mofs-zeolites"
+    ],
+    "note": "Python library that builds porous materials such as MOFs from topologies and building blocks",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "CorySimon/pyIAST",
+    "domains": [
+      "materials-crystallography"
+    ],
+    "subcategories": [
+      "mofs-zeolites"
+    ],
+    "note": "Ideal adsorbed solution theory for mixed-gas adsorption from pure-component isotherms",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "deGrootLab/pmx",
+    "domains": [
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "enhanced-sampling-fe"
+    ],
+    "note": "Hybrid structures and topologies for alchemical free-energy calculations in GROMACS",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "shankar1729/jdftx",
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "dft-electronic"
+    ],
+    "note": "JDFTx: plane-wave DFT with joint density-functional theory for liquids and electrochemistry",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "piecuch-group/ccpy",
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "wavefunction-abinitio"
+    ],
+    "note": "Coupled-cluster methods in Python, including CC(P;Q) and equation-of-motion variants",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "prcurran/hotspots",
+    "domains": [
+      "drug-discovery"
+    ],
+    "subcategories": [
+      "sbdd-peptides"
+    ],
+    "note": "Fragment hotspot maps for structure-based drug design with the CCDC API",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "CompPhysVienna/n2p2",
+    "domains": [
+      "ml-ai-chemistry"
+    ],
+    "subcategories": [
+      "mlip-potentials"
+    ],
+    "note": "Behler-Parrinello neural network potentials with a LAMMPS interface",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "MobleyLab/benchmarksets",
+    "domains": [
+      "molecular-dynamics"
+    ],
+    "subcategories": [
+      "enhanced-sampling-fe"
+    ],
+    "note": "Benchmark sets for binding free-energy calculations",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "libMBD/libmbd",
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "dft-electronic"
+    ],
+    "note": "Many-body dispersion corrections for electronic-structure codes",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "bjmorgan/vasppy",
+    "domains": [
+      "quantum-chemistry"
+    ],
+    "subcategories": [
+      "qc-parsers-workflows"
+    ],
+    "note": "Python utilities for VASP input and output files",
+    "added": "2026-12-23"
   }
 ]
