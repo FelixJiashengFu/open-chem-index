@@ -1,4 +1,4 @@
-import { fastHttpUrl } from './safeUrl';
+import { fastHttpUrl, safeInstallCmd } from './safeUrl';
 import type {
   CatalogMeta,
   PlatformMeta,
@@ -175,7 +175,7 @@ export function hydrateCatalog(
     const platformIdx = rawPlatIdx >= 0 && rawPlatIdx < platforms.length ? rawPlatIdx : 0;
     const platformMeta = platforms[platformIdx] || DEFAULT_GITHUB_PLATFORM;
     const rawUrl = row.length > 19 ? String(row[19] || '') : '';
-    const installCmd = row.length > 20 ? String(row[20] || '') : '';
+    const installCmd = row.length > 20 ? safeInstallCmd(String(row[20] || '')) : '';
     const url =
       (rawUrl ? fastHttpUrl(rawUrl) : '') ||
       (platformIdx === 0 ? `https://github.com/${fullName}` : fastHttpUrl(homepage));

@@ -48,7 +48,7 @@ from http_utils import (  # noqa: E402
 )
 from normalizers import normalize_license as canon_license  # noqa: E402
 from normalizers import normalize_language as canon_language  # noqa: E402
-from normalizers import normalize_homepage  # noqa: E402
+from normalizers import normalize_homepage, sanitize_install_cmd  # noqa: E402
 
 SSL_CTX = ssl.create_default_context()
 USER_AGENT = "OpenChemIndex-Bot/2.0 (+https://github.com/FelixJiashengFu/open-chem-index)"
@@ -433,6 +433,7 @@ def make_record(
             if len(clean_topics) >= 12:
                 break
 
+    clean_install_cmd = sanitize_install_cmd(install_cmd)
     return {
         "id": rec_id.strip(),
         "full_name": full_name.strip(),
@@ -444,14 +445,14 @@ def make_record(
         "stars": max(0, int(stars or 0)),
         "forks": max(0, int(forks or 0)),
         "downloads": max(0, int(downloads or 0)),
-        "language": canon_language(language, platform=platform, url=url, topics=clean_topics, install_cmd=install_cmd),
+        "language": canon_language(language, platform=platform, url=url, topics=clean_topics, install_cmd=clean_install_cmd),
         "license": normalize_license(license_str),
         "topics": clean_topics,
         "homepage": normalize_homepage(homepage)[:300],
         "release_tag": (release_tag or "").strip()[:48],
         "created_at": to_ymd(created_at),
         "pushed_at": to_ymd(pushed_at),
-        "install_cmd": (install_cmd or "").strip()[:200],
+        "install_cmd": clean_install_cmd,
         "is_peer_reviewed": bool(is_peer_reviewed),
     }
 

@@ -19,7 +19,7 @@ ROOT_DIR = Path(__file__).resolve().parents[1]
 PUBLIC_DATA = ROOT_DIR / "public" / "data"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from normalizers import normalize_homepage  # noqa: E402
+from normalizers import normalize_homepage, sanitize_install_cmd  # noqa: E402
 from taxonomy import PLATFORMS, PLATFORM_INDEX, SOURCES, SOURCE_BIT  # noqa: E402
 
 REQUIRED_BENCHMARKS = [
@@ -274,6 +274,14 @@ def main() -> int:
     bad_homepages = [r[0] for r in rows if r[14] and not normalize_homepage(r[14])]
     if bad_homepages:
         print(f"FAIL: Found {len(bad_homepages)} malformed homepages: {bad_homepages[:10]}")
+        return 1
+    bad_install_cmds = [
+        (r[0], r[20])
+        for r in rows
+        if len(r) > 20 and r[20] and sanitize_install_cmd(str(r[20])) != str(r[20])
+    ]
+    if bad_install_cmds:
+        print(f"FAIL: Found {len(bad_install_cmds)} unsafe installCmd value(s): {bad_install_cmds[:10]}")
         return 1
 
     lic_names = [str(x.get("name") or "") for x in (meta.get("licenses") or []) if x.get("name")]

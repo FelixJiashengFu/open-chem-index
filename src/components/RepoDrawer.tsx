@@ -4,7 +4,7 @@ import { MetricIcon, metricGlyph, metricLabel } from './MetricValue';
 import { getBilingualDescription } from '../data/bilingualDesc';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { GlassButton } from '@/components/liquid-glass/glass-button';
-import { safeHttpUrl } from '../data/safeUrl';
+import { safeGitCloneUrl, safeHttpUrl, safeInstallCmd } from '../data/safeUrl';
 import { findSimilarRepos } from '../data/searchEngine';
 import { SOURCE_LABELS, t } from '../i18n/translations';
 import type { Lang, RepoRecord } from '../types/catalog';
@@ -88,21 +88,32 @@ export function RepoDrawer({
   const homepageHref = safeHttpUrl(repo.homepage);
 
   const commands: { kind: string; cmd: string }[] = [];
+  const cleanInstallCmd = safeInstallCmd(repo.installCmd);
   if (!repo.isNonGithub) {
-    commands.push({ kind: 'git', cmd: `git clone https://github.com/${repo.fullName}.git` });
-    commands.push({ kind: 'gh', cmd: `gh repo clone ${repo.fullName}` });
-    if (repo.installCmd) {
-      commands.push({ kind: 'install', cmd: repo.installCmd });
+    const ghClone = safeInstallCmd(`git clone https://github.com/${repo.fullName}.git`);
+    if (ghClone) {
+      commands.push({ kind: 'git', cmd: ghClone });
+    }
+    if (/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo.fullName)) {
+      commands.push({ kind: 'gh', cmd: `gh repo clone ${repo.fullName}` });
+    }
+    if (cleanInstallCmd) {
+      commands.push({ kind: 'install', cmd: cleanInstallCmd });
     }
   } else {
-    if (repo.installCmd) {
-      commands.push({ kind: 'install', cmd: repo.installCmd });
-    } else if (repo.platformId === 'gitlab' && repoHref) {
-      commands.push({ kind: 'git', cmd: `git clone ${repoHref.replace(/\/$/, '')}.git` });
+    if (cleanInstallCmd) {
+      commands.push({ kind: 'install', cmd: cleanInstallCmd });
+    } else if (repo.platformId === 'gitlab' && repo.url) {
+      const cloneUrl = safeGitCloneUrl(repo.url);
+      const cloneCmd = cloneUrl ? safeInstallCmd(`git clone ${cloneUrl}`) : '';
+      if (cloneCmd) {
+        commands.push({ kind: 'git', cmd: cloneCmd });
+      }
     }
   }
 
   const copy = async (text: string, kind: string) => {
+    if (/[\x00-\x1f\x7f]/.test(text)) return;
     try {
       await navigator.clipboard.writeText(text);
       setCopiedCmd(kind);

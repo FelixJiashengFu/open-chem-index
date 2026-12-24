@@ -48,6 +48,7 @@ from normalizers import (  # noqa: E402
     normalize_language,
     normalize_license,
     normalize_url,
+    sanitize_install_cmd,
 )
 from taxonomy import (  # noqa: E402
     DOMAINS,
@@ -101,31 +102,31 @@ def _homepage_dedup_key(raw_homepage: str | None) -> str:
 
 
 def prefer_install_cmd(existing: str, incoming: str) -> str:
-    existing = (existing or "").strip()
-    incoming = (incoming or "").strip()
+    existing = sanitize_install_cmd(existing)
+    incoming = sanitize_install_cmd(incoming)
     if not incoming:
         return existing
     if not existing:
-        return incoming[:140]
+        return incoming
     # Prefer executable package manager commands over plain DOI strings
     if existing.startswith("DOI:") and not incoming.startswith("DOI:"):
-        return incoming[:140]
+        return incoming
     if existing.startswith("git clone") and (
         incoming.startswith(("conda ", "pip ", "install.packages", "BiocManager::", "julia ", "cargo ", "npm "))
     ):
-        return incoming[:140]
-    return existing[:140]
+        return incoming
+    return existing
 
 
 def infer_install_cmd(rec: dict[str, Any], platform: str, url: str) -> str:
-    cmd = (rec.get("install_cmd") or "").strip()
+    cmd = sanitize_install_cmd(rec.get("install_cmd"))
     if cmd:
-        return cmd[:140]
+        return cmd
     if platform == "gitlab" and url.startswith("https://") and "/projects/" not in url:
         clean = url.rstrip("/")
         if not clean.endswith(".git"):
             clean += ".git"
-        return f"git clone {clean}"[:140]
+        return sanitize_install_cmd(f"git clone {clean}")
     return ""
 
 
@@ -196,7 +197,7 @@ def _load_existing_catalog(
                     new_src_mask |= SOURCE_BIT[ns]
 
         url = str(row[19]) if len(row) > 19 and row[19] else ""
-        install_cmd = str(row[20]) if len(row) > 20 and row[20] else ""
+        install_cmd = sanitize_install_cmd(str(row[20])) if len(row) > 20 and row[20] else ""
         topics = [str(t) for t in (row[13] or [])[:10]]
         homepage = normalize_homepage(str(row[14] or ""))
 
@@ -1024,7 +1025,7 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
                 round(float(r["quality"]), 1),
                 pidx,
                 "" if pidx == 0 else r["url"],
-                r["install_cmd"],
+                sanitize_install_cmd(r["install_cmd"]),
             ]
         )
 
