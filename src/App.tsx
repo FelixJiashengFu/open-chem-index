@@ -239,12 +239,17 @@ function AppContent() {
     if (!pendingExport || isHydratingFull || !catalog) return;
     const kind = pendingExport;
     setPendingExport(null);
+    // The full catalog failed to load: exporting the 200-row first shard would look complete but is not.
+    if (error) {
+      announce(t(lang, 'exportFailed'), 'assertive');
+      return;
+    }
     if (kind === 'csv') {
       runExportCsv();
     } else {
       runExportJson();
     }
-  }, [pendingExport, isHydratingFull, catalog, filteredRepos]);
+  }, [pendingExport, isHydratingFull, catalog, filteredRepos, error]);
 
   const handleJumpToRepo = (fullName: string) => {
     const found = catalog?.repoByNameLower.get(fullName.toLowerCase());

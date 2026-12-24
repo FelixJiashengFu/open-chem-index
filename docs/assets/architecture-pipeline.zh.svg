@@ -20,7 +20,7 @@
 <text class="ink" x="32" y="220" font-size="18" text-anchor="start" font-weight="600">代码托管平台</text>
 <text class="muted" x="32" y="246" font-size="16" text-anchor="start">GitHub, GitLab, SourceForge</text>
 <text class="ink" x="794" y="220" font-size="17" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">repos.json</text>
-<text class="muted" x="794" y="246" font-size="16" text-anchor="start">30,079 条记录，21 列</text>
+<text class="muted" x="794" y="246" font-size="16" text-anchor="start">30,068 条记录，21 列</text>
 <path class="axis" d="M274 215L314 215" fill="none" stroke="currentColor" stroke-width="1.5"/>
 <path class="axis" d="M736 215L772 215" fill="none" stroke="currentColor" stroke-width="1.5"/>
 <path class="axis" d="M764 210l8 5-8 5" fill="none" stroke="currentColor" stroke-width="1.5"/>

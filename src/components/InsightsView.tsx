@@ -314,13 +314,16 @@ export function InsightsView({
     niche: analytics.nichePct.toFixed(1),
   });
 
+  // The bins may come precomputed for the whole catalog while only the first shard is loaded,
+  // so the population is the bins' own total, not repos.length.
+  const histPopulation = useMemo(() => analytics.bins.reduce((sum, n) => sum + n, 0), [analytics.bins]);
   const histogramTable = useMemo(
-    () => buildHistogramTableData(analytics.bins, repos.length, locale),
-    [analytics.bins, repos.length, locale],
+    () => buildHistogramTableData(analytics.bins, histPopulation, locale),
+    [analytics.bins, histPopulation, locale],
   );
 
   const qualityHistSummary = t(lang, 'qualityHistSummary', {
-    total: repos.length,
+    total: histPopulation,
     mean: analytics.meanQ.toFixed(1),
     median: analytics.medianQ.toFixed(1),
     peakRange: histogramTable.peakRange,

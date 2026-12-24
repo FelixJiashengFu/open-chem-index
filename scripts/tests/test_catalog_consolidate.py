@@ -56,6 +56,25 @@ class PackageFolding(unittest.TestCase):
         b = rec("conda-forge:orca", "conda-pypi", "Workflow task manager", src="conda")
         self.assertEqual(fold_packages([a, b])[1], 0)
 
+    def test_listing_that_points_at_another_repository_is_not_folded(self):
+        orca = rec("academic:ORCA", "academic-web", "Ab initio, DFT and semiempirical quantum chemistry package", topics=["quantum-chemistry"],
+                   homepage="https://www.faccts.de/orca/")
+        task = rec("conda-forge:orca", "conda-pypi", "Python library for task orchestration", src="conda",
+                   topics=["chemistry", "quantum-chemistry", "conda-forge"], homepage="http://github.com/udst/orca")
+        self.assertEqual(fold_packages([orca, task])[1], 0)
+
+    def test_crawler_topics_are_not_identity(self):
+        home = rec("someone/tracer", desc="quantum transport solver", stars=300)
+        moved = rec("PyPI:nglview", "conda-pypi", "Jupyter widget to view molecular structures and trajectories", src="conda",
+                    homepage="https://github.com/arose/nglview")
+        viewer = rec("nglviewer/nglview", desc="Jupyter widget to interactively view molecular structures and trajectories", stars=900)
+        self.assertEqual(fold_packages([viewer, moved])[1], 1, "a renamed upstream repository still folds")
+        other = rec("PyPI:nglview", "conda-pypi", "Jupyter widget to view molecular structures and trajectories", src="conda",
+                    homepage="https://github.com/someone/unrelated-viewer")
+        self.assertEqual(fold_packages([dict(viewer), other])[1], 0, "a listing pointing at an unrelated repository stays apart")
+        listing = rec("conda-forge:tracer", "conda-pypi", "Lightweight tracing helpers", src="conda", topics=["quantum-chemistry"])
+        self.assertEqual(fold_packages([home, listing])[1], 0)
+
     def test_two_comparable_projects_with_one_name_stay_apart(self):
         ms = rec("sirius-ms/sirius", desc="fragmentation spectra annotation", stars=120)
         dft = rec("electronic-structure/SIRIUS", desc="fragmentation planewave spectra", stars=130)

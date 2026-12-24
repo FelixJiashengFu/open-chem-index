@@ -108,6 +108,40 @@ def _words(rec: dict[str, Any], key: str) -> set[str]:
     return {w for w in re.findall(r"[a-z]{5,}", text) if w not in _WEAK_WORDS and w != key}
 
 
+def _listing_words(rec: dict[str, Any], key: str) -> set[str]:
+    """Words a registry listing says about itself. Conda and PyPI listings carry no topics of their own:
+    the crawler writes its search label there ("quantum-chemistry" on the task scheduler conda-forge:orca),
+    which says nothing about which tool it is. bio.tools topics are curated EDAM terms and count."""
+    if rec.get("platform") == "conda-pypi":
+        text = (rec.get("desc") or "").lower()
+        return {w for w in re.findall(r"[a-z]{5,}", text) if w not in _WEAK_WORDS and w != key}
+    return _words(rec, key)
+
+
+def _upstream_slug(rec: dict[str, Any]) -> str:
+    for link in (rec.get("homepage"), rec.get("url")):
+        slug = extract_github_slug(link or "")
+        if slug:
+            return slug.lower()
+    return ""
+
+
+def _conflicting_upstream(rec: dict[str, Any], home: dict[str, Any]) -> bool:
+    """The listing points at a GitHub repository other than the candidate home: a different tool."""
+    slug = _upstream_slug(rec)
+    home_slugs = {s for s in (
+        str(home.get("full_name") or "").lower() if (home.get("platform") or "github") == "github" else "",
+        _upstream_slug(home),
+    ) if s}
+    if not slug or not home_slugs or slug in home_slugs:
+        return False
+    # A repository renamed or moved upstream keeps a related name (arose/nglview -> nglviewer/nglview).
+    name = _norm_text(slug.split("/")[-1])
+    return not any(
+        name and (name in _norm_text(h.split("/")[-1]) or _norm_text(h.split("/")[-1]) in name) for h in home_slugs
+    )
+
+
 def _owner_matches(rec: dict[str, Any], key: str) -> bool:
     name = str(rec.get("full_name") or "").split(":", 1)[-1]
     owner = _norm_text(name.rpartition("/")[0])
@@ -151,7 +185,9 @@ def _match_score(rec: dict[str, Any], home: dict[str, Any], key: str) -> int:
         return 100
     if key in _GENERIC_KEYS or _is_topic_name(home["full_name"]) or registry_label(rec) == registry_label(home):
         return 0  # one registry never lists a tool twice under one id: equal names are different tools
-    shared = len(_words(rec, key) & _words(home, key))
+    if _conflicting_upstream(rec, home):
+        return 0  # conda-forge:orca points at udst/orca, a task scheduler, not the ORCA quantum chemistry program
+    shared = len(_listing_words(rec, key) & _words(home, key))
     if len(key) == 3 and shared < 3:  # TPP is both Trans-Proteomic Pipeline and thermal proteome profiling
         return 0
     score = shared
@@ -333,7 +369,7 @@ _TITLE_RE = re.compile(r"\b(?:student|undergraduate|researcher|engineer|scientis
 _CHEM_CONTEXT_RE = re.compile(
     r"chemi|chemo|molec|quantum chem|computational chem|electronic.structure|\bdft\b|ab.initio|xtb|casscf|faccts|"
     r"spectr|photoelectron|photoemission|peak.?fit|crystal|materials.scien|atomistic|lab automation|"
-    r"input[- ]?file|\.inp\b|orca[-_ ]?(?:output|input|parser|py)|\bopi\b|conformer|vibration|solvat|excited.state|interatomic|\bmlips?\b|transition.state|thermochem|geometry.optimi|"
+    r"input[- ]?file|\.inp\b|orca[-_ ]?(?:output|input|parser)|orca[-_]?py\b|\bopi\b|conformer|vibration|solvat|excited.state|interatomic|\bmlips?\b|transition.state|thermochem|geometry.optimi|"
     r"lab(?:oratory)? instrument|qm[-/_ ]?mm|\bbader\b|grimme|gromacs|\borca ?[3-6]\+?\b.*(?:result|output)|nmr", re.I,
 )
 _HOMONYMS: tuple[tuple[str, re.Pattern[str], re.Pattern[str]], ...] = (
@@ -402,7 +438,8 @@ def noise_reason(rec: dict[str, Any]) -> str:
         return "download_bait"
     platform = rec.get("platform") or "github"
     if platform in ("github", "gitlab", "conda-pypi", "sourceforge"):
-        text = _full_text(rec)
+        # Conda/PyPI topics are the crawler's search labels, so they cannot vouch for chemistry.
+        text = _full_text({**rec, "topics": []}) if platform == "conda-pypi" else _full_text(rec)
         for reason, keyword, other in _BORROWED_NAMES:
             if keyword.search(text) and other.search(text):
                 return reason

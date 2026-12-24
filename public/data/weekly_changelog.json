@@ -4,8 +4,8 @@
   "summary": {
     "date": "2026-12-21",
     "mode": "weekly",
-    "total_repos": 30079,
-    "non_github_count": 6115,
+    "total_repos": 30068,
+    "non_github_count": 6112,
     "new_count": 1384,
     "rising_count": 502
   },
@@ -5421,8 +5421,8 @@
     {
       "date": "2026-12-21",
       "mode": "weekly",
-      "total_repos": 30079,
-      "non_github_count": 6115,
+      "total_repos": 30068,
+      "non_github_count": 6112,
       "new_count": 1384,
       "rising_count": 502
     },

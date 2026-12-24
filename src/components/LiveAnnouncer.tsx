@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 
 export type AnnouncementPoliteness = 'polite' | 'assertive';
 
@@ -50,15 +51,23 @@ export function LiveAnnouncerProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo(() => ({ announce }), [announce]);
 
-  return (
-    <LiveAnnouncerContext.Provider value={value}>
-      {children}
+  const regions = (
+    <>
       <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
         {politeMessage}
       </div>
       <div className="sr-only" role="alert" aria-live="assertive" aria-atomic="true">
         {assertiveMessage}
       </div>
+    </>
+  );
+
+  // An open dialog makes #root inert and aria-hidden (useModalDialog). The live regions live beside the
+  // dialog in <body>, so "copied" and "copy failed" from inside the drawer still reach screen readers.
+  return (
+    <LiveAnnouncerContext.Provider value={value}>
+      {children}
+      {typeof document === 'undefined' ? regions : createPortal(regions, document.body)}
     </LiveAnnouncerContext.Provider>
   );
 }

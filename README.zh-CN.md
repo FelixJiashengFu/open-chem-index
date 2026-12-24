@@ -7,10 +7,10 @@
 <h1>OpenChemIndex · 全球多平台开源化学工具图谱</h1>
 
 <p><b>全面收录开源化学、波谱分析、量子化学、分子模拟、材料晶体、电化学与 AI4Chem 的多平台全景图谱</b><br>
-30,079 个已核验工具 · 13 大全球平台 · 27 条发现通道 · 14 大化学学科 · 62 个子方向 · 亚 60 ms 中英双语检索</p>
+30,068 个已核验工具 · 13 大全球平台 · 27 条发现通道 · 14 大化学学科 · 62 个子方向 · 亚 60 ms 中英双语检索</p>
 
 <p>
-  <a href="https://felixjiashengfu.github.io/open-chem-index/"><img alt="在线图谱 30,079 工具" src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E5%9B%BE%E8%B0%B1-30%2C079%20%E5%B7%A5%E5%85%B7-0284c7?style=flat-square"></a>
+  <a href="https://felixjiashengfu.github.io/open-chem-index/"><img alt="在线图谱 30,068 工具" src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E5%9B%BE%E8%B0%B1-30%2C068%20%E5%B7%A5%E5%85%B7-0284c7?style=flat-square"></a>
   <a href="#生态全景13-大代码与科研平台"><img alt="13 大平台 27 通道" src="https://img.shields.io/badge/%E8%A6%86%E7%9B%96%E5%B9%B3%E5%8F%B0-13%20%C2%B7%2027%20%E9%80%9A%E9%81%93-0f766e?style=flat-square"></a>
   <a href="#14-大化学学科覆盖全景"><img alt="14 学科 62 子方向" src="https://img.shields.io/badge/%E5%8C%96%E5%AD%A6%E5%AD%A6%E7%A7%91-14%20%C2%B7%2062%20%E5%AD%90%E6%96%B9%E5%90%91-ea580c?style=flat-square"></a>
   <a href="docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md"><img alt="21 项数理核验" src="https://img.shields.io/badge/%E6%95%B0%E7%90%86%E6%A0%B8%E9%AA%8C-21%20%E9%A1%B9%E9%80%9A%E8%BF%87-15803d?style=flat-square"></a>
@@ -33,7 +33,7 @@
 
 <img src="docs/assets/hero-preview.zh.svg" width="920" alt="各学科的收录量和学科交集。条形图列出 14 个学科的数量与占比，热图显示每对学科共有的条目数。">
 
-<sub>图 A 的占比以全库 30,079 条记录为分母，同一条记录可归入多个学科。图 B 的行列沿用图 A 的学科编号，斜线表示同一学科。</sub>
+<sub>图 A 的占比以全库 30,068 条记录为分母，同一条记录可归入多个学科。图 B 的行列沿用图 A 的学科编号，斜线表示同一学科。</sub>
 
 </div>
 
@@ -47,16 +47,16 @@
 
 <table>
   <tr>
-    <td align="center" width="25%"><h3>30,079</h3><sub>已核验化学开源工具<br>23,964 GitHub · 6,115 非 GitHub</sub></td>
+    <td align="center" width="25%"><h3>30,068</h3><sub>已核验化学开源工具<br>23,956 GitHub · 6,112 非 GitHub</sub></td>
     <td align="center" width="25%"><h3>13 × 27</h3><sub>集成代码与科研平台<br>覆盖 27 条独立发现通道</sub></td>
-    <td align="center" width="25%"><h3>16,110</h3><sub>活跃小众宝藏 (&lt;60★)<br>从 G = 0.8999 长尾中发掘</sub></td>
+    <td align="center" width="25%"><h3>16,107</h3><sub>活跃小众宝藏 (&lt;60★)<br>从 G = 0.8999 长尾中发掘</sub></td>
     <td align="center" width="25%"><h3>6.24 ms</h3><sub>30 组真实检索平均耗时<br>9.42 MB 列式压缩索引 (1.68×)</sub></td>
   </tr>
 </table>
 
 | 使用场景 | 入口路径 | 核心能力 |
 |---|---|---|
-| **在线检索与多维筛选 30,079 个工具** | [**Live Web Atlas**](https://felixjiashengfu.github.io/open-chem-index/)（[`src/`](src/)） | 毫秒级结构化检索（`lang:`、`license:`、`stars:>`、`-排除` 与 40 组中英同义词）、14 学科/13 平台筛选、数据卫生度与 Lorenz 洞察、CSV/JSON 导出 |
+| **在线检索与多维筛选 30,068 个工具** | [**Live Web Atlas**](https://felixjiashengfu.github.io/open-chem-index/)（[`src/`](src/)） | 毫秒级结构化检索（`lang:`、`license:`、`stars:>`、`-排除` 与 40 组中英同义词）、14 学科/13 平台筛选、数据卫生度与 Lorenz 洞察、CSV/JSON 导出 |
 | **从任务出发，而不是从关键词出发** | [**任务指南**](https://felixjiashengfu.github.io/open-chem-index/?tab=guides) · [`data/guides.json`](data/guides.json) | 26 条中英双语精选路线（分子 DFT、分子动力学、自由能、机器学习势、分子对接、NMR、代谢组学、XRD、电池、MOF、实验室自动化…），串起 169 个工具，并写明每个工具为什么在这里 |
 | **研读 8 章数理与架构专题白皮书** | [`docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md`](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md) | 从 27 位溯源掩码、Gini $`G=0.8999`$ 到 $`s^\star=2{,}153\star`$ 对数饱和拐点推导 + 21 项核验 |
 | **编程直接读取紧凑压缩索引** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21 列位掩码编码（`1.68×` 压缩比）+ 1,153 条精编中文简介 [`desc_zh.json`](public/data/desc_zh.json) |
@@ -65,8 +65,8 @@
 三条核心工程准则：
 
 1. **严苛的抗陷阱负向守卫**：所有候选项目均需通过 [`score_chemistry_relevance`](scripts/taxonomy.py#L586) 词边界陷阱正则与上下文守卫（拦截 `Polymer.js`、`NMR` 加密代币、系统 `battery` 挂件、音频 `DFT`/`FFT`、`Flask`、`OrcaSlicer`、`XNALara .xps`、`rietveld` 代码审查、`sans` 字体与取证、`xtb` 外汇接口，同时保证纯化学组织项目优先豁免），并由单元测试与自动化门禁强制守护。
-2. **跨平台同态零重复去重**：当 Conda、PyPI、CRAN、Zenodo、bio.tools 或 OpenAlex 记录与已收录项目共享 GitHub slug、DOI 或非泛化官方主页时，[`merge_all_platforms.py`](scripts/merge_all_platforms.py) 将其通道位掩码、经 [`normalizers.py`](scripts/normalizers.py) 规范化的协议/安装命令与同行评议标记并入主卡片。完全没有链接的登记条目，由 [`catalog_consolidate.py`](scripts/catalog_consolidate.py) 仅在同名之外另有证据（描述用词、所有者、人工核对的 [`tool_aliases.json`](data/tool_aliases.json)）时合并，于是 466 张工具卡片在 [`packages.json`](public/data/packages.json) 中列出 564 个发布渠道，而不再重复出现，确保**一个工具一张卡片**、全库 30,079 条记录的 `full_name` **零重复**。
-3. **全库分区守恒与确定性输出**：平台、编程语言与开源协议统计总和严格等于 $`30{,}079`$；[`scripts/gen_visuals.py`](scripts/gen_visuals.py) 在重复运行间输出字节级完全一致的 XML 矢量图。
+2. **跨平台同态零重复去重**：当 Conda、PyPI、CRAN、Zenodo、bio.tools 或 OpenAlex 记录与已收录项目共享 GitHub slug、DOI 或非泛化官方主页时，[`merge_all_platforms.py`](scripts/merge_all_platforms.py) 将其通道位掩码、经 [`normalizers.py`](scripts/normalizers.py) 规范化的协议/安装命令与同行评议标记并入主卡片。完全没有链接的登记条目，由 [`catalog_consolidate.py`](scripts/catalog_consolidate.py) 仅在同名之外另有证据（描述用词、所有者、人工核对的 [`tool_aliases.json`](data/tool_aliases.json)）时合并，于是 465 张工具卡片在 [`packages.json`](public/data/packages.json) 中列出 563 个发布渠道，而不再重复出现，确保**一个工具一张卡片**、全库 30,068 条记录的 `full_name` **零重复**。
+3. **全库分区守恒与确定性输出**：平台、编程语言与开源协议统计总和严格等于 $`30{,}068`$；[`scripts/gen_visuals.py`](scripts/gen_visuals.py) 在重复运行间输出字节级完全一致的 XML 矢量图。
 
 ---
 
@@ -80,7 +80,7 @@
 
 | # | Platform ID | 覆盖生态与发现来源 | 收录数量 | 占比 |
 |---:|---|---|---:|---:|
-| 0 | `github` | 189 个严格化学 Topic、70 条 README 深度检索、191 个化学组织、22 个 Awesome 清单、JOSS、crates.io、npm 与 367 条种子 | **23,964** | 79.7% |
+| 0 | `github` | 189 个严格化学 Topic、70 条 README 深度检索、191 个化学组织、22 个 Awesome 清单、JOSS、crates.io、npm 与 367 条种子 | **23,956** | 79.7% |
 | 1 | `biotools-rsd` | ELIXIR `bio.tools` 科研工具目录、Research Software Directory (RSD) 与 Galaxy ToolShed | **1,717** | 5.7% |
 | 2 | `zenodo` | Zenodo 与 Figshare 带 DOI 永久归档科研软件、计算脚本与随刊代码 | **786** | 2.6% |
 | 3 | `huggingface` | Hugging Face 化学/材料大模型、分子基准数据集与交互式 Spaces 应用 | **762** | 2.5% |
@@ -88,7 +88,7 @@
 | 5 | `cran-bioc` | R 语言 CRAN ChemPhys 视图（`ChemoSpec`、`PepsNMR`）与 Bioconductor 质谱/组学包（`xcms`、`Spectra`） | **584** | 1.9% |
 | 6 | `gitlab` | `GitLab.com`、科研院所自建 GitLab（MPCDF/FZJ/INRIA/GSI/KTH）与 Bitbucket（`ase`、`OpenMolcas`、`SIESTA`） | **455** | 1.5% |
 | 7 | `spectro-dir` | 垂直科研名录：`NMRbox` 核磁目录、`ms-utils.org` 质谱目录与 `AiiDA` / Materials Cloud 插件库 | **404** | 1.3% |
-| 8 | `conda-pypi` | Conda-Forge、Bioconda、PyPI、Debian DebiChem 与 Spack 科学发行包（`ambertools`、`dftbplus`、`packmol`） | **271** | 0.9% |
+| 8 | `conda-pypi` | Conda-Forge、Bioconda、PyPI、Debian DebiChem 与 Spack 科学发行包（`ambertools`、`dftbplus`、`packmol`） | **268** | 0.9% |
 | 9 | `sourceforge` | SourceForge 经典开源化学软件（`Jmol`、`Gabedit`、`XDrawChem`、`Elk`、`MPQC`、`SciDAVis`） | **255** | 0.8% |
 | 10 | `julia-matlab` | JuliaHub（General 注册表：`Clapeyron.jl`、`DFTK.jl`、`Molly.jl`）与 MATLAB Central File Exchange（`Spinach`、`EasySpin`、`GNAT`） | **129** | 0.4% |
 | 11 | `academic-web` | 课题组独立官网旗舰软件（`Multiwfn`、`ORCA`、`VMD`、`GSAS-II`、`FullProf`、`Olex2`、`VESTA`、`BSE`） | **99** | 0.3% |
@@ -100,7 +100,7 @@
 
 ## 14 大化学学科覆盖全景
 
-每个条目以 14 位学科位掩码（`domMask`）与 62 个子方向索引（`subIdxs`）表示多学科交叉归属。全库 30,079 个项目共映射 **39,601** 次学科归属（平均 **1.317 个学科/项目**，Shannon 熵 $`H = 3.471\text{ bits}`$，达理论上限 $`\log_2 14`$ 的 **91.2%**）：
+每个条目以 14 位学科位掩码（`domMask`）与 62 个子方向索引（`subIdxs`）表示多学科交叉归属。全库 30,068 个项目共映射 **39,590** 次学科归属（平均 **1.317 个学科/项目**，Shannon 熵 $`H = 3.471\text{ bits}`$，达理论上限 $`\log_2 14`$ 的 **91.2%**）：
 
 <!-- oci:sort-rows col=5 -->
 
@@ -108,7 +108,7 @@
 |---:|---|---|---:|---:|---|
 | 1 | `spectroscopy-analytical` | 波谱光谱与分析化学（NMR、质谱、XRD、拉曼、FTIR、色谱） | 6 | **7,230** | `nmrtist/plotium`, `NMR-READ`, `spectrochempy`, `OpenMS`, `mzmine`, `xcms` |
 | 2 | `cheminformatics` | 化学信息学与分子表征（RDKit、SMILES/InChI、指纹与构象） | 5 | **5,589** | `rdkit`, `openbabel`, `cdk`, `Indigo`, `datamol`, `chem-rs`, `rdkit-js` |
-| 3 | `quantum-chemistry` | 量子化学与电子结构（DFT、波函数、xTB、量化解析） | 5 | **5,100** | `pyscf`, `gpu4pyscf`, `psi4`, `cp2k`, `q-e`, `xtb`, `ORCA`, `Multiwfn` |
+| 3 | `quantum-chemistry` | 量子化学与电子结构（DFT、波函数、xTB、量化解析） | 5 | **5,089** | `pyscf`, `gpu4pyscf`, `psi4`, `cp2k`, `q-e`, `xtb`, `ORCA`, `Multiwfn` |
 | 4 | `materials-crystallography` | 材料化学与晶体学（CIF、高通量、MOF/沸石、CALPHAD、声子） | 5 | **4,142** | `pymatgen`, `atomate2`, `aiida-core`, `gemmi`, `phonopy`, `pycalphad`, `GSAS-II` |
 | 5 | `molecular-dynamics` | 分子动力学与统计力学（MD 引擎、力场、增强采样、轨迹分析） | 5 | **3,679** | `lammps`, `gromacs`, `openmm`, `MDAnalysis`, `plumed2`, `jax-md`, `espaloma` |
 | 6 | `drug-discovery` | 药物发现与分子对接（分子对接、虚拟筛选、QSAR/ADMET、多肽） | 5 | **3,160** | `AutoDock-Vina`, `gnina`, `TDC`, `REINVENT4`, `openfe`, `oddt` |
@@ -145,13 +145,13 @@ Q(r) = \operatorname{clip}_{[1,100]}\!\Bigl(I_p(s, d) + 22\,e^{-\Delta t/365} + 
 
 ### 2. 实证星标长尾分布（基尼系数 $`G`$）与「小众宝藏」引擎
 
-对全部 $`N = 23{,}964`$ 个 GitHub 化学库按星标排序，实证基尼系数高达 `0.8999`：
+对全部 $`N = 23{,}956`$ 个 GitHub 化学库按星标排序，实证基尼系数高达 `0.8999`：
 
 ```math
 G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = 0.8999 \qquad (\text{Top }1\%\text{ 占 }47.2\%\text{ 星标},\;\; s < 60\text{ 占 }93.2\%).
 ```
 
-单纯按星标排序会彻底淹没高价值实验室工具。OpenChemIndex 通过以下判别式共检出 **16,110 个活跃小众宝藏**（占全库 `53.6%`）：
+单纯按星标排序会彻底淹没高价值实验室工具。OpenChemIndex 通过以下判别式共检出 **16,107 个活跃小众宝藏**（占全库 `53.6%`）：
 
 ```math
 \mathrm{IsNicheGem}(r) \iff \neg\mathrm{archived} \;\land\; s < 60 \;\land\; (\Delta t \le 365 \lor \mathrm{has\_release}) \;\land\; S_{\mathrm{rel}} \ge 35.
@@ -159,7 +159,7 @@ G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = 0.8999
 
 ### 3. 27 通道捕获-再捕获互补性
 
-每条记录携 27 位来源位掩码 $`\sigma_i`$：**26,218 个项目（`87.2%`）** 由单一专用通道独占发现，另有 **3,861 个项目（`12.8%`）** 获得 2 至 9 条通道交叉验证（`3,070` 双通道、`544` 三通道、`247` 四通道及以上）。
+每条记录携 27 位来源位掩码 $`\sigma_i`$：**26,207 个项目（`87.2%`）** 由单一专用通道独占发现，另有 **3,861 个项目（`12.8%`）** 获得 2 至 9 条通道交叉验证（`3,071` 双通道、`543` 三通道、`247` 四通道及以上）。
 
 ---
 

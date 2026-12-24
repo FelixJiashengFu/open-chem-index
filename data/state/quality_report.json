@@ -2,25 +2,25 @@
   "generated_at": "2026-12-21T10:44:17Z",
   "mode": "weekly",
   "reclassified": false,
-  "total_repos": 30079,
-  "github_count": 23964,
-  "non_github_count": 6115,
-  "github_before_reclassify": 23964,
+  "total_repos": 30068,
+  "github_count": 23956,
+  "non_github_count": 6112,
+  "github_before_reclassify": 23956,
   "github_purged_count": 0,
-  "carried_over_non_github": 6115,
+  "carried_over_non_github": 6112,
   "carried_over_purged": 0,
-  "filtered_out_count": 1245,
+  "filtered_out_count": 1257,
   "top_reject_reasons": {},
   "top_dropped_github_samples": [],
   "hygiene": {
-    "unspecified_license_count": 12044,
-    "unspecified_license_pct": 40.04,
+    "unspecified_license_count": 12043,
+    "unspecified_license_pct": 40.05,
     "other_language_count": 4110,
-    "other_language_pct": 13.66,
+    "other_language_pct": 13.67,
     "malformed_homepage_count": 0,
     "case_duplicate_licenses": 0,
     "case_duplicate_languages": 0,
-    "unique_full_names": 30079,
+    "unique_full_names": 30068,
     "no_subfield_count": 1696
   },
   "tool_consolidation": {
@@ -31,7 +31,7 @@
       "xingwang0/chemometrics-agent-skill: npm install dsh-research-ml-modeling"
     ],
     "noise": {
-      "homonym:orca_software": 332,
+      "homonym:orca_software": 344,
       "off_topic_in_mixed_org": 177,
       "hf_account_name_match": 113,
       "api_company_profile": 68,
@@ -48,18 +48,31 @@
       "homonym:torrent_combustion": 1
     },
     "unofficial_copies": 216,
-    "copy_samples": [],
+    "copy_samples": [
+      "lorenzopattofatto10-wq/prospector-for-pymol",
+      "myzc1000/Model-To-PMX",
+      "taeheekim2024-star/pikaxps",
+      "teamcobleio-cyber/Peptide-Chemistry-Toolkit",
+      "alexandrova-lab-ucla/CP2Ksol",
+      "SMTG-Bham/mace-scf",
+      "Chester75321/DockCoV2",
+      "pmiddend/amarcord",
+      "SVVenugopalRao/Chemistry-Lectures",
+      "jabirali/thermopack",
+      "gitlab:YoshioNishimoto/OpenMolcas",
+      "gitlab:susilehtola/OpenMolcas"
+    ],
     "model_family_members": 84,
-    "packages_folded": 555,
+    "packages_folded": 554,
     "maven_modules": 261
   },
   "platforms": {
-    "github": 23964,
+    "github": 23956,
     "gitlab": 455,
     "huggingface": 762,
     "zenodo": 786,
     "cran-bioc": 584,
-    "conda-pypi": 271,
+    "conda-pypi": 268,
     "biotools-rsd": 1717,
     "spectro-dir": 404,
     "journals": 636,
@@ -69,7 +82,7 @@
     "academic-web": 99
   },
   "domains": {
-    "quantum-chemistry": 5100,
+    "quantum-chemistry": 5089,
     "molecular-dynamics": 3679,
     "ml-ai-chemistry": 2072,
     "cheminformatics": 5589,
@@ -126,5 +139,5 @@
       "count": 160
     }
   ],
-  "repos_json_bytes": 9881422
+  "repos_json_bytes": 9877739
 }

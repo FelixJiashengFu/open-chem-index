@@ -84,6 +84,10 @@
     "sf:pymca": "silx-kit/pymca",
     "biotools/pyascore": "villen-lab/pyascore",
     "ms-utils/multiplierz": "blaisproteomics/multiplierz",
-    "gitlab-desy:thomas.white/crystfel": "taw10/crystfel"
+    "gitlab-desy:thomas.white/crystfel": "taw10/crystfel",
+    "conda-forge:pymatgen-analysis-diffusion": "materialyzeai/pymatgen-analysis-diffusion",
+    "conda-forge:pymzml": "pymzml/pymzml",
+    "ms-utils/pymzml": "pymzml/pymzml",
+    "aiida-yambo": "yambo-code/aiida-yambo"
   }
 }

@@ -7,10 +7,10 @@
 <h1>OpenChemIndex</h1>
 
 <p><b>Exhaustive, weekly-updated multi-platform atlas of open-source chemistry, spectroscopy, quantum chemistry, materials, electrochemistry &amp; AI4Chem</b><br>
-30,079 verified tools · 13 global platforms · 27 discovery channels · 14 domains · 62 subcategories · Sub-60ms bilingual ZH+EN search</p>
+30,068 verified tools · 13 global platforms · 27 discovery channels · 14 domains · 62 subcategories · Sub-60ms bilingual ZH+EN search</p>
 
 <p>
-  <a href="https://felixjiashengfu.github.io/open-chem-index/"><img alt="Live Web Atlas" src="https://img.shields.io/badge/live%20atlas-30%2C079%20tools-0284c7?style=flat-square"></a>
+  <a href="https://felixjiashengfu.github.io/open-chem-index/"><img alt="Live Web Atlas" src="https://img.shields.io/badge/live%20atlas-30%2C068%20tools-0284c7?style=flat-square"></a>
   <a href="#ecosystem-panorama-13-platforms"><img alt="13 platforms 27 channels" src="https://img.shields.io/badge/platforms-13%20%C2%B7%2027%20channels-0f766e?style=flat-square"></a>
   <a href="#14-chemistry-domains-coverage"><img alt="14 domains 62 subcategories" src="https://img.shields.io/badge/domains-14%20%C2%B7%2062%20subs-ea580c?style=flat-square"></a>
   <a href="docs/METHODOLOGY_AND_ARCHITECTURE.md"><img alt="21 methodology checks" src="https://img.shields.io/badge/methodology-21%20checks-15803d?style=flat-square"></a>
@@ -33,7 +33,7 @@
 
 <img src="docs/assets/hero-preview.svg" width="920" alt="Entry counts and shares for 14 chemistry fields, with a heatmap of the number of entries shared by each pair.">
 
-<sub>Panel A shows shares of all 30,079 entries. An entry can belong to several fields. Both axes in B use the field numbers from A. Slashes mark self-comparisons.</sub>
+<sub>Panel A shows shares of all 30,068 entries. An entry can belong to several fields. Both axes in B use the field numbers from A. Slashes mark self-comparisons.</sub>
 
 </div>
 
@@ -47,16 +47,16 @@ Core chemistry software does not live solely under GitHub's `chemistry` topic. E
 
 <table>
   <tr>
-    <td align="center" width="25%"><h3>30,079</h3><sub>Verified Chemistry Tools<br>23,964 GitHub · 6,115 Beyond-GitHub</sub></td>
+    <td align="center" width="25%"><h3>30,068</h3><sub>Verified Chemistry Tools<br>23,956 GitHub · 6,112 Beyond-GitHub</sub></td>
     <td align="center" width="25%"><h3>13 × 27</h3><sub>Integrated Global Platforms<br>Across 27 Discovery Channels</sub></td>
-    <td align="center" width="25%"><h3>16,110</h3><sub>Active Niche Gems (&lt;60★)<br>Surfaced From G = 0.8999 Long Tail</sub></td>
+    <td align="center" width="25%"><h3>16,107</h3><sub>Active Niche Gems (&lt;60★)<br>Surfaced From G = 0.8999 Long Tail</sub></td>
     <td align="center" width="25%"><h3>6.24 ms</h3><sub>Mean Search Latency (30 Queries)<br>9.42 MB Columnar Index (1.68×)</sub></td>
   </tr>
 </table>
 
 | What you want to do | Entry point | What it gives you |
 |---|---|---|
-| **Explore & filter all 30,079 tools interactively** | [**Live Web Atlas**](https://felixjiashengfu.github.io/open-chem-index/) (`src/`) | Sub-60ms search (`lang:`, `license:`, `stars:>`, `-negation`, 40 ZH↔EN synonym groups), 14 domains, 13 platforms, Reliability/Lorenz analytics, CSV/JSON export |
+| **Explore & filter all 30,068 tools interactively** | [**Live Web Atlas**](https://felixjiashengfu.github.io/open-chem-index/) (`src/`) | Sub-60ms search (`lang:`, `license:`, `stars:>`, `-negation`, 40 ZH↔EN synonym groups), 14 domains, 13 platforms, Reliability/Lorenz analytics, CSV/JSON export |
 | **Start from a task, not a keyword** | [**Guides tab**](https://felixjiashengfu.github.io/open-chem-index/?tab=guides) · [`data/guides.json`](data/guides.json) | 26 curated bilingual routes (molecular DFT, MD, free energy, ML potentials, docking, NMR, metabolomics, XRD, batteries, MOFs, lab automation …) through 169 tools, each with the reason it is there |
 | **Read the 8-chapter math & architecture monograph** | [`docs/METHODOLOGY_AND_ARCHITECTURE.md`](docs/METHODOLOGY_AND_ARCHITECTURE.md) | Derivations from 27-bit provenance & Gini $`G=0.8999`$ to $`s^\star=2{,}153\star`$ saturation + 21 checks |
 | **Query the compact index programmatically** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21-column dictionary/bitmask schema (`1.68×` compression) + 1,153 curated [`desc_zh.json`](public/data/desc_zh.json) summaries |
@@ -65,8 +65,8 @@ Core chemistry software does not live solely under GitHub's `chemistry` topic. E
 Three strict engineering guarantees:
 
 1. **Zero silent trap leaks**: Every candidate passes [`score_chemistry_relevance`](scripts/taxonomy.py#L586) with negative boundary guards (`polymer` webcomponents, `NMR` Numeraire crypto, OS `battery` widgets, audio `DFT`/`FFT`, `Flask`, `Ansible Molecule`, `OrcaSlicer`, `XNALara .xps`, `rietveld` code review, `sans` fonts/forensics, `xtb` broker APIs) with pure-chemistry org precedence, verified by unit tests and catalog gates.
-2. **Cross-platform deduplication homomorphism**: When Conda, PyPI, CRAN, Zenodo, bio.tools, or OpenAlex records share an extracted GitHub slug, DOI, or non-generic homepage URL, `merge_all_platforms.py` folds their provenance bits, normalized licenses (`normalizers.py`), install commands, and peer-review tags directly into the canonical card. Listings that carry no link at all are folded by [`catalog_consolidate.py`](scripts/catalog_consolidate.py) only on evidence beyond an equal name (shared description words, owner, curated [`tool_aliases.json`](data/tool_aliases.json)), so 466 tool cards now list 564 registry channels in [`packages.json`](public/data/packages.json) instead of appearing several times—yielding **one card per tool and zero duplicate `full_name` keys** across all 30,079 entries.
-3. **Full conservation & determinism**: Platform, language, and license partitions sum strictly to $`30{,}079`$; `scripts/gen_visuals.py` emits byte-identical XML-verified SVG figures on every run.
+2. **Cross-platform deduplication homomorphism**: When Conda, PyPI, CRAN, Zenodo, bio.tools, or OpenAlex records share an extracted GitHub slug, DOI, or non-generic homepage URL, `merge_all_platforms.py` folds their provenance bits, normalized licenses (`normalizers.py`), install commands, and peer-review tags directly into the canonical card. Listings that carry no link at all are folded by [`catalog_consolidate.py`](scripts/catalog_consolidate.py) only on evidence beyond an equal name (shared description words, owner, curated [`tool_aliases.json`](data/tool_aliases.json)), so 465 tool cards now list 563 registry channels in [`packages.json`](public/data/packages.json) instead of appearing several times—yielding **one card per tool and zero duplicate `full_name` keys** across all 30,068 entries.
+3. **Full conservation & determinism**: Platform, language, and license partitions sum strictly to $`30{,}068`$; `scripts/gen_visuals.py` emits byte-identical XML-verified SVG figures on every run.
 
 ---
 
@@ -80,7 +80,7 @@ Three strict engineering guarantees:
 
 | # | Platform ID | Integrated Sources & Coverage | Tools | Share |
 |---:|---|---|---:|---:|
-| 0 | `github` | 189 strict topics, 70 README scans, 191 chem orgs, 22 awesome lists, JOSS, crates.io, npm, 367 curated seeds | **23,964** | 79.7% |
+| 0 | `github` | 189 strict topics, 70 README scans, 191 chem orgs, 22 awesome lists, JOSS, crates.io, npm, 367 curated seeds | **23,956** | 79.7% |
 | 1 | `biotools-rsd` | ELIXIR `bio.tools`, Research Software Directory (RSD), Galaxy ToolShed & cheminf/proteomics registries | **1,717** | 5.7% |
 | 2 | `zenodo` | DOI-minted research software archives on Zenodo and Figshare | **786** | 2.6% |
 | 3 | `huggingface` | Hugging Face chemistry foundation models, reaction/property datasets & interactive Gradio/Streamlit Spaces | **762** | 2.5% |
@@ -88,7 +88,7 @@ Three strict engineering guarantees:
 | 5 | `cran-bioc` | R CRAN ChemPhys Task View (`ChemoSpec`, `hyperSpec`, `PepsNMR`) & Bioconductor (`xcms`, `ChemmineR`, `Spectra`) | **584** | 1.9% |
 | 6 | `gitlab` | `GitLab.com`, institutional forges (MPCDF, FZJ, INRIA, GSI, KTH) & Bitbucket (`ase/ase`, `OpenMolcas`, `SIESTA`, `Octopus`) | **455** | 1.5% |
 | 7 | `spectro-dir` | Vertical scientific directories: `NMRbox`, `ms-utils.org`, `AiiDA` / Materials Cloud plugins | **404** | 1.3% |
-| 8 | `conda-pypi` | Conda-Forge, Bioconda, PyPI, Debian DebiChem & Spack scientific distributions (`ambertools`, `dftbplus`, `packmol`) | **271** | 0.9% |
+| 8 | `conda-pypi` | Conda-Forge, Bioconda, PyPI, Debian DebiChem & Spack scientific distributions (`ambertools`, `dftbplus`, `packmol`) | **268** | 0.9% |
 | 9 | `sourceforge` | Classic open-source chemistry desktop & HPC tools (`Jmol`, `Gabedit`, `XDrawChem`, `Elk`, `MPQC`, `SciDAVis`) | **255** | 0.8% |
 | 10 | `julia-matlab` | JuliaHub (`General` registry: `Clapeyron.jl`, `DFTK.jl`, `Molly.jl`) & MATLAB Central File Exchange (`Spinach`, `EasySpin`, `GNAT`, `DRTtools`) | **129** | 0.4% |
 | 11 | `academic-web` | Standalone academic/lab portals (`Multiwfn`, `ORCA`, `VMD`, `GSAS-II`, `FullProf`, `Olex2`, `VESTA`, `Basis Set Exchange`) | **99** | 0.3% |
@@ -100,7 +100,7 @@ Three strict engineering guarantees:
 
 ## 14 Chemistry Domains Coverage
 
-Every entry carries a 14-bit domain bitmask (`domMask`) and 62-subcategory index list (`subIdxs`). Across the live catalog of 30,079 entries, total domain assignments sum to **39,601** (**1.317 domains per tool**, Shannon entropy $`H = 3.471\text{ bits}`$ = **91.2%** of $`\log_2 14`$):
+Every entry carries a 14-bit domain bitmask (`domMask`) and 62-subcategory index list (`subIdxs`). Across the live catalog of 30,068 entries, total domain assignments sum to **39,590** (**1.317 domains per tool**, Shannon entropy $`H = 3.471\text{ bits}`$ = **91.2%** of $`\log_2 14`$):
 
 <!-- oci:sort-rows col=5 -->
 
@@ -108,7 +108,7 @@ Every entry carries a 14-bit domain bitmask (`domMask`) and 62-subcategory index
 |---:|---|---|---:|---:|---|
 | 1 | `spectroscopy-analytical` | Spectroscopy & Analytical Chemistry · 波谱光谱与分析化学 | 6 | **7,230** | `nmrtist/plotium`, `NMR-READ`, `spectrochempy`, `OpenMS`, `mzmine`, `xcms` |
 | 2 | `cheminformatics` | Cheminformatics & Representations · 化学信息学与分子表征 | 5 | **5,589** | `rdkit`, `openbabel`, `cdk`, `Indigo`, `datamol`, `chem-rs`, `rdkit-js` |
-| 3 | `quantum-chemistry` | Quantum Chemistry & Electronic Structure · 量子化学与电子结构 | 5 | **5,100** | `pyscf`, `gpu4pyscf`, `psi4`, `cp2k`, `q-e`, `xtb`, `ORCA`, `Multiwfn` |
+| 3 | `quantum-chemistry` | Quantum Chemistry & Electronic Structure · 量子化学与电子结构 | 5 | **5,089** | `pyscf`, `gpu4pyscf`, `psi4`, `cp2k`, `q-e`, `xtb`, `ORCA`, `Multiwfn` |
 | 4 | `materials-crystallography` | Materials Science & Crystallography · 材料化学与晶体学 | 5 | **4,142** | `pymatgen`, `atomate2`, `aiida-core`, `gemmi`, `phonopy`, `pycalphad`, `GSAS-II` |
 | 5 | `molecular-dynamics` | Molecular Dynamics & StatMech · 分子动力学与统计力学 | 5 | **3,679** | `lammps`, `gromacs`, `openmm`, `MDAnalysis`, `plumed2`, `jax-md`, `espaloma` |
 | 6 | `drug-discovery` | Drug Discovery & Molecular Docking · 药物发现与分子对接 | 5 | **3,160** | `AutoDock-Vina`, `gnina`, `TDC`, `REINVENT4`, `openfe`, `oddt` |
@@ -145,13 +145,13 @@ where GitHub impact saturates cleanly at $`s^{\star} = 10^{45/13.5} - 1 \approx 
 
 ### 2. Empirical Star Concentration (Gini $`G`$) & Niche-Gem Detection
 
-Across all $`N = 23{,}964`$ GitHub chemistry repositories ordered by stars, the empirical Gini coefficient reveals extreme skew:
+Across all $`N = 23{,}956`$ GitHub chemistry repositories ordered by stars, the empirical Gini coefficient reveals extreme skew:
 
 ```math
 G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = 0.8999 \qquad (\text{top }1\% = 47.2\%\text{ of stars},\;\; s < 60\text{ accounts for }93.2\%).
 ```
 
-Naive star sorting hides specialized tools like `nmrtist/plotium` or `rohankishore/Plotium`. OpenChemIndex surfaces **16,110 active Niche Gems** (`53.6%` of the catalog) via:
+Naive star sorting hides specialized tools like `nmrtist/plotium` or `rohankishore/Plotium`. OpenChemIndex surfaces **16,107 active Niche Gems** (`53.6%` of the catalog) via:
 
 ```math
 \mathrm{IsNicheGem}(r) \iff \neg\mathrm{archived} \;\land\; s < 60 \;\land\; (\Delta t \le 365 \lor \mathrm{has\_release}) \;\land\; S_{\mathrm{rel}} \ge 35.
@@ -159,7 +159,7 @@ Naive star sorting hides specialized tools like `nmrtist/plotium` or `rohankisho
 
 ### 3. Capture–Recapture Multi-Channel Complementarity
 
-Every record packs a 27-bit source mask $`\sigma_i`$: **26,218 entries (`87.2%`)** are recalled by one specialized channel alone ($`\operatorname{popcount}(\sigma_i)=1`$), while **3,861 entries (`12.8%`)** are cross-verified across 2–9 independent channels (`3,070` 2-channel, `544` 3-channel, `247` 4+ channel).
+Every record packs a 27-bit source mask $`\sigma_i`$: **26,207 entries (`87.2%`)** are recalled by one specialized channel alone ($`\operatorname{popcount}(\sigma_i)=1`$), while **3,861 entries (`12.8%`)** are cross-verified across 2–9 independent channels (`3,071` 2-channel, `543` 3-channel, `247` 4+ channel).
 
 ---
 
