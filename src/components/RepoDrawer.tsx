@@ -127,7 +127,7 @@ export function RepoDrawer({
   const matchedSources = catalog.meta.sources.filter((_, i) => (repo.srcMask & (1 << i)) !== 0);
   const showHomepage = Boolean(homepageHref) && homepageHref.replace(/\/$/, '') !== repoHref.replace(/\/$/, '');
 
-  return createPortal(
+  const dialog = (
     <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label={repo.fullName}>
       <div className="fixed inset-0 bg-black/40 backdrop-blur-[2px]" onClick={onClose} aria-hidden="true" />
       <div
@@ -436,7 +436,9 @@ export function RepoDrawer({
           </div>
         )}
       </div>
-    </div>,
-    document.body
+    </div>
   );
+
+  // scripts/verify_*.mjs render this on the server, where there is no document to portal into.
+  return typeof document === 'undefined' ? dialog : createPortal(dialog, document.body);
 }
