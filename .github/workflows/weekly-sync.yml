@@ -186,6 +186,9 @@ jobs:
 
   deploy:
     needs: build
+    # A job's implicit success() also looks at skipped jobs further up the chain (crawl, commit-data on a
+    # push or a build-only run), so without this the site was never deployed from a push to main.
+    if: always() && !cancelled() && needs.build.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       pages: write
