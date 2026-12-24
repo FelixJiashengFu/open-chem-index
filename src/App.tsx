@@ -6,6 +6,7 @@ import { Divider, Rails } from './components/Frame';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { InsightsView, WeeklyView } from './components/InsightsView';
+import { LiveAnnouncerProvider, useLiveAnnouncer } from './components/LiveAnnouncer';
 import { Pagination } from './components/Pagination';
 import { RepoCard } from './components/RepoCard';
 import { RepoDrawer } from './components/RepoDrawer';
@@ -37,10 +38,12 @@ function triggerDownload(content: string, filename: string, mime: string) {
   setTimeout(() => URL.revokeObjectURL(url), 30_000);
 }
 
-export function App() {
+function AppContent() {
   const { dark, toggleTheme } = useTheme();
   const { catalog, changelog, loading, error, reload } = useCatalog();
   const { filters, activeTab, setActiveTab, updateFilters, resetFilters } = useUrlFilters();
+  const { announce } = useLiveAnnouncer();
+  const [retryingLoad, setRetryingLoad] = useState(false);
 
   const [lang, setLang] = useState<Lang>(() => {
     try {
@@ -124,12 +127,42 @@ export function App() {
     return filteredRepos.slice(start, start + filters.pageSize);
   }, [filteredRepos, safePage, filters.pageSize]);
 
+  useEffect(() => {
+    if (!loading) {
+      setRetryingLoad(false);
+    }
+  }, [loading]);
+
+  const handleRetry = () => {
+    setRetryingLoad(true);
+    reload();
+  };
+
+  const announceExport = (format: 'CSV' | 'JSON', totalCount: number) => {
+    const exportedCount = Math.min(totalCount, EXPORT_LIMIT);
+    const message =
+      totalCount > EXPORT_LIMIT
+        ? t(lang, 'exportCompletedCapped', {
+            format,
+            count: exportedCount,
+            total: totalCount,
+            limit: EXPORT_LIMIT,
+          })
+        : t(lang, 'exportCompleted', {
+            format,
+            count: exportedCount,
+          });
+    announce(message, 'polite');
+  };
+
   const handleExportCsv = () => {
     if (!catalog) return;
     triggerDownload(exportReposAsCsv(catalog, filteredRepos.slice(0, EXPORT_LIMIT)), 'openchemindex-filtered.csv', 'text/csv;charset=utf-8');
+    announceExport('CSV', filteredRepos.length);
   };
 
   const handleExportJson = () => {
+    if (!catalog) return;
     const payload = filteredRepos.slice(0, EXPORT_LIMIT).map((r) => ({
       full_name: r.fullName,
       platform: r.platformId,
@@ -145,6 +178,7 @@ export function App() {
       topics: r.topics,
     }));
     triggerDownload(JSON.stringify(payload, null, 2), 'openchemindex-filtered.json', 'application/json');
+    announceExport('JSON', filteredRepos.length);
   };
 
   const handleJumpToRepo = (fullName: string) => {
@@ -187,12 +221,12 @@ export function App() {
 
       {loading && (
         <main id="main-content" tabIndex={-1} className="relative flex-1 scroll-mt-[var(--header-offset)]">
-          <LoadingView lang={lang} />
+          <LoadingView lang={lang} announceOnMount={retryingLoad} />
         </main>
       )}
       {!loading && error && (
         <main id="main-content" tabIndex={-1} className="relative flex-1 scroll-mt-[var(--header-offset)]">
-          <ErrorView lang={lang} message={error} onRetry={reload} />
+          <ErrorView lang={lang} message={error} onRetry={handleRetry} />
         </main>
       )}
 
@@ -381,6 +415,14 @@ export function App() {
         onToggleLang={() => setLang((l) => (l === 'zh' ? 'en' : 'zh'))}
       />
     </div>
+  );
+}
+
+export function App() {
+  return (
+    <LiveAnnouncerProvider>
+      <AppContent />
+    </LiveAnnouncerProvider>
   );
 }
 
