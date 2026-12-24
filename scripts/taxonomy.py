@@ -864,13 +864,140 @@ SUBCATEGORY_RULES: dict[str, list[str]] = {
     "awesome-directories": ["awesome-chemistry", "awesome-cheminformatics", "awesome-python-chemistry", "awesome-quantum", "awesome-materials", "awesome-drug", "awesome-spectra", "curated list"],
 }
 
-SUBCATEGORY_PATTERNS: dict[str, list[tuple[str, re.Pattern[str]]]] = {
-    sub_id: [
-        (kw, re.compile(rf"(?<![a-z0-9]){re.escape(kw)}(?![a-z0-9])"))
-        for kw in keywords
-    ]
-    for sub_id, keywords in SUBCATEGORY_RULES.items()
-}
+_TOKEN_RE = re.compile(r"[a-z0-9]+")
+_ASCII_ALNUM = frozenset("abcdefghijklmnopqrstuvwxyz0123456789")
+
+
+def _build_subcategory_patterns() -> dict[str, list[tuple[str, re.Pattern[str]]]]:
+    return {
+        sub_id: [
+            (kw, re.compile(rf"(?<![a-z0-9]){re.escape(kw)}(?![a-z0-9])"))
+            for kw in keywords
+        ]
+        for sub_id, keywords in SUBCATEGORY_RULES.items()
+    }
+
+
+def __getattr__(name: str) -> Any:
+    if name == "SUBCATEGORY_PATTERNS":
+        patterns = _build_subcategory_patterns()
+        globals()["SUBCATEGORY_PATTERNS"] = patterns
+        return patterns
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
+def _build_subcategory_index(
+    rules: dict[str, list[str]],
+    topic_only: set[str] | frozenset[str],
+    *,
+    lowercase_patterns: bool,
+) -> tuple[
+    dict[str, list[tuple[int, str, str, int, int, bool, bool]]],
+    list[tuple[int, str, re.Pattern[str], bool]],
+    dict[str, list[tuple[int, str]]],
+]:
+    """Build first-token inverted index, non-ASCII-alnum fallback list, and O(1) topic map."""
+    token_index: dict[str, list[tuple[int, str, str, int, int, bool, bool]]] = {}
+    fallback_entries: list[tuple[int, str, re.Pattern[str], bool]] = []
+    topic_to_entries: dict[str, list[tuple[int, str]]] = {}
+
+    entry_id = 0
+    for sub_id, keywords in rules.items():
+        for kw in keywords:
+            pat_kw = kw.lower() if lowercase_patterns else kw
+            is_topic_only = kw in topic_only
+            if kw == kw.lower():
+                topic_to_entries.setdefault(kw, []).append((entry_id, sub_id))
+
+            m = _TOKEN_RE.search(pat_kw)
+            if m is None:
+                pat = re.compile(rf"(?<![a-z0-9]){re.escape(pat_kw)}(?![a-z0-9])")
+                fallback_entries.append((entry_id, sub_id, pat, is_topic_only))
+            else:
+                first_token = m.group(0)
+                token_offset = m.start()
+                kw_len = len(pat_kw)
+                is_single_token = token_offset == 0 and len(first_token) == kw_len
+                token_index.setdefault(first_token, []).append(
+                    (entry_id, sub_id, pat_kw, token_offset, kw_len, is_topic_only, is_single_token)
+                )
+            entry_id += 1
+
+    return token_index, fallback_entries, topic_to_entries
+
+
+_SUBCATEGORY_TOKEN_INDEX, _SUBCATEGORY_FALLBACK_ENTRIES, _TOPIC_TO_ENTRIES = _build_subcategory_index(
+    SUBCATEGORY_RULES, frozenset(), lowercase_patterns=False
+)
+
+
+def _scan_field(
+    text: str,
+    matched: set[int],
+    sub_scores: dict[str, int],
+    weight: int,
+) -> None:
+    if not text:
+        return
+    token_index = _SUBCATEGORY_TOKEN_INDEX
+    ascii_alnum = _ASCII_ALNUM
+    text_len = len(text)
+    for m in _TOKEN_RE.finditer(text):
+        candidates = token_index.get(m.group(0))
+        if not candidates:
+            continue
+        tok_start = m.start()
+        for entry_id, sub_id, kw_pat, token_offset, kw_len, _is_topic_only, is_single_token in candidates:
+            if entry_id in matched:
+                continue
+            if not is_single_token:
+                start = tok_start - token_offset
+                end = start + kw_len
+                if start < 0 or end > text_len:
+                    continue
+                if text[start:end] != kw_pat:
+                    continue
+                if start > 0 and text[start - 1] in ascii_alnum:
+                    continue
+                if end < text_len and text[end] in ascii_alnum:
+                    continue
+            matched.add(entry_id)
+            sub_scores[sub_id] = sub_scores.get(sub_id, 0) + weight
+
+    if _SUBCATEGORY_FALLBACK_ENTRIES:
+        for entry_id, sub_id, pat, _is_topic_only in _SUBCATEGORY_FALLBACK_ENTRIES:
+            if entry_id in matched:
+                continue
+            if pat.search(text):
+                matched.add(entry_id)
+                sub_scores[sub_id] = sub_scores.get(sub_id, 0) + weight
+
+
+def _score_subcategories(
+    topic_set: set[str],
+    full_name: str,
+    desc: str,
+    query_hints: str,
+    readme: str,
+) -> dict[str, int]:
+    matched: set[int] = set()
+    sub_scores: dict[str, int] = {}
+    topic_to_entries = _TOPIC_TO_ENTRIES
+
+    for t in topic_set:
+        entries = topic_to_entries.get(t)
+        if entries:
+            for entry_id, sub_id in entries:
+                if entry_id not in matched:
+                    matched.add(entry_id)
+                    sub_scores[sub_id] = sub_scores.get(sub_id, 0) + 5
+
+    _scan_field(full_name, matched, sub_scores, 4)
+    _scan_field(desc, matched, sub_scores, 3)
+    _scan_field(query_hints, matched, sub_scores, 3)
+    _scan_field(readme, matched, sub_scores, 2)
+
+    return sub_scores
 
 _FALLBACK_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("spectroscopy-analytical", re.compile(r"(?<![a-z0-9])(spectro\w*|nmr|mass spectrom\w*|xrd|raman|ftir|chromatog\w*)(?![a-z0-9])")),
@@ -913,20 +1040,7 @@ def classify_repo(
             is_awesome = "awesome" in full_name or "awesome-directories" in subs
             return doms[0], doms[:3], subs[:4], is_awesome
 
-    sub_scores: dict[str, int] = {}
-    for sub_id, pat_list in SUBCATEGORY_PATTERNS.items():
-        pts = 0
-        for kw, pat in pat_list:
-            if kw in topic_set:
-                pts += 5
-            elif pat.search(full_name):
-                pts += 4
-            elif pat.search(desc) or pat.search(query_hints):
-                pts += 3
-            elif pat.search(readme):
-                pts += 2
-        if pts > 0:
-            sub_scores[sub_id] = pts
+    sub_scores = _score_subcategories(topic_set, full_name, desc, query_hints, readme)
 
     # Explicit exact topic/basename matches for 'ase' without substring bleed
     if "ase" in topic_set or full_name in ("ase/ase", "gitlab:ase/ase"):
