@@ -12,6 +12,8 @@ interface RepoListToolbarProps {
   catalog: LoadedCatalog;
   lang: Lang;
   bilingualDesc: boolean;
+  isHydratingCount?: boolean;
+  exportPending?: boolean;
   onToggleBilingualDesc: () => void;
   mobileFiltersOpen: boolean;
   onUpdate: (patch: Partial<FilterState>, resetPage?: boolean) => void;
@@ -37,6 +39,8 @@ export function RepoListToolbar({
   catalog,
   lang,
   bilingualDesc,
+  isHydratingCount = false,
+  exportPending = false,
   onToggleBilingualDesc,
   mobileFiltersOpen,
   onUpdate,
@@ -108,17 +112,18 @@ export function RepoListToolbar({
             <span>{t(lang, 'filtersBtn')}</span>
           </button>
 
-          <p
-            aria-live="polite"
-            aria-atomic="true"
-            className="text-[13px] sm:text-sm truncate"
-            style={{ color: 'var(--text-muted)' }}
-          >
-            {t(lang, 'matchingPrefix')}{' '}
-            <strong className="font-mono-num" style={{ color: 'var(--text-primary)' }}>
-              {totalMatches.toLocaleString()}
-            </strong>{' '}
-            {t(lang, 'reposUnit')}
+          <p aria-live="polite" aria-atomic="true" className="text-[13px] sm:text-sm truncate" style={{ color: 'var(--text-muted)' }}>
+            {isHydratingCount ? (
+              <span>{t(lang, 'hydratingFullCount')}</span>
+            ) : (
+              <>
+                {t(lang, 'matchingPrefix')}{' '}
+                <strong className="font-mono-num" style={{ color: 'var(--text-primary)' }}>
+                  {totalMatches.toLocaleString()}
+                </strong>{' '}
+                {t(lang, 'reposUnit')}
+              </>
+            )}
           </p>
         </div>
 
@@ -176,6 +181,7 @@ export function RepoListToolbar({
               type="button"
               onClick={onExportCsv}
               aria-describedby={isExportCapped ? exportCapId : undefined}
+              aria-busy={exportPending || undefined}
               className="press inline-flex h-8 items-center gap-1.5 px-3 rounded-full border text-[13px] font-medium hover:bg-[var(--accent-primary-soft)] cursor-pointer"
               style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)', backgroundColor: 'var(--bg-surface)' }}
             >
@@ -186,6 +192,7 @@ export function RepoListToolbar({
               type="button"
               onClick={onExportJson}
               aria-describedby={isExportCapped ? exportCapId : undefined}
+              aria-busy={exportPending || undefined}
               className="press inline-flex h-8 items-center gap-1.5 px-3 rounded-full border text-[13px] font-medium hover:bg-[var(--accent-primary-soft)] cursor-pointer"
               style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)', backgroundColor: 'var(--bg-surface)' }}
             >

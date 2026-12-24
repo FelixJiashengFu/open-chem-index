@@ -23,10 +23,16 @@ export interface LoadedCatalog {
   sourceIdxById: Record<string, number>;
 }
 
-interface RawReposJson {
+export interface RawReposJson {
   v: number;
   fields: string[];
   rows: any[][];
+}
+
+export interface InitialCatalogData {
+  catalog: LoadedCatalog;
+  changelog: WeeklyChangelog | null;
+  isPartial: boolean;
 }
 
 const DEFAULT_GITHUB_PLATFORM: PlatformMeta = {
@@ -316,6 +322,51 @@ async function fetchJsonWithRetry<T>(
   }
   if (options?.optional) return null;
   throw lastError instanceof Error ? lastError : new Error(String(lastError));
+}
+
+export async function fetchInitialCatalogData(signal?: AbortSignal): Promise<InitialCatalogData> {
+  const [meta, rawTop, changelog, descZhMap] = await Promise.all([
+    fetchJsonWithRetry<CatalogMeta>('./data/meta.json', { signal }),
+    fetchJsonWithRetry<RawReposJson>('./data/repos_top.json', { signal, optional: true }),
+    fetchJsonWithRetry<WeeklyChangelog>('./data/weekly_changelog.json', { signal, optional: true }),
+    fetchJsonWithRetry<Record<string, string>>('./data/desc_zh.json', { signal, optional: true }),
+  ]);
+
+  if (!meta) {
+    throw new Error('Failed to load catalog metadata');
+  }
+
+  const resolvedDescZh = descZhMap ?? {};
+  if (rawTop && Array.isArray(rawTop.rows) && rawTop.rows.length > 0) {
+    return {
+      catalog: hydrateCatalog(meta, rawTop, resolvedDescZh),
+      changelog,
+      isPartial: true,
+    };
+  }
+
+  const rawFull = await fetchJsonWithRetry<RawReposJson>('./data/repos.json', { signal });
+  if (!rawFull) {
+    throw new Error('Failed to load catalog metadata or repository rows');
+  }
+
+  return {
+    catalog: hydrateCatalog(meta, rawFull, resolvedDescZh),
+    changelog,
+    isPartial: false,
+  };
+}
+
+export async function fetchFullCatalogData(
+  meta: CatalogMeta,
+  descZhMap: Record<string, string> = {},
+  signal?: AbortSignal,
+): Promise<LoadedCatalog> {
+  const rawRepos = await fetchJsonWithRetry<RawReposJson>('./data/repos.json', { signal });
+  if (!rawRepos) {
+    throw new Error('Failed to load full catalog repository rows');
+  }
+  return hydrateCatalog(meta, rawRepos, descZhMap);
 }
 
 export async function fetchCatalogData(signal?: AbortSignal): Promise<{

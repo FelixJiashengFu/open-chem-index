@@ -11,9 +11,14 @@ Ensures:
 
 from __future__ import annotations
 
+import gzip
 import json
 import sys
 from pathlib import Path
+
+TOP_SHARD_ROWS = 200
+MAX_TOP_RAW_KB = 150.0
+MAX_TOP_GZIP_KB = 50.0
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 PUBLIC_DATA = ROOT_DIR / "public" / "data"
@@ -78,9 +83,10 @@ FORBIDDEN_TRAPS = [
 def main() -> int:
     meta_path = PUBLIC_DATA / "meta.json"
     repos_path = PUBLIC_DATA / "repos.json"
+    repos_top_path = PUBLIC_DATA / "repos_top.json"
     changelog_path = PUBLIC_DATA / "weekly_changelog.json"
 
-    for p in (meta_path, repos_path, changelog_path):
+    for p in (meta_path, repos_path, repos_top_path, changelog_path):
         if not p.exists():
             print(f"FAIL: Missing required output file {p}")
             return 1
@@ -123,6 +129,34 @@ def main() -> int:
     print(f"repos.json size: {size_mb:.2f} MB")
     if size_mb > 15.0:
         print(f"FAIL: repos.json too large ({size_mb:.2f} MB > 15 MB)")
+        return 1
+
+    # 2b. Progressive Stage 1 shard (repos_top.json)
+    top_raw_bytes = repos_top_path.read_bytes()
+    top_raw_kb = len(top_raw_bytes) / 1024
+    top_gz_kb = len(gzip.compress(top_raw_bytes, compresslevel=6, mtime=0)) / 1024
+    print(f"repos_top.json size: {top_raw_kb:.2f} KiB raw, {top_gz_kb:.2f} KiB gzip")
+    if top_raw_kb > MAX_TOP_RAW_KB or top_gz_kb > MAX_TOP_GZIP_KB:
+        print(
+            f"FAIL: repos_top.json too large ({top_raw_kb:.2f} KiB raw / {top_gz_kb:.2f} KiB gzip; "
+            f"limits {MAX_TOP_RAW_KB:.0f} / {MAX_TOP_GZIP_KB:.0f} KiB)"
+        )
+        return 1
+    top_data = json.loads(top_raw_bytes.decode("utf-8"))
+    top_rows = top_data.get("rows") or []
+    top_fields = top_data.get("fields") or []
+    if top_data.get("v") != 2 or top_fields != fields:
+        print(f"FAIL: repos_top.json schema mismatch (v={top_data.get('v')}, fields={len(top_fields)})")
+        return 1
+    expected_top_rows = [r for r in rows if (int(r[8]) & 1) == 0][:TOP_SHARD_ROWS]
+    if len(top_rows) != TOP_SHARD_ROWS:
+        print(f"FAIL: Expected {TOP_SHARD_ROWS} non-archived rows in repos_top.json, got {len(top_rows)}")
+        return 1
+    if any((int(r[8]) & 1) != 0 for r in top_rows):
+        print("FAIL: repos_top.json contains archived rows")
+        return 1
+    if top_rows != expected_top_rows:
+        print("FAIL: repos_top.json rows do not match the top non-archived prefix of repos.json")
         return 1
 
     # 3. Platforms coverage (>= 10 populated)
