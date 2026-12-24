@@ -7,7 +7,7 @@ export function LoadingView({ lang }: { lang: Lang }) {
     <div className="relative max-w-[1360px] mx-auto px-4 sm:px-8 py-12 space-y-6" aria-busy="true">
       <div className="text-center space-y-2">
         <FlaskConical className="w-8 h-8 mx-auto animate-pulse" style={{ color: 'var(--accent-primary)' }} aria-hidden="true" />
-        <h2 className="text-base font-semibold">{t(lang, 'loadingTitle')}</h2>
+        <h1 className="text-base font-semibold">{t(lang, 'loadingTitle')}</h1>
         <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
           {t(lang, 'loadingDesc')}
         </p>
@@ -33,7 +33,7 @@ export function ErrorView({ lang, message, onRetry }: { lang: Lang; message: str
       style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
     >
       <AlertTriangle className="w-8 h-8 mx-auto" style={{ color: 'var(--accent-amber)' }} aria-hidden="true" />
-      <h2 className="text-base font-semibold">{t(lang, 'errorTitle')}</h2>
+      <h1 className="text-base font-semibold">{t(lang, 'errorTitle')}</h1>
       <p className="text-xs font-mono-num break-words" style={{ color: 'var(--text-muted)' }}>
         {message}
       </p>

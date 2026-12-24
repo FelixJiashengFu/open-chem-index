@@ -157,7 +157,7 @@ export function WeeklyView({ changelog, catalog, lang, bilingualDesc, onJumpToRe
     <div className="relative max-w-[1360px] mx-auto px-4 sm:px-8 py-10 space-y-6">
       <div>
         <p className="eyebrow">Weekly · {changelog.generated_at?.slice(0, 10)}</p>
-        <h1 className="font-display mt-2 text-3xl sm:text-[2.75rem] leading-tight">{t(lang, 'weeklyTitle')}</h1>
+        <h2 className="font-display mt-2 text-3xl sm:text-[2.75rem] leading-tight">{t(lang, 'weeklyTitle')}</h2>
         <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
           {t(lang, 'weeklySubtitle')}
         </p>
@@ -386,7 +386,7 @@ export function InsightsView({
     <div className="relative max-w-[1360px] mx-auto px-4 sm:px-8 py-10 space-y-6">
       <div>
         <p className="eyebrow">Insights · {meta.generated_at?.slice(0, 10)}</p>
-        <h1 className="font-display mt-2 text-3xl sm:text-[2.75rem] leading-tight">{t(lang, 'insightsTitle')}</h1>
+        <h2 className="font-display mt-2 text-3xl sm:text-[2.75rem] leading-tight">{t(lang, 'insightsTitle')}</h2>
         <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
           {t(lang, 'insightsSubtitle')}
         </p>

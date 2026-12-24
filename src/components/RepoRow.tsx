@@ -99,13 +99,15 @@ export function RepoRow({
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 min-w-0">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => onInspect(repo)}
-              className="text-[15px] font-semibold tracking-tight hover:underline underline-offset-4 text-left cursor-pointer break-all"
-            >
-              <RepoName fullName={repo.fullName} query={query} />
-            </button>
+            <h3 className="min-w-0 text-[15px] font-semibold tracking-tight">
+              <button
+                type="button"
+                onClick={() => onInspect(repo)}
+                className="hover:underline underline-offset-4 text-left cursor-pointer break-all"
+              >
+                <RepoName fullName={repo.fullName} query={query} />
+              </button>
+            </h3>
 
             {href && (
               <ExternalIconLink href={href} label={openLabel} title={openLabel} />
