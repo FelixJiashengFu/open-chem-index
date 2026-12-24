@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 696" role="img" lang="zh" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" fill="currentColor">
 <title id="title">化学软件的学科分布与交集</title>
-<desc id="desc">共收录 32,157 条记录，涵盖 14 个学科。其中 7,505 条（23.3%）涉及多个学科。</desc>
+<desc id="desc">共收录 30,079 条记录，涵盖 14 个学科。其中 7,916 条（26.3%）涉及多个学科。</desc>
 <style>.paper{color:#fcfcfa}.ink{color:#182731}.muted{color:#536472}.axis{color:#70818c}.rule{color:#bcc7cb}.grid{color:#dee4e5}.bar{color:#405f73}.accent{color:#006d6b}.heat1{color:#e1edeb}.heat2{color:#bad9d4}.heat3{color:#80b9b1}.heat4{color:#3d9188}.heat5{color:#005c5b}@media (prefers-color-scheme:dark){.paper{color:#10151b}.ink{color:#eef2f4}.muted{color:#a7b5c1}.axis{color:#8899a8}.rule{color:#394651}.grid{color:#28333e}.bar{color:#91afc3}.accent{color:#6ed2bf}.heat1{color:#20333c}.heat2{color:#2c5057}.heat3{color:#3b797a}.heat4{color:#57a69d}.heat5{color:#90e1cd}}text{font-variant-numeric:tabular-nums}</style>
 <rect class="paper" x="0" y="0" width="1100.00" height="696"></rect>
 <text class="accent" x="32" y="53" font-size="24" text-anchor="start" font-family="Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', SimSun, serif" font-weight="600">图 1</text>
 <path class="rule" d="M116 28L116 57" fill="none" stroke="currentColor" stroke-width="1.4"/>
 <text class="ink" x="139" y="55" font-size="34" text-anchor="start" font-family="Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', SimSun, serif" font-weight="600">化学软件的学科分布与交集</text>
 <text class="muted" x="1068" y="51" font-size="16" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">2026-12-21</text>
-<text class="muted" x="32" y="94" font-size="18" text-anchor="start">共收录 32,157 条记录，涵盖 14 个学科。其中 7,505 条（23.3%）涉及多个学科。</text>
+<text class="muted" x="32" y="94" font-size="18" text-anchor="start">共收录 30,079 条记录，涵盖 14 个学科。其中 7,916 条（26.3%）涉及多个学科。</text>
 <path class="axis" d="M32 119L1068 119" fill="none" stroke="currentColor" stroke-width="1.3"/>
 <text class="accent" x="32" y="157" font-size="18" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-weight="600">A</text>
 <text class="ink" x="61" y="157" font-size="20" text-anchor="start" font-weight="600">各学科收录量</text>
@@ -19,287 +19,287 @@
 <path class="rule" d="M299 209L299 601" fill="none" stroke="currentColor" stroke-width="1"/>
 <text class="muted" x="299" y="191" font-size="14" text-anchor="middle">0</text>
 <path class="grid" d="M390 209L390 601" fill="none" stroke="currentColor" stroke-width="1"/>
-<text class="muted" x="390" y="191" font-size="14" text-anchor="middle">4,500</text>
+<text class="muted" x="390" y="191" font-size="14" text-anchor="middle">4,000</text>
 <path class="grid" d="M481 209L481 601" fill="none" stroke="currentColor" stroke-width="1"/>
-<text class="muted" x="481" y="191" font-size="14" text-anchor="middle">9,000</text>
+<text class="muted" x="481" y="191" font-size="14" text-anchor="middle">8,000</text>
 <text class="muted" x="32" y="228" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">01</text>
-<text class="ink" x="66" y="229" font-size="16.5" text-anchor="start">化学信息学与分子表征</text>
-<rect class="bar" x="299" y="217" width="165.56" height="12"><title>化学信息学与分子表征</title></rect>
-<text class="ink" x="555" y="229" font-size="17" text-anchor="end" font-weight="600">8,187</text>
-<text class="muted" x="644" y="229" font-size="16" text-anchor="end">25.5%</text>
+<text class="ink" x="66" y="229" font-size="16.5" text-anchor="start">波谱光谱与分析化学</text>
+<rect class="bar" x="299" y="217" width="164.48" height="12"><title>波谱光谱与分析化学</title></rect>
+<text class="ink" x="555" y="229" font-size="17" text-anchor="end" font-weight="600">7,230</text>
+<text class="muted" x="644" y="229" font-size="16" text-anchor="end">24.0%</text>
 <text class="muted" x="690" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">01</text>
 <path class="axis" d="M682 215L698 231" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat4" x="705" y="210" width="26.00" height="26"><title>化学信息学与分子表征 × 波谱光谱与分析化学 · 290</title></rect>
-<rect class="heat4" x="733" y="210" width="26.00" height="26"><title>化学信息学与分子表征 × 量子化学与电子结构 · 412</title></rect>
-<rect class="heat3" x="761" y="210" width="26.00" height="26"><title>化学信息学与分子表征 × 材料化学与晶体学 · 236</title></rect>
-<rect class="heat3" x="789" y="210" width="26.00" height="26"><title>化学信息学与分子表征 × 分子动力学与统计力学 · 248</title></rect>
-<rect class="heat5" x="817" y="210" width="26.00" height="26"><title>化学信息学与分子表征 × 药物发现与分子对接 · 1,147</title></rect>
-<rect class="heat2" x="845" y="210" width="26.00" height="26"><title>化学信息学与分子表征 × 化工、热力学与动力学 · 40</title></rect>
-<rect class="heat4" x="873" y="210" width="26.00" height="26"><title>化学信息学与分子表征 × 化学 AI 与机器学习势 · 345</title></rect>
-<rect class="heat2" x="901" y="210" width="26.00" height="26"><title>化学信息学与分子表征 × 化学教学、计算与导航 · 68</title></rect>
-<rect class="heat3" x="929" y="210" width="26.00" height="26"><title>化学信息学与分子表征 × 生化与结构生物学交叉 · 147</title></rect>
-<rect class="heat1" x="957" y="210" width="26.00" height="26"><title>化学信息学与分子表征 × 电化学、电池与能源 · 7</title></rect>
-<rect class="heat3" x="985" y="210" width="26.00" height="26"><title>化学信息学与分子表征 × 有机合成、反应与催化 · 121</title></rect>
-<rect class="heat3" x="1013" y="210" width="26.00" height="26"><title>化学信息学与分子表征 × 分子可视化与化学绘图 · 220</title></rect>
-<rect class="heat2" x="1041" y="210" width="26.00" height="26"><title>化学信息学与分子表征 × 实验室自动化与数据管理 · 41</title></rect>
+<rect class="heat4" x="705" y="210" width="26.00" height="26"><title>波谱光谱与分析化学 × 化学信息学与分子表征 · 289</title></rect>
+<rect class="heat3" x="733" y="210" width="26.00" height="26"><title>波谱光谱与分析化学 × 量子化学与电子结构 · 163</title></rect>
+<rect class="heat5" x="761" y="210" width="26.00" height="26"><title>波谱光谱与分析化学 × 材料化学与晶体学 · 509</title></rect>
+<rect class="heat3" x="789" y="210" width="26.00" height="26"><title>波谱光谱与分析化学 × 分子动力学与统计力学 · 147</title></rect>
+<rect class="heat4" x="817" y="210" width="26.00" height="26"><title>波谱光谱与分析化学 × 药物发现与分子对接 · 310</title></rect>
+<rect class="heat2" x="845" y="210" width="26.00" height="26"><title>波谱光谱与分析化学 × 化工、热力学与动力学 · 94</title></rect>
+<rect class="heat2" x="873" y="210" width="26.00" height="26"><title>波谱光谱与分析化学 × 化学 AI 与机器学习势 · 84</title></rect>
+<rect class="heat2" x="901" y="210" width="26.00" height="26"><title>波谱光谱与分析化学 × 化学教学、计算与导航 · 53</title></rect>
+<rect class="heat3" x="929" y="210" width="26.00" height="26"><title>波谱光谱与分析化学 × 生化与结构生物学交叉 · 231</title></rect>
+<rect class="heat2" x="957" y="210" width="26.00" height="26"><title>波谱光谱与分析化学 × 电化学、电池与能源 · 48</title></rect>
+<rect class="heat2" x="985" y="210" width="26.00" height="26"><title>波谱光谱与分析化学 × 有机合成、反应与催化 · 32</title></rect>
+<rect class="heat2" x="1013" y="210" width="26.00" height="26"><title>波谱光谱与分析化学 × 分子可视化与化学绘图 · 97</title></rect>
+<rect class="heat2" x="1041" y="210" width="26.00" height="26"><title>波谱光谱与分析化学 × 实验室自动化与数据管理 · 49</title></rect>
 <text class="muted" x="32" y="256" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">02</text>
-<text class="ink" x="66" y="257" font-size="16.5" text-anchor="start">波谱光谱与分析化学</text>
-<rect class="bar" x="299" y="245" width="154.60" height="12"><title>波谱光谱与分析化学</title></rect>
-<text class="ink" x="555" y="257" font-size="17" text-anchor="end" font-weight="600">7,645</text>
-<text class="muted" x="644" y="257" font-size="16" text-anchor="end">23.8%</text>
+<text class="ink" x="66" y="257" font-size="16.5" text-anchor="start">化学信息学与分子表征</text>
+<rect class="bar" x="299" y="245" width="127.15" height="12"><title>化学信息学与分子表征</title></rect>
+<text class="ink" x="555" y="257" font-size="17" text-anchor="end" font-weight="600">5,589</text>
+<text class="muted" x="644" y="257" font-size="16" text-anchor="end">18.6%</text>
 <text class="muted" x="718" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">02</text>
-<rect class="heat4" x="677" y="238" width="26.00" height="26"><title>波谱光谱与分析化学 × 化学信息学与分子表征 · 290</title></rect>
+<rect class="heat4" x="677" y="238" width="26.00" height="26"><title>化学信息学与分子表征 × 波谱光谱与分析化学 · 289</title></rect>
 <path class="axis" d="M710 243L726 259" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat3" x="733" y="238" width="26.00" height="26"><title>波谱光谱与分析化学 × 量子化学与电子结构 · 166</title></rect>
-<rect class="heat4" x="761" y="238" width="26.00" height="26"><title>波谱光谱与分析化学 × 材料化学与晶体学 · 496</title></rect>
-<rect class="heat3" x="789" y="238" width="26.00" height="26"><title>波谱光谱与分析化学 × 分子动力学与统计力学 · 151</title></rect>
-<rect class="heat4" x="817" y="238" width="26.00" height="26"><title>波谱光谱与分析化学 × 药物发现与分子对接 · 335</title></rect>
-<rect class="heat2" x="845" y="238" width="26.00" height="26"><title>波谱光谱与分析化学 × 化工、热力学与动力学 · 88</title></rect>
-<rect class="heat2" x="873" y="238" width="26.00" height="26"><title>波谱光谱与分析化学 × 化学 AI 与机器学习势 · 72</title></rect>
-<rect class="heat2" x="901" y="238" width="26.00" height="26"><title>波谱光谱与分析化学 × 化学教学、计算与导航 · 38</title></rect>
-<rect class="heat3" x="929" y="238" width="26.00" height="26"><title>波谱光谱与分析化学 × 生化与结构生物学交叉 · 231</title></rect>
-<rect class="heat2" x="957" y="238" width="26.00" height="26"><title>波谱光谱与分析化学 × 电化学、电池与能源 · 46</title></rect>
-<rect class="heat2" x="985" y="238" width="26.00" height="26"><title>波谱光谱与分析化学 × 有机合成、反应与催化 · 32</title></rect>
-<rect class="heat2" x="1013" y="238" width="26.00" height="26"><title>波谱光谱与分析化学 × 分子可视化与化学绘图 · 91</title></rect>
-<rect class="heat2" x="1041" y="238" width="26.00" height="26"><title>波谱光谱与分析化学 × 实验室自动化与数据管理 · 40</title></rect>
+<rect class="heat4" x="733" y="238" width="26.00" height="26"><title>化学信息学与分子表征 × 量子化学与电子结构 · 402</title></rect>
+<rect class="heat3" x="761" y="238" width="26.00" height="26"><title>化学信息学与分子表征 × 材料化学与晶体学 · 209</title></rect>
+<rect class="heat3" x="789" y="238" width="26.00" height="26"><title>化学信息学与分子表征 × 分子动力学与统计力学 · 240</title></rect>
+<rect class="heat5" x="817" y="238" width="26.00" height="26"><title>化学信息学与分子表征 × 药物发现与分子对接 · 1,136</title></rect>
+<rect class="heat2" x="845" y="238" width="26.00" height="26"><title>化学信息学与分子表征 × 化工、热力学与动力学 · 39</title></rect>
+<rect class="heat4" x="873" y="238" width="26.00" height="26"><title>化学信息学与分子表征 × 化学 AI 与机器学习势 · 340</title></rect>
+<rect class="heat2" x="901" y="238" width="26.00" height="26"><title>化学信息学与分子表征 × 化学教学、计算与导航 · 60</title></rect>
+<rect class="heat3" x="929" y="238" width="26.00" height="26"><title>化学信息学与分子表征 × 生化与结构生物学交叉 · 161</title></rect>
+<rect class="heat1" x="957" y="238" width="26.00" height="26"><title>化学信息学与分子表征 × 电化学、电池与能源 · 7</title></rect>
+<rect class="heat3" x="985" y="238" width="26.00" height="26"><title>化学信息学与分子表征 × 有机合成、反应与催化 · 124</title></rect>
+<rect class="heat3" x="1013" y="238" width="26.00" height="26"><title>化学信息学与分子表征 × 分子可视化与化学绘图 · 216</title></rect>
+<rect class="heat2" x="1041" y="238" width="26.00" height="26"><title>化学信息学与分子表征 × 实验室自动化与数据管理 · 42</title></rect>
 <text class="muted" x="32" y="284" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">03</text>
 <text class="ink" x="66" y="285" font-size="16.5" text-anchor="start">量子化学与电子结构</text>
-<rect class="bar" x="299" y="273" width="113.55" height="12"><title>量子化学与电子结构</title></rect>
-<text class="ink" x="555" y="285" font-size="17" text-anchor="end" font-weight="600">5,615</text>
-<text class="muted" x="644" y="285" font-size="16" text-anchor="end">17.5%</text>
+<rect class="bar" x="299" y="273" width="116.03" height="12"><title>量子化学与电子结构</title></rect>
+<text class="ink" x="555" y="285" font-size="17" text-anchor="end" font-weight="600">5,100</text>
+<text class="muted" x="644" y="285" font-size="16" text-anchor="end">17.0%</text>
 <text class="muted" x="746" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">03</text>
-<rect class="heat4" x="677" y="266" width="26.00" height="26"><title>量子化学与电子结构 × 化学信息学与分子表征 · 412</title></rect>
-<rect class="heat3" x="705" y="266" width="26.00" height="26"><title>量子化学与电子结构 × 波谱光谱与分析化学 · 166</title></rect>
+<rect class="heat3" x="677" y="266" width="26.00" height="26"><title>量子化学与电子结构 × 波谱光谱与分析化学 · 163</title></rect>
+<rect class="heat4" x="705" y="266" width="26.00" height="26"><title>量子化学与电子结构 × 化学信息学与分子表征 · 402</title></rect>
 <path class="axis" d="M738 271L754 287" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat5" x="761" y="266" width="26.00" height="26"><title>量子化学与电子结构 × 材料化学与晶体学 · 968</title></rect>
-<rect class="heat5" x="789" y="266" width="26.00" height="26"><title>量子化学与电子结构 × 分子动力学与统计力学 · 767</title></rect>
-<rect class="heat3" x="817" y="266" width="26.00" height="26"><title>量子化学与电子结构 × 药物发现与分子对接 · 213</title></rect>
-<rect class="heat2" x="845" y="266" width="26.00" height="26"><title>量子化学与电子结构 × 化工、热力学与动力学 · 51</title></rect>
-<rect class="heat3" x="873" y="266" width="26.00" height="26"><title>量子化学与电子结构 × 化学 AI 与机器学习势 · 228</title></rect>
-<rect class="heat2" x="901" y="266" width="26.00" height="26"><title>量子化学与电子结构 × 化学教学、计算与导航 · 57</title></rect>
-<rect class="heat2" x="929" y="266" width="26.00" height="26"><title>量子化学与电子结构 × 生化与结构生物学交叉 · 36</title></rect>
-<rect class="heat2" x="957" y="266" width="26.00" height="26"><title>量子化学与电子结构 × 电化学、电池与能源 · 65</title></rect>
-<rect class="heat3" x="985" y="266" width="26.00" height="26"><title>量子化学与电子结构 × 有机合成、反应与催化 · 100</title></rect>
-<rect class="heat3" x="1013" y="266" width="26.00" height="26"><title>量子化学与电子结构 × 分子可视化与化学绘图 · 121</title></rect>
-<rect class="heat1" x="1041" y="266" width="26.00" height="26"><title>量子化学与电子结构 × 实验室自动化与数据管理 · 18</title></rect>
+<rect class="heat5" x="761" y="266" width="26.00" height="26"><title>量子化学与电子结构 × 材料化学与晶体学 · 941</title></rect>
+<rect class="heat5" x="789" y="266" width="26.00" height="26"><title>量子化学与电子结构 × 分子动力学与统计力学 · 753</title></rect>
+<rect class="heat3" x="817" y="266" width="26.00" height="26"><title>量子化学与电子结构 × 药物发现与分子对接 · 209</title></rect>
+<rect class="heat2" x="845" y="266" width="26.00" height="26"><title>量子化学与电子结构 × 化工、热力学与动力学 · 55</title></rect>
+<rect class="heat3" x="873" y="266" width="26.00" height="26"><title>量子化学与电子结构 × 化学 AI 与机器学习势 · 234</title></rect>
+<rect class="heat2" x="901" y="266" width="26.00" height="26"><title>量子化学与电子结构 × 化学教学、计算与导航 · 60</title></rect>
+<rect class="heat2" x="929" y="266" width="26.00" height="26"><title>量子化学与电子结构 × 生化与结构生物学交叉 · 39</title></rect>
+<rect class="heat2" x="957" y="266" width="26.00" height="26"><title>量子化学与电子结构 × 电化学、电池与能源 · 62</title></rect>
+<rect class="heat2" x="985" y="266" width="26.00" height="26"><title>量子化学与电子结构 × 有机合成、反应与催化 · 98</title></rect>
+<rect class="heat3" x="1013" y="266" width="26.00" height="26"><title>量子化学与电子结构 × 分子可视化与化学绘图 · 120</title></rect>
+<rect class="heat1" x="1041" y="266" width="26.00" height="26"><title>量子化学与电子结构 × 实验室自动化与数据管理 · 16</title></rect>
 <text class="muted" x="32" y="312" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">04</text>
 <text class="ink" x="66" y="313" font-size="16.5" text-anchor="start">材料化学与晶体学</text>
-<rect class="bar" x="299" y="301" width="84.45" height="12"><title>材料化学与晶体学</title></rect>
-<text class="ink" x="555" y="313" font-size="17" text-anchor="end" font-weight="600">4,176</text>
-<text class="muted" x="644" y="313" font-size="16" text-anchor="end">13.0%</text>
+<rect class="bar" x="299" y="301" width="94.23" height="12"><title>材料化学与晶体学</title></rect>
+<text class="ink" x="555" y="313" font-size="17" text-anchor="end" font-weight="600">4,142</text>
+<text class="muted" x="644" y="313" font-size="16" text-anchor="end">13.8%</text>
 <text class="muted" x="774" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">04</text>
-<rect class="heat3" x="677" y="294" width="26.00" height="26"><title>材料化学与晶体学 × 化学信息学与分子表征 · 236</title></rect>
-<rect class="heat4" x="705" y="294" width="26.00" height="26"><title>材料化学与晶体学 × 波谱光谱与分析化学 · 496</title></rect>
-<rect class="heat5" x="733" y="294" width="26.00" height="26"><title>材料化学与晶体学 × 量子化学与电子结构 · 968</title></rect>
+<rect class="heat5" x="677" y="294" width="26.00" height="26"><title>材料化学与晶体学 × 波谱光谱与分析化学 · 509</title></rect>
+<rect class="heat3" x="705" y="294" width="26.00" height="26"><title>材料化学与晶体学 × 化学信息学与分子表征 · 209</title></rect>
+<rect class="heat5" x="733" y="294" width="26.00" height="26"><title>材料化学与晶体学 × 量子化学与电子结构 · 941</title></rect>
 <path class="axis" d="M766 299L782 315" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat4" x="789" y="294" width="26.00" height="26"><title>材料化学与晶体学 × 分子动力学与统计力学 · 348</title></rect>
-<rect class="heat2" x="817" y="294" width="26.00" height="26"><title>材料化学与晶体学 × 药物发现与分子对接 · 31</title></rect>
-<rect class="heat2" x="845" y="294" width="26.00" height="26"><title>材料化学与晶体学 × 化工、热力学与动力学 · 65</title></rect>
-<rect class="heat3" x="873" y="294" width="26.00" height="26"><title>材料化学与晶体学 × 化学 AI 与机器学习势 · 172</title></rect>
-<rect class="heat2" x="901" y="294" width="26.00" height="26"><title>材料化学与晶体学 × 化学教学、计算与导航 · 39</title></rect>
-<rect class="heat2" x="929" y="294" width="26.00" height="26"><title>材料化学与晶体学 × 生化与结构生物学交叉 · 78</title></rect>
-<rect class="heat3" x="957" y="294" width="26.00" height="26"><title>材料化学与晶体学 × 电化学、电池与能源 · 101</title></rect>
-<rect class="heat2" x="985" y="294" width="26.00" height="26"><title>材料化学与晶体学 × 有机合成、反应与催化 · 48</title></rect>
-<rect class="heat3" x="1013" y="294" width="26.00" height="26"><title>材料化学与晶体学 × 分子可视化与化学绘图 · 135</title></rect>
-<rect class="heat2" x="1041" y="294" width="26.00" height="26"><title>材料化学与晶体学 × 实验室自动化与数据管理 · 50</title></rect>
+<rect class="heat4" x="789" y="294" width="26.00" height="26"><title>材料化学与晶体学 × 分子动力学与统计力学 · 341</title></rect>
+<rect class="heat2" x="817" y="294" width="26.00" height="26"><title>材料化学与晶体学 × 药物发现与分子对接 · 30</title></rect>
+<rect class="heat2" x="845" y="294" width="26.00" height="26"><title>材料化学与晶体学 × 化工、热力学与动力学 · 70</title></rect>
+<rect class="heat3" x="873" y="294" width="26.00" height="26"><title>材料化学与晶体学 × 化学 AI 与机器学习势 · 211</title></rect>
+<rect class="heat2" x="901" y="294" width="26.00" height="26"><title>材料化学与晶体学 × 化学教学、计算与导航 · 41</title></rect>
+<rect class="heat2" x="929" y="294" width="26.00" height="26"><title>材料化学与晶体学 × 生化与结构生物学交叉 · 88</title></rect>
+<rect class="heat2" x="957" y="294" width="26.00" height="26"><title>材料化学与晶体学 × 电化学、电池与能源 · 99</title></rect>
+<rect class="heat2" x="985" y="294" width="26.00" height="26"><title>材料化学与晶体学 × 有机合成、反应与催化 · 51</title></rect>
+<rect class="heat3" x="1013" y="294" width="26.00" height="26"><title>材料化学与晶体学 × 分子可视化与化学绘图 · 137</title></rect>
+<rect class="heat2" x="1041" y="294" width="26.00" height="26"><title>材料化学与晶体学 × 实验室自动化与数据管理 · 53</title></rect>
 <text class="muted" x="32" y="340" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">05</text>
 <text class="ink" x="66" y="341" font-size="16.5" text-anchor="start">分子动力学与统计力学</text>
-<rect class="bar" x="299" y="329" width="74.36" height="12"><title>分子动力学与统计力学</title></rect>
-<text class="ink" x="555" y="341" font-size="17" text-anchor="end" font-weight="600">3,677</text>
-<text class="muted" x="644" y="341" font-size="16" text-anchor="end">11.4%</text>
+<rect class="bar" x="299" y="329" width="83.70" height="12"><title>分子动力学与统计力学</title></rect>
+<text class="ink" x="555" y="341" font-size="17" text-anchor="end" font-weight="600">3,679</text>
+<text class="muted" x="644" y="341" font-size="16" text-anchor="end">12.2%</text>
 <text class="muted" x="802" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">05</text>
-<rect class="heat3" x="677" y="322" width="26.00" height="26"><title>分子动力学与统计力学 × 化学信息学与分子表征 · 248</title></rect>
-<rect class="heat3" x="705" y="322" width="26.00" height="26"><title>分子动力学与统计力学 × 波谱光谱与分析化学 · 151</title></rect>
-<rect class="heat5" x="733" y="322" width="26.00" height="26"><title>分子动力学与统计力学 × 量子化学与电子结构 · 767</title></rect>
-<rect class="heat4" x="761" y="322" width="26.00" height="26"><title>分子动力学与统计力学 × 材料化学与晶体学 · 348</title></rect>
+<rect class="heat3" x="677" y="322" width="26.00" height="26"><title>分子动力学与统计力学 × 波谱光谱与分析化学 · 147</title></rect>
+<rect class="heat3" x="705" y="322" width="26.00" height="26"><title>分子动力学与统计力学 × 化学信息学与分子表征 · 240</title></rect>
+<rect class="heat5" x="733" y="322" width="26.00" height="26"><title>分子动力学与统计力学 × 量子化学与电子结构 · 753</title></rect>
+<rect class="heat4" x="761" y="322" width="26.00" height="26"><title>分子动力学与统计力学 × 材料化学与晶体学 · 341</title></rect>
 <path class="axis" d="M794 327L810 343" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat3" x="817" y="322" width="26.00" height="26"><title>分子动力学与统计力学 × 药物发现与分子对接 · 226</title></rect>
+<rect class="heat3" x="817" y="322" width="26.00" height="26"><title>分子动力学与统计力学 × 药物发现与分子对接 · 219</title></rect>
 <rect class="heat2" x="845" y="322" width="26.00" height="26"><title>分子动力学与统计力学 × 化工、热力学与动力学 · 36</title></rect>
-<rect class="heat3" x="873" y="322" width="26.00" height="26"><title>分子动力学与统计力学 × 化学 AI 与机器学习势 · 194</title></rect>
-<rect class="heat1" x="901" y="322" width="26.00" height="26"><title>分子动力学与统计力学 × 化学教学、计算与导航 · 14</title></rect>
-<rect class="heat3" x="929" y="322" width="26.00" height="26"><title>分子动力学与统计力学 × 生化与结构生物学交叉 · 114</title></rect>
-<rect class="heat2" x="957" y="322" width="26.00" height="26"><title>分子动力学与统计力学 × 电化学、电池与能源 · 29</title></rect>
+<rect class="heat3" x="873" y="322" width="26.00" height="26"><title>分子动力学与统计力学 × 化学 AI 与机器学习势 · 198</title></rect>
+<rect class="heat1" x="901" y="322" width="26.00" height="26"><title>分子动力学与统计力学 × 化学教学、计算与导航 · 20</title></rect>
+<rect class="heat3" x="929" y="322" width="26.00" height="26"><title>分子动力学与统计力学 × 生化与结构生物学交叉 · 121</title></rect>
+<rect class="heat2" x="957" y="322" width="26.00" height="26"><title>分子动力学与统计力学 × 电化学、电池与能源 · 28</title></rect>
 <rect class="heat1" x="985" y="322" width="26.00" height="26"><title>分子动力学与统计力学 × 有机合成、反应与催化 · 21</title></rect>
-<rect class="heat3" x="1013" y="322" width="26.00" height="26"><title>分子动力学与统计力学 × 分子可视化与化学绘图 · 132</title></rect>
-<rect class="heat1" x="1041" y="322" width="26.00" height="26"><title>分子动力学与统计力学 × 实验室自动化与数据管理 · 9</title></rect>
+<rect class="heat3" x="1013" y="322" width="26.00" height="26"><title>分子动力学与统计力学 × 分子可视化与化学绘图 · 134</title></rect>
+<rect class="heat1" x="1041" y="322" width="26.00" height="26"><title>分子动力学与统计力学 × 实验室自动化与数据管理 · 11</title></rect>
 <text class="muted" x="32" y="368" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">06</text>
 <text class="ink" x="66" y="369" font-size="16.5" text-anchor="start">药物发现与分子对接</text>
-<rect class="bar" x="299" y="357" width="61.27" height="12"><title>药物发现与分子对接</title></rect>
-<text class="ink" x="555" y="369" font-size="17" text-anchor="end" font-weight="600">3,030</text>
-<text class="muted" x="644" y="369" font-size="16" text-anchor="end">9.4%</text>
+<rect class="bar" x="299" y="357" width="71.89" height="12"><title>药物发现与分子对接</title></rect>
+<text class="ink" x="555" y="369" font-size="17" text-anchor="end" font-weight="600">3,160</text>
+<text class="muted" x="644" y="369" font-size="16" text-anchor="end">10.5%</text>
 <text class="muted" x="830" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">06</text>
-<rect class="heat5" x="677" y="350" width="26.00" height="26"><title>药物发现与分子对接 × 化学信息学与分子表征 · 1,147</title></rect>
-<rect class="heat4" x="705" y="350" width="26.00" height="26"><title>药物发现与分子对接 × 波谱光谱与分析化学 · 335</title></rect>
-<rect class="heat3" x="733" y="350" width="26.00" height="26"><title>药物发现与分子对接 × 量子化学与电子结构 · 213</title></rect>
-<rect class="heat2" x="761" y="350" width="26.00" height="26"><title>药物发现与分子对接 × 材料化学与晶体学 · 31</title></rect>
-<rect class="heat3" x="789" y="350" width="26.00" height="26"><title>药物发现与分子对接 × 分子动力学与统计力学 · 226</title></rect>
+<rect class="heat4" x="677" y="350" width="26.00" height="26"><title>药物发现与分子对接 × 波谱光谱与分析化学 · 310</title></rect>
+<rect class="heat5" x="705" y="350" width="26.00" height="26"><title>药物发现与分子对接 × 化学信息学与分子表征 · 1,136</title></rect>
+<rect class="heat3" x="733" y="350" width="26.00" height="26"><title>药物发现与分子对接 × 量子化学与电子结构 · 209</title></rect>
+<rect class="heat2" x="761" y="350" width="26.00" height="26"><title>药物发现与分子对接 × 材料化学与晶体学 · 30</title></rect>
+<rect class="heat3" x="789" y="350" width="26.00" height="26"><title>药物发现与分子对接 × 分子动力学与统计力学 · 219</title></rect>
 <path class="axis" d="M822 355L838 371" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat1" x="845" y="350" width="26.00" height="26"><title>药物发现与分子对接 × 化工、热力学与动力学 · 14</title></rect>
-<rect class="heat4" x="873" y="350" width="26.00" height="26"><title>药物发现与分子对接 × 化学 AI 与机器学习势 · 267</title></rect>
-<rect class="heat2" x="901" y="350" width="26.00" height="26"><title>药物发现与分子对接 × 化学教学、计算与导航 · 28</title></rect>
-<rect class="heat3" x="929" y="350" width="26.00" height="26"><title>药物发现与分子对接 × 生化与结构生物学交叉 · 231</title></rect>
+<rect class="heat1" x="845" y="350" width="26.00" height="26"><title>药物发现与分子对接 × 化工、热力学与动力学 · 15</title></rect>
+<rect class="heat4" x="873" y="350" width="26.00" height="26"><title>药物发现与分子对接 × 化学 AI 与机器学习势 · 294</title></rect>
+<rect class="heat2" x="901" y="350" width="26.00" height="26"><title>药物发现与分子对接 × 化学教学、计算与导航 · 41</title></rect>
+<rect class="heat4" x="929" y="350" width="26.00" height="26"><title>药物发现与分子对接 × 生化与结构生物学交叉 · 280</title></rect>
 <rect class="heat1" x="957" y="350" width="26.00" height="26"><title>药物发现与分子对接 × 电化学、电池与能源 · 5</title></rect>
-<rect class="heat2" x="985" y="350" width="26.00" height="26"><title>药物发现与分子对接 × 有机合成、反应与催化 · 30</title></rect>
+<rect class="heat2" x="985" y="350" width="26.00" height="26"><title>药物发现与分子对接 × 有机合成、反应与催化 · 31</title></rect>
 <rect class="heat2" x="1013" y="350" width="26.00" height="26"><title>药物发现与分子对接 × 分子可视化与化学绘图 · 87</title></rect>
-<rect class="heat1" x="1041" y="350" width="26.00" height="26"><title>药物发现与分子对接 × 实验室自动化与数据管理 · 9</title></rect>
+<rect class="heat1" x="1041" y="350" width="26.00" height="26"><title>药物发现与分子对接 × 实验室自动化与数据管理 · 15</title></rect>
 <text class="muted" x="32" y="396" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">07</text>
 <text class="ink" x="66" y="397" font-size="16.5" text-anchor="start">化工、热力学与动力学</text>
-<rect class="bar" x="299" y="385" width="40.91" height="12"><title>化工、热力学与动力学</title></rect>
-<text class="ink" x="555" y="397" font-size="17" text-anchor="end" font-weight="600">2,023</text>
-<text class="muted" x="644" y="397" font-size="16" text-anchor="end">6.3%</text>
+<rect class="bar" x="299" y="385" width="49.64" height="12"><title>化工、热力学与动力学</title></rect>
+<text class="ink" x="555" y="397" font-size="17" text-anchor="end" font-weight="600">2,182</text>
+<text class="muted" x="644" y="397" font-size="16" text-anchor="end">7.3%</text>
 <text class="muted" x="858" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">07</text>
-<rect class="heat2" x="677" y="378" width="26.00" height="26"><title>化工、热力学与动力学 × 化学信息学与分子表征 · 40</title></rect>
-<rect class="heat2" x="705" y="378" width="26.00" height="26"><title>化工、热力学与动力学 × 波谱光谱与分析化学 · 88</title></rect>
-<rect class="heat2" x="733" y="378" width="26.00" height="26"><title>化工、热力学与动力学 × 量子化学与电子结构 · 51</title></rect>
-<rect class="heat2" x="761" y="378" width="26.00" height="26"><title>化工、热力学与动力学 × 材料化学与晶体学 · 65</title></rect>
+<rect class="heat2" x="677" y="378" width="26.00" height="26"><title>化工、热力学与动力学 × 波谱光谱与分析化学 · 94</title></rect>
+<rect class="heat2" x="705" y="378" width="26.00" height="26"><title>化工、热力学与动力学 × 化学信息学与分子表征 · 39</title></rect>
+<rect class="heat2" x="733" y="378" width="26.00" height="26"><title>化工、热力学与动力学 × 量子化学与电子结构 · 55</title></rect>
+<rect class="heat2" x="761" y="378" width="26.00" height="26"><title>化工、热力学与动力学 × 材料化学与晶体学 · 70</title></rect>
 <rect class="heat2" x="789" y="378" width="26.00" height="26"><title>化工、热力学与动力学 × 分子动力学与统计力学 · 36</title></rect>
-<rect class="heat1" x="817" y="378" width="26.00" height="26"><title>化工、热力学与动力学 × 药物发现与分子对接 · 14</title></rect>
+<rect class="heat1" x="817" y="378" width="26.00" height="26"><title>化工、热力学与动力学 × 药物发现与分子对接 · 15</title></rect>
 <path class="axis" d="M850 383L866 399" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat1" x="873" y="378" width="26.00" height="26"><title>化工、热力学与动力学 × 化学 AI 与机器学习势 · 3</title></rect>
-<rect class="heat1" x="901" y="378" width="26.00" height="26"><title>化工、热力学与动力学 × 化学教学、计算与导航 · 23</title></rect>
-<rect class="heat1" x="929" y="378" width="26.00" height="26"><title>化工、热力学与动力学 × 生化与结构生物学交叉 · 14</title></rect>
-<rect class="heat2" x="957" y="378" width="26.00" height="26"><title>化工、热力学与动力学 × 电化学、电池与能源 · 39</title></rect>
-<rect class="heat2" x="985" y="378" width="26.00" height="26"><title>化工、热力学与动力学 × 有机合成、反应与催化 · 77</title></rect>
-<rect class="heat1" x="1013" y="378" width="26.00" height="26"><title>化工、热力学与动力学 × 分子可视化与化学绘图 · 3</title></rect>
-<rect class="heat1" x="1041" y="378" width="26.00" height="26"><title>化工、热力学与动力学 × 实验室自动化与数据管理 · 12</title></rect>
+<rect class="heat1" x="873" y="378" width="26.00" height="26"><title>化工、热力学与动力学 × 化学 AI 与机器学习势 · 5</title></rect>
+<rect class="heat2" x="901" y="378" width="26.00" height="26"><title>化工、热力学与动力学 × 化学教学、计算与导航 · 49</title></rect>
+<rect class="heat1" x="929" y="378" width="26.00" height="26"><title>化工、热力学与动力学 × 生化与结构生物学交叉 · 21</title></rect>
+<rect class="heat2" x="957" y="378" width="26.00" height="26"><title>化工、热力学与动力学 × 电化学、电池与能源 · 40</title></rect>
+<rect class="heat2" x="985" y="378" width="26.00" height="26"><title>化工、热力学与动力学 × 有机合成、反应与催化 · 87</title></rect>
+<rect class="heat1" x="1013" y="378" width="26.00" height="26"><title>化工、热力学与动力学 × 分子可视化与化学绘图 · 4</title></rect>
+<rect class="heat1" x="1041" y="378" width="26.00" height="26"><title>化工、热力学与动力学 × 实验室自动化与数据管理 · 17</title></rect>
 <text class="muted" x="32" y="424" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">08</text>
 <text class="ink" x="66" y="425" font-size="16.5" text-anchor="start">化学 AI 与机器学习势</text>
-<rect class="bar" x="299" y="413" width="30.37" height="12"><title>化学 AI 与机器学习势</title></rect>
-<text class="ink" x="555" y="425" font-size="17" text-anchor="end" font-weight="600">1,502</text>
-<text class="muted" x="644" y="425" font-size="16" text-anchor="end">4.7%</text>
+<rect class="bar" x="299" y="413" width="47.14" height="12"><title>化学 AI 与机器学习势</title></rect>
+<text class="ink" x="555" y="425" font-size="17" text-anchor="end" font-weight="600">2,072</text>
+<text class="muted" x="644" y="425" font-size="16" text-anchor="end">6.9%</text>
 <text class="muted" x="886" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">08</text>
-<rect class="heat4" x="677" y="406" width="26.00" height="26"><title>化学 AI 与机器学习势 × 化学信息学与分子表征 · 345</title></rect>
-<rect class="heat2" x="705" y="406" width="26.00" height="26"><title>化学 AI 与机器学习势 × 波谱光谱与分析化学 · 72</title></rect>
-<rect class="heat3" x="733" y="406" width="26.00" height="26"><title>化学 AI 与机器学习势 × 量子化学与电子结构 · 228</title></rect>
-<rect class="heat3" x="761" y="406" width="26.00" height="26"><title>化学 AI 与机器学习势 × 材料化学与晶体学 · 172</title></rect>
-<rect class="heat3" x="789" y="406" width="26.00" height="26"><title>化学 AI 与机器学习势 × 分子动力学与统计力学 · 194</title></rect>
-<rect class="heat4" x="817" y="406" width="26.00" height="26"><title>化学 AI 与机器学习势 × 药物发现与分子对接 · 267</title></rect>
-<rect class="heat1" x="845" y="406" width="26.00" height="26"><title>化学 AI 与机器学习势 × 化工、热力学与动力学 · 3</title></rect>
+<rect class="heat2" x="677" y="406" width="26.00" height="26"><title>化学 AI 与机器学习势 × 波谱光谱与分析化学 · 84</title></rect>
+<rect class="heat4" x="705" y="406" width="26.00" height="26"><title>化学 AI 与机器学习势 × 化学信息学与分子表征 · 340</title></rect>
+<rect class="heat3" x="733" y="406" width="26.00" height="26"><title>化学 AI 与机器学习势 × 量子化学与电子结构 · 234</title></rect>
+<rect class="heat3" x="761" y="406" width="26.00" height="26"><title>化学 AI 与机器学习势 × 材料化学与晶体学 · 211</title></rect>
+<rect class="heat3" x="789" y="406" width="26.00" height="26"><title>化学 AI 与机器学习势 × 分子动力学与统计力学 · 198</title></rect>
+<rect class="heat4" x="817" y="406" width="26.00" height="26"><title>化学 AI 与机器学习势 × 药物发现与分子对接 · 294</title></rect>
+<rect class="heat1" x="845" y="406" width="26.00" height="26"><title>化学 AI 与机器学习势 × 化工、热力学与动力学 · 5</title></rect>
 <path class="axis" d="M878 411L894 427" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat1" x="901" y="406" width="26.00" height="26"><title>化学 AI 与机器学习势 × 化学教学、计算与导航 · 18</title></rect>
-<rect class="heat2" x="929" y="406" width="26.00" height="26"><title>化学 AI 与机器学习势 × 生化与结构生物学交叉 · 34</title></rect>
+<rect class="heat2" x="901" y="406" width="26.00" height="26"><title>化学 AI 与机器学习势 × 化学教学、计算与导航 · 49</title></rect>
+<rect class="heat2" x="929" y="406" width="26.00" height="26"><title>化学 AI 与机器学习势 × 生化与结构生物学交叉 · 78</title></rect>
 <rect class="heat1" x="957" y="406" width="26.00" height="26"><title>化学 AI 与机器学习势 × 电化学、电池与能源 · 12</title></rect>
-<rect class="heat2" x="985" y="406" width="26.00" height="26"><title>化学 AI 与机器学习势 × 有机合成、反应与催化 · 36</title></rect>
-<rect class="heat1" x="1013" y="406" width="26.00" height="26"><title>化学 AI 与机器学习势 × 分子可视化与化学绘图 · 13</title></rect>
-<rect class="heat1" x="1041" y="406" width="26.00" height="26"><title>化学 AI 与机器学习势 × 实验室自动化与数据管理 · 9</title></rect>
+<rect class="heat2" x="985" y="406" width="26.00" height="26"><title>化学 AI 与机器学习势 × 有机合成、反应与催化 · 50</title></rect>
+<rect class="heat1" x="1013" y="406" width="26.00" height="26"><title>化学 AI 与机器学习势 × 分子可视化与化学绘图 · 18</title></rect>
+<rect class="heat1" x="1041" y="406" width="26.00" height="26"><title>化学 AI 与机器学习势 × 实验室自动化与数据管理 · 18</title></rect>
 <text class="muted" x="32" y="452" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">09</text>
 <text class="ink" x="66" y="453" font-size="16.5" text-anchor="start">化学教学、计算与导航</text>
-<rect class="bar" x="299" y="441" width="21.15" height="12"><title>化学教学、计算与导航</title></rect>
-<text class="ink" x="555" y="453" font-size="17" text-anchor="end" font-weight="600">1,046</text>
-<text class="muted" x="644" y="453" font-size="16" text-anchor="end">3.3%</text>
+<rect class="bar" x="299" y="441" width="37.15" height="12"><title>化学教学、计算与导航</title></rect>
+<text class="ink" x="555" y="453" font-size="17" text-anchor="end" font-weight="600">1,633</text>
+<text class="muted" x="644" y="453" font-size="16" text-anchor="end">5.4%</text>
 <text class="muted" x="914" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">09</text>
-<rect class="heat2" x="677" y="434" width="26.00" height="26"><title>化学教学、计算与导航 × 化学信息学与分子表征 · 68</title></rect>
-<rect class="heat2" x="705" y="434" width="26.00" height="26"><title>化学教学、计算与导航 × 波谱光谱与分析化学 · 38</title></rect>
-<rect class="heat2" x="733" y="434" width="26.00" height="26"><title>化学教学、计算与导航 × 量子化学与电子结构 · 57</title></rect>
-<rect class="heat2" x="761" y="434" width="26.00" height="26"><title>化学教学、计算与导航 × 材料化学与晶体学 · 39</title></rect>
-<rect class="heat1" x="789" y="434" width="26.00" height="26"><title>化学教学、计算与导航 × 分子动力学与统计力学 · 14</title></rect>
-<rect class="heat2" x="817" y="434" width="26.00" height="26"><title>化学教学、计算与导航 × 药物发现与分子对接 · 28</title></rect>
-<rect class="heat1" x="845" y="434" width="26.00" height="26"><title>化学教学、计算与导航 × 化工、热力学与动力学 · 23</title></rect>
-<rect class="heat1" x="873" y="434" width="26.00" height="26"><title>化学教学、计算与导航 × 化学 AI 与机器学习势 · 18</title></rect>
+<rect class="heat2" x="677" y="434" width="26.00" height="26"><title>化学教学、计算与导航 × 波谱光谱与分析化学 · 53</title></rect>
+<rect class="heat2" x="705" y="434" width="26.00" height="26"><title>化学教学、计算与导航 × 化学信息学与分子表征 · 60</title></rect>
+<rect class="heat2" x="733" y="434" width="26.00" height="26"><title>化学教学、计算与导航 × 量子化学与电子结构 · 60</title></rect>
+<rect class="heat2" x="761" y="434" width="26.00" height="26"><title>化学教学、计算与导航 × 材料化学与晶体学 · 41</title></rect>
+<rect class="heat1" x="789" y="434" width="26.00" height="26"><title>化学教学、计算与导航 × 分子动力学与统计力学 · 20</title></rect>
+<rect class="heat2" x="817" y="434" width="26.00" height="26"><title>化学教学、计算与导航 × 药物发现与分子对接 · 41</title></rect>
+<rect class="heat2" x="845" y="434" width="26.00" height="26"><title>化学教学、计算与导航 × 化工、热力学与动力学 · 49</title></rect>
+<rect class="heat2" x="873" y="434" width="26.00" height="26"><title>化学教学、计算与导航 × 化学 AI 与机器学习势 · 49</title></rect>
 <path class="axis" d="M906 439L922 455" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat1" x="929" y="434" width="26.00" height="26"><title>化学教学、计算与导航 × 生化与结构生物学交叉 · 12</title></rect>
+<rect class="heat2" x="929" y="434" width="26.00" height="26"><title>化学教学、计算与导航 × 生化与结构生物学交叉 · 26</title></rect>
 <rect class="heat1" x="957" y="434" width="26.00" height="26"><title>化学教学、计算与导航 × 电化学、电池与能源 · 14</title></rect>
-<rect class="heat2" x="985" y="434" width="26.00" height="26"><title>化学教学、计算与导航 × 有机合成、反应与催化 · 33</title></rect>
-<rect class="heat1" x="1013" y="434" width="26.00" height="26"><title>化学教学、计算与导航 × 分子可视化与化学绘图 · 22</title></rect>
-<rect class="heat1" x="1041" y="434" width="26.00" height="26"><title>化学教学、计算与导航 × 实验室自动化与数据管理 · 12</title></rect>
+<rect class="heat2" x="985" y="434" width="26.00" height="26"><title>化学教学、计算与导航 × 有机合成、反应与催化 · 54</title></rect>
+<rect class="heat2" x="1013" y="434" width="26.00" height="26"><title>化学教学、计算与导航 × 分子可视化与化学绘图 · 34</title></rect>
+<rect class="heat1" x="1041" y="434" width="26.00" height="26"><title>化学教学、计算与导航 × 实验室自动化与数据管理 · 20</title></rect>
 <text class="muted" x="32" y="480" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">10</text>
 <text class="ink" x="66" y="481" font-size="16.5" text-anchor="start">生化与结构生物学交叉</text>
-<rect class="bar" x="299" y="469" width="20.22" height="12"><title>生化与结构生物学交叉</title></rect>
-<text class="ink" x="555" y="481" font-size="17" text-anchor="end" font-weight="600">1,000</text>
-<text class="muted" x="644" y="481" font-size="16" text-anchor="end">3.1%</text>
+<rect class="bar" x="299" y="469" width="26.48" height="12"><title>生化与结构生物学交叉</title></rect>
+<text class="ink" x="555" y="481" font-size="17" text-anchor="end" font-weight="600">1,164</text>
+<text class="muted" x="644" y="481" font-size="16" text-anchor="end">3.9%</text>
 <text class="muted" x="942" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">10</text>
-<rect class="heat3" x="677" y="462" width="26.00" height="26"><title>生化与结构生物学交叉 × 化学信息学与分子表征 · 147</title></rect>
-<rect class="heat3" x="705" y="462" width="26.00" height="26"><title>生化与结构生物学交叉 × 波谱光谱与分析化学 · 231</title></rect>
-<rect class="heat2" x="733" y="462" width="26.00" height="26"><title>生化与结构生物学交叉 × 量子化学与电子结构 · 36</title></rect>
-<rect class="heat2" x="761" y="462" width="26.00" height="26"><title>生化与结构生物学交叉 × 材料化学与晶体学 · 78</title></rect>
-<rect class="heat3" x="789" y="462" width="26.00" height="26"><title>生化与结构生物学交叉 × 分子动力学与统计力学 · 114</title></rect>
-<rect class="heat3" x="817" y="462" width="26.00" height="26"><title>生化与结构生物学交叉 × 药物发现与分子对接 · 231</title></rect>
-<rect class="heat1" x="845" y="462" width="26.00" height="26"><title>生化与结构生物学交叉 × 化工、热力学与动力学 · 14</title></rect>
-<rect class="heat2" x="873" y="462" width="26.00" height="26"><title>生化与结构生物学交叉 × 化学 AI 与机器学习势 · 34</title></rect>
-<rect class="heat1" x="901" y="462" width="26.00" height="26"><title>生化与结构生物学交叉 × 化学教学、计算与导航 · 12</title></rect>
+<rect class="heat3" x="677" y="462" width="26.00" height="26"><title>生化与结构生物学交叉 × 波谱光谱与分析化学 · 231</title></rect>
+<rect class="heat3" x="705" y="462" width="26.00" height="26"><title>生化与结构生物学交叉 × 化学信息学与分子表征 · 161</title></rect>
+<rect class="heat2" x="733" y="462" width="26.00" height="26"><title>生化与结构生物学交叉 × 量子化学与电子结构 · 39</title></rect>
+<rect class="heat2" x="761" y="462" width="26.00" height="26"><title>生化与结构生物学交叉 × 材料化学与晶体学 · 88</title></rect>
+<rect class="heat3" x="789" y="462" width="26.00" height="26"><title>生化与结构生物学交叉 × 分子动力学与统计力学 · 121</title></rect>
+<rect class="heat4" x="817" y="462" width="26.00" height="26"><title>生化与结构生物学交叉 × 药物发现与分子对接 · 280</title></rect>
+<rect class="heat1" x="845" y="462" width="26.00" height="26"><title>生化与结构生物学交叉 × 化工、热力学与动力学 · 21</title></rect>
+<rect class="heat2" x="873" y="462" width="26.00" height="26"><title>生化与结构生物学交叉 × 化学 AI 与机器学习势 · 78</title></rect>
+<rect class="heat2" x="901" y="462" width="26.00" height="26"><title>生化与结构生物学交叉 × 化学教学、计算与导航 · 26</title></rect>
 <path class="axis" d="M934 467L950 483" fill="none" stroke="currentColor" stroke-width="1.4"/>
 <rect class="heat1" x="957" y="462" width="26.00" height="26"><title>生化与结构生物学交叉 × 电化学、电池与能源 · 4</title></rect>
-<rect class="heat1" x="985" y="462" width="26.00" height="26"><title>生化与结构生物学交叉 × 有机合成、反应与催化 · 15</title></rect>
-<rect class="heat2" x="1013" y="462" width="26.00" height="26"><title>生化与结构生物学交叉 × 分子可视化与化学绘图 · 52</title></rect>
-<rect class="heat1" x="1041" y="462" width="26.00" height="26"><title>生化与结构生物学交叉 × 实验室自动化与数据管理 · 5</title></rect>
+<rect class="heat1" x="985" y="462" width="26.00" height="26"><title>生化与结构生物学交叉 × 有机合成、反应与催化 · 20</title></rect>
+<rect class="heat2" x="1013" y="462" width="26.00" height="26"><title>生化与结构生物学交叉 × 分子可视化与化学绘图 · 58</title></rect>
+<rect class="heat1" x="1041" y="462" width="26.00" height="26"><title>生化与结构生物学交叉 × 实验室自动化与数据管理 · 9</title></rect>
 <text class="muted" x="32" y="508" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">11</text>
 <text class="ink" x="66" y="509" font-size="16.5" text-anchor="start">电化学、电池与能源</text>
-<rect class="bar" x="299" y="497" width="19.53" height="12"><title>电化学、电池与能源</title></rect>
-<text class="ink" x="555" y="509" font-size="17" text-anchor="end" font-weight="600">966</text>
-<text class="muted" x="644" y="509" font-size="16" text-anchor="end">3.0%</text>
+<rect class="bar" x="299" y="497" width="21.84" height="12"><title>电化学、电池与能源</title></rect>
+<text class="ink" x="555" y="509" font-size="17" text-anchor="end" font-weight="600">960</text>
+<text class="muted" x="644" y="509" font-size="16" text-anchor="end">3.2%</text>
 <text class="muted" x="970" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">11</text>
-<rect class="heat1" x="677" y="490" width="26.00" height="26"><title>电化学、电池与能源 × 化学信息学与分子表征 · 7</title></rect>
-<rect class="heat2" x="705" y="490" width="26.00" height="26"><title>电化学、电池与能源 × 波谱光谱与分析化学 · 46</title></rect>
-<rect class="heat2" x="733" y="490" width="26.00" height="26"><title>电化学、电池与能源 × 量子化学与电子结构 · 65</title></rect>
-<rect class="heat3" x="761" y="490" width="26.00" height="26"><title>电化学、电池与能源 × 材料化学与晶体学 · 101</title></rect>
-<rect class="heat2" x="789" y="490" width="26.00" height="26"><title>电化学、电池与能源 × 分子动力学与统计力学 · 29</title></rect>
+<rect class="heat2" x="677" y="490" width="26.00" height="26"><title>电化学、电池与能源 × 波谱光谱与分析化学 · 48</title></rect>
+<rect class="heat1" x="705" y="490" width="26.00" height="26"><title>电化学、电池与能源 × 化学信息学与分子表征 · 7</title></rect>
+<rect class="heat2" x="733" y="490" width="26.00" height="26"><title>电化学、电池与能源 × 量子化学与电子结构 · 62</title></rect>
+<rect class="heat2" x="761" y="490" width="26.00" height="26"><title>电化学、电池与能源 × 材料化学与晶体学 · 99</title></rect>
+<rect class="heat2" x="789" y="490" width="26.00" height="26"><title>电化学、电池与能源 × 分子动力学与统计力学 · 28</title></rect>
 <rect class="heat1" x="817" y="490" width="26.00" height="26"><title>电化学、电池与能源 × 药物发现与分子对接 · 5</title></rect>
-<rect class="heat2" x="845" y="490" width="26.00" height="26"><title>电化学、电池与能源 × 化工、热力学与动力学 · 39</title></rect>
+<rect class="heat2" x="845" y="490" width="26.00" height="26"><title>电化学、电池与能源 × 化工、热力学与动力学 · 40</title></rect>
 <rect class="heat1" x="873" y="490" width="26.00" height="26"><title>电化学、电池与能源 × 化学 AI 与机器学习势 · 12</title></rect>
 <rect class="heat1" x="901" y="490" width="26.00" height="26"><title>电化学、电池与能源 × 化学教学、计算与导航 · 14</title></rect>
 <rect class="heat1" x="929" y="490" width="26.00" height="26"><title>电化学、电池与能源 × 生化与结构生物学交叉 · 4</title></rect>
 <path class="axis" d="M962 495L978 511" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat1" x="985" y="490" width="26.00" height="26"><title>电化学、电池与能源 × 有机合成、反应与催化 · 23</title></rect>
-<rect class="heat1" x="1013" y="490" width="26.00" height="26"><title>电化学、电池与能源 × 分子可视化与化学绘图 · 9</title></rect>
-<rect class="heat1" x="1041" y="490" width="26.00" height="26"><title>电化学、电池与能源 × 实验室自动化与数据管理 · 15</title></rect>
+<rect class="heat1" x="985" y="490" width="26.00" height="26"><title>电化学、电池与能源 × 有机合成、反应与催化 · 24</title></rect>
+<rect class="heat1" x="1013" y="490" width="26.00" height="26"><title>电化学、电池与能源 × 分子可视化与化学绘图 · 10</title></rect>
+<rect class="heat1" x="1041" y="490" width="26.00" height="26"><title>电化学、电池与能源 × 实验室自动化与数据管理 · 16</title></rect>
 <text class="muted" x="32" y="536" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">12</text>
 <text class="ink" x="66" y="537" font-size="16.5" text-anchor="start">有机合成、反应与催化</text>
-<rect class="bar" x="299" y="525" width="17.51" height="12"><title>有机合成、反应与催化</title></rect>
-<text class="ink" x="555" y="537" font-size="17" text-anchor="end" font-weight="600">866</text>
-<text class="muted" x="644" y="537" font-size="16" text-anchor="end">2.7%</text>
+<rect class="bar" x="299" y="525" width="21.29" height="12"><title>有机合成、反应与催化</title></rect>
+<text class="ink" x="555" y="537" font-size="17" text-anchor="end" font-weight="600">936</text>
+<text class="muted" x="644" y="537" font-size="16" text-anchor="end">3.1%</text>
 <text class="muted" x="998" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">12</text>
-<rect class="heat3" x="677" y="518" width="26.00" height="26"><title>有机合成、反应与催化 × 化学信息学与分子表征 · 121</title></rect>
-<rect class="heat2" x="705" y="518" width="26.00" height="26"><title>有机合成、反应与催化 × 波谱光谱与分析化学 · 32</title></rect>
-<rect class="heat3" x="733" y="518" width="26.00" height="26"><title>有机合成、反应与催化 × 量子化学与电子结构 · 100</title></rect>
-<rect class="heat2" x="761" y="518" width="26.00" height="26"><title>有机合成、反应与催化 × 材料化学与晶体学 · 48</title></rect>
+<rect class="heat2" x="677" y="518" width="26.00" height="26"><title>有机合成、反应与催化 × 波谱光谱与分析化学 · 32</title></rect>
+<rect class="heat3" x="705" y="518" width="26.00" height="26"><title>有机合成、反应与催化 × 化学信息学与分子表征 · 124</title></rect>
+<rect class="heat2" x="733" y="518" width="26.00" height="26"><title>有机合成、反应与催化 × 量子化学与电子结构 · 98</title></rect>
+<rect class="heat2" x="761" y="518" width="26.00" height="26"><title>有机合成、反应与催化 × 材料化学与晶体学 · 51</title></rect>
 <rect class="heat1" x="789" y="518" width="26.00" height="26"><title>有机合成、反应与催化 × 分子动力学与统计力学 · 21</title></rect>
-<rect class="heat2" x="817" y="518" width="26.00" height="26"><title>有机合成、反应与催化 × 药物发现与分子对接 · 30</title></rect>
-<rect class="heat2" x="845" y="518" width="26.00" height="26"><title>有机合成、反应与催化 × 化工、热力学与动力学 · 77</title></rect>
-<rect class="heat2" x="873" y="518" width="26.00" height="26"><title>有机合成、反应与催化 × 化学 AI 与机器学习势 · 36</title></rect>
-<rect class="heat2" x="901" y="518" width="26.00" height="26"><title>有机合成、反应与催化 × 化学教学、计算与导航 · 33</title></rect>
-<rect class="heat1" x="929" y="518" width="26.00" height="26"><title>有机合成、反应与催化 × 生化与结构生物学交叉 · 15</title></rect>
-<rect class="heat1" x="957" y="518" width="26.00" height="26"><title>有机合成、反应与催化 × 电化学、电池与能源 · 23</title></rect>
+<rect class="heat2" x="817" y="518" width="26.00" height="26"><title>有机合成、反应与催化 × 药物发现与分子对接 · 31</title></rect>
+<rect class="heat2" x="845" y="518" width="26.00" height="26"><title>有机合成、反应与催化 × 化工、热力学与动力学 · 87</title></rect>
+<rect class="heat2" x="873" y="518" width="26.00" height="26"><title>有机合成、反应与催化 × 化学 AI 与机器学习势 · 50</title></rect>
+<rect class="heat2" x="901" y="518" width="26.00" height="26"><title>有机合成、反应与催化 × 化学教学、计算与导航 · 54</title></rect>
+<rect class="heat1" x="929" y="518" width="26.00" height="26"><title>有机合成、反应与催化 × 生化与结构生物学交叉 · 20</title></rect>
+<rect class="heat1" x="957" y="518" width="26.00" height="26"><title>有机合成、反应与催化 × 电化学、电池与能源 · 24</title></rect>
 <path class="axis" d="M990 523L1006 539" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat1" x="1013" y="518" width="26.00" height="26"><title>有机合成、反应与催化 × 分子可视化与化学绘图 · 22</title></rect>
-<rect class="heat1" x="1041" y="518" width="26.00" height="26"><title>有机合成、反应与催化 × 实验室自动化与数据管理 · 12</title></rect>
+<rect class="heat1" x="1013" y="518" width="26.00" height="26"><title>有机合成、反应与催化 × 分子可视化与化学绘图 · 24</title></rect>
+<rect class="heat1" x="1041" y="518" width="26.00" height="26"><title>有机合成、反应与催化 × 实验室自动化与数据管理 · 16</title></rect>
 <text class="muted" x="32" y="564" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">13</text>
 <text class="ink" x="66" y="565" font-size="16.5" text-anchor="start">分子可视化与化学绘图</text>
-<rect class="bar" x="299" y="553" width="17.47" height="12"><title>分子可视化与化学绘图</title></rect>
-<text class="ink" x="555" y="565" font-size="17" text-anchor="end" font-weight="600">864</text>
-<text class="muted" x="644" y="565" font-size="16" text-anchor="end">2.7%</text>
+<rect class="bar" x="299" y="553" width="21.27" height="12"><title>分子可视化与化学绘图</title></rect>
+<text class="ink" x="555" y="565" font-size="17" text-anchor="end" font-weight="600">935</text>
+<text class="muted" x="644" y="565" font-size="16" text-anchor="end">3.1%</text>
 <text class="muted" x="1026" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">13</text>
-<rect class="heat3" x="677" y="546" width="26.00" height="26"><title>分子可视化与化学绘图 × 化学信息学与分子表征 · 220</title></rect>
-<rect class="heat2" x="705" y="546" width="26.00" height="26"><title>分子可视化与化学绘图 × 波谱光谱与分析化学 · 91</title></rect>
-<rect class="heat3" x="733" y="546" width="26.00" height="26"><title>分子可视化与化学绘图 × 量子化学与电子结构 · 121</title></rect>
-<rect class="heat3" x="761" y="546" width="26.00" height="26"><title>分子可视化与化学绘图 × 材料化学与晶体学 · 135</title></rect>
-<rect class="heat3" x="789" y="546" width="26.00" height="26"><title>分子可视化与化学绘图 × 分子动力学与统计力学 · 132</title></rect>
+<rect class="heat2" x="677" y="546" width="26.00" height="26"><title>分子可视化与化学绘图 × 波谱光谱与分析化学 · 97</title></rect>
+<rect class="heat3" x="705" y="546" width="26.00" height="26"><title>分子可视化与化学绘图 × 化学信息学与分子表征 · 216</title></rect>
+<rect class="heat3" x="733" y="546" width="26.00" height="26"><title>分子可视化与化学绘图 × 量子化学与电子结构 · 120</title></rect>
+<rect class="heat3" x="761" y="546" width="26.00" height="26"><title>分子可视化与化学绘图 × 材料化学与晶体学 · 137</title></rect>
+<rect class="heat3" x="789" y="546" width="26.00" height="26"><title>分子可视化与化学绘图 × 分子动力学与统计力学 · 134</title></rect>
 <rect class="heat2" x="817" y="546" width="26.00" height="26"><title>分子可视化与化学绘图 × 药物发现与分子对接 · 87</title></rect>
-<rect class="heat1" x="845" y="546" width="26.00" height="26"><title>分子可视化与化学绘图 × 化工、热力学与动力学 · 3</title></rect>
-<rect class="heat1" x="873" y="546" width="26.00" height="26"><title>分子可视化与化学绘图 × 化学 AI 与机器学习势 · 13</title></rect>
-<rect class="heat1" x="901" y="546" width="26.00" height="26"><title>分子可视化与化学绘图 × 化学教学、计算与导航 · 22</title></rect>
-<rect class="heat2" x="929" y="546" width="26.00" height="26"><title>分子可视化与化学绘图 × 生化与结构生物学交叉 · 52</title></rect>
-<rect class="heat1" x="957" y="546" width="26.00" height="26"><title>分子可视化与化学绘图 × 电化学、电池与能源 · 9</title></rect>
-<rect class="heat1" x="985" y="546" width="26.00" height="26"><title>分子可视化与化学绘图 × 有机合成、反应与催化 · 22</title></rect>
+<rect class="heat1" x="845" y="546" width="26.00" height="26"><title>分子可视化与化学绘图 × 化工、热力学与动力学 · 4</title></rect>
+<rect class="heat1" x="873" y="546" width="26.00" height="26"><title>分子可视化与化学绘图 × 化学 AI 与机器学习势 · 18</title></rect>
+<rect class="heat2" x="901" y="546" width="26.00" height="26"><title>分子可视化与化学绘图 × 化学教学、计算与导航 · 34</title></rect>
+<rect class="heat2" x="929" y="546" width="26.00" height="26"><title>分子可视化与化学绘图 × 生化与结构生物学交叉 · 58</title></rect>
+<rect class="heat1" x="957" y="546" width="26.00" height="26"><title>分子可视化与化学绘图 × 电化学、电池与能源 · 10</title></rect>
+<rect class="heat1" x="985" y="546" width="26.00" height="26"><title>分子可视化与化学绘图 × 有机合成、反应与催化 · 24</title></rect>
 <path class="axis" d="M1018 551L1034 567" fill="none" stroke="currentColor" stroke-width="1.4"/>
 <rect class="heat1" x="1041" y="546" width="26.00" height="26"><title>分子可视化与化学绘图 × 实验室自动化与数据管理 · 5</title></rect>
 <text class="muted" x="32" y="592" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">14</text>
 <text class="ink" x="66" y="593" font-size="16.5" text-anchor="start">实验室自动化与数据管理</text>
-<rect class="bar" x="299" y="581" width="14.34" height="12"><title>实验室自动化与数据管理</title></rect>
-<text class="ink" x="555" y="593" font-size="17" text-anchor="end" font-weight="600">709</text>
-<text class="muted" x="644" y="593" font-size="16" text-anchor="end">2.2%</text>
+<rect class="bar" x="299" y="581" width="18.63" height="12"><title>实验室自动化与数据管理</title></rect>
+<text class="ink" x="555" y="593" font-size="17" text-anchor="end" font-weight="600">819</text>
+<text class="muted" x="644" y="593" font-size="16" text-anchor="end">2.7%</text>
 <text class="muted" x="1054" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">14</text>
-<rect class="heat2" x="677" y="574" width="26.00" height="26"><title>实验室自动化与数据管理 × 化学信息学与分子表征 · 41</title></rect>
-<rect class="heat2" x="705" y="574" width="26.00" height="26"><title>实验室自动化与数据管理 × 波谱光谱与分析化学 · 40</title></rect>
-<rect class="heat1" x="733" y="574" width="26.00" height="26"><title>实验室自动化与数据管理 × 量子化学与电子结构 · 18</title></rect>
-<rect class="heat2" x="761" y="574" width="26.00" height="26"><title>实验室自动化与数据管理 × 材料化学与晶体学 · 50</title></rect>
-<rect class="heat1" x="789" y="574" width="26.00" height="26"><title>实验室自动化与数据管理 × 分子动力学与统计力学 · 9</title></rect>
-<rect class="heat1" x="817" y="574" width="26.00" height="26"><title>实验室自动化与数据管理 × 药物发现与分子对接 · 9</title></rect>
-<rect class="heat1" x="845" y="574" width="26.00" height="26"><title>实验室自动化与数据管理 × 化工、热力学与动力学 · 12</title></rect>
-<rect class="heat1" x="873" y="574" width="26.00" height="26"><title>实验室自动化与数据管理 × 化学 AI 与机器学习势 · 9</title></rect>
-<rect class="heat1" x="901" y="574" width="26.00" height="26"><title>实验室自动化与数据管理 × 化学教学、计算与导航 · 12</title></rect>
-<rect class="heat1" x="929" y="574" width="26.00" height="26"><title>实验室自动化与数据管理 × 生化与结构生物学交叉 · 5</title></rect>
-<rect class="heat1" x="957" y="574" width="26.00" height="26"><title>实验室自动化与数据管理 × 电化学、电池与能源 · 15</title></rect>
-<rect class="heat1" x="985" y="574" width="26.00" height="26"><title>实验室自动化与数据管理 × 有机合成、反应与催化 · 12</title></rect>
+<rect class="heat2" x="677" y="574" width="26.00" height="26"><title>实验室自动化与数据管理 × 波谱光谱与分析化学 · 49</title></rect>
+<rect class="heat2" x="705" y="574" width="26.00" height="26"><title>实验室自动化与数据管理 × 化学信息学与分子表征 · 42</title></rect>
+<rect class="heat1" x="733" y="574" width="26.00" height="26"><title>实验室自动化与数据管理 × 量子化学与电子结构 · 16</title></rect>
+<rect class="heat2" x="761" y="574" width="26.00" height="26"><title>实验室自动化与数据管理 × 材料化学与晶体学 · 53</title></rect>
+<rect class="heat1" x="789" y="574" width="26.00" height="26"><title>实验室自动化与数据管理 × 分子动力学与统计力学 · 11</title></rect>
+<rect class="heat1" x="817" y="574" width="26.00" height="26"><title>实验室自动化与数据管理 × 药物发现与分子对接 · 15</title></rect>
+<rect class="heat1" x="845" y="574" width="26.00" height="26"><title>实验室自动化与数据管理 × 化工、热力学与动力学 · 17</title></rect>
+<rect class="heat1" x="873" y="574" width="26.00" height="26"><title>实验室自动化与数据管理 × 化学 AI 与机器学习势 · 18</title></rect>
+<rect class="heat1" x="901" y="574" width="26.00" height="26"><title>实验室自动化与数据管理 × 化学教学、计算与导航 · 20</title></rect>
+<rect class="heat1" x="929" y="574" width="26.00" height="26"><title>实验室自动化与数据管理 × 生化与结构生物学交叉 · 9</title></rect>
+<rect class="heat1" x="957" y="574" width="26.00" height="26"><title>实验室自动化与数据管理 × 电化学、电池与能源 · 16</title></rect>
+<rect class="heat1" x="985" y="574" width="26.00" height="26"><title>实验室自动化与数据管理 × 有机合成、反应与催化 · 16</title></rect>
 <rect class="heat1" x="1013" y="574" width="26.00" height="26"><title>实验室自动化与数据管理 × 分子可视化与化学绘图 · 5</title></rect>
 <path class="axis" d="M1046 579L1062 595" fill="none" stroke="currentColor" stroke-width="1.4"/>
 <path class="rule" d="M32 620L1068 620" fill="none" stroke="currentColor" stroke-width="1"/>
@@ -314,5 +314,5 @@
 <text class="muted" x="474" y="651" font-size="15" text-anchor="start">250–499</text>
 <rect class="heat5" x="560" y="637" width="16.00" height="16"></rect>
 <text class="muted" x="583" y="651" font-size="15" text-anchor="start">≥500</text>
-<text class="accent" x="676" y="651" font-size="16" text-anchor="start" font-weight="600">最大交集 · 01 × 06 · 1,147 条</text>
+<text class="accent" x="676" y="651" font-size="16" text-anchor="start" font-weight="600">最大交集 · 02 × 06 · 1,136 条</text>
 </svg>

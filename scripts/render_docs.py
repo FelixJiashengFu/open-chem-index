@@ -79,6 +79,12 @@ def compute_doc_stats() -> dict[str, str]:
     ng_seeds = json.loads((DATA_DIR / "non_github_seeds.json").read_text(encoding="utf-8"))
     sources_cfg = json.loads((DATA_DIR / "sources_config.json").read_text(encoding="utf-8"))
     pkg = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+    guides_path = DATA_DIR / "guides.json"
+    guides = json.loads(guides_path.read_text(encoding="utf-8"))["guides"] if guides_path.exists() else []
+    packages_path = PUBLIC_DATA / "packages.json"
+    packages = json.loads(packages_path.read_text(encoding="utf-8")).get("packages", {}) if packages_path.exists() else {}
+    aliases_path = DATA_DIR / "tool_aliases.json"
+    aliases = json.loads(aliases_path.read_text(encoding="utf-8")).get("aliases", {}) if aliases_path.exists() else {}
 
     rows: list[list[Any]] = raw["rows"]
     total = len(rows)
@@ -113,6 +119,12 @@ def compute_doc_stats() -> dict[str, str]:
         "readme_n": str(len(sources_cfg.get("readme_queries", []))),
         "weekly_new": fmt_int(int(meta.get("weekly_new_count", 0))),
         "weekly_rising": fmt_int(int(meta.get("weekly_rising_count", 0))),
+        "guides_n": str(len(guides)),
+        "guide_tools_n": str(len({s["tool"].lower() for g in guides for s in g["steps"]})),
+        "folded_cards_n": fmt_int(len(packages)),
+        "folded_listings_n": fmt_int(sum(len(v) for v in packages.values())),
+        "aliases_n": str(len(aliases)),
+        "methodology_checks_n": "21",
     }
 
     # Platform partition

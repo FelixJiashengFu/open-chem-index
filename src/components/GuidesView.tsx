@@ -170,9 +170,9 @@ export function GuidesView({
             return (
               <li
                 key={step.tool}
-                className="repo-card p-4 sm:p-5 rounded-2xl border grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 min-w-0"
+                className="repo-card p-4 sm:p-5 rounded-2xl border grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 sm:gap-x-4 gap-y-2 min-w-0"
               >
-                <div className="row-span-2 flex flex-col items-center gap-1 pt-0.5">
+                <div className="col-start-1 row-start-1 row-span-3 flex flex-col items-center gap-1 pt-0.5">
                   <span
                     className="flex size-7 items-center justify-center rounded-full text-[12px] font-semibold font-mono-num"
                     style={{ backgroundColor: 'var(--accent-primary-soft)', color: 'var(--text-primary)' }}
@@ -181,7 +181,7 @@ export function GuidesView({
                     <span aria-hidden="true">{i + 1}</span>
                   </span>
                 </div>
-                <div className="min-w-0 flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div className="col-start-2 min-w-0 flex flex-wrap items-center gap-x-2 gap-y-1">
                   <span className="eyebrow">{step.stage[lang]}</span>
                   <h3 className="min-w-0 text-[15px] font-semibold tracking-tight">
                     {repo ? (
@@ -206,7 +206,7 @@ export function GuidesView({
                     />
                   )}
                 </div>
-                <div className="min-w-0 space-y-1">
+                <div className="col-start-2 min-w-0 space-y-1">
                   <Bi
                     text={step.why}
                     lang={lang}
@@ -215,7 +215,7 @@ export function GuidesView({
                     secondaryClassName="text-xs leading-relaxed"
                   />
                 </div>
-                <div className="min-w-0 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] font-mono-num" style={{ color: 'var(--text-muted)' }}>
+                <div className="col-start-2 min-w-0 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] font-mono-num" style={{ color: 'var(--text-muted)' }}>
                   {repo ? (
                     <>
                       {showMetric && <MetricCounter metric={repo.metric} value={repo.stars} lang={lang} display="glyph" />}

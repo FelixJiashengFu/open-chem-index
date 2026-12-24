@@ -11,7 +11,7 @@
   <a href="https://felixjiashengfu.github.io/open-chem-index/"><img alt="在线图谱 {{total}} 工具" src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E5%9B%BE%E8%B0%B1-{{total_url}}%20%E5%B7%A5%E5%85%B7-0284c7?style=flat-square"></a>
   <a href="#生态全景13-大代码与科研平台"><img alt="13 大平台 27 通道" src="https://img.shields.io/badge/%E8%A6%86%E7%9B%96%E5%B9%B3%E5%8F%B0-13%20%C2%B7%2027%20%E9%80%9A%E9%81%93-0f766e?style=flat-square"></a>
   <a href="#14-大化学学科覆盖全景"><img alt="14 学科 62 子方向" src="https://img.shields.io/badge/%E5%8C%96%E5%AD%A6%E5%AD%A6%E7%A7%91-14%20%C2%B7%2062%20%E5%AD%90%E6%96%B9%E5%90%91-ea580c?style=flat-square"></a>
-  <a href="docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md"><img alt="20 项数理核验" src="https://img.shields.io/badge/%E6%95%B0%E7%90%86%E6%A0%B8%E9%AA%8C-20%20%E9%A1%B9%E9%80%9A%E8%BF%87-15803d?style=flat-square"></a>
+  <a href="docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md"><img alt="{{methodology_checks_n}} 项数理核验" src="https://img.shields.io/badge/%E6%95%B0%E7%90%86%E6%A0%B8%E9%AA%8C-{{methodology_checks_n}}%20%E9%A1%B9%E9%80%9A%E8%BF%87-15803d?style=flat-square"></a>
   <a href=".github/workflows/ci.yml"><img alt="CI 自动化验证" src="https://img.shields.io/badge/CI-Python%20%2B%20MathJax%20%2B%20Vite-2563eb?style=flat-square"></a>
   <a href="LICENSE"><img alt="MIT 开源协议" src="https://img.shields.io/badge/%E5%8D%8F%E8%AE%AE-MIT-4f46e5?style=flat-square"></a>
 </p>
@@ -55,14 +55,15 @@
 | 使用场景 | 入口路径 | 核心能力 |
 |---|---|---|
 | **在线检索与多维筛选 {{total}} 个工具** | [**Live Web Atlas**](https://felixjiashengfu.github.io/open-chem-index/)（[`src/`](src/)） | 毫秒级结构化检索（`lang:`、`license:`、`stars:>`、`-排除` 与 40 组中英同义词）、14 学科/13 平台筛选、数据卫生度与 Lorenz 洞察、CSV/JSON 导出 |
-| **研读 8 章数理与架构专题白皮书** | [`docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md`](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md) | 从 27 位溯源掩码、Gini $`G={{gini}}`$ 到 $`s^\star=2{,}153\star`$ 对数饱和拐点推导 + 20 项核验 |
+| **从任务出发，而不是从关键词出发** | [**任务指南**](https://felixjiashengfu.github.io/open-chem-index/?tab=guides) · [`data/guides.json`](data/guides.json) | {{guides_n}} 条中英双语精选路线（分子 DFT、分子动力学、自由能、机器学习势、分子对接、NMR、代谢组学、XRD、电池、MOF、实验室自动化…），串起 {{guide_tools_n}} 个工具，并写明每个工具为什么在这里 |
+| **研读 8 章数理与架构专题白皮书** | [`docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md`](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md) | 从 27 位溯源掩码、Gini $`G={{gini}}`$ 到 $`s^\star=2{,}153\star`$ 对数饱和拐点推导 + {{methodology_checks_n}} 项核验 |
 | **编程直接读取紧凑压缩索引** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | {{fields_n}} 列位掩码编码（`{{compression}}×` 压缩比）+ {{desc_zh_n}} 条精编中文简介 [`desc_zh.json`](public/data/desc_zh.json) |
 | **推荐新工具或本地运行增量刷新** | [推荐收录表单](https://github.com/FelixJiashengFu/open-chem-index/issues/new?template=submit-repo.yml) · [`scripts/sync_refresh.py`](scripts/sync_refresh.py) | 支持全 13 大平台提交与 GraphQL 批量实时刷新 |
 
 三条核心工程准则：
 
 1. **严苛的抗陷阱负向守卫**：所有候选项目均需通过 [`score_chemistry_relevance`](scripts/taxonomy.py#L586) 词边界陷阱正则与上下文守卫（拦截 `Polymer.js`、`NMR` 加密代币、系统 `battery` 挂件、音频 `DFT`/`FFT`、`Flask`、`OrcaSlicer`、`XNALara .xps`、`rietveld` 代码审查、`sans` 字体与取证、`xtb` 外汇接口，同时保证纯化学组织项目优先豁免），并由单元测试与自动化门禁强制守护。
-2. **跨平台同态零重复去重**：当 Conda、PyPI、CRAN、Zenodo、bio.tools 或 OpenAlex 记录与已收录项目共享 GitHub slug、DOI 或非泛化官方主页时，[`merge_all_platforms.py`](scripts/merge_all_platforms.py) 将其通道位掩码、经 [`normalizers.py`](scripts/normalizers.py) 规范化的协议/安装命令与同行评议标记并入主卡片，确保全库 {{total}} 条记录的 `full_name` **零重复**。
+2. **跨平台同态零重复去重**：当 Conda、PyPI、CRAN、Zenodo、bio.tools 或 OpenAlex 记录与已收录项目共享 GitHub slug、DOI 或非泛化官方主页时，[`merge_all_platforms.py`](scripts/merge_all_platforms.py) 将其通道位掩码、经 [`normalizers.py`](scripts/normalizers.py) 规范化的协议/安装命令与同行评议标记并入主卡片。完全没有链接的登记条目，由 [`catalog_consolidate.py`](scripts/catalog_consolidate.py) 仅在同名之外另有证据（描述用词、所有者、人工核对的 [`tool_aliases.json`](data/tool_aliases.json)）时合并，于是 {{folded_cards_n}} 张工具卡片在 [`packages.json`](public/data/packages.json) 中列出 {{folded_listings_n}} 个发布渠道，而不再重复出现，确保**一个工具一张卡片**、全库 {{total}} 条记录的 `full_name` **零重复**。
 3. **全库分区守恒与确定性输出**：平台、编程语言与开源协议统计总和严格等于 $`{{total_tex}}`$；[`scripts/gen_visuals.py`](scripts/gen_visuals.py) 在重复运行间输出字节级完全一致的 XML 矢量图。
 
 ---
@@ -124,7 +125,7 @@
 
 ## 数理模型与核心算法
 
-> **完整 8 章专题推导白皮书**：[**`docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md`**](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md) 详述了 27 位溯源掩码、跨平台质量函数、长尾 Lorenz 浓度与客户端位运算检索的完整推导，并由 [`scripts/verify_methodology.py`](scripts/verify_methodology.py) 执行 **20 项自动化校验**。
+> **完整 8 章专题推导白皮书**：[**`docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md`**](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md) 详述了 27 位溯源掩码、跨平台质量函数、长尾 Lorenz 浓度与客户端位运算检索的完整推导，并由 [`scripts/verify_methodology.py`](scripts/verify_methodology.py) 执行 **{{methodology_checks_n}} 项自动化校验**。
 
 <div align="center">
 <img src="docs/assets/analytics-math-panels.zh.svg" width="920" alt="GitHub 星标的洛伦兹曲线（基尼系数 {{gini}}）、发现渠道、影响力和时效得分。前 1% 的仓库占全部星标的 {{top1_pct}}%。">
@@ -171,7 +172,9 @@ G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = {{gini
 | [`scripts/taxonomy.py`](scripts/taxonomy.py) | 14 大化学学科、62 个子方向、13 平台、27 条通道、负向陷阱守卫与质量评分模型 |
 | [`scripts/crawl_*.py`](scripts/) · [`sync_refresh.py`](scripts/) | GitHub 7 通道爬虫、GitLab/Bitbucket/包仓库爬虫、`crawl_ecosystems_ext.py`（PyPI/Julia/MATLAB/DebiChem/Spack）、学术归档爬虫及增量刷新 |
 | [`scripts/merge_all_platforms.py`](scripts/merge_all_platforms.py) · [`normalizers.py`](scripts/normalizers.py) | 跨平台 Slug/DOI/主页等价去重、SPDX/语言/URL 归一化、全库重分类与 21 列 JSON 构建 |
-| [`scripts/verify_catalog.py`](scripts/verify_catalog.py) · [`verify_methodology.py`](scripts/verify_methodology.py) | 多平台卫生度与准入门禁 + 20 项数理、守恒律、Gini 与种子覆盖率核验套件 |
+| [`scripts/catalog_consolidate.py`](scripts/catalog_consolidate.py) · [`data/tool_aliases.json`](data/tool_aliases.json) | 一个工具一张卡片：把各登记平台的条目并入 `packages.json`，剔除同名异物（Dell XPS、Orca Slicer、Ansible Molecule）、冒充商业软件的“安装包”仓库、非官方副本，以及仅在元数据里声称属于某仓库的 npm 包 |
+| [`data/guides.json`](data/guides.json) | {{guides_n}} 条中英双语任务指南（“任务指南”页），单元测试确保每个工具都在目录中 |
+| [`scripts/verify_catalog.py`](scripts/verify_catalog.py) · [`verify_methodology.py`](scripts/verify_methodology.py) | 多平台卫生度与准入门禁 + {{methodology_checks_n}} 项数理、守恒律、Gini 与种子覆盖率核验套件 |
 | [`scripts/gen_visuals.py`](scripts/gen_visuals.py) · [`check_math.mjs`](scripts/check_math.mjs) | 纯 Python 确定性中英双语 SVG 生成器（`docs/assets/`）与 MathJax/链接核查器 |
 | [`data/`](data/) · [`public/data/`](public/data/) | {{seeds_gh_n}} 条 GitHub 种子、{{seeds_ngh_n}} 条非 GitHub 种子、{{topics_n}} 严格主题、`repos.json`（`{{repos_mb}} MB`）、`desc_zh.json`（`{{desc_zh_n}}` 条精编中文） |
 | [`src/`](src/) | React 19 + TypeScript + Tailwind v4 在线图谱（内置目录可靠度与卫生度遥测、Lorenz / 协议分析、结构化算子与双语同义词检索 6.24 ms 均值）；搜索框与切换控件采用 [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass) 的 WebGL2 液态玻璃组件（MIT，见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)） |
@@ -200,6 +203,12 @@ python3 scripts/verify_catalog.py
 python3 scripts/verify_methodology.py
 python3 scripts/gen_visuals.py
 python3 scripts/render_docs.py   # 按新目录重新渲染 README 与白皮书中的全部数字
+```
+
+修改合并规则、别名或种子之后，可在不重新爬取的前提下对已发布快照重新应用（保留原同步日期）：
+
+```bash
+python3 -u scripts/merge_all_platforms.py --rebuild
 ```
 
 ### 使用 Python 直接解析 `public/data/repos.json`
@@ -231,7 +240,7 @@ python3 -m unittest discover -s scripts/tests -v
 # 2. 多平台目录完整性与基准库门禁
 python3 scripts/verify_catalog.py
 
-# 3. 20 项数理方程、分区守恒、Gini 与种子覆盖全量校验
+# 3. {{methodology_checks_n}} 项数理方程、分区守恒、Gini 与种子覆盖全量校验
 python3 scripts/verify_methodology.py
 
 # 3b. README 中的每个数字都由 docs/templates/*.tpl + public/data 渲染生成

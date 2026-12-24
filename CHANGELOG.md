@@ -2,6 +2,36 @@
 
 All notable releases and catalog milestones of **OpenChemIndex** are documented here.
 
+## [v2.4.0] — 2026-12-23
+
+### Task guides
+- New **Guides** tab: 26 curated routes in Chinese and English, from "I want to optimise a molecule" or "I want to dock ligands" to NMR elucidation, LC-MS metabolomics, proteomics, X-ray diffraction, Raman/XPS/XAS, reaction mechanisms, batteries, MOFs, process simulation, lab automation, lab notebooks, visualisation, protein design, crystal generation and learning resources. Each step names a catalog tool, its stage and why it is there; some guides add a caution (a docking score is not a binding free energy). Guides load as their own chunk, can be filtered, and are linkable (`?guide=docking`). `scripts/tests/test_guides.py` checks the schema and that all 173 references are in the catalog; the weekly gate only warns, so an upstream rename cannot stop the sync.
+
+### One card per tool
+- `scripts/catalog_consolidate.py`, run inside every merge, folds registry listings that carry no link (conda-forge, Bioconda, PyPI, Debian, Spack, bio.tools, Galaxy, JuliaHub, MATLAB File Exchange, SourceForge, Maven) into the tool they package, on evidence beyond an equal name, plus 84 curated pairs in `data/tool_aliases.json`. 466 tool cards now list their other channels in the new `public/data/packages.json`, shown in the detail drawer under "Also published on" with copyable install commands.
+- Removed records that are not chemistry tools at all: 332 Orca homonyms (slicer, screen reader, IDE), 177 unrelated repositories of mixed organisations, 113 Hugging Face accounts matched only by name, 68 company API profiles, 67 Dell XPS laptop configs, 57 re-quantised model uploads, 46 organisation plumbing repos, 44 personal profile pages, 41 ARK: Survival projects, 13 threat-intelligence CIF tools, 11 TopSpin game cheats, 9 Ansible Molecule / Ab Initio ETL repos and one torrent client; 216 unofficial copies (about 128 OpenMolcas forks), 84 checkpoints of one model family and 261 Maven modules folded.
+- **12 fake installers of commercial software removed** (Gaussian 16, Schrödinger Maestro, TopSpin, Discovery Studio, MOE, Proteome Discoverer, Geneious, SnapGene, GROMACS, ChimeraX … with bought stars, no forks and "-pc / -demo / portable" topics). The rule blocks new ones.
+- 3,100+ records without a subfield got one from a second, broader vocabulary that never changes records that already had one.
+- `merge_all_platforms.py --rebuild` re-applies the rules to the published snapshot without a new crawl and keeps its sync date; two runs are byte-identical.
+- The catalog is smaller (32,157 → 30,079 cards) because duplicates and noise left, not tools: the gate now asks for ≥ 25,000.
+
+### More tools
+- 114 flagship repositories added as seeds, each checked to exist (CGCNN, CDVAE, DiffCSP, RFdiffusion, ColabFold, ESM, BindCraft, OpenFold, fpocket, Dioptas, NMRFx, Retro*, EDBO+, bluesky, PyMeasure, JDFTx, ccpy, n2p2, pmx, Pyomo, e3nn, i-PI, quimb, ABACUS, Mantid, SasView …), with a Chinese summary each (1,153 curated summaries in total). Six moved repositories use their new names (McCode, FAIRMD lipids, NOMAD, AtomGPT, pair_nequip_allegro, ac-dev-lab). Seeds newer than the snapshot count as pending until the next crawl.
+
+### Web atlas
+- Share a tool: the drawer copies a `?repo=owner/name` link, and opening such a link opens the drawer.
+- The drawer lists the guides that recommend the tool.
+- The build writes `feed.xml` (Atom feed of the week's additions), `sitemap.xml` and `robots.txt`.
+- Four view tabs fit a 360 px phone.
+- 19 of the 24 open automated pull requests merged after review: faster progressive loading (`repos_top.json` first), WCAG AA contrast tokens, accessible charts, focus handling, lang attributes and other fixes. Five were left out because they rewrite the vendored glass engine, remove the `/` shortcut, change the visual design wholesale or duplicate other work.
+
+### Fixes
+- **RDKit's install command was `npm install debugdebug`**: an npm package can name any repository in its metadata. Such claims are now kept only when the package is published under the owner's scope or its name matches the repository; the catalog gate fails if one slips through.
+- Numbers from bio.tools and OpenAlex merged into CRAN/Bioconductor, Conda and similar cards are now labelled as citations, not stars (Bioc:mzR).
+- `?sort=citations` is kept on reload.
+- The insights panel's "valid homepage" share used a looser URL check in the browser than in the build (37.4600 % vs 37.4631 %).
+- The drawer renders inline on the server so the language and injection checks run against it.
+
 ## [v2.3.0] — 2026-12-17
 
 ### Fixes

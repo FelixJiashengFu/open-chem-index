@@ -11,7 +11,7 @@
   <a href="https://felixjiashengfu.github.io/open-chem-index/"><img alt="Live Web Atlas" src="https://img.shields.io/badge/live%20atlas-{{total_url}}%20tools-0284c7?style=flat-square"></a>
   <a href="#ecosystem-panorama-13-platforms"><img alt="13 platforms 27 channels" src="https://img.shields.io/badge/platforms-13%20%C2%B7%2027%20channels-0f766e?style=flat-square"></a>
   <a href="#14-chemistry-domains-coverage"><img alt="14 domains 62 subcategories" src="https://img.shields.io/badge/domains-14%20%C2%B7%2062%20subs-ea580c?style=flat-square"></a>
-  <a href="docs/METHODOLOGY_AND_ARCHITECTURE.md"><img alt="20 methodology checks" src="https://img.shields.io/badge/methodology-20%20checks-15803d?style=flat-square"></a>
+  <a href="docs/METHODOLOGY_AND_ARCHITECTURE.md"><img alt="{{methodology_checks_n}} methodology checks" src="https://img.shields.io/badge/methodology-{{methodology_checks_n}}%20checks-15803d?style=flat-square"></a>
   <a href=".github/workflows/ci.yml"><img alt="CI python math frontend" src="https://img.shields.io/badge/CI-python%20%2B%20math%20%2B%20vite-2563eb?style=flat-square"></a>
   <a href="LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-4f46e5?style=flat-square"></a>
 </p>
@@ -55,14 +55,15 @@ Core chemistry software does not live solely under GitHub's `chemistry` topic. E
 | What you want to do | Entry point | What it gives you |
 |---|---|---|
 | **Explore & filter all {{total}} tools interactively** | [**Live Web Atlas**](https://felixjiashengfu.github.io/open-chem-index/) (`src/`) | Sub-60ms search (`lang:`, `license:`, `stars:>`, `-negation`, 40 ZH↔EN synonym groups), 14 domains, 13 platforms, Reliability/Lorenz analytics, CSV/JSON export |
-| **Read the 8-chapter math & architecture monograph** | [`docs/METHODOLOGY_AND_ARCHITECTURE.md`](docs/METHODOLOGY_AND_ARCHITECTURE.md) | Derivations from 27-bit provenance & Gini $`G={{gini}}`$ to $`s^\star=2{,}153\star`$ saturation + 20 checks |
+| **Start from a task, not a keyword** | [**Guides tab**](https://felixjiashengfu.github.io/open-chem-index/?tab=guides) · [`data/guides.json`](data/guides.json) | {{guides_n}} curated bilingual routes (molecular DFT, MD, free energy, ML potentials, docking, NMR, metabolomics, XRD, batteries, MOFs, lab automation …) through {{guide_tools_n}} tools, each with the reason it is there |
+| **Read the 8-chapter math & architecture monograph** | [`docs/METHODOLOGY_AND_ARCHITECTURE.md`](docs/METHODOLOGY_AND_ARCHITECTURE.md) | Derivations from 27-bit provenance & Gini $`G={{gini}}`$ to $`s^\star=2{,}153\star`$ saturation + {{methodology_checks_n}} checks |
 | **Query the compact index programmatically** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | {{fields_n}}-column dictionary/bitmask schema (`{{compression}}×` compression) + {{desc_zh_n}} curated [`desc_zh.json`](public/data/desc_zh.json) summaries |
 | **Submit a missing chemistry tool or run local sync** | [Submit Issue](https://github.com/FelixJiashengFu/open-chem-index/issues/new?template=submit-repo.yml) · [`scripts/sync_refresh.py`](scripts/sync_refresh.py) | Multi-platform submission across all 13 forges/registries + batched GraphQL live refresh |
 
 Three strict engineering guarantees:
 
 1. **Zero silent trap leaks**: Every candidate passes [`score_chemistry_relevance`](scripts/taxonomy.py#L586) with negative boundary guards (`polymer` webcomponents, `NMR` Numeraire crypto, OS `battery` widgets, audio `DFT`/`FFT`, `Flask`, `Ansible Molecule`, `OrcaSlicer`, `XNALara .xps`, `rietveld` code review, `sans` fonts/forensics, `xtb` broker APIs) with pure-chemistry org precedence, verified by unit tests and catalog gates.
-2. **Cross-platform deduplication homomorphism**: When Conda, PyPI, CRAN, Zenodo, bio.tools, or OpenAlex records share an extracted GitHub slug, DOI, or non-generic homepage URL, `merge_all_platforms.py` folds their provenance bits, normalized licenses (`normalizers.py`), install commands, and peer-review tags directly into the canonical card—yielding **zero duplicate `full_name` keys** across all {{total}} entries.
+2. **Cross-platform deduplication homomorphism**: When Conda, PyPI, CRAN, Zenodo, bio.tools, or OpenAlex records share an extracted GitHub slug, DOI, or non-generic homepage URL, `merge_all_platforms.py` folds their provenance bits, normalized licenses (`normalizers.py`), install commands, and peer-review tags directly into the canonical card. Listings that carry no link at all are folded by [`catalog_consolidate.py`](scripts/catalog_consolidate.py) only on evidence beyond an equal name (shared description words, owner, curated [`tool_aliases.json`](data/tool_aliases.json)), so {{folded_cards_n}} tool cards now list {{folded_listings_n}} registry channels in [`packages.json`](public/data/packages.json) instead of appearing several times—yielding **one card per tool and zero duplicate `full_name` keys** across all {{total}} entries.
 3. **Full conservation & determinism**: Platform, language, and license partitions sum strictly to $`{{total_tex}}`$; `scripts/gen_visuals.py` emits byte-identical XML-verified SVG figures on every run.
 
 ---
@@ -171,7 +172,9 @@ Every record packs a 27-bit source mask $`\sigma_i`$: **{{ch1}} entries (`{{ch1_
 | [`scripts/taxonomy.py`](scripts/taxonomy.py) | 14 domains, 62 subcategories, 13 platforms, 27 sources, trap guards & quality scoring |
 | [`scripts/crawl_*.py`](scripts/) · [`sync_refresh.py`](scripts/) | GitHub 7-channel crawler, GitLab/Bitbucket/pkg crawlers, `crawl_ecosystems_ext.py` (PyPI/Julia/MATLAB/DebiChem/Spack), science/AI crawlers & GraphQL live refresh |
 | [`scripts/merge_all_platforms.py`](scripts/merge_all_platforms.py) · [`normalizers.py`](scripts/normalizers.py) | Cross-platform slug/DOI/homepage deduplication, SPDX/language/URL normalization & 21-column JSON builder |
-| [`scripts/verify_catalog.py`](scripts/verify_catalog.py) · [`verify_methodology.py`](scripts/verify_methodology.py) | Strict schema/hygiene/benchmark gate + 20-check mathematical, conservation & empirical verification suite |
+| [`scripts/catalog_consolidate.py`](scripts/catalog_consolidate.py) · [`data/tool_aliases.json`](data/tool_aliases.json) | One card per tool: folds registry listings into `packages.json`, drops homonyms (Dell XPS, Orca Slicer, Ansible Molecule), fake software installers, unofficial copies and npm packages that only claim a repository |
+| [`data/guides.json`](data/guides.json) | {{guides_n}} curated bilingual task guides for the Guides tab; unit tests check that every tool is in the catalog |
+| [`scripts/verify_catalog.py`](scripts/verify_catalog.py) · [`verify_methodology.py`](scripts/verify_methodology.py) | Strict schema/hygiene/benchmark gate + {{methodology_checks_n}}-check mathematical, conservation & empirical verification suite |
 | [`scripts/gen_visuals.py`](scripts/gen_visuals.py) · [`check_math.mjs`](scripts/check_math.mjs) | Pure-Python deterministic EN/ZH SVG figure generator (`docs/assets/`) & MathJax/link linter |
 | [`data/`](data/) · [`public/data/`](public/data/) | {{seeds_gh_n}} GitHub seeds, {{seeds_ngh_n}} non-GitHub seeds, {{topics_n}} strict topics, `repos.json` (`{{repos_mb}} MB`), `meta.json`, `desc_zh.json` (`{{desc_zh_n}}` curated ZH) |
 | [`src/`](src/) | React 19 + TypeScript + Tailwind v4 web atlas (`InsightsView` reliability/hygiene, Lorenz & license analytics, structured operator & ZH↔EN synonym search `6.24 ms` avg); WebGL2 glass controls from [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass) (MIT, [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)) |
@@ -200,6 +203,12 @@ python3 scripts/verify_catalog.py
 python3 scripts/verify_methodology.py
 python3 scripts/gen_visuals.py
 python3 scripts/render_docs.py   # re-render README & methodology numbers from the new catalog
+```
+
+After changing merge rules, aliases or seeds, re-apply them to the published snapshot without a new crawl (keeps its sync date):
+
+```bash
+python3 -u scripts/merge_all_platforms.py --rebuild
 ```
 
 ### Query `public/data/repos.json` Directly in Python
@@ -231,7 +240,7 @@ python3 -m unittest discover -s scripts/tests -v
 # 2. Catalog integrity & cross-platform benchmark gate
 python3 scripts/verify_catalog.py
 
-# 3. 20-check mathematical, conservation, Gini & seed recall verification
+# 3. {{methodology_checks_n}}-check mathematical, conservation, Gini & seed recall verification
 python3 scripts/verify_methodology.py
 
 # 3b. Every number in this README is rendered from docs/templates/*.tpl + public/data
