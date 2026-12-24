@@ -11,7 +11,9 @@ Thank you for helping make **OpenChemIndex** the most complete, accurate, and ac
 ### 2. Submit Curated Seeds or Bilingual Descriptions via Pull Request
 - **GitHub seeds**: edit [`data/seeds.json`](data/seeds.json) using valid domain and subcategory IDs defined in [`scripts/taxonomy.py`](scripts/taxonomy.py).
 - **Non-GitHub seeds**: edit [`data/non_github_seeds.json`](data/non_github_seeds.json) with a verified live canonical URL and metadata.
-- **Curated Chinese summaries**: add lowercase `full_name` keys (`owner/repo` or `platform:tool`) to [`public/data/desc_zh.json`](public/data/desc_zh.json).
+- **Curated Chinese summaries**: add lowercase `full_name` keys (`owner/repo` or `platform:tool`) to a shard in [`data/zh_shards/`](data/zh_shards/), then run `python3 scripts/merge_zh_shards.py --check-seeds`, which rebuilds [`public/data/desc_zh.json`](public/data/desc_zh.json) and checks that every seed has one.
+- **One tool listed twice**: when a registry listing (conda-forge, bio.tools, Debian …) shows up as its own card, add `"listing full_name": "canonical full_name"` to [`data/tool_aliases.json`](data/tool_aliases.json) and run `python3 -u scripts/merge_all_platforms.py --rebuild`. Equal names alone are never folded automatically, because many chemistry names are shared (SIRIUS, ORCA, TPP).
+- **Task guides**: [`data/guides.json`](data/guides.json) holds the bilingual routes on the Guides tab. A step names a catalog `full_name`, a short stage label and the reason, in Chinese and English; `python3 -m unittest scripts.tests.test_guides` checks the schema and that every tool is in the catalog. Recommend tools for what they do, not by stars.
 
 ### 3. Editing the README or the Methodology Monograph
 - `README.md`, `README.zh-CN.md` and `docs/METHODOLOGY_AND_ARCHITECTURE*.md` are **generated**. Edit their sources in [`docs/templates/`](docs/templates/) instead.
@@ -29,7 +31,7 @@ python3 -m unittest discover -s scripts/tests -v
 # 2. Catalog schema, platform, domain, and trap-guard verification
 python3 scripts/verify_catalog.py
 
-# 3. 20-check mathematical, conservation, and coverage verification
+# 3. 21-check mathematical, conservation, and coverage verification
 python3 scripts/verify_methodology.py
 
 # 4. Deterministic SVG figure generation & XML validation

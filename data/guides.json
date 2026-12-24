@@ -1,0 +1,2421 @@
+{
+  "v": 1,
+  "_comment": "Curated task guides. Every tool must be a full_name in public/data/repos.json; checked by scripts/tests/test_guides.py.",
+  "guides": [
+    {
+      "id": "molecular-qm",
+      "domain": "quantum-chemistry",
+      "title": {
+        "zh": "分子量子化学计算",
+        "en": "Molecular quantum chemistry"
+      },
+      "ask": {
+        "zh": "我想优化一个分子的结构，并计算能量和性质",
+        "en": "I want to optimise a molecule and compute its energy and properties"
+      },
+      "summary": {
+        "zh": "先找构象、再用便宜方法预优化，最后上 DFT 或高精度方法，并把结果读进 Python 分析。",
+        "en": "Find conformers, pre-optimise cheaply, then run DFT or a higher-level method and read the results into Python."
+      },
+      "steps": [
+        {
+          "stage": {
+            "zh": "找构象",
+            "en": "Conformers"
+          },
+          "tool": "crest-lab/crest",
+          "why": {
+            "zh": "用 GFN-xTB 驱动的元动力学搜索低能构象，避免只算了一个偶然的结构。",
+            "en": "Searches low-energy conformers with GFN-xTB-driven metadynamics, so you do not optimise one arbitrary geometry."
+          }
+        },
+        {
+          "stage": {
+            "zh": "预优化",
+            "en": "Pre-optimise"
+          },
+          "tool": "grimme-lab/xtb",
+          "why": {
+            "zh": "半经验 GFN2-xTB，几秒内给出合理的几何结构和能量，适合预筛和大体系。",
+            "en": "Semi-empirical GFN2-xTB gives sensible geometries and energies in seconds; good for pre-screening and large systems."
+          }
+        },
+        {
+          "stage": {
+            "zh": "主计算",
+            "en": "Main calculation"
+          },
+          "tool": "pyscf/pyscf",
+          "why": {
+            "zh": "Python 原生的量子化学库，HF、DFT、MP2、耦合簇都能在脚本里组合和扩展。",
+            "en": "A Python-native quantum chemistry library: HF, DFT, MP2 and coupled cluster can be combined and extended in a script."
+          }
+        },
+        {
+          "stage": {
+            "zh": "主计算",
+            "en": "Main calculation"
+          },
+          "tool": "psi4/psi4",
+          "why": {
+            "zh": "开源从头算程序，SAPT 分子间作用能分解和高精度相关方法是强项。",
+            "en": "Open-source ab initio package, strong in SAPT interaction-energy decomposition and accurate correlated methods."
+          }
+        },
+        {
+          "stage": {
+            "zh": "主计算",
+            "en": "Main calculation"
+          },
+          "tool": "academic:ORCA",
+          "why": {
+            "zh": "功能很全的量子化学程序：DLPNO-CCSD(T)、多参考方法和各类光谱性质；学术用户可免费注册使用，但不开源。",
+            "en": "A very complete package: DLPNO-CCSD(T), multireference methods and many spectroscopic properties. Free for academic users after registration, but not open source."
+          }
+        },
+        {
+          "stage": {
+            "zh": "读结果",
+            "en": "Parse output"
+          },
+          "tool": "cclib/cclib",
+          "why": {
+            "zh": "统一解析 Gaussian、ORCA、Psi4 等程序的输出文件，把能量、轨道和频率读进 Python。",
+            "en": "Parses output from Gaussian, ORCA, Psi4 and others, so energies, orbitals and frequencies land in Python."
+          }
+        },
+        {
+          "stage": {
+            "zh": "波函数分析",
+            "en": "Wavefunction analysis"
+          },
+          "tool": "academic:Multiwfn",
+          "why": {
+            "zh": "波函数分析：AIM 拓扑、ELF、NCI、轨道成分、静电势和光谱绘制。",
+            "en": "Wavefunction analysis: AIM topology, ELF, NCI, orbital composition, electrostatic potential and spectrum plots."
+          }
+        }
+      ],
+      "tip": {
+        "zh": "先用 xTB 预优化再上 DFT 能省下大量机时；论文里写清泛函、基组和色散校正。",
+        "en": "Pre-optimising with xTB before DFT saves a lot of compute; report the functional, basis set and dispersion correction."
+      }
+    },
+    {
+      "id": "periodic-dft",
+      "domain": "materials-crystallography",
+      "title": {
+        "zh": "固体与表面的周期性 DFT",
+        "en": "Periodic DFT for solids and surfaces"
+      },
+      "ask": {
+        "zh": "我想算晶体、表面或缺陷的能带、能量和声子",
+        "en": "I want band structures, energies and phonons of crystals, surfaces or defects"
+      },
+      "summary": {
+        "zh": "用 ASE 或 pymatgen 搭结构和写输入，选一个平面波或混合基程序计算，再做声子和高通量流程。",
+        "en": "Build structures and inputs with ASE or pymatgen, run a plane-wave or mixed-basis code, then add phonons and high-throughput workflows."
+      },
+      "steps": [
+        {
+          "stage": {
+            "zh": "搭结构",
+            "en": "Build"
+          },
+          "tool": "gitlab:ase/ase",
+          "why": {
+            "zh": "原子模拟环境：搭结构、调用几十种计算程序、做优化与 NEB，是很多工作流的胶水层。",
+            "en": "Atomic Simulation Environment: builds structures, drives dozens of codes, runs optimisations and NEB; the glue of many workflows."
+          }
+        },
+        {
+          "stage": {
+            "zh": "搭结构",
+            "en": "Build"
+          },
+          "tool": "materialsproject/pymatgen",
+          "why": {
+            "zh": "读写晶体结构、分析对称性、生成 VASP 与 QE 输入，并能查询 Materials Project 数据。",
+            "en": "Reads and writes structures, analyses symmetry, writes VASP and QE inputs and queries Materials Project data."
+          }
+        },
+        {
+          "stage": {
+            "zh": "计算",
+            "en": "Compute"
+          },
+          "tool": "QEF/q-e",
+          "why": {
+            "zh": "Quantum ESPRESSO：开源平面波赝势 DFT，声子（DFPT）和多种泛函都齐全。",
+            "en": "Quantum ESPRESSO: open-source plane-wave pseudopotential DFT with phonons (DFPT) and many functionals."
+          }
+        },
+        {
+          "stage": {
+            "zh": "计算",
+            "en": "Compute"
+          },
+          "tool": "cp2k/cp2k",
+          "why": {
+            "zh": "高斯与平面波混合基组（GPW），擅长大体系和第一性原理分子动力学。",
+            "en": "Mixed Gaussian and plane-wave basis (GPW); strong for large systems and ab initio molecular dynamics."
+          }
+        },
+        {
+          "stage": {
+            "zh": "计算",
+            "en": "Compute"
+          },
+          "tool": "gitlab:gpaw/gpaw",
+          "why": {
+            "zh": "基于 PAW 的 Python DFT 程序，和 ASE 无缝衔接，支持实空间网格、平面波和 LCAO。",
+            "en": "PAW-based DFT in Python that works natively with ASE; real-space grids, plane waves and LCAO."
+          }
+        },
+        {
+          "stage": {
+            "zh": "声子",
+            "en": "Phonons"
+          },
+          "tool": "phonopy/phonopy",
+          "why": {
+            "zh": "用有限位移法计算声子谱、态密度和热力学性质。",
+            "en": "Phonon band structures, densities of states and thermal properties from finite displacements."
+          }
+        },
+        {
+          "stage": {
+            "zh": "工作流",
+            "en": "Workflows"
+          },
+          "tool": "materialsproject/atomate2",
+          "why": {
+            "zh": "把弛豫、能带、弹性等计算串成可复现的高通量流程。",
+            "en": "Chains relaxations, band structures, elastic constants and more into reproducible high-throughput workflows."
+          }
+        }
+      ],
+      "tip": {
+        "zh": "先对 k 点和截断能做收敛测试，再比较不同结构的能量。",
+        "en": "Converge k-points and cut-off energy before comparing energies of different structures."
+      }
+    },
+    {
+      "id": "excited-states",
+      "domain": "quantum-chemistry",
+      "title": {
+        "zh": "激发态、光谱与光化学动力学",
+        "en": "Excited states, spectra and photodynamics"
+      },
+      "ask": {
+        "zh": "我想算吸收光谱，或者模拟分子被光激发之后发生什么",
+        "en": "I want absorption spectra, or to simulate what a molecule does after it absorbs light"
+      },
+      "summary": {
+        "zh": "先用 TDDFT 或响应理论算激发能和光谱，再分析激发态的性质，需要动力学时用非绝热方法。",
+        "en": "Compute excitation energies with TDDFT or response theory, analyse the excited states, and use non-adiabatic dynamics when you need time evolution."
+      },
+      "steps": [
+        {
+          "stage": {
+            "zh": "光谱",
+            "en": "Spectra"
+          },
+          "tool": "gitlab:octopus-code/octopus",
+          "why": {
+            "zh": "实空间 TDDFT，适合光吸收谱和强激光场下的电子动力学。",
+            "en": "Real-space TDDFT for optical absorption and electron dynamics in strong laser fields."
+          }
+        },
+        {
+          "stage": {
+            "zh": "光谱",
+            "en": "Spectra"
+          },
+          "tool": "gitlab:dalton/dalton",
+          "why": {
+            "zh": "响应理论程序：电、磁、光学和 NMR 性质，包括非线性光学响应。",
+            "en": "Response-theory code for electric, magnetic, optical and NMR properties, including non-linear optics."
+          }
+        },
+        {
+          "stage": {
+            "zh": "分析",
+            "en": "Analyse"
+          },
+          "tool": "plasser-lab/theodore",
+          "why": {
+            "zh": "分析激发态的电荷转移程度、激子大小和跃迁密度矩阵。",
+            "en": "Analyses charge-transfer character, exciton size and transition density matrices of excited states."
+          }
+        },
+        {
+          "stage": {
+            "zh": "动力学",
+            "en": "Dynamics"
+          },
+          "tool": "sharc-md/sharc",
+          "why": {
+            "zh": "面跳跃非绝热动力学，能处理包括自旋-轨道耦合在内的任意耦合。",
+            "en": "Surface-hopping non-adiabatic dynamics with arbitrary couplings, including spin-orbit coupling."
+          }
+        },
+        {
+          "stage": {
+            "zh": "动力学",
+            "en": "Dynamics"
+          },
+          "tool": "gitlab:light-and-molecules/newtonx",
+          "why": {
+            "zh": "Newton-X：通用的激发态非绝热动力学程序，对接多种电子结构代码。",
+            "en": "Newton-X: general non-adiabatic excited-state dynamics, interfaced to many electronic-structure codes."
+          }
+        },
+        {
+          "stage": {
+            "zh": "加速",
+            "en": "Speed up"
+          },
+          "tool": "lopez-lab/PyRAI2MD",
+          "why": {
+            "zh": "用机器学习势加速非绝热分子动力学。",
+            "en": "Accelerates non-adiabatic molecular dynamics with machine-learned potentials."
+          }
+        }
+      ]
+    },
+    {
+      "id": "biomolecular-md",
+      "domain": "molecular-dynamics",
+      "title": {
+        "zh": "蛋白-配体体系的分子动力学",
+        "en": "Molecular dynamics of protein-ligand systems"
+      },
+      "ask": {
+        "zh": "我想把一个蛋白（和它的配体）放进水里跑分子动力学",
+        "en": "I want to solvate a protein (and its ligand) and run molecular dynamics"
+      },
+      "summary": {
+        "zh": "修好结构、定好质子化状态、给配体参数，再选引擎跑模拟，最后用 Python 分析轨迹。",
+        "en": "Repair the structure, set protonation states, parametrise the ligand, pick an engine, then analyse the trajectory in Python."
+      },
+      "steps": [
+        {
+          "stage": {
+            "zh": "修结构",
+            "en": "Repair"
+          },
+          "tool": "openmm/pdbfixer",
+          "why": {
+            "zh": "补全缺失的残基和原子、加氢，把 PDB 文件整理成可以模拟的结构。",
+            "en": "Adds missing residues, atoms and hydrogens, turning a PDB entry into a simulation-ready structure."
+          }
+        },
+        {
+          "stage": {
+            "zh": "质子化",
+            "en": "Protonation"
+          },
+          "tool": "jensengroup/propka",
+          "why": {
+            "zh": "预测可电离残基的 pKa，决定模拟 pH 下的质子化状态。",
+            "en": "Predicts pKa values of ionisable residues to fix protonation states at your pH."
+          }
+        },
+        {
+          "stage": {
+            "zh": "搭体系",
+            "en": "Set up"
+          },
+          "tool": "academic:CHARMM-GUI",
+          "why": {
+            "zh": "在网页上搭建膜、溶剂和配体体系，直接生成 GROMACS、OpenMM、NAMD 和 AMBER 输入。",
+            "en": "Builds membrane, solvent and ligand systems on the web and writes GROMACS, OpenMM, NAMD and AMBER inputs."
+          }
+        },
+        {
+          "stage": {
+            "zh": "配体参数",
+            "en": "Ligand parameters"
+          },
+          "tool": "alanwilter/acpype",
+          "why": {
+            "zh": "把 AnteChamber 生成的 GAFF 配体参数转成 GROMACS 等格式。",
+            "en": "Converts AnteChamber GAFF ligand parameters to GROMACS and other formats."
+          }
+        },
+        {
+          "stage": {
+            "zh": "模拟",
+            "en": "Simulate"
+          },
+          "tool": "gromacs/gromacs",
+          "why": {
+            "zh": "最常用的开源 MD 引擎之一，GPU 加速，速度很快。",
+            "en": "One of the most used open-source MD engines, GPU-accelerated and very fast."
+          }
+        },
+        {
+          "stage": {
+            "zh": "模拟",
+            "en": "Simulate"
+          },
+          "tool": "openmm/openmm",
+          "why": {
+            "zh": "可脚本化的 GPU 分子动力学库，适合自定义力场和新方法。",
+            "en": "A scriptable GPU molecular-dynamics library, good for custom force fields and new methods."
+          }
+        },
+        {
+          "stage": {
+            "zh": "分析",
+            "en": "Analyse"
+          },
+          "tool": "MDAnalysis/mdanalysis",
+          "why": {
+            "zh": "在 Python 里读轨迹，算 RMSD、氢键、接触和自定义量。",
+            "en": "Reads trajectories in Python for RMSD, hydrogen bonds, contacts and custom observables."
+          }
+        }
+      ]
+    },
+    {
+      "id": "free-energy",
+      "domain": "molecular-dynamics",
+      "title": {
+        "zh": "结合自由能与增强采样",
+        "en": "Binding free energies and enhanced sampling"
+      },
+      "ask": {
+        "zh": "我想比较一组配体的结合强弱，或者算一个过程的自由能",
+        "en": "I want to rank ligands by binding strength, or get the free energy of a process"
+      },
+      "summary": {
+        "zh": "相对结合自由能用炼金术方法，快速估计用端点法，构象变化和反应用增强采样。",
+        "en": "Use alchemical methods for relative binding, end-point methods for quick estimates and enhanced sampling for conformational change."
+      },
+      "steps": [
+        {
+          "stage": {
+            "zh": "规划与运行",
+            "en": "Plan and run"
+          },
+          "tool": "OpenFreeEnergy/openfe",
+          "why": {
+            "zh": "相对结合自由能（RBFE）的完整开源流程，从配体网络规划到结果分析。",
+            "en": "A complete open-source RBFE pipeline, from ligand-network planning to analysis."
+          }
+        },
+        {
+          "stage": {
+            "zh": "运行",
+            "en": "Run"
+          },
+          "tool": "choderalab/perses",
+          "why": {
+            "zh": "基于 OpenMM 的相对自由能计算，处理配体间的混合拓扑。",
+            "en": "Relative free-energy calculations on OpenMM with hybrid topologies between ligands."
+          }
+        },
+        {
+          "stage": {
+            "zh": "运行",
+            "en": "Run"
+          },
+          "tool": "choderalab/openmmtools",
+          "why": {
+            "zh": "OpenMM 的积分器、炼金术态和副本交换工具。",
+            "en": "Integrators, alchemical states and replica exchange for OpenMM."
+          }
+        },
+        {
+          "stage": {
+            "zh": "分析",
+            "en": "Analyse"
+          },
+          "tool": "alchemistry/alchemlyb",
+          "why": {
+            "zh": "用 MBAR、TI 等方法从炼金术模拟数据中得到自由能差。",
+            "en": "Turns alchemical simulation data into free-energy differences with MBAR, TI and more."
+          }
+        },
+        {
+          "stage": {
+            "zh": "快速估计",
+            "en": "Quick estimate"
+          },
+          "tool": "Valdes-Tresanco-MS/gmx_MMPBSA",
+          "why": {
+            "zh": "端点法 MM/PBSA 与 MM/GBSA，用 GROMACS 文件快速估算结合能。",
+            "en": "End-point MM/PBSA and MM/GBSA on GROMACS files for quick binding estimates."
+          }
+        },
+        {
+          "stage": {
+            "zh": "增强采样",
+            "en": "Enhanced sampling"
+          },
+          "tool": "plumed/plumed2",
+          "why": {
+            "zh": "元动力学、伞形采样等增强采样插件，可接 GROMACS、LAMMPS 等多种引擎。",
+            "en": "Metadynamics, umbrella sampling and more, as a plugin for GROMACS, LAMMPS and other engines."
+          }
+        }
+      ],
+      "tip": {
+        "zh": "先检查重叠矩阵和收敛性，再相信一个自由能数字。",
+        "en": "Check overlap matrices and convergence before trusting a free-energy number."
+      }
+    },
+    {
+      "id": "ml-potentials",
+      "domain": "ml-ai-chemistry",
+      "title": {
+        "zh": "训练和使用机器学习势",
+        "en": "Training and using machine-learning potentials"
+      },
+      "ask": {
+        "zh": "我想用接近 DFT 的精度跑大体系或长时间的分子动力学",
+        "en": "I want near-DFT accuracy for large or long molecular-dynamics runs"
+      },
+      "summary": {
+        "zh": "先试现成的通用势；不够准时，用主动学习补算 DFT，训练或微调自己的模型。",
+        "en": "Try a ready-made universal potential first; if it is not accurate enough, add DFT data by active learning and train or fine-tune your own."
+      },
+      "steps": [
+        {
+          "stage": {
+            "zh": "现成模型",
+            "en": "Ready-made"
+          },
+          "tool": "ACEsuit/mace-foundations",
+          "why": {
+            "zh": "现成的 MACE 基础模型（MP、OMAT 等），不训练也能直接做结构优化和 MD。",
+            "en": "Pre-trained MACE foundation models (MP, OMAT and more) for relaxations and MD without training."
+          }
+        },
+        {
+          "stage": {
+            "zh": "现成模型",
+            "en": "Ready-made"
+          },
+          "tool": "facebookresearch/fairchem",
+          "why": {
+            "zh": "Meta FAIR Chemistry 的预训练模型和 OMat、OMol 等大数据集。",
+            "en": "Pre-trained models and large datasets such as OMat and OMol from Meta's FAIR Chemistry."
+          }
+        },
+        {
+          "stage": {
+            "zh": "训练",
+            "en": "Train"
+          },
+          "tool": "ACEsuit/mace",
+          "why": {
+            "zh": "高阶等变消息传递势，精度高，可以用自己的数据训练或微调。",
+            "en": "Higher-order equivariant message-passing potentials; train or fine-tune on your own data."
+          }
+        },
+        {
+          "stage": {
+            "zh": "训练",
+            "en": "Train"
+          },
+          "tool": "mir-group/nequip",
+          "why": {
+            "zh": "E(3) 等变神经网络势，所需训练数据少。",
+            "en": "E(3)-equivariant neural network potentials that need little training data."
+          }
+        },
+        {
+          "stage": {
+            "zh": "训练",
+            "en": "Train"
+          },
+          "tool": "deepmodeling/deepmd-kit",
+          "why": {
+            "zh": "Deep Potential 系列，配合 LAMMPS 做大规模分子动力学。",
+            "en": "The Deep Potential family, used with LAMMPS for large-scale MD."
+          }
+        },
+        {
+          "stage": {
+            "zh": "主动学习",
+            "en": "Active learning"
+          },
+          "tool": "deepmodeling/dpgen",
+          "why": {
+            "zh": "自动挑选构型、补算 DFT、迭代训练，直到势函数覆盖所需的相空间。",
+            "en": "Picks configurations, runs DFT and retrains until the potential covers the phase space you need."
+          }
+        },
+        {
+          "stage": {
+            "zh": "对比",
+            "en": "Compare"
+          },
+          "tool": "janosh/matbench-discovery",
+          "why": {
+            "zh": "公开基准，比较各通用势在稳定性预测、声子和 MD 上的表现。",
+            "en": "A public benchmark of universal potentials on stability prediction, phonons and MD."
+          }
+        }
+      ],
+      "tip": {
+        "zh": "通用势外推到训练数据之外时可能出错，关键结论要用 DFT 抽样验证。",
+        "en": "Universal potentials can fail outside their training data; spot-check key results with DFT."
+      }
+    },
+    {
+      "id": "docking",
+      "domain": "drug-discovery",
+      "title": {
+        "zh": "分子对接与结合模式分析",
+        "en": "Molecular docking and binding-mode analysis"
+      },
+      "ask": {
+        "zh": "我想把小分子对接到蛋白口袋里，看它怎么结合",
+        "en": "I want to dock small molecules into a protein pocket and see how they bind"
+      },
+      "summary": {
+        "zh": "找口袋、准备分子、对接、检查姿态是否合理，最后分析相互作用。",
+        "en": "Find the pocket, prepare the molecules, dock, check that poses are plausible, then analyse interactions."
+      },
+      "steps": [
+        {
+          "stage": {
+            "zh": "找口袋",
+            "en": "Find pocket"
+          },
+          "tool": "biotools/P2Rank",
+          "why": {
+            "zh": "机器学习预测蛋白上的配体结合口袋。",
+            "en": "Machine-learning prediction of ligand-binding pockets on a protein."
+          }
+        },
+        {
+          "stage": {
+            "zh": "准备",
+            "en": "Prepare"
+          },
+          "tool": "forlilab/Meeko",
+          "why": {
+            "zh": "为 AutoDock 准备配体和受体（PDBQT），并把对接结果转回 RDKit 分子。",
+            "en": "Prepares ligands and receptors (PDBQT) for AutoDock and converts poses back to RDKit molecules."
+          }
+        },
+        {
+          "stage": {
+            "zh": "对接",
+            "en": "Dock"
+          },
+          "tool": "forlilab/AutoDock-Vina",
+          "why": {
+            "zh": "最常用的开源对接程序之一，快速可靠。",
+            "en": "One of the most used open-source docking programs, fast and reliable."
+          }
+        },
+        {
+          "stage": {
+            "zh": "对接",
+            "en": "Dock"
+          },
+          "tool": "gnina/gnina",
+          "why": {
+            "zh": "在 Vina/smina 基础上加入卷积神经网络打分，对姿态重新排序。",
+            "en": "Builds on Vina/smina and rescores poses with a convolutional neural network."
+          }
+        },
+        {
+          "stage": {
+            "zh": "检查",
+            "en": "Check"
+          },
+          "tool": "maabuu/posebusters",
+          "why": {
+            "zh": "检查对接或生成姿态的物理合理性：键长、空间冲突和立体化学。",
+            "en": "Checks docked or generated poses for physical sense: bond lengths, clashes and stereochemistry."
+          }
+        },
+        {
+          "stage": {
+            "zh": "分析",
+            "en": "Analyse"
+          },
+          "tool": "pharmai/plip",
+          "why": {
+            "zh": "识别并可视化氢键、π 堆积、盐桥等蛋白-配体非共价作用。",
+            "en": "Detects and draws hydrogen bonds, π-stacking, salt bridges and other protein-ligand contacts."
+          }
+        },
+        {
+          "stage": {
+            "zh": "分析",
+            "en": "Analyse"
+          },
+          "tool": "chemosim-lab/ProLIF",
+          "why": {
+            "zh": "相互作用指纹，比较多个姿态或整条 MD 轨迹中的相互作用。",
+            "en": "Interaction fingerprints to compare many poses or a whole MD trajectory."
+          }
+        }
+      ],
+      "tip": {
+        "zh": "对接打分不等于结合自由能；重要的姿态用 MD 或自由能方法复核。",
+        "en": "A docking score is not a binding free energy; confirm important poses with MD or free-energy methods."
+      }
+    },
+    {
+      "id": "cheminformatics-basics",
+      "domain": "cheminformatics",
+      "title": {
+        "zh": "化学信息学基础：读写、清洗与相似性搜索",
+        "en": "Cheminformatics basics: I/O, cleaning and similarity search"
+      },
+      "ask": {
+        "zh": "我有一批分子结构，想清洗、转换格式、算指纹并做相似性搜索",
+        "en": "I have a set of structures to clean, convert, fingerprint and search by similarity"
+      },
+      "summary": {
+        "zh": "用 RDKit 和 Open Babel 读写与转换，标准化结构后计算指纹，再做相似性检索或查公共数据库。",
+        "en": "Read and convert with RDKit and Open Babel, standardise, compute fingerprints, then search by similarity or query public databases."
+      },
+      "steps": [
+        {
+          "stage": {
+            "zh": "核心库",
+            "en": "Core"
+          },
+          "tool": "rdkit/rdkit",
+          "why": {
+            "zh": "化学信息学的基础库：SMILES 解析、子结构搜索、描述符、指纹和反应。",
+            "en": "The foundation: SMILES parsing, substructure search, descriptors, fingerprints and reactions."
+          }
+        },
+        {
+          "stage": {
+            "zh": "格式转换",
+            "en": "Convert"
+          },
+          "tool": "openbabel/openbabel",
+          "why": {
+            "zh": "上百种化学文件格式互相转换，一行命令即可。",
+            "en": "Converts between more than a hundred chemical file formats in one command."
+          }
+        },
+        {
+          "stage": {
+            "zh": "标准化",
+            "en": "Standardise"
+          },
+          "tool": "chembl/ChEMBL_Structure_Pipeline",
+          "why": {
+            "zh": "ChEMBL 的结构标准化流程：去盐、规范化并标记有问题的结构。",
+            "en": "ChEMBL's standardisation pipeline: strips salts, normalises and flags problem structures."
+          }
+        },
+        {
+          "stage": {
+            "zh": "批处理",
+            "en": "Batch"
+          },
+          "tool": "datamol-io/datamol",
+          "why": {
+            "zh": "在 RDKit 之上更顺手的接口，批量处理和并行化很方便。",
+            "en": "A friendlier layer over RDKit with easy batching and parallelism."
+          }
+        },
+        {
+          "stage": {
+            "zh": "指纹",
+            "en": "Fingerprints"
+          },
+          "tool": "MLCIL/scikit-fingerprints",
+          "why": {
+            "zh": "scikit-learn 风格的分子指纹库，几十种指纹可直接进入机器学习流程。",
+            "en": "Dozens of molecular fingerprints with a scikit-learn interface, ready for ML pipelines."
+          }
+        },
+        {
+          "stage": {
+            "zh": "相似性搜索",
+            "en": "Similarity search"
+          },
+          "tool": "chembl/FPSim2",
+          "why": {
+            "zh": "大规模指纹相似性搜索，百万级分子库也很快。",
+            "en": "Fast fingerprint similarity search over libraries of millions of molecules."
+          }
+        },
+        {
+          "stage": {
+            "zh": "查数据库",
+            "en": "Query databases"
+          },
+          "tool": "mcs07/PubChemPy",
+          "why": {
+            "zh": "用 Python 查询 PubChem：按名称、性质或结构互查。",
+            "en": "Queries PubChem from Python by name, property or structure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "property-prediction",
+      "domain": "drug-discovery",
+      "title": {
+        "zh": "分子性质预测与 ADMET",
+        "en": "Molecular property prediction and ADMET"
+      },
+      "ask": {
+        "zh": "我想用机器学习预测溶解度、毒性或 ADMET 性质",
+        "en": "I want to predict solubility, toxicity or ADMET properties with machine learning"
+      },
+      "summary": {
+        "zh": "先用标准数据集和切分方式建立基线，再试图神经网络和预训练表示。",
+        "en": "Start from standard datasets and splits to set a baseline, then try graph networks and pre-trained representations."
+      },
+      "steps": [
+        {
+          "stage": {
+            "zh": "数据与基准",
+            "en": "Data and benchmarks"
+          },
+          "tool": "mims-harvard/TDC",
+          "why": {
+            "zh": "治疗学数据集合：标准化的 ADMET 等数据集、切分方式和排行榜。",
+            "en": "Therapeutics Data Commons: standardised ADMET and other datasets, splits and leaderboards."
+          }
+        },
+        {
+          "stage": {
+            "zh": "特征",
+            "en": "Features"
+          },
+          "tool": "datamol-io/molfeat",
+          "why": {
+            "zh": "统一的分子特征化接口，描述符、指纹和预训练表示一键切换。",
+            "en": "One interface for descriptors, fingerprints and pre-trained representations."
+          }
+        },
+        {
+          "stage": {
+            "zh": "模型",
+            "en": "Model"
+          },
+          "tool": "chemprop/chemprop",
+          "why": {
+            "zh": "有向消息传递神经网络（D-MPNN），分子性质预测的强基线。",
+            "en": "Directed message-passing neural networks (D-MPNN), a strong baseline for property prediction."
+          }
+        },
+        {
+          "stage": {
+            "zh": "现成预测",
+            "en": "Ready-made"
+          },
+          "tool": "swansonk14/admet_ai",
+          "why": {
+            "zh": "基于 Chemprop 的 ADMET 预测，开箱即用。",
+            "en": "Ready-to-use ADMET predictions built on Chemprop."
+          }
+        },
+        {
+          "stage": {
+            "zh": "工具箱",
+            "en": "Toolbox"
+          },
+          "tool": "deepchem/deepchem",
+          "why": {
+            "zh": "化学深度学习工具箱，模型、数据加载器和教程都很丰富。",
+            "en": "A deep-learning toolbox for chemistry with many models, loaders and tutorials."
+          }
+        },
+        {
+          "stage": {
+            "zh": "预训练",
+            "en": "Pre-trained"
+          },
+          "tool": "deepmodeling/Uni-Mol",
+          "why": {
+            "zh": "三维分子预训练模型，用于性质预测和构象相关任务。",
+            "en": "A 3D molecular pre-trained model for property prediction and conformation tasks."
+          }
+        }
+      ],
+      "tip": {
+        "zh": "按骨架或时间切分测试集，随机切分会高估模型在新化学空间上的表现。",
+        "en": "Split by scaffold or time; random splits overestimate performance on new chemistry."
+      }
+    },
+    {
+      "id": "generative-design",
+      "domain": "ml-ai-chemistry",
+      "title": {
+        "zh": "生成式分子设计",
+        "en": "Generative molecular design"
+      },
+      "ask": {
+        "zh": "我想用 AI 生成满足目标性质的新分子",
+        "en": "I want AI to propose new molecules with target properties"
+      },
+      "summary": {
+        "zh": "用强化学习或片段方法生成分子，用公开基准评估生成模型，再检查可合成性。",
+        "en": "Generate with reinforcement learning or fragment methods, evaluate against public benchmarks, then check synthesisability."
+      },
+      "steps": [
+        {
+          "stage": {
+            "zh": "生成",
+            "en": "Generate"
+          },
+          "tool": "MolecularAI/REINVENT4",
+          "why": {
+            "zh": "强化学习驱动的分子生成：从头设计、骨架跃迁、R 基替换和连接子设计。",
+            "en": "Reinforcement-learning generation for de novo design, scaffold hopping, R-group replacement and linker design."
+          }
+        },
+        {
+          "stage": {
+            "zh": "生成",
+            "en": "Generate"
+          },
+          "tool": "DrrDom/crem",
+          "why": {
+            "zh": "基于片段库做化学上合理的结构变换，生成的分子更容易合成。",
+            "en": "Chemically reasonable mutations from fragment libraries, so generated molecules stay synthesisable."
+          }
+        },
+        {
+          "stage": {
+            "zh": "表示",
+            "en": "Representation"
+          },
+          "tool": "datamol-io/safe",
+          "why": {
+            "zh": "SAFE 片段化分子表示，方便用语言模型做片段级生成。",
+            "en": "SAFE fragment-based molecular strings, convenient for fragment-level generation with language models."
+          }
+        },
+        {
+          "stage": {
+            "zh": "评估",
+            "en": "Evaluate"
+          },
+          "tool": "molecularsets/moses",
+          "why": {
+            "zh": "生成模型基准：标准数据集以及有效性、新颖性、多样性等指标。",
+            "en": "A benchmark for generative models: standard data plus validity, novelty and diversity metrics."
+          }
+        },
+        {
+          "stage": {
+            "zh": "评估",
+            "en": "Evaluate"
+          },
+          "tool": "BenevolentAI/guacamol",
+          "why": {
+            "zh": "面向目标导向生成的基准任务集。",
+            "en": "Benchmark tasks for goal-directed generation."
+          }
+        },
+        {
+          "stage": {
+            "zh": "可合成性",
+            "en": "Synthesisability"
+          },
+          "tool": "MolecularAI/aizynthfinder",
+          "why": {
+            "zh": "对生成的分子跑逆合成，看能不能找到合成路线。",
+            "en": "Runs retrosynthesis on generated molecules to see whether a route exists."
+          }
+        }
+      ]
+    },
+    {
+      "id": "retrosynthesis",
+      "domain": "synthesis-catalysis",
+      "title": {
+        "zh": "逆合成规划与反应数据",
+        "en": "Retrosynthesis planning and reaction data"
+      },
+      "ask": {
+        "zh": "我想为一个目标分子找合成路线，或者整理反应数据",
+        "en": "I want synthesis routes for a target molecule, or to work with reaction data"
+      },
+      "summary": {
+        "zh": "用逆合成规划工具搜索路线，用原子映射和模板工具处理反应数据，开放反应数据库提供训练与参考数据。",
+        "en": "Search routes with retrosynthesis planners, process reactions with atom mapping and template tools, and use open reaction data for training and reference."
+      },
+      "steps": [
+        {
+          "stage": {
+            "zh": "路线规划",
+            "en": "Plan routes"
+          },
+          "tool": "MolecularAI/aizynthfinder",
+          "why": {
+            "zh": "基于模板和蒙特卡洛树搜索的逆合成规划，提供现成的 USPTO 模型。",
+            "en": "Template-based retrosynthesis with Monte Carlo tree search and ready-made USPTO models."
+          }
+        },
+        {
+          "stage": {
+            "zh": "路线规划",
+            "en": "Plan routes"
+          },
+          "tool": "microsoft/syntheseus",
+          "why": {
+            "zh": "逆合成规划框架，可在同一标准下比较不同单步模型和搜索算法。",
+            "en": "A framework to compare single-step models and search algorithms on equal terms."
+          }
+        },
+        {
+          "stage": {
+            "zh": "路线规划",
+            "en": "Plan routes"
+          },
+          "tool": "Laboratoire-de-Chemoinformatique/SynPlanner",
+          "why": {
+            "zh": "端到端的合成规划工具，从反应数据处理到路线搜索。",
+            "en": "End-to-end synthesis planning, from reaction-data curation to route search."
+          }
+        },
+        {
+          "stage": {
+            "zh": "原子映射",
+            "en": "Atom mapping"
+          },
+          "tool": "rxn4chemistry/rxnmapper",
+          "why": {
+            "zh": "无监督的反应原子映射，可用于提取反应模板。",
+            "en": "Unsupervised atom mapping of reactions, useful for template extraction."
+          }
+        },
+        {
+          "stage": {
+            "zh": "模板",
+            "en": "Templates"
+          },
+          "tool": "connorcoley/rdchiral",
+          "why": {
+            "zh": "改进 RDKit 反应模板对立体化学的处理。",
+            "en": "Improves stereochemistry handling in RDKit reaction templates."
+          }
+        },
+        {
+          "stage": {
+            "zh": "数据",
+            "en": "Data"
+          },
+          "tool": "open-reaction-database/ord-data",
+          "why": {
+            "zh": "开放反应数据库：结构化记录的实验反应数据。",
+            "en": "Open Reaction Database: experimental reactions recorded in a structured format."
+          }
+        }
+      ],
+      "tip": {
+        "zh": "规划出的路线还要由化学家判断试剂可得性、选择性和安全性。",
+        "en": "A chemist still has to judge reagent availability, selectivity and safety of a proposed route."
+      }
+    },
+    {
+      "id": "nmr",
+      "domain": "spectroscopy-analytical",
+      "title": {
+        "zh": "核磁共振（NMR）处理与结构解析",
+        "en": "NMR processing and structure elucidation"
+      },
+      "ask": {
+        "zh": "我有核磁谱，想处理谱图、预测化学位移并确定结构",
+        "en": "I have NMR spectra and want to process them, predict shifts and solve the structure"
+      },
+      "summary": {
+        "zh": "先处理和标峰，再对照数据库和预测的化学位移，用概率方法或计算机辅助解析在候选结构间做判断。",
+        "en": "Process and pick peaks, compare with databases and predicted shifts, then decide between candidates with probabilistic or computer-assisted elucidation."
+      },
+      "steps": [
+        {
+          "stage": {
+            "zh": "处理",
+            "en": "Process"
+          },
+          "tool": "jjhelmus/nmrglue",
+          "why": {
+            "zh": "在 Python 里读写 Bruker、Varian、NMRPipe 等格式并处理谱图。",
+            "en": "Reads and writes Bruker, Varian, NMRPipe and other formats and processes spectra in Python."
+          }
+        },
+        {
+          "stage": {
+            "zh": "处理",
+            "en": "Process"
+          },
+          "tool": "cheminfo/nmrium",
+          "why": {
+            "zh": "在浏览器中处理一维和二维谱图，并标峰、积分。",
+            "en": "Processes 1D and 2D spectra in the browser, with peak picking and integration."
+          }
+        },
+        {
+          "stage": {
+            "zh": "多维处理",
+            "en": "Multidimensional"
+          },
+          "tool": "spectro:NMRPipe",
+          "why": {
+            "zh": "多维 NMR 处理的经典工具，生物大分子谱常用。",
+            "en": "The classic tool for multidimensional NMR processing, common for biomolecules."
+          }
+        },
+        {
+          "stage": {
+            "zh": "查数据库",
+            "en": "Database"
+          },
+          "tool": "sf:nmrshiftdb2",
+          "why": {
+            "zh": "开放的 NMR 数据库，可以查谱和预测化学位移。",
+            "en": "An open NMR database for spectrum search and shift prediction."
+          }
+        },
+        {
+          "stage": {
+            "zh": "预测位移",
+            "en": "Predict shifts"
+          },
+          "tool": "patonlab/CASCADE",
+          "why": {
+            "zh": "用深度学习预测 ¹H 和 ¹³C 化学位移。",
+            "en": "Deep-learning prediction of ¹H and ¹³C chemical shifts."
+          }
+        },
+        {
+          "stage": {
+            "zh": "判定结构",
+            "en": "Assign"
+          },
+          "tool": "Goodman-lab/DP5",
+          "why": {
+            "zh": "用 DP4/DP5 概率把候选结构和实验谱比对，辅助判定立体化学。",
+            "en": "DP4/DP5 probabilities compare candidate structures with experiment, helping assign stereochemistry."
+          }
+        },
+        {
+          "stage": {
+            "zh": "计算机辅助解析",
+            "en": "CASE"
+          },
+          "tool": "NFDI4Chem/sherlock",
+          "why": {
+            "zh": "计算机辅助结构解析（CASE）的网页服务。",
+            "en": "Web services for computer-assisted structure elucidation (CASE)."
+          }
+        }
+      ],
+      "tip": {
+        "zh": "一维谱常常不足以定结构；COSY、HSQC、HMBC 等二维谱要一起看。",
+        "en": "1D spectra are often not enough; read COSY, HSQC, HMBC and other 2D spectra together."
+      }
+    },
+    {
+      "id": "metabolomics",
+      "domain": "spectroscopy-analytical",
+      "title": {
+        "zh": "LC-MS 代谢组学：从原始数据到注释",
+        "en": "LC-MS metabolomics: from raw files to annotations"
+      },
+      "ask": {
+        "zh": "我有 LC-MS/MS 原始数据，想找出特征峰并鉴定化合物",
+        "en": "I have LC-MS/MS raw files and want features and compound identities"
+      },
+      "summary": {
+        "zh": "转成开放格式，检测并对齐特征，用谱库匹配和分子式推断做注释，最后做统计和通路分析。",
+        "en": "Convert to open formats, detect and align features, annotate with library matching and formula inference, then run statistics and pathway analysis."
+      },
+      "steps": [
+        {
+          "stage": {
+            "zh": "转格式",
+            "en": "Convert"
+          },
+          "tool": "ProteoWizard/pwiz",
+          "why": {
+            "zh": "其中的 msConvert 把各厂商的原始文件转成开放的 mzML。",
+            "en": "Its msConvert turns vendor raw files into open mzML."
+          }
+        },
+        {
+          "stage": {
+            "zh": "特征检测",
+            "en": "Detect features"
+          },
+          "tool": "mzmine/mzmine",
+          "why": {
+            "zh": "图形界面的特征检测、对齐和注释流程。",
+            "en": "A graphical pipeline for feature detection, alignment and annotation."
+          }
+        },
+        {
+          "stage": {
+            "zh": "特征检测",
+            "en": "Detect features"
+          },
+          "tool": "sneumann/xcms",
+          "why": {
+            "zh": "R/Bioconductor 中的峰检测、保留时间校正和对齐。",
+            "en": "Peak detection, retention-time correction and alignment in R/Bioconductor."
+          }
+        },
+        {
+          "stage": {
+            "zh": "谱库匹配",
+            "en": "Library match"
+          },
+          "tool": "matchms/matchms",
+          "why": {
+            "zh": "清洗 MS/MS 谱并计算谱图相似度，用于谱库匹配。",
+            "en": "Cleans MS/MS spectra and computes spectral similarity for library matching."
+          }
+        },
+        {
+          "stage": {
+            "zh": "结构推断",
+            "en": "Infer structure"
+          },
+          "tool": "sirius-ms/sirius",
+          "why": {
+            "zh": "由 MS/MS 推断分子式和结构，并预测化合物类别。",
+            "en": "Infers molecular formulas and structures from MS/MS and predicts compound classes."
+          }
+        },
+        {
+          "stage": {
+            "zh": "分子网络",
+            "en": "Molecular networks"
+          },
+          "tool": "biotools/GNPS",
+          "why": {
+            "zh": "分子网络和公共谱库检索的网络平台。",
+            "en": "A web platform for molecular networking and public spectral libraries."
+          }
+        },
+        {
+          "stage": {
+            "zh": "统计",
+            "en": "Statistics"
+          },
+          "tool": "biotools/MetaboAnalyst",
+          "why": {
+            "zh": "代谢组学统计、通路分析和多组学整合的网页工具。",
+            "en": "Web tool for metabolomics statistics, pathway analysis and multi-omics integration."
+          }
+        }
+      ],
+      "tip": {
+        "zh": "报告注释时写明可信度等级；只有精确质量还不能确定结构。",
+        "en": "Report the confidence level of each annotation; an accurate mass alone does not identify a structure."
+      }
+    },
+    {
+      "id": "proteomics",
+      "domain": "biochem-structural",
+      "title": {
+        "zh": "质谱蛋白质组学：鉴定与定量",
+        "en": "Mass-spectrometry proteomics: identification and quantification"
+      },
+      "ask": {
+        "zh": "我想从质谱数据中鉴定和定量蛋白质",
+        "en": "I want to identify and quantify proteins from mass-spectrometry data"
+      },
+      "summary": {
+        "zh": "DDA 数据用数据库搜索流程，DIA 数据用专门的 DIA 软件；Python 和 C++ 库用来搭自定义分析。",
+        "en": "Use a database-search pipeline for DDA, dedicated software for DIA, and Python or C++ libraries for custom analyses."
+      },
+      "steps": [
+        {
+          "stage": {
+            "zh": "转格式",
+            "en": "Convert"
+          },
+          "tool": "ProteoWizard/pwiz",
+          "why": {
+            "zh": "msConvert 把各厂商原始文件转成 mzML。",
+            "en": "msConvert turns vendor raw files into mzML."
+          }
+        },
+        {
+          "stage": {
+            "zh": "搜索",
+            "en": "Search"
+          },
+          "tool": "Nesvilab/FragPipe",
+          "why": {
+            "zh": "图形化的完整流程，内含速度很快的 MSFragger 搜索引擎。",
+            "en": "A complete graphical pipeline built around the fast MSFragger search engine."
+          }
+        },
+        {
+          "stage": {
+            "zh": "搜索",
+            "en": "Search"
+          },
+          "tool": "lazear/sage",
+          "why": {
+            "zh": "非常快的数据库搜索与定量引擎（Rust 编写）。",
+            "en": "A very fast database search and quantification engine written in Rust."
+          }
+        },
+        {
+          "stage": {
+            "zh": "DIA",
+            "en": "DIA"
+          },
+          "tool": "vdemichev/DiaNN",
+          "why": {
+            "zh": "数据非依赖采集（DIA）分析的常用软件。",
+            "en": "Widely used software for data-independent acquisition (DIA)."
+          }
+        },
+        {
+          "stage": {
+            "zh": "DIA",
+            "en": "DIA"
+          },
+          "tool": "MannLabs/alphadia",
+          "why": {
+            "zh": "模块化、开源的 DIA 搜索。",
+            "en": "Modular, open-source DIA search."
+          }
+        },
+        {
+          "stage": {
+            "zh": "算法库",
+            "en": "Libraries"
+          },
+          "tool": "OpenMS/OpenMS",
+          "why": {
+            "zh": "C++ 质谱算法库和工作流，也提供 Python 接口 pyOpenMS。",
+            "en": "A C++ library and workflows for mass spectrometry, with the pyOpenMS Python bindings."
+          }
+        },
+        {
+          "stage": {
+            "zh": "算法库",
+            "en": "Libraries"
+          },
+          "tool": "levitsky/pyteomics",
+          "why": {
+            "zh": "用 Python 读 mzML、FASTA 和搜索结果，并做常见计算。",
+            "en": "Reads mzML, FASTA and search results in Python and does common calculations."
+          }
+        }
+      ]
+    },
+    {
+      "id": "xray-diffraction",
+      "domain": "materials-crystallography",
+      "title": {
+        "zh": "X 射线衍射：积分、精修与结构解析",
+        "en": "X-ray diffraction: integration, refinement and structure solution"
+      },
+      "ask": {
+        "zh": "我有粉末或单晶衍射数据，想精修或解出结构",
+        "en": "I have powder or single-crystal diffraction data to refine or solve"
+      },
+      "summary": {
+        "zh": "先把二维图像积分成谱，粉末数据做 Rietveld 精修，单晶数据用 SHELX 和 Olex2 解析，再用可视化工具检查结构。",
+        "en": "Integrate 2D images, refine powder data with Rietveld, solve single crystals with SHELX and Olex2, then inspect structures visually."
+      },
+      "steps": [
+        {
+          "stage": {
+            "zh": "积分",
+            "en": "Integrate"
+          },
+          "tool": "silx-kit/pyFAI",
+          "why": {
+            "zh": "把二维探测器图像快速做方位角积分，得到一维衍射谱。",
+            "en": "Fast azimuthal integration of 2D detector images into 1D patterns."
+          }
+        },
+        {
+          "stage": {
+            "zh": "精修",
+            "en": "Refine"
+          },
+          "tool": "AdvancedPhotonSource/GSAS-II",
+          "why": {
+            "zh": "粉末与单晶衍射精修（含 Rietveld），也能处理对分布函数和小角散射。",
+            "en": "Powder and single-crystal refinement including Rietveld, plus pair distribution functions and small-angle scattering."
+          }
+        },
+        {
+          "stage": {
+            "zh": "单晶解析",
+            "en": "Solve"
+          },
+          "tool": "academic:SHELX",
+          "why": {
+            "zh": "单晶结构解析与精修的标准程序（SHELXT、SHELXL）。",
+            "en": "The standard programs for single-crystal solution and refinement (SHELXT, SHELXL)."
+          }
+        },
+        {
+          "stage": {
+            "zh": "单晶解析",
+            "en": "Solve"
+          },
+          "tool": "academic:Olex2",
+          "why": {
+            "zh": "单晶解析与精修的图形环境，可调用 SHELX，并生成发表用的 CIF。",
+            "en": "A graphical environment for solution and refinement that can call SHELX and writes publication CIFs."
+          }
+        },
+        {
+          "stage": {
+            "zh": "大分子",
+            "en": "Macromolecules"
+          },
+          "tool": "dials/dials",
+          "why": {
+            "zh": "同步辐射衍射图像的指标化和积分，主要用于大分子晶体学。",
+            "en": "Indexing and integration of synchrotron diffraction images, mainly for macromolecular crystallography."
+          }
+        },
+        {
+          "stage": {
+            "zh": "文件",
+            "en": "Files"
+          },
+          "tool": "project-gemmi/gemmi",
+          "why": {
+            "zh": "高效读写 mmCIF、PDB、MTZ 等晶体学格式的库。",
+            "en": "A fast library for mmCIF, PDB, MTZ and other crystallographic formats."
+          }
+        },
+        {
+          "stage": {
+            "zh": "可视化",
+            "en": "Visualise"
+          },
+          "tool": "academic:VESTA",
+          "why": {
+            "zh": "可视化晶体结构和电荷密度，也能模拟粉末衍射图。",
+            "en": "Visualises crystal structures and charge densities and simulates powder patterns."
+          }
+        }
+      ]
+    },
+    {
+      "id": "optical-xray-spectroscopy",
+      "domain": "spectroscopy-analytical",
+      "title": {
+        "zh": "拉曼、红外、XPS 与 X 射线吸收谱分析",
+        "en": "Raman, IR, XPS and X-ray absorption analysis"
+      },
+      "ask": {
+        "zh": "我想处理拉曼、红外、XPS 或 XAS 谱：去基线、拟合峰、做多元分析",
+        "en": "I want to process Raman, IR, XPS or XAS spectra: baselines, peak fits and multivariate analysis"
+      },
+      "summary": {
+        "zh": "按谱学类型挑工具：通用谱图框架做预处理和多元分析，专门程序做峰拟合和吸收谱分析。",
+        "en": "Pick by technique: general frameworks for preprocessing and multivariate analysis, dedicated programs for peak fitting and absorption spectra."
+      },
+      "steps": [
+        {
+          "stage": {
+            "zh": "通用",
+            "en": "General"
+          },
+          "tool": "spectrochempy/spectrochempy",
+          "why": {
+            "zh": "红外等谱学数据的读入、预处理和多元分析（PCA、MCR-ALS）。",
+            "en": "Import, preprocessing and multivariate analysis (PCA, MCR-ALS) of IR and other spectra."
+          }
+        },
+        {
+          "stage": {
+            "zh": "预处理",
+            "en": "Preprocess"
+          },
+          "tool": "charlesll/rampy",
+          "why": {
+            "zh": "基线校正、平滑和峰拟合，适用于拉曼、红外和 XAS 等谱图。",
+            "en": "Baseline correction, smoothing and peak fitting for Raman, IR, XAS and more."
+          }
+        },
+        {
+          "stage": {
+            "zh": "拉曼",
+            "en": "Raman"
+          },
+          "tool": "barahona-research-group/RamanSPy",
+          "why": {
+            "zh": "拉曼光谱与拉曼成像数据的预处理和分析。",
+            "en": "Preprocessing and analysis of Raman spectra and Raman imaging."
+          }
+        },
+        {
+          "stage": {
+            "zh": "峰拟合",
+            "en": "Peak fitting"
+          },
+          "tool": "wojdyr/fityk",
+          "why": {
+            "zh": "通用峰拟合软件，有图形界面也能写脚本。",
+            "en": "General peak-fitting software with a GUI and scripting."
+          }
+        },
+        {
+          "stage": {
+            "zh": "XPS",
+            "en": "XPS"
+          },
+          "tool": "sf:khervefitting",
+          "why": {
+            "zh": "XPS 与 XAS 谱的峰拟合和定量。",
+            "en": "Peak fitting and quantification of XPS and XAS spectra."
+          }
+        },
+        {
+          "stage": {
+            "zh": "X 射线吸收",
+            "en": "X-ray absorption"
+          },
+          "tool": "xraypy/xraylarch",
+          "why": {
+            "zh": "X 射线吸收谱（XANES、EXAFS）处理与拟合，也覆盖 X 射线荧光。",
+            "en": "Processing and fitting of XANES and EXAFS, plus X-ray fluorescence."
+          }
+        },
+        {
+          "stage": {
+            "zh": "电镜谱学",
+            "en": "Electron microscopy"
+          },
+          "tool": "hyperspy/hyperspy",
+          "why": {
+            "zh": "多维谱图数据分析，常用于电镜中的 EELS 和 EDS。",
+            "en": "Multidimensional spectral data analysis, widely used for EELS and EDS in electron microscopy."
+          }
+        }
+      ]
+    },
+    {
+      "id": "reaction-mechanism",
+      "domain": "synthesis-catalysis",
+      "title": {
+        "zh": "反应机理、过渡态与动力学",
+        "en": "Reaction mechanisms, transition states and kinetics"
+      },
+      "ask": {
+        "zh": "我想找过渡态、画反应能垒图，或者建立动力学模型",
+        "en": "I want transition states, reaction profiles or a kinetic model"
+      },
+      "summary": {
+        "zh": "先自动搜索反应路径和过渡态，再把能垒转成速率，建立机理或微观动力学模型。",
+        "en": "Search reaction paths and transition states automatically, turn barriers into rates, then build mechanisms or microkinetic models."
+      },
+      "steps": [
+        {
+          "stage": {
+            "zh": "反应剖面",
+            "en": "Reaction profile"
+          },
+          "tool": "duartegroup/autodE",
+          "why": {
+            "zh": "自动构建反应能量剖面，包括构象搜索和过渡态定位。",
+            "en": "Builds reaction energy profiles automatically, with conformer search and transition-state location."
+          }
+        },
+        {
+          "stage": {
+            "zh": "优化",
+            "en": "Optimise"
+          },
+          "tool": "leeping/geomeTRIC",
+          "why": {
+            "zh": "采用 TRIC 坐标的几何优化器，可接多种量子化学程序，收敛更稳。",
+            "en": "Geometry optimiser in TRIC coordinates that drives many quantum-chemistry codes and converges robustly."
+          }
+        },
+        {
+          "stage": {
+            "zh": "过渡态",
+            "en": "Saddle points"
+          },
+          "tool": "zadorlab/sella",
+          "why": {
+            "zh": "鞍点（过渡态）和极小点优化，与 ASE 配合使用。",
+            "en": "Saddle-point (transition-state) and minimum optimisation, used with ASE."
+          }
+        },
+        {
+          "stage": {
+            "zh": "路径搜索",
+            "en": "Path search"
+          },
+          "tool": "zadorlab/KinBot",
+          "why": {
+            "zh": "自动搜索气相分子的反应通道。",
+            "en": "Automated reaction-pathway search for gas-phase molecules."
+          }
+        },
+        {
+          "stage": {
+            "zh": "机理生成",
+            "en": "Mechanisms"
+          },
+          "tool": "ReactionMechanismGenerator/RMG-Py",
+          "why": {
+            "zh": "自动生成详细的气相和表面反应机理。",
+            "en": "Generates detailed gas-phase and surface reaction mechanisms automatically."
+          }
+        },
+        {
+          "stage": {
+            "zh": "动力学模拟",
+            "en": "Kinetics"
+          },
+          "tool": "Cantera/cantera",
+          "why": {
+            "zh": "化学动力学、热力学和输运计算：反应器、火焰和等离子体模拟。",
+            "en": "Kinetics, thermodynamics and transport: reactors, flames and plasmas."
+          }
+        },
+        {
+          "stage": {
+            "zh": "催化",
+            "en": "Catalysis"
+          },
+          "tool": "SUNCAT-Center/catmap",
+          "why": {
+            "zh": "多相催化的微观动力学模型和催化剂筛选。",
+            "en": "Microkinetic models and catalyst screening for heterogeneous catalysis."
+          }
+        }
+      ]
+    },
+    {
+      "id": "battery",
+      "domain": "electrochemistry-energy",
+      "title": {
+        "zh": "电池建模与电化学数据分析",
+        "en": "Battery modelling and electrochemical data"
+      },
+      "ask": {
+        "zh": "我想模拟电池充放电，或者分析循环和阻抗数据",
+        "en": "I want to simulate battery cycling or analyse cycling and impedance data"
+      },
+      "summary": {
+        "zh": "用电化学模型做仿真，用数据工具读入测试仪数据，用等效电路或弛豫时间分布分析阻抗谱。",
+        "en": "Simulate with electrochemical models, load cycler data with data tools, and analyse impedance with equivalent circuits or the distribution of relaxation times."
+      },
+      "steps": [
+        {
+          "stage": {
+            "zh": "单体仿真",
+            "en": "Cell models"
+          },
+          "tool": "pybamm-team/PyBaMM",
+          "why": {
+            "zh": "电池模型库：从单粒子模型到 DFN 模型，快速做充放电仿真。",
+            "en": "Battery models from the single-particle model to DFN, for fast cycling simulations."
+          }
+        },
+        {
+          "stage": {
+            "zh": "电池包",
+            "en": "Packs"
+          },
+          "tool": "pybamm-team/liionpack",
+          "why": {
+            "zh": "基于 PyBaMM 的电池包仿真。",
+            "en": "Battery-pack simulation built on PyBaMM."
+          }
+        },
+        {
+          "stage": {
+            "zh": "连续介质",
+            "en": "Continuum"
+          },
+          "tool": "BattMoTeam/BattMo",
+          "why": {
+            "zh": "电化学器件的连续介质建模（MATLAB）。",
+            "en": "Continuum modelling of electrochemical devices in MATLAB."
+          }
+        },
+        {
+          "stage": {
+            "zh": "测试数据",
+            "en": "Cycler data"
+          },
+          "tool": "jepegit/cellpy",
+          "why": {
+            "zh": "读入多种电池测试仪的数据，提取容量和库伦效率等。",
+            "en": "Loads data from many battery cyclers and extracts capacity, Coulombic efficiency and more."
+          }
+        },
+        {
+          "stage": {
+            "zh": "寿命预测",
+            "en": "Lifetime"
+          },
+          "tool": "TRI-AMDD/beep",
+          "why": {
+            "zh": "整理电池测试数据并做寿命早期预测。",
+            "en": "Structures cycling data and predicts battery lifetime early."
+          }
+        },
+        {
+          "stage": {
+            "zh": "阻抗",
+            "en": "Impedance"
+          },
+          "tool": "ECSHackWeek/impedance.py",
+          "why": {
+            "zh": "电化学阻抗谱（EIS）的等效电路拟合。",
+            "en": "Equivalent-circuit fitting of electrochemical impedance spectra."
+          }
+        },
+        {
+          "stage": {
+            "zh": "阻抗",
+            "en": "Impedance"
+          },
+          "tool": "jdhuang-csm/hybrid-drt",
+          "why": {
+            "zh": "用弛豫时间分布（DRT）分析阻抗谱，并给出不确定度。",
+            "en": "Analyses impedance with the distribution of relaxation times, including uncertainty."
+          }
+        }
+      ]
+    },
+    {
+      "id": "porous-materials",
+      "domain": "materials-crystallography",
+      "title": {
+        "zh": "MOF 与多孔材料的吸附模拟",
+        "en": "Adsorption in MOFs and porous materials"
+      },
+      "ask": {
+        "zh": "我想筛选 MOF 或分子筛，预测气体吸附和扩散",
+        "en": "I want to screen MOFs or zeolites and predict gas adsorption and diffusion"
+      },
+      "summary": {
+        "zh": "先识别结构和算几何性质，再用蒙特卡洛模拟吸附，实验数据用专门工具分析，机器学习帮助大规模筛选。",
+        "en": "Identify structures and compute geometry, simulate adsorption with Monte Carlo, analyse experiments with dedicated tools and screen at scale with ML."
+      },
+      "steps": [
+        {
+          "stage": {
+            "zh": "识别",
+            "en": "Identify"
+          },
+          "tool": "snurr-group/mofid",
+          "why": {
+            "zh": "识别 MOF 的拓扑和构建单元，给结构一个可检索的标识。",
+            "en": "Identifies MOF topology and building blocks and gives each structure a searchable identifier."
+          }
+        },
+        {
+          "stage": {
+            "zh": "几何",
+            "en": "Geometry"
+          },
+          "tool": "SarkisovGitHub/PoreBlazer",
+          "why": {
+            "zh": "计算孔径分布、可及表面积和孔体积。",
+            "en": "Pore-size distributions, accessible surface areas and pore volumes."
+          }
+        },
+        {
+          "stage": {
+            "zh": "吸附模拟",
+            "en": "Simulate adsorption"
+          },
+          "tool": "iRASPA/RASPA3",
+          "why": {
+            "zh": "巨正则蒙特卡洛（GCMC）和分子动力学，计算吸附等温线和扩散。",
+            "en": "Grand-canonical Monte Carlo and MD for adsorption isotherms and diffusion."
+          }
+        },
+        {
+          "stage": {
+            "zh": "吸附模拟",
+            "en": "Simulate adsorption"
+          },
+          "tool": "SimonEnsemble/PorousMaterials.jl",
+          "why": {
+            "zh": "用 Julia 做多孔材料的分子模拟。",
+            "en": "Molecular simulation of porous materials in Julia."
+          }
+        },
+        {
+          "stage": {
+            "zh": "实验数据",
+            "en": "Experiments"
+          },
+          "tool": "pauliacomi/pyGAPS",
+          "why": {
+            "zh": "处理实验吸附数据：BET 比表面积、孔径分析和等温线拟合。",
+            "en": "Processes measured isotherms: BET area, pore-size analysis and isotherm fitting."
+          }
+        },
+        {
+          "stage": {
+            "zh": "机器学习",
+            "en": "Machine learning"
+          },
+          "tool": "hspark1212/MOFTransformer",
+          "why": {
+            "zh": "多孔材料的预训练 Transformer，通过迁移学习预测性质。",
+            "en": "A pre-trained transformer for porous materials, fine-tuned to predict properties."
+          }
+        }
+      ]
+    },
+    {
+      "id": "process-simulation",
+      "domain": "chem-eng-thermo",
+      "title": {
+        "zh": "化工流程模拟与物性计算",
+        "en": "Process simulation and physical properties"
+      },
+      "ask": {
+        "zh": "我想算物性和相平衡，或者搭一个化工流程并优化",
+        "en": "I want physical properties and phase equilibria, or to build and optimise a process"
+      },
+      "summary": {
+        "zh": "物性库提供热力学数据和状态方程，流程模拟器搭流程，基于方程的框架做优化和技术经济分析。",
+        "en": "Property libraries give thermodynamic data and equations of state, simulators build flowsheets, and equation-oriented frameworks optimise and cost them."
+      },
+      "steps": [
+        {
+          "stage": {
+            "zh": "物性",
+            "en": "Properties"
+          },
+          "tool": "CoolProp/CoolProp",
+          "why": {
+            "zh": "纯物质和混合物的高精度热物性。",
+            "en": "Accurate thermophysical properties of pure fluids and mixtures."
+          }
+        },
+        {
+          "stage": {
+            "zh": "物性",
+            "en": "Properties"
+          },
+          "tool": "CalebBell/thermo",
+          "why": {
+            "zh": "Python 化工热力学：相平衡、状态方程和物性估算。",
+            "en": "Chemical-engineering thermodynamics in Python: phase equilibria, equations of state and property estimation."
+          }
+        },
+        {
+          "stage": {
+            "zh": "状态方程",
+            "en": "Equations of state"
+          },
+          "tool": "ClapeyronThermo/Clapeyron.jl",
+          "why": {
+            "zh": "Julia 状态方程库，SAFT 和立方型方程等都很全。",
+            "en": "An equation-of-state library in Julia, with SAFT, cubic and many other models."
+          }
+        },
+        {
+          "stage": {
+            "zh": "流程模拟",
+            "en": "Flowsheets"
+          },
+          "tool": "DanWBR/dwsim",
+          "why": {
+            "zh": "开源的稳态与动态流程模拟器，有图形界面。",
+            "en": "An open-source steady-state and dynamic process simulator with a GUI."
+          }
+        },
+        {
+          "stage": {
+            "zh": "优化",
+            "en": "Optimise"
+          },
+          "tool": "IDAES/idaes-pse",
+          "why": {
+            "zh": "基于方程的流程建模与优化框架。",
+            "en": "An equation-oriented framework for process modelling and optimisation."
+          }
+        },
+        {
+          "stage": {
+            "zh": "优化",
+            "en": "Optimise"
+          },
+          "tool": "Pyomo/pyomo",
+          "why": {
+            "zh": "数学规划建模语言，也是 IDAES 的底层。",
+            "en": "An algebraic modelling language for optimisation, and the foundation of IDAES."
+          }
+        },
+        {
+          "stage": {
+            "zh": "技术经济",
+            "en": "Techno-economics"
+          },
+          "tool": "BioSTEAMDevelopmentGroup/biosteam",
+          "why": {
+            "zh": "生物炼制流程模拟与技术经济分析。",
+            "en": "Biorefinery process simulation and techno-economic analysis."
+          }
+        }
+      ]
+    },
+    {
+      "id": "lab-automation",
+      "domain": "lab-automation-eln",
+      "title": {
+        "zh": "实验室自动化与自驱动实验",
+        "en": "Lab automation and self-driving labs"
+      },
+      "ask": {
+        "zh": "我想让机器人做实验，并让算法决定下一组实验条件",
+        "en": "I want robots to run experiments and an algorithm to choose the next conditions"
+      },
+      "summary": {
+        "zh": "用硬件控制库驱动移液和仪器，用贝叶斯优化挑选条件，大语言模型智能体可以把这些串起来。",
+        "en": "Drive pipetting and instruments with control libraries, choose conditions with Bayesian optimisation, and let LLM agents connect the pieces."
+      },
+      "steps": [
+        {
+          "stage": {
+            "zh": "控制硬件",
+            "en": "Control hardware"
+          },
+          "tool": "PyLabRobot/pylabrobot",
+          "why": {
+            "zh": "与硬件无关的液体处理机器人 SDK，可以先在模拟器里运行。",
+            "en": "A hardware-agnostic SDK for liquid-handling robots that can run in a simulator first."
+          }
+        },
+        {
+          "stage": {
+            "zh": "控制硬件",
+            "en": "Control hardware"
+          },
+          "tool": "Opentrons/opentrons",
+          "why": {
+            "zh": "Opentrons 液体工作站的协议 API 和软件。",
+            "en": "Protocol API and software for Opentrons liquid handlers."
+          }
+        },
+        {
+          "stage": {
+            "zh": "选条件",
+            "en": "Choose conditions"
+          },
+          "tool": "emdgroup/baybe",
+          "why": {
+            "zh": "贝叶斯优化与实验设计，能直接处理化学类变量。",
+            "en": "Bayesian optimisation and design of experiments with chemical encodings for categorical variables."
+          }
+        },
+        {
+          "stage": {
+            "zh": "选条件",
+            "en": "Choose conditions"
+          },
+          "tool": "b-shields/edbo",
+          "why": {
+            "zh": "反应条件的贝叶斯优化。",
+            "en": "Bayesian optimisation of reaction conditions."
+          }
+        },
+        {
+          "stage": {
+            "zh": "选条件",
+            "en": "Choose conditions"
+          },
+          "tool": "sustainable-processes/summit",
+          "why": {
+            "zh": "用机器学习优化化学反应，内置多种算法和基准。",
+            "en": "Optimises chemical reactions with machine learning, with several algorithms and benchmarks."
+          }
+        },
+        {
+          "stage": {
+            "zh": "智能体",
+            "en": "Agents"
+          },
+          "tool": "gomesgroup/coscientist",
+          "why": {
+            "zh": "大语言模型智能体自主规划并执行化学实验。",
+            "en": "An LLM agent that plans and runs chemistry experiments."
+          }
+        },
+        {
+          "stage": {
+            "zh": "智能体",
+            "en": "Agents"
+          },
+          "tool": "ur-whitelab/chemcrow-public",
+          "why": {
+            "zh": "接入化学工具的大语言模型智能体。",
+            "en": "An LLM agent connected to chemistry tools."
+          }
+        }
+      ],
+      "tip": {
+        "zh": "让机器人执行自动生成的方案前，先由人检查试剂、用量和安全。",
+        "en": "Before a robot runs an automatically generated protocol, have a person check reagents, amounts and safety."
+      }
+    },
+    {
+      "id": "eln-data",
+      "domain": "lab-automation-eln",
+      "title": {
+        "zh": "电子实验记录本与数据管理",
+        "en": "Electronic lab notebooks and data management"
+      },
+      "ask": {
+        "zh": "我想记录实验、管理样品和数据，并按开放标准共享",
+        "en": "I want to record experiments, manage samples and data, and share them with open standards"
+      },
+      "summary": {
+        "zh": "挑一个可自托管的电子实验记录本，用开放的数据结构记录反应和材料数据。",
+        "en": "Pick a self-hostable lab notebook and record reactions and materials data with open schemas."
+      },
+      "steps": [
+        {
+          "stage": {
+            "zh": "记录本",
+            "en": "Notebook"
+          },
+          "tool": "elabftw/elabftw",
+          "why": {
+            "zh": "最常用的开源电子实验记录本之一，可自托管。",
+            "en": "One of the most used open-source lab notebooks, self-hosted."
+          }
+        },
+        {
+          "stage": {
+            "zh": "化学记录本",
+            "en": "Chemistry notebook"
+          },
+          "tool": "ComPlat/chemotion_ELN",
+          "why": {
+            "zh": "面向化学的记录本，记录反应、样品和谱图。",
+            "en": "A chemistry notebook for reactions, samples and spectra."
+          }
+        },
+        {
+          "stage": {
+            "zh": "化学记录本",
+            "en": "Chemistry notebook"
+          },
+          "tool": "epam/IndigoELN",
+          "why": {
+            "zh": "化学电子实验记录本，内置 Indigo 结构工具。",
+            "en": "A chemistry lab notebook with Indigo structure tools built in."
+          }
+        },
+        {
+          "stage": {
+            "zh": "材料实验室",
+            "en": "Materials labs"
+          },
+          "tool": "datalab-org/datalab",
+          "why": {
+            "zh": "保存实验数据及其关联（样品、电池等），面向材料和化学实验室。",
+            "en": "Stores experimental data and how it connects (samples, cells and more) for materials and chemistry labs."
+          }
+        },
+        {
+          "stage": {
+            "zh": "反应数据标准",
+            "en": "Reaction schema"
+          },
+          "tool": "open-reaction-database/ord-schema",
+          "why": {
+            "zh": "开放反应数据库的数据结构，用来结构化记录反应。",
+            "en": "The Open Reaction Database schema for recording reactions in a structured way."
+          }
+        },
+        {
+          "stage": {
+            "zh": "材料数据标准",
+            "en": "Materials API"
+          },
+          "tool": "Materials-Consortia/optimade-python-tools",
+          "why": {
+            "zh": "OPTIMADE 标准的 Python 工具，用统一接口查询各材料数据库。",
+            "en": "Python tools for the OPTIMADE standard, one interface to many materials databases."
+          }
+        }
+      ]
+    },
+    {
+      "id": "visualisation",
+      "domain": "viz-plotting",
+      "title": {
+        "zh": "分子、蛋白与晶体可视化",
+        "en": "Visualising molecules, proteins and crystals"
+      },
+      "ask": {
+        "zh": "我想查看和展示分子、蛋白或晶体结构，或者在网页里嵌入三维视图",
+        "en": "I want to view and present molecules, proteins or crystals, or embed 3D views on the web"
+      },
+      "summary": {
+        "zh": "桌面程序用来出图和分析，网页和 Jupyter 组件用来交互展示，结构编辑器用来画二维结构。",
+        "en": "Desktop programs for figures and analysis, web and Jupyter widgets for interactive views, and editors for 2D structures."
+      },
+      "steps": [
+        {
+          "stage": {
+            "zh": "桌面",
+            "en": "Desktop"
+          },
+          "tool": "schrodinger/pymol-open-source",
+          "why": {
+            "zh": "开源版 PyMOL：生物大分子的经典可视化与出图工具。",
+            "en": "Open-source PyMOL, the classic tool for biomolecular visualisation and figures."
+          }
+        },
+        {
+          "stage": {
+            "zh": "桌面",
+            "en": "Desktop"
+          },
+          "tool": "RBVI/ChimeraX",
+          "why": {
+            "zh": "UCSF ChimeraX：大分子结构和冷冻电镜密度图的可视化与分析。",
+            "en": "UCSF ChimeraX: visualisation and analysis of macromolecules and cryo-EM maps."
+          }
+        },
+        {
+          "stage": {
+            "zh": "网页",
+            "en": "Web"
+          },
+          "tool": "molstar/molstar",
+          "why": {
+            "zh": "网页端大分子查看器，PDB 网站在用。",
+            "en": "A web viewer for macromolecules, used by the PDB."
+          }
+        },
+        {
+          "stage": {
+            "zh": "网页",
+            "en": "Web"
+          },
+          "tool": "3dmol/3Dmol.js",
+          "why": {
+            "zh": "在网页和 Jupyter 中嵌入分子三维视图。",
+            "en": "Embeds 3D molecular views in web pages and Jupyter."
+          }
+        },
+        {
+          "stage": {
+            "zh": "Jupyter",
+            "en": "Jupyter"
+          },
+          "tool": "nglviewer/nglview",
+          "why": {
+            "zh": "在 Jupyter 中交互查看结构和 MD 轨迹。",
+            "en": "Interactive structures and MD trajectories in Jupyter."
+          }
+        },
+        {
+          "stage": {
+            "zh": "二维编辑",
+            "en": "2D editor"
+          },
+          "tool": "epam/ketcher",
+          "why": {
+            "zh": "网页化学结构编辑器。",
+            "en": "A web-based chemical structure editor."
+          }
+        },
+        {
+          "stage": {
+            "zh": "数据地图",
+            "en": "Data maps"
+          },
+          "tool": "lab-cosmo/chemiscope",
+          "why": {
+            "zh": "把结构和性质的映射（例如降维图）做成交互式可视化。",
+            "en": "Interactive maps that link structures with properties, such as dimensionality-reduction plots."
+          }
+        }
+      ]
+    },
+    {
+      "id": "protein-structure",
+      "domain": "biochem-structural",
+      "title": {
+        "zh": "蛋白质结构预测与设计",
+        "en": "Protein structure prediction and design"
+      },
+      "ask": {
+        "zh": "我想预测蛋白或复合物的结构，或者设计新的蛋白",
+        "en": "I want to predict protein or complex structures, or design new proteins"
+      },
+      "summary": {
+        "zh": "结构预测用 AlphaFold 3 及其开源复现，设计先用扩散模型生成骨架，再用逆折叠模型设计序列。",
+        "en": "Predict structures with AlphaFold 3 and its open reproductions; for design, generate backbones with diffusion and then design sequences by inverse folding."
+      },
+      "steps": [
+        {
+          "stage": {
+            "zh": "结构预测",
+            "en": "Predict"
+          },
+          "tool": "google-deepmind/alphafold3",
+          "why": {
+            "zh": "AlphaFold 3 推理代码，预测蛋白和核酸、小分子组成的复合物。",
+            "en": "AlphaFold 3 inference code for complexes of proteins, nucleic acids and small molecules."
+          }
+        },
+        {
+          "stage": {
+            "zh": "结构预测",
+            "en": "Predict"
+          },
+          "tool": "jwohlwend/boltz",
+          "why": {
+            "zh": "Boltz 生物分子相互作用模型，权重开放，还能预测结合亲和力。",
+            "en": "Boltz biomolecular interaction models with open weights, including binding-affinity prediction."
+          }
+        },
+        {
+          "stage": {
+            "zh": "结构预测",
+            "en": "Predict"
+          },
+          "tool": "bytedance/Protenix",
+          "why": {
+            "zh": "开源、可训练的高精度生物分子结构预测。",
+            "en": "Open, trainable high-accuracy biomolecular structure prediction."
+          }
+        },
+        {
+          "stage": {
+            "zh": "结构预测",
+            "en": "Predict"
+          },
+          "tool": "chaidiscovery/chai-lab",
+          "why": {
+            "zh": "Chai-1 多模态生物分子结构预测。",
+            "en": "Chai-1 multimodal biomolecular structure prediction."
+          }
+        },
+        {
+          "stage": {
+            "zh": "生成骨架",
+            "en": "Generate backbones"
+          },
+          "tool": "RosettaCommons/RFdiffusion",
+          "why": {
+            "zh": "用扩散模型设计新的蛋白骨架和结合体。",
+            "en": "Diffusion models that design new protein backbones and binders."
+          }
+        },
+        {
+          "stage": {
+            "zh": "设计序列",
+            "en": "Design sequences"
+          },
+          "tool": "dauparas/ProteinMPNN",
+          "why": {
+            "zh": "为给定骨架设计氨基酸序列（逆折叠）。",
+            "en": "Designs sequences for a given backbone (inverse folding)."
+          }
+        },
+        {
+          "stage": {
+            "zh": "设计序列",
+            "en": "Design sequences"
+          },
+          "tool": "dauparas/LigandMPNN",
+          "why": {
+            "zh": "设计序列时考虑小分子、金属和核酸环境。",
+            "en": "Sequence design that accounts for small molecules, metals and nucleic acids."
+          }
+        }
+      ],
+      "tip": {
+        "zh": "AlphaFold 3 的模型参数需要向 Google DeepMind 申请，并受使用条款约束。",
+        "en": "AlphaFold 3 model parameters must be requested from Google DeepMind and come with terms of use."
+      }
+    },
+    {
+      "id": "crystal-generation",
+      "domain": "ml-ai-chemistry",
+      "title": {
+        "zh": "AI 生成与预测晶体结构",
+        "en": "AI crystal structure generation and prediction"
+      },
+      "ask": {
+        "zh": "我想用生成模型提出新的无机晶体，并判断它们是否稳定",
+        "en": "I want generative models to propose new inorganic crystals and to check their stability"
+      },
+      "summary": {
+        "zh": "用扩散模型或 Transformer 生成候选结构，先用通用机器学习势快速筛选，再把少数候选交给 DFT。",
+        "en": "Generate candidates with diffusion models or transformers, screen them quickly with universal ML potentials, then send a few to DFT."
+      },
+      "steps": [
+        {
+          "stage": {
+            "zh": "生成",
+            "en": "Generate"
+          },
+          "tool": "microsoft/mattergen",
+          "why": {
+            "zh": "按性质约束生成无机晶体的扩散模型。",
+            "en": "A diffusion model that generates inorganic crystals under property constraints."
+          }
+        },
+        {
+          "stage": {
+            "zh": "预测结构",
+            "en": "Predict structure"
+          },
+          "tool": "jiaor17/DiffCSP",
+          "why": {
+            "zh": "用联合等变扩散预测晶体结构。",
+            "en": "Crystal structure prediction by joint equivariant diffusion."
+          }
+        },
+        {
+          "stage": {
+            "zh": "生成",
+            "en": "Generate"
+          },
+          "tool": "txie-93/cdvae",
+          "why": {
+            "zh": "晶体扩散变分自编码器，这一方向的早期代表方法。",
+            "en": "The crystal diffusion variational autoencoder, an early landmark of the field."
+          }
+        },
+        {
+          "stage": {
+            "zh": "生成",
+            "en": "Generate"
+          },
+          "tool": "deepmodeling/CrystalFormer",
+          "why": {
+            "zh": "利用空间群对称性的晶体生成与预测基础模型。",
+            "en": "A foundation model for crystal generation and prediction that uses space-group symmetry."
+          }
+        },
+        {
+          "stage": {
+            "zh": "筛选",
+            "en": "Screen"
+          },
+          "tool": "ACEsuit/mace-foundations",
+          "why": {
+            "zh": "用基础模型先松弛并筛选生成的结构，再交给 DFT。",
+            "en": "Relax and screen generated structures with a foundation model before DFT."
+          }
+        },
+        {
+          "stage": {
+            "zh": "对比",
+            "en": "Compare"
+          },
+          "tool": "janosh/matbench-discovery",
+          "why": {
+            "zh": "参考各通用势在稳定性预测上的公开排名，选择筛选模型。",
+            "en": "Use the public stability-prediction ranking of universal potentials to choose a screening model."
+          }
+        }
+      ]
+    },
+    {
+      "id": "learning",
+      "domain": "education-curated",
+      "title": {
+        "zh": "入门学习资源",
+        "en": "Learning resources"
+      },
+      "ask": {
+        "zh": "我刚入门计算化学或化学信息学，想找系统的教程",
+        "en": "I am new to computational chemistry or cheminformatics and want structured tutorials"
+      },
+      "summary": {
+        "zh": "从可运行的 Jupyter 教程和在线书开始，再用精选清单找具体方向的工具。",
+        "en": "Start with runnable Jupyter tutorials and online books, then use curated lists to find tools for your topic."
+      },
+      "steps": [
+        {
+          "stage": {
+            "zh": "药物设计",
+            "en": "Drug design"
+          },
+          "tool": "volkamerlab/teachopencadd",
+          "why": {
+            "zh": "计算机辅助药物设计的 Jupyter 教程，从数据获取一直讲到对接。",
+            "en": "Jupyter tutorials for computer-aided drug design, from data retrieval to docking."
+          }
+        },
+        {
+          "stage": {
+            "zh": "机器学习",
+            "en": "Machine learning"
+          },
+          "tool": "whitead/dmol-book",
+          "why": {
+            "zh": "在线书《深度学习与分子》。",
+            "en": "The online book Deep Learning for Molecules and Materials."
+          }
+        },
+        {
+          "stage": {
+            "zh": "化学信息学",
+            "en": "Cheminformatics"
+          },
+          "tool": "PatWalters/practical_cheminformatics_tutorials",
+          "why": {
+            "zh": "实用的化学信息学教程。",
+            "en": "Practical cheminformatics tutorials."
+          }
+        },
+        {
+          "stage": {
+            "zh": "理论化学",
+            "en": "Theoretical chemistry"
+          },
+          "tool": "kthpanor/echem",
+          "why": {
+            "zh": "理论化学的 Jupyter Book（eChem）。",
+            "en": "eChem, a Jupyter Book on theoretical chemistry."
+          }
+        },
+        {
+          "stage": {
+            "zh": "工具清单",
+            "en": "Tool lists"
+          },
+          "tool": "lmmentel/awesome-python-chemistry",
+          "why": {
+            "zh": "Python 化学工具精选清单。",
+            "en": "A curated list of Python chemistry tools."
+          }
+        },
+        {
+          "stage": {
+            "zh": "工具清单",
+            "en": "Tool lists"
+          },
+          "tool": "hsiaoyi0504/awesome-cheminformatics",
+          "why": {
+            "zh": "化学信息学资源精选清单。",
+            "en": "A curated list of cheminformatics resources."
+          }
+        }
+      ]
+    }
+  ]
+}

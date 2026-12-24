@@ -26,22 +26,25 @@ async function importTsModule(relPath) {
   }
 }
 
-const { hydrateCatalog } = await importTsModule('src/data/loadCatalog.ts');
-const { DEFAULT_FILTERS, filterAndSortRepos } = await importTsModule('src/data/searchEngine.ts');
+const { fetchInitialCatalogData, hydrateCatalog } = await importTsModule('src/data/loadCatalog.ts');
+const { DEFAULT_FILTERS, exportReposAsCsv, filterAndSortRepos } = await importTsModule('src/data/searchEngine.ts');
 const { getBilingualDescription } = await importTsModule('src/data/bilingualDesc.ts');
-const { safeHttpUrl } = await importTsModule('src/data/safeUrl.ts');
+const { fastHttpUrl, safeGitCloneUrl, safeHttpUrl, safeInstallCmd } = await importTsModule('src/data/safeUrl.ts');
+const { computeInsightsAnalytics, resolveInsightsAnalytics } = await importTsModule('src/data/insightsAnalytics.ts');
 
 const metaPath = path.join(root, 'public/data/meta.json');
 const reposPath = path.join(root, 'public/data/repos.json');
+const reposTopPath = path.join(root, 'public/data/repos_top.json');
 const descZhPath = path.join(root, 'public/data/desc_zh.json');
 
-if (!fs.existsSync(metaPath) || !fs.existsSync(reposPath) || !fs.existsSync(descZhPath)) {
-  console.error('FAIL: public/data/meta.json, repos.json, or desc_zh.json is missing.');
+if (!fs.existsSync(metaPath) || !fs.existsSync(reposPath) || !fs.existsSync(reposTopPath) || !fs.existsSync(descZhPath)) {
+  console.error('FAIL: public/data/meta.json, repos.json, repos_top.json, or desc_zh.json is missing.');
   process.exit(1);
 }
 
 const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
 const raw = JSON.parse(fs.readFileSync(reposPath, 'utf8'));
+const rawTopText = fs.readFileSync(reposTopPath, 'utf8');
 const descZhMap = JSON.parse(fs.readFileSync(descZhPath, 'utf8'));
 
 const failures = [];
@@ -64,10 +67,101 @@ function fail(msg) {
   }
 }
 
-// 0b. Hydrate real v2 catalog with curated desc_zh.json
+// 0b. Hydrate Stage 1 shard (repos_top.json) and measure parse + hydration latency
+const tStage1Start = performance.now();
+const rawTop = JSON.parse(rawTopText);
+const stage1Catalog = hydrateCatalog(meta, rawTop, descZhMap);
+const stage1Ms = performance.now() - tStage1Start;
+console.log(
+  `Hydrated Stage 1 shard (repos_top.json): ${stage1Catalog.repos.length} rows in ${stage1Ms.toFixed(2)} ms (limit < 50ms)`
+);
+if (stage1Catalog.repos.length !== 200) {
+  fail(`Expected 200 rows in repos_top.json, got ${stage1Catalog.repos.length}`);
+}
+if (stage1Ms >= 50) {
+  fail(`Stage 1 parse + hydration latency >= 50ms: ${stage1Ms.toFixed(2)} ms`);
+}
+
+// 0c. Hydrate real v2 catalog with curated desc_zh.json
 const tHydrate0 = performance.now();
 const catalog = hydrateCatalog(meta, raw, descZhMap);
 const hydrateMs = performance.now() - tHydrate0;
+
+// 0d. Verify exact row parity between Stage 1 page 1 and full-catalog page 1 under DEFAULT_FILTERS
+{
+  const stage1DefaultHits = filterAndSortRepos(stage1Catalog, DEFAULT_FILTERS);
+  const fullDefaultHits = filterAndSortRepos(catalog, DEFAULT_FILTERS);
+  for (const pageSize of [30, 60, 100]) {
+    const s1Slice = stage1DefaultHits.slice(0, pageSize);
+    const fullSlice = fullDefaultHits.slice(0, pageSize);
+    if (s1Slice.length !== pageSize || fullSlice.length !== pageSize) {
+      fail(`Unexpected page 1 length for pageSize=${pageSize}: stage1=${s1Slice.length}, full=${fullSlice.length}`);
+    } else {
+      const mismatchIdx = s1Slice.findIndex(
+        (r, idx) =>
+          r.fullNameLower !== fullSlice[idx].fullNameLower ||
+          r.stars !== fullSlice[idx].stars ||
+          r.quality !== fullSlice[idx].quality ||
+          r.platformId !== fullSlice[idx].platformId
+      );
+      if (mismatchIdx !== -1) {
+        fail(
+          `Stage 1 vs full-catalog page 1 mismatch at index ${mismatchIdx} (pageSize=${pageSize}): ` +
+            `${s1Slice[mismatchIdx].fullName} != ${fullSlice[mismatchIdx].fullName}`
+        );
+      }
+    }
+  }
+  console.log('  [stage1-parity] Stage 1 page 1 matches full-catalog page 1 exactly for pageSize 30/60/100');
+}
+
+// 0e. Regression test: Stage 1 loader must NOT fetch repos.json, and must fall back cleanly on 404
+{
+  const origFetch = globalThis.fetch;
+  const requestedUrls = [];
+  const makeJsonResp = (obj) => ({ ok: true, status: 200, json: async () => obj });
+  try {
+    globalThis.fetch = async (url) => {
+      const s = String(url);
+      requestedUrls.push(s);
+      if (s.endsWith('meta.json')) return makeJsonResp(meta);
+      if (s.endsWith('repos_top.json')) return makeJsonResp(rawTop);
+      if (s.endsWith('weekly_changelog.json')) return { ok: false, status: 404, json: async () => null };
+      if (s.endsWith('desc_zh.json')) return makeJsonResp(descZhMap);
+      if (s.endsWith('repos.json')) {
+        throw new Error('Stage 1 must not request full repos.json when repos_top.json is available');
+      }
+      return { ok: false, status: 404, json: async () => null };
+    };
+    const stage1Result = await fetchInitialCatalogData();
+    if (!stage1Result.isPartial || stage1Result.catalog.repos.length !== 200) {
+      fail(`Expected Stage 1 isPartial=true with 200 rows, got isPartial=${stage1Result.isPartial}, rows=${stage1Result.catalog.repos.length}`);
+    }
+    if (requestedUrls.some((u) => u.endsWith('repos.json'))) {
+      fail('Stage 1 fetchInitialCatalogData requested repos.json despite repos_top.json being available');
+    }
+
+    const fallbackUrls = [];
+    const miniFull = { v: raw.v, fields: raw.fields, rows: raw.rows.slice(0, 50) };
+    globalThis.fetch = async (url) => {
+      const s = String(url);
+      fallbackUrls.push(s);
+      if (s.endsWith('meta.json')) return makeJsonResp(meta);
+      if (s.endsWith('repos_top.json')) return { ok: false, status: 404, json: async () => null };
+      if (s.endsWith('weekly_changelog.json')) return { ok: false, status: 404, json: async () => null };
+      if (s.endsWith('desc_zh.json')) return makeJsonResp(descZhMap);
+      if (s.endsWith('repos.json')) return makeJsonResp(miniFull);
+      return { ok: false, status: 404, json: async () => null };
+    };
+    const fallbackResult = await fetchInitialCatalogData();
+    if (fallbackResult.isPartial || fallbackResult.catalog.repos.length !== 50 || !fallbackUrls.some((u) => u.endsWith('repos.json'))) {
+      fail('Stage 1 404 fallback to repos.json failed');
+    }
+    console.log('  [stage1-loader] Stage 1 avoids repos.json and falls back cleanly on 404');
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+}
 
 const populatedPlatforms = catalog.platforms.filter((p) => p.count > 0);
 console.log(
@@ -352,6 +446,289 @@ const safeBadTag = safeHttpUrl('<script>alert(1)</script>') === '';
 const safeSiciDoi = safeHttpUrl('https://doi.org/10.1002/(sici)1096-987x(199803)19:4<377::aid-jcc1>3.0.co;2-p').startsWith('https://doi.org/10.1002/');
 if (!safeOk || !safeLocal || !safeBadJs || !safeBadProtoRel || !safeBadAuth || !safeBadNoDot || !safeBadSpace || !safeBadTag || !safeSiciDoi) {
   fail('safeHttpUrl security/sanitization edge check failed');
+}
+
+// 11b. fastHttpUrl & hydration fallback / boundary sanitization regression checks
+{
+  const fastOk = fastHttpUrl('https://rdkit.org/docs/') === 'https://rdkit.org/docs/';
+  const fastSchemeless = fastHttpUrl('example.org/docs') === 'https://example.org/docs';
+  const fastBadJs = fastHttpUrl('javascript:alert(1)') === '';
+  const fastBadSpace = fastHttpUrl('http://bad url.com') === '';
+  if (!fastOk || !fastSchemeless || !fastBadJs || !fastBadSpace) {
+    fail('fastHttpUrl prefix/fallback check failed');
+  }
+
+  const regRows = [
+    ['org/bad-js', 'desc', 10, 1, 0, 0, 5, '2025-01-01', 0, 0, 1, [], 1, [], 'https://example.org/home', '', 0, 50, 0, 'javascript:alert(1)', ''],
+    ['org/bad-space', 'desc', 10, 1, 0, 0, 5, '2025-01-01', 0, 0, 1, [], 1, [], '', '', 0, 50, 0, 'http://bad url.com', ''],
+    ['gitlab:org/bad-non-gh', 'desc', 10, 1, 0, 0, 5, '2025-01-01', 32, 0, 1, [], 1, [], 'https://example.org/project', '', 0, 50, 1, 'javascript:alert(1)', ''],
+    ['org/cred-url', 'desc', 10, 1, 0, 0, 5, '2025-01-01', 0, 0, 1, [], 1, [], 'https://user:pass@example.com/home', '', 0, 50, 0, 'https://user:pass@example.com/repo', ''],
+  ];
+  const regCat = hydrateCatalog(meta, { v: 2, fields: [], rows: regRows });
+  const [rBadJs, rBadSpace, rBadNonGh, rCred] = regCat.repos;
+  if (rBadJs.url !== 'https://github.com/org/bad-js') {
+    fail(`Malformed GitHub rawUrl (javascript:) did not fall back to GitHub URL: got ${rBadJs.url}`);
+  }
+  if (rBadSpace.url !== 'https://github.com/org/bad-space') {
+    fail(`Malformed GitHub rawUrl (whitespace) did not fall back to GitHub URL: got ${rBadSpace.url}`);
+  }
+  if (rBadNonGh.url !== 'https://example.org/project') {
+    fail(`Malformed non-GitHub rawUrl did not fall back to homepage: got ${rBadNonGh.url}`);
+  }
+  if (safeHttpUrl(rCred.url) !== '' || safeHttpUrl(rCred.homepage) !== '') {
+    fail('Unsafe credential URLs were not stripped by safeHttpUrl at output boundary');
+  }
+  const csvLines = exportReposAsCsv(regCat, [rCred]).split('\r\n');
+  if (!csvLines[1] || !csvLines[1].startsWith('"org/cred-url","github","",')) {
+    fail(`exportReposAsCsv did not strip unsafe credential URL: ${csvLines[1]}`);
+  }
+}
+
+// 12. safeInstallCmd, safeGitCloneUrl, hydrateCatalog, and RepoDrawer command injection checks
+{
+  const poisonedCmds = [
+    'pip install demo-pkg\necho INERT_MARKER_NEWLINE',
+    'pip install demo-pkg\recho INERT_MARKER_CR',
+    'pip install demo-pkg; echo INERT_MARKER_SEMI',
+    'pip install demo-pkg && echo INERT_MARKER_AND',
+    'pip install demo-pkg | cat',
+    'pip install `whoami`',
+    'pip install $(id)',
+    'pip install demo-pkg > /tmp/out',
+    'pip install demo-pkg < /etc/passwd',
+    'pip install demo-pkg\\necho evil',
+    'git clone https://gitlab.example.org/org/repo.git;echo_INERT_MARKER_SEMI',
+    'julia -e \'using Pkg; Pkg.add("Molly"); run(`id`)\'',
+    'bash -c "echo evil"',
+  ];
+  for (const bad of poisonedCmds) {
+    if (safeInstallCmd(bad) !== '') {
+      fail(`safeInstallCmd accepted poisoned input: ${JSON.stringify(bad)}`);
+    }
+  }
+  const safeCmds = [
+    'pip install pysam',
+    'conda install -c bioconda samtools',
+    'install.packages("quanteda")',
+    'BiocManager::install("DESeq2")',
+    'git clone https://gitlab.cern.ch/lhcb/Moore.git',
+    'julia -e \'using Pkg; Pkg.add("Molly")\'',
+    'DOI: 10.1021/acs.jcim.3c00100',
+  ];
+  for (const good of safeCmds) {
+    if (safeInstallCmd(good) !== good) {
+      fail(`safeInstallCmd rejected legitimate input: ${JSON.stringify(good)}`);
+    }
+  }
+
+  const badCloneUrls = [
+    'https://gitlab.example.org/biolab/seq-tool;echo_INERT_MARKER_URL',
+    'https://gitlab.example.org/biolab/seq-tool&id',
+    'https://gitlab.example.org/biolab/seq-tool|sh',
+    'https://gitlab.example.org/biolab/$(id)',
+    'https://gitlab.example.org/biolab/`id`',
+    'https://gitlab.example.org/biolab/repo "extra"',
+    'http://gitlab.example.org/biolab/seq-tool',
+  ];
+  for (const badUrl of badCloneUrls) {
+    if (safeGitCloneUrl(badUrl) !== '') {
+      fail(`safeGitCloneUrl accepted unsafe URL: ${JSON.stringify(badUrl)}`);
+    }
+  }
+  if (safeGitCloneUrl('https://gitlab.cern.ch/lhcb/Moore/') !== 'https://gitlab.cern.ch/lhcb/Moore.git') {
+    fail('safeGitCloneUrl failed on legitimate HTTPS GitLab URL');
+  }
+
+  // hydrateCatalog must clear poisoned row[20]
+  const sampleRow = [...(raw.rows.find((row) => Number(row[18] || 0) !== 0) || raw.rows[0])];
+  sampleRow[20] = 'pip install demo-pkg\necho INERT_MARKER_HYDRATE';
+  const hydratedBad = hydrateCatalog(meta, { v: 2, fields: raw.fields, rows: [sampleRow] }, {});
+  if (hydratedBad.repos[0]?.installCmd !== '') {
+    fail(`hydrateCatalog leaked unsafe installCmd: ${JSON.stringify(hydratedBad.repos[0]?.installCmd)}`);
+  }
+
+  // RepoDrawer must omit unsafe installCmd and unsafe GitLab clone URLs
+  const { build } = await import('esbuild');
+  const tmpDrawerFile = path.join(root, `node_modules/.verify-repo-drawer-${process.pid}.mjs`);
+  await build({
+    entryPoints: [path.join(root, 'src/components/RepoDrawer.tsx')],
+    bundle: true,
+    outfile: tmpDrawerFile,
+    format: 'esm',
+    platform: 'node',
+    jsx: 'automatic',
+    alias: { '@': path.join(root, 'src') },
+    external: ['react', 'react-dom', 'react/jsx-runtime', 'lucide-react'],
+  });
+  let RepoDrawer;
+  try {
+    ({ RepoDrawer } = await import(pathToFileURL(tmpDrawerFile).href));
+  } finally {
+    fs.rmSync(tmpDrawerFile, { force: true });
+  }
+  const React = await import('react');
+  const ReactDOMServer = await import('react-dom/server');
+
+  const baseRepo = catalog.repos.find((r) => r.isNonGithub) || catalog.repos[0];
+  const poisonedCmdRepo = {
+    ...baseRepo,
+    isNonGithub: true,
+    platformId: 'conda-pypi',
+    installCmd: 'pip install demo-pkg\necho INERT_MARKER_DRAWER_CMD',
+  };
+  const htmlBadCmd = ReactDOMServer.renderToStaticMarkup(
+    React.createElement(RepoDrawer, {
+      repo: poisonedCmdRepo,
+      catalog,
+      lang: 'en',
+      onClose: () => {},
+      onInspect: () => {},
+      onSelectDomain: () => {},
+    })
+  );
+  if (htmlBadCmd.includes('INERT_MARKER_DRAWER_CMD')) {
+    fail('RepoDrawer rendered unsafe installCmd');
+  }
+
+  const poisonedGitlabRepo = {
+    ...baseRepo,
+    isNonGithub: true,
+    platformId: 'gitlab',
+    installCmd: '',
+    url: 'https://gitlab.example.org/biolab/seq-tool;echo_INERT_MARKER_URL',
+  };
+  const htmlBadGitlab = ReactDOMServer.renderToStaticMarkup(
+    React.createElement(RepoDrawer, {
+      repo: poisonedGitlabRepo,
+      catalog,
+      lang: 'en',
+      onClose: () => {},
+      onInspect: () => {},
+      onSelectDomain: () => {},
+    })
+  );
+  if (htmlBadGitlab.includes('git clone')) {
+    fail('RepoDrawer rendered unsafe GitLab fallback git clone URL');
+  }
+
+  const safeGitlabRepo = {
+    ...baseRepo,
+    isNonGithub: true,
+    platformId: 'gitlab',
+    installCmd: '',
+    url: 'https://gitlab.cern.ch/lhcb/Moore',
+  };
+  const htmlSafeGitlab = ReactDOMServer.renderToStaticMarkup(
+    React.createElement(RepoDrawer, {
+      repo: safeGitlabRepo,
+      catalog,
+      lang: 'en',
+      onClose: () => {},
+      onInspect: () => {},
+      onSelectDomain: () => {},
+    })
+  );
+  if (!htmlSafeGitlab.includes('git clone https://gitlab.cern.ch/lhcb/Moore.git')) {
+    fail('RepoDrawer omitted legitimate GitLab fallback git clone command');
+  }
+}
+
+// 12. BCP 47 lang attributes and localized RepoDrawer labels
+try {
+  const { verifyLangAttributes } = await import('./verify_lang_attrs.mjs');
+  await verifyLangAttributes();
+} catch (err) {
+  fail(err instanceof Error ? err.message : String(err));
+}
+
+// 12. Precomputed meta.insights parity and latency guardrails
+if (!meta.insights || typeof meta.insights !== 'object') {
+  fail('meta.insights is missing from public/data/meta.json');
+} else {
+  // Warm V8 JIT before measuring so timings reflect algorithm speed rather than bytecode tier-up
+  const warmupSlice = catalog.repos.slice(0, Math.min(2000, catalog.repos.length));
+  computeInsightsAnalytics(warmupSlice);
+  resolveInsightsAnalytics(meta, catalog.repos);
+
+  const tPre0 = performance.now();
+  const precomputed = resolveInsightsAnalytics(meta, catalog.repos);
+  const preMs = performance.now() - tPre0;
+
+  const metaWithoutInsights = { ...meta };
+  delete metaWithoutInsights.insights;
+
+  let fallback = null;
+  let coldMs = Infinity;
+  let lastColdRepos = null;
+  for (let run = 0; run < 3; run++) {
+    const coldRepos = catalog.repos.slice();
+    const tCold0 = performance.now();
+    const res = resolveInsightsAnalytics(metaWithoutInsights, coldRepos);
+    const dt = performance.now() - tCold0;
+    if (dt < coldMs) coldMs = dt;
+    fallback = res;
+    lastColdRepos = coldRepos;
+  }
+
+  const tWarm0 = performance.now();
+  const warm = resolveInsightsAnalytics(metaWithoutInsights, lastColdRepos);
+  const warmMs = performance.now() - tWarm0;
+
+  const direct = computeInsightsAnalytics(lastColdRepos);
+
+  console.log(
+    `  [insights analytics] precomputed=${preMs.toFixed(4)} ms (<1ms), coldFallback=${coldMs.toFixed(2)} ms (<60ms), warmFallback=${warmMs.toFixed(4)} ms (<1ms)`
+  );
+
+  if (preMs >= 1) {
+    fail(`Precomputed meta.insights resolution took ${preMs.toFixed(4)} ms (limit < 1 ms)`);
+  }
+  if (coldMs >= 60) {
+    fail(`Cold fallback computeInsightsAnalytics took ${coldMs.toFixed(2)} ms (limit < 60 ms)`);
+  }
+  if (warmMs >= 1 || warm !== fallback || direct !== fallback) {
+    fail(`WeakMap-cached fallback resolution failed (warmMs=${warmMs.toFixed(4)} ms)`);
+  }
+
+  const scalarKeys = [
+    'gini',
+    'top1Share',
+    'nichePct',
+    'maxBin',
+    'meanQ',
+    'medianQ',
+    'licensedPct',
+    'identifiedLangPct',
+    'validHomepagePct',
+    'multiChannelPct',
+    'beyondGithubPct',
+    'active365Pct',
+  ];
+  for (const key of scalarKeys) {
+    const a = precomputed[key];
+    const b = fallback[key];
+    if (typeof a !== 'number' || typeof b !== 'number' || Math.abs(a - b) > 1e-9) {
+      fail(`meta.insights.${key} mismatch: precomputed=${a}, fallback=${b}`);
+    }
+  }
+  if (
+    !Array.isArray(precomputed.bins) ||
+    precomputed.bins.length !== fallback.bins.length ||
+    precomputed.bins.some((v, idx) => v !== fallback.bins[idx])
+  ) {
+    fail(`meta.insights.bins mismatch: precomputed=${JSON.stringify(precomputed.bins)}, fallback=${JSON.stringify(fallback.bins)}`);
+  }
+  if (
+    !Array.isArray(precomputed.lorenzPts) ||
+    precomputed.lorenzPts.length !== fallback.lorenzPts.length ||
+    precomputed.lorenzPts.some(
+      (pt, idx) =>
+        Math.abs(pt[0] - fallback.lorenzPts[idx][0]) > 1e-9 ||
+        Math.abs(pt[1] - fallback.lorenzPts[idx][1]) > 1e-9
+    )
+  ) {
+    fail('meta.insights.lorenzPts diverged from fallback computation');
+  }
 }
 
 if (failures.length > 0) {

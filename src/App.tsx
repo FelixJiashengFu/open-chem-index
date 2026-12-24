@@ -2,23 +2,27 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { createInputController } from '@ui-sdk/react/input';
 import { DomainAtlas } from './components/DomainAtlas';
 import { FilterSidebar } from './components/FilterSidebar';
+import { GuidesView } from './components/GuidesView';
 import { Divider, Rails } from './components/Frame';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { InsightsView, WeeklyView } from './components/InsightsView';
+import { LiveAnnouncerProvider, useLiveAnnouncer } from './components/LiveAnnouncer';
 import { Pagination } from './components/Pagination';
 import { RepoCard } from './components/RepoCard';
 import { RepoDrawer } from './components/RepoDrawer';
 import { RepoListToolbar } from './components/RepoListToolbar';
 import { RepoRow } from './components/RepoRow';
 import { SiteFooter } from './components/SiteFooter';
-import { EmptyView, ErrorView, LoadingView } from './components/StatusViews';
+import { EmptyView, ErrorView, HydratingListView, LoadingView } from './components/StatusViews';
+import { loadGuides } from './data/guides';
+import { safeHttpUrl } from './data/safeUrl';
 import { exportReposAsCsv, filterAndSortRepos } from './data/searchEngine';
 import { useCatalog } from './hooks/useCatalog';
 import { useTheme } from './hooks/useTheme';
 import { useUrlFilters } from './hooks/useUrlFilters';
-import { t } from './i18n/translations';
-import type { Lang, RepoRecord } from './types/catalog';
+import { t, toBcp47 } from './i18n/translations';
+import type { Guide, Lang, RepoRecord } from './types/catalog';
 
 const APP_VERSION = __APP_VERSION__;
 const EXPORT_LIMIT = 5000;
@@ -36,10 +40,13 @@ function triggerDownload(content: string, filename: string, mime: string) {
   setTimeout(() => URL.revokeObjectURL(url), 30_000);
 }
 
-export function App() {
+function AppContent() {
   const { dark, toggleTheme } = useTheme();
-  const { catalog, changelog, loading, error, reload } = useCatalog();
-  const { filters, activeTab, setActiveTab, updateFilters, resetFilters } = useUrlFilters();
+  const { catalog, changelog, loading, isHydratingFull, error, reload } = useCatalog();
+  const { filters, activeTab, setActiveTab, updateFilters, resetFilters, guide, setGuide, repoParam, setRepoParam } =
+    useUrlFilters();
+  const { announce } = useLiveAnnouncer();
+  const [retryingLoad, setRetryingLoad] = useState(false);
 
   const [lang, setLang] = useState<Lang>(() => {
     try {
@@ -52,28 +59,39 @@ export function App() {
     return new URLSearchParams(window.location.search).get('ui') === 'en' ? 'en' : 'zh';
   });
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [inspectedRepo, setInspectedRepo] = useState<RepoRecord | null>(null);
+  const [guides, setGuides] = useState<Guide[] | null>(null);
+  const [guidesFailed, setGuidesFailed] = useState(false);
+  const [guidesAttempt, setGuidesAttempt] = useState(0);
+  // ?repo= opens that tool's drawer once the catalog has it, so a tool can be shared by link.
+  const linkedRepoRef = useRef(repoParam);
+  const [repoLinkSettled, setRepoLinkSettled] = useState(!repoParam);
   const [searchController] = useState(createInputController);
   const searchAnchorRef = useRef<HTMLDivElement>(null);
+  const isModalOpen = mobileFiltersOpen || inspectedRepo !== null;
 
   const openSearch = () => {
     searchAnchorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     searchController.focus();
   };
 
-  // "/" or Ctrl/Cmd+K focuses the hero search from anywhere
+  // "/" or Ctrl/Cmd+K focuses the hero search from anywhere when no modal drawer is open
   useEffect(() => {
+    if (isModalOpen) return;
     const onKey = (e: KeyboardEvent) => {
       const el = document.activeElement as HTMLElement | null;
       const editable = el?.tagName === 'INPUT' || el?.tagName === 'TEXTAREA' || el?.tagName === 'SELECT' || el?.isContentEditable;
       if (!editable && (e.key === '/' || (e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey)))) {
         e.preventDefault();
-        openSearch();
+        searchAnchorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        searchController.focus();
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  });
-  const [inspectedRepo, setInspectedRepo] = useState<RepoRecord | null>(null);
+  }, [isModalOpen, searchController]);
+  const [pendingExport, setPendingExport] = useState<'csv' | 'json' | null>(null);
+  const [pendingJumpRepo, setPendingJumpRepo] = useState<string | null>(null);
   const [bilingualDesc, setBilingualDesc] = useState<boolean>(() => {
     try {
       const saved = localStorage.getItem('oci_bilingual');
@@ -93,7 +111,7 @@ export function App() {
   }, [bilingualDesc]);
 
   useEffect(() => {
-    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.documentElement.lang = toBcp47(lang);
     try {
       localStorage.setItem('oci_lang', lang);
     } catch {
@@ -101,35 +119,90 @@ export function App() {
     }
   }, [lang]);
 
+  const isDefaultLandingQuery =
+    filters.q.trim() === '' &&
+    !filters.domain &&
+    !filters.sub &&
+    !filters.platform &&
+    filters.preset === 'all' &&
+    !filters.lang &&
+    filters.stars === 'all' &&
+    filters.freshness === 'all' &&
+    filters.hideArchived &&
+    !filters.source &&
+    !filters.license &&
+    filters.sort === 'quality' &&
+    filters.page === 1 &&
+    filters.pageSize <= 100;
+
+  const waitingForFullCatalog = isHydratingFull && !isDefaultLandingQuery;
+
   const filteredRepos = useMemo(() => {
     if (!catalog) return [];
+    if (waitingForFullCatalog) return [];
     return filterAndSortRepos(catalog, filters);
-  }, [catalog, filters]);
+  }, [catalog, filters, waitingForFullCatalog]);
 
-  const totalPages = Math.max(1, Math.ceil(filteredRepos.length / filters.pageSize));
-  const safePage = Math.min(filters.page, totalPages);
+  const displayTotalMatches =
+    isHydratingFull && isDefaultLandingQuery && catalog
+      ? catalog.meta.total_repos
+      : filteredRepos.length;
+
+  const totalPages = Math.max(1, Math.ceil(displayTotalMatches / filters.pageSize));
+  const safePage = waitingForFullCatalog ? filters.page : Math.min(filters.page, totalPages);
 
   useEffect(() => {
-    if (catalog && filters.page > totalPages) {
+    if (catalog && !isHydratingFull && filters.page > totalPages) {
       updateFilters({ page: totalPages }, false);
     }
-  }, [catalog, filters.page, totalPages, updateFilters]);
+  }, [catalog, isHydratingFull, filters.page, totalPages, updateFilters]);
 
   const pageSlice = useMemo(() => {
+    if (waitingForFullCatalog) return [];
     const start = (safePage - 1) * filters.pageSize;
     return filteredRepos.slice(start, start + filters.pageSize);
-  }, [filteredRepos, safePage, filters.pageSize]);
+  }, [filteredRepos, safePage, filters.pageSize, waitingForFullCatalog]);
 
-  const handleExportCsv = () => {
-    if (!catalog) return;
-    triggerDownload(exportReposAsCsv(catalog, filteredRepos.slice(0, EXPORT_LIMIT)), 'openchemindex-filtered.csv', 'text/csv;charset=utf-8');
+  useEffect(() => {
+    if (!loading) {
+      setRetryingLoad(false);
+    }
+  }, [loading]);
+
+  const handleRetry = () => {
+    setRetryingLoad(true);
+    reload();
   };
 
-  const handleExportJson = () => {
+  const announceExport = (format: 'CSV' | 'JSON', totalCount: number) => {
+    const exportedCount = Math.min(totalCount, EXPORT_LIMIT);
+    const message =
+      totalCount > EXPORT_LIMIT
+        ? t(lang, 'exportCompletedCapped', {
+            format,
+            count: exportedCount,
+            total: totalCount,
+            limit: EXPORT_LIMIT,
+          })
+        : t(lang, 'exportCompleted', {
+            format,
+            count: exportedCount,
+          });
+    announce(message, 'polite');
+  };
+
+  const runExportCsv = () => {
+    if (!catalog) return;
+    triggerDownload(exportReposAsCsv(catalog, filteredRepos.slice(0, EXPORT_LIMIT)), 'openchemindex-filtered.csv', 'text/csv;charset=utf-8');
+    announceExport('CSV', filteredRepos.length);
+  };
+
+  const runExportJson = () => {
+    if (!catalog) return;
     const payload = filteredRepos.slice(0, EXPORT_LIMIT).map((r) => ({
       full_name: r.fullName,
       platform: r.platformId,
-      url: r.url,
+      url: safeHttpUrl(r.url),
       stars: r.stars,
       forks: r.forks,
       language: r.language,
@@ -141,16 +214,112 @@ export function App() {
       topics: r.topics,
     }));
     triggerDownload(JSON.stringify(payload, null, 2), 'openchemindex-filtered.json', 'application/json');
+    announceExport('JSON', filteredRepos.length);
   };
+
+  const handleExportCsv = () => {
+    if (!catalog) return;
+    if (isHydratingFull) {
+      setPendingExport('csv');
+      return;
+    }
+    runExportCsv();
+  };
+
+  const handleExportJson = () => {
+    if (!catalog) return;
+    if (isHydratingFull) {
+      setPendingExport('json');
+      return;
+    }
+    runExportJson();
+  };
+
+  useEffect(() => {
+    if (!pendingExport || isHydratingFull || !catalog) return;
+    const kind = pendingExport;
+    setPendingExport(null);
+    // The full catalog failed to load: exporting the 200-row first shard would look complete but is not.
+    if (error) {
+      announce(t(lang, 'exportFailed'), 'assertive');
+      return;
+    }
+    if (kind === 'csv') {
+      runExportCsv();
+    } else {
+      runExportJson();
+    }
+  }, [pendingExport, isHydratingFull, catalog, filteredRepos, error]);
 
   const handleJumpToRepo = (fullName: string) => {
     const found = catalog?.repoByNameLower.get(fullName.toLowerCase());
     if (found) {
       setInspectedRepo(found);
+    } else if (isHydratingFull) {
+      setPendingJumpRepo(fullName);
     } else {
       setActiveTab('catalog');
       updateFilters({ q: fullName });
     }
+  };
+
+  useEffect(() => {
+    if (!pendingJumpRepo || isHydratingFull || !catalog) return;
+    const target = pendingJumpRepo;
+    setPendingJumpRepo(null);
+    const found = catalog.repoByNameLower.get(target.toLowerCase());
+    if (found) {
+      setInspectedRepo(found);
+    } else {
+      setActiveTab('catalog');
+      updateFilters({ q: target });
+    }
+  }, [pendingJumpRepo, isHydratingFull, catalog, setActiveTab, updateFilters]);
+
+  const activeInspectedRepo = useMemo(() => {
+    if (!inspectedRepo) return null;
+    return catalog?.repoByNameLower.get(inspectedRepo.fullNameLower) ?? inspectedRepo;
+  }, [inspectedRepo, catalog]);
+
+  // Guides are a separate chunk: load them for the Guides tab, or for the drawer's "featured in" list.
+  const needGuides = activeTab === 'guides' || inspectedRepo !== null;
+  useEffect(() => {
+    if (!needGuides || guides || guidesFailed) return;
+    let alive = true;
+    loadGuides()
+      .then((list) => {
+        if (alive) setGuides(list);
+      })
+      .catch(() => {
+        if (alive) setGuidesFailed(true);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [needGuides, guides, guidesFailed, guidesAttempt]);
+
+  useEffect(() => {
+    if (repoLinkSettled || !catalog) return;
+    const found = catalog.repoByNameLower.get(linkedRepoRef.current.toLowerCase());
+    if (found) {
+      setInspectedRepo(found);
+      setRepoLinkSettled(true);
+    } else if (!isHydratingFull) {
+      setRepoLinkSettled(true);
+    }
+  }, [catalog, isHydratingFull, repoLinkSettled]);
+
+  useEffect(() => {
+    if (repoLinkSettled) setRepoParam(activeInspectedRepo?.fullName ?? '');
+  }, [repoLinkSettled, activeInspectedRepo, setRepoParam]);
+
+  const scrollToMain = () => {
+    document.getElementById('main-content')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const openGuide = (guideId: string) => {
+    setGuide(guideId);
+    requestAnimationFrame(scrollToMain);
   };
 
   const goHome = () => {
@@ -182,13 +351,13 @@ export function App() {
       />
 
       {loading && (
-        <main id="main-content" className="relative flex-1">
-          <LoadingView lang={lang} />
+        <main id="main-content" tabIndex={-1} className="relative flex-1 scroll-mt-[var(--header-offset)]">
+          <LoadingView lang={lang} announceOnMount={retryingLoad} />
         </main>
       )}
       {!loading && error && (
-        <main id="main-content" className="relative flex-1">
-          <ErrorView lang={lang} message={error} onRetry={reload} />
+        <main id="main-content" tabIndex={-1} className="relative flex-1 scroll-mt-[var(--header-offset)]">
+          <ErrorView lang={lang} message={error} onRetry={handleRetry} />
         </main>
       )}
 
@@ -228,10 +397,7 @@ export function App() {
                 onSelectSub={(subId) => updateFilters({ sub: subId })}
               />
 
-              <main
-                id="main-content"
-                className="relative max-w-[1360px] w-full mx-auto px-4 sm:px-8 py-6 flex gap-8 flex-1 min-w-0"
-              >
+              <div className="relative max-w-[1360px] w-full mx-auto px-4 sm:px-8 py-6 flex gap-8 flex-1 min-w-0">
                 <FilterSidebar
                   meta={catalog.meta}
                   platforms={catalog.platforms}
@@ -244,14 +410,17 @@ export function App() {
                   onCloseMobile={() => setMobileFiltersOpen(false)}
                 />
 
-                <div className="flex-1 min-w-0">
+                <main id="main-content" tabIndex={-1} className="flex-1 min-w-0 scroll-mt-[var(--header-offset)]">
+                  <h2 className="sr-only">{t(lang, 'catalogResults')}</h2>
                   <RepoListToolbar
-                    totalMatches={filteredRepos.length}
+                    totalMatches={displayTotalMatches}
                     exportLimit={EXPORT_LIMIT}
                     filters={filters}
                     catalog={catalog}
                     lang={lang}
                     bilingualDesc={bilingualDesc}
+                    isHydratingCount={waitingForFullCatalog}
+                    exportPending={pendingExport !== null}
                     onToggleBilingualDesc={() => setBilingualDesc((v) => !v)}
                     mobileFiltersOpen={mobileFiltersOpen}
                     onUpdate={(patch, reset = true) => updateFilters(patch, reset)}
@@ -260,13 +429,15 @@ export function App() {
                     onExportJson={handleExportJson}
                   />
 
-                  {pageSlice.length === 0 ? (
+                  {waitingForFullCatalog ? (
+                    <HydratingListView lang={lang} />
+                  ) : pageSlice.length === 0 ? (
                     <EmptyView lang={lang} onReset={resetFilters} />
                   ) : filters.viewMode === 'list' ? (
                     <div className="space-y-3">
                       {pageSlice.map((repo) => (
                         <RepoRow
-                          key={repo.id}
+                          key={repo.fullName}
                           repo={repo}
                           catalog={catalog}
                           lang={lang}
@@ -282,7 +453,7 @@ export function App() {
                     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
                       {pageSlice.map((repo) => (
                         <RepoCard
-                          key={repo.id}
+                          key={repo.fullName}
                           repo={repo}
                           catalog={catalog}
                           lang={lang}
@@ -296,24 +467,51 @@ export function App() {
                     </div>
                   )}
 
-                  <Pagination
-                    page={safePage}
-                    pageSize={filters.pageSize}
-                    totalItems={filteredRepos.length}
-                    lang={lang}
-                    onPageChange={(page) => {
-                      updateFilters({ page }, false);
-                      document.getElementById('main-content')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }}
-                    onPageSizeChange={(pageSize) => updateFilters({ pageSize })}
-                  />
-                </div>
-              </main>
+                  {!waitingForFullCatalog && (
+                    <Pagination
+                      page={safePage}
+                      pageSize={filters.pageSize}
+                      totalItems={displayTotalMatches}
+                      lang={lang}
+                      onPageChange={(page) => {
+                        updateFilters({ page }, false);
+                        document.getElementById('main-content')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      }}
+                      onPageSizeChange={(pageSize) => updateFilters({ pageSize })}
+                    />
+                  )}
+                </main>
+              </div>
             </>
           )}
 
+          {activeTab === 'guides' && (
+            <main id="main-content" tabIndex={-1} className="relative flex-1 min-w-0 scroll-mt-[var(--header-offset)]">
+              <GuidesView
+                guides={guides}
+                failed={guidesFailed}
+                catalog={catalog}
+                lang={lang}
+                bilingualDesc={bilingualDesc}
+                isHydratingFull={isHydratingFull}
+                selectedId={guide}
+                onSelectGuide={openGuide}
+                onInspect={setInspectedRepo}
+                onBrowseDomain={(domId) => {
+                  setActiveTab('catalog');
+                  updateFilters({ domain: domId, sub: '' });
+                  requestAnimationFrame(scrollToMain);
+                }}
+                onRetry={() => {
+                  setGuidesFailed(false);
+                  setGuidesAttempt((n) => n + 1);
+                }}
+              />
+            </main>
+          )}
+
           {activeTab === 'weekly' && (
-            <main id="main-content" className="relative flex-1 min-w-0">
+            <main id="main-content" tabIndex={-1} className="relative flex-1 min-w-0 scroll-mt-[var(--header-offset)]">
               <WeeklyView
                 changelog={changelog}
                 catalog={catalog}
@@ -325,7 +523,7 @@ export function App() {
           )}
 
           {activeTab === 'insights' && (
-            <main id="main-content" className="relative flex-1 min-w-0">
+            <main id="main-content" tabIndex={-1} className="relative flex-1 min-w-0 scroll-mt-[var(--header-offset)]">
               <InsightsView
                 catalog={catalog}
                 lang={lang}
@@ -354,11 +552,14 @@ export function App() {
           )}
 
           <RepoDrawer
-            repo={inspectedRepo}
+            repo={activeInspectedRepo}
             catalog={catalog}
             lang={lang}
+            isHydratingFull={isHydratingFull}
             onClose={() => setInspectedRepo(null)}
             onInspect={setInspectedRepo}
+            guides={guides}
+            onOpenGuide={openGuide}
             onSelectDomain={(domId) => {
               setActiveTab('catalog');
               updateFilters({ domain: domId, sub: '' });
@@ -379,6 +580,14 @@ export function App() {
         onToggleLang={() => setLang((l) => (l === 'zh' ? 'en' : 'zh'))}
       />
     </div>
+  );
+}
+
+export function App() {
+  return (
+    <LiveAnnouncerProvider>
+      <AppContent />
+    </LiveAnnouncerProvider>
   );
 }
 

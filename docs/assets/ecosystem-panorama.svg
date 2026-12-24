@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 796" role="img" lang="en" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" fill="currentColor">
 <title id="title">Sources, languages and licenses</title>
-<desc id="desc">7,394 of 32,157 entries (23.0%) come from platforms other than GitHub.</desc>
+<desc id="desc">6,112 of 30,068 entries (20.3%) come from platforms other than GitHub.</desc>
 <style>.paper{color:#fcfcfa}.ink{color:#182731}.muted{color:#536472}.axis{color:#70818c}.rule{color:#bcc7cb}.grid{color:#dee4e5}.bar{color:#405f73}.accent{color:#006d6b}.heat1{color:#e1edeb}.heat2{color:#bad9d4}.heat3{color:#80b9b1}.heat4{color:#3d9188}.heat5{color:#005c5b}@media (prefers-color-scheme:dark){.paper{color:#10151b}.ink{color:#eef2f4}.muted{color:#a7b5c1}.axis{color:#8899a8}.rule{color:#394651}.grid{color:#28333e}.bar{color:#91afc3}.accent{color:#6ed2bf}.heat1{color:#20333c}.heat2{color:#2c5057}.heat3{color:#3b797a}.heat4{color:#57a69d}.heat5{color:#90e1cd}}text{font-variant-numeric:tabular-nums}</style>
 <rect class="paper" x="0" y="0" width="1100.00" height="796"></rect>
 <text class="accent" x="32" y="53" font-size="24" text-anchor="start" font-family="Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', SimSun, serif" font-weight="600">Fig. 2</text>
 <path class="rule" d="M116 28L116 57" fill="none" stroke="currentColor" stroke-width="1.4"/>
 <text class="ink" x="139" y="55" font-size="34" text-anchor="start" font-family="Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', SimSun, serif" font-weight="600">Sources, languages and licenses</text>
 <text class="muted" x="1068" y="51" font-size="16" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">2026-12-21</text>
-<text class="muted" x="32" y="94" font-size="18" text-anchor="start">7,394 of 32,157 entries (23.0%) come from platforms other than GitHub.</text>
+<text class="muted" x="32" y="94" font-size="18" text-anchor="start">6,112 of 30,068 entries (20.3%) come from platforms other than GitHub.</text>
 <path class="axis" d="M32 119L1068 119" fill="none" stroke="currentColor" stroke-width="1.3"/>
 <text class="accent" x="32" y="158" font-size="18" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-weight="600">A</text>
 <text class="ink" x="61" y="158" font-size="20" text-anchor="start" font-weight="600">Entries by platform</text>
@@ -15,143 +15,145 @@
 <text class="muted" x="543" y="198" font-size="15" text-anchor="end">Count</text>
 <text class="muted" x="624" y="198" font-size="15" text-anchor="end">Share</text>
 <path class="rule" d="M258 217L258 713" fill="none" stroke="currentColor" stroke-width="1"/>
-<text class="muted" x="258" y="198" font-size="14" text-anchor="middle">100</text>
-<path class="rule" d="M340.8 217L340.8 713" fill="none" stroke="currentColor" stroke-width="1"/>
-<text class="muted" x="340.8" y="198" font-size="14" text-anchor="middle">1,000</text>
-<path class="rule" d="M423.6 217L423.6 713" fill="none" stroke="currentColor" stroke-width="1"/>
-<text class="muted" x="423.6" y="198" font-size="14" text-anchor="middle">10,000</text>
+<text class="muted" x="258" y="198" font-size="14" text-anchor="middle">10</text>
+<path class="rule" d="M317.143 217L317.143 713" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="317.143" y="198" font-size="14" text-anchor="middle">100</text>
+<path class="rule" d="M376.286 217L376.286 713" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="376.286" y="198" font-size="14" text-anchor="middle">1,000</text>
+<path class="rule" d="M435.429 217L435.429 713" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="435.429" y="198" font-size="14" text-anchor="middle">10,000</text>
 <text class="ink" x="32" y="242.077" font-size="16.5" text-anchor="start">GitHub</text>
 <path class="rule" d="M250 236.077L470 236.077" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
-<circle class="accent" cx="456.21" cy="236.08" r="6"/>
-<text class="ink" x="543" y="242.077" font-size="17" text-anchor="end" font-weight="600">24,763</text>
-<text class="muted" x="624" y="242.077" font-size="16" text-anchor="end">77.0%</text>
+<circle class="accent" cx="457.87" cy="236.08" r="6"/>
+<text class="ink" x="543" y="242.077" font-size="17" text-anchor="end" font-weight="600">23,956</text>
+<text class="muted" x="624" y="242.077" font-size="16" text-anchor="end">79.7%</text>
 <text class="ink" x="32" y="280.231" font-size="16.5" text-anchor="start">bio.tools &amp; RSD</text>
 <path class="rule" d="M250 274.231L470 274.231" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
-<circle class="accent" cx="364.24" cy="274.23" r="6"/>
-<text class="ink" x="543" y="280.231" font-size="17" text-anchor="end" font-weight="600">1,919</text>
-<text class="muted" x="624" y="280.231" font-size="16" text-anchor="end">6.0%</text>
-<text class="ink" x="32" y="318.385" font-size="16.5" text-anchor="start">Hugging Face Hub</text>
+<circle class="accent" cx="390.17" cy="274.23" r="6"/>
+<text class="ink" x="543" y="280.231" font-size="17" text-anchor="end" font-weight="600">1,717</text>
+<text class="muted" x="624" y="280.231" font-size="16" text-anchor="end">5.7%</text>
+<text class="ink" x="32" y="318.385" font-size="16.5" text-anchor="start">Zenodo &amp; Figshare</text>
 <path class="rule" d="M250 312.385L470 312.385" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
-<circle class="accent" cx="341.37" cy="312.38" r="6"/>
-<text class="ink" x="543" y="318.385" font-size="17" text-anchor="end" font-weight="600">1,016</text>
-<text class="muted" x="624" y="318.385" font-size="16" text-anchor="end">3.2%</text>
-<text class="ink" x="32" y="356.538" font-size="16.5" text-anchor="start">Zenodo &amp; Figshare</text>
+<circle class="accent" cx="370.10" cy="312.38" r="6"/>
+<text class="ink" x="543" y="318.385" font-size="17" text-anchor="end" font-weight="600">786</text>
+<text class="muted" x="624" y="318.385" font-size="16" text-anchor="end">2.6%</text>
+<text class="ink" x="32" y="356.538" font-size="16.5" text-anchor="start">Hugging Face Hub</text>
 <path class="rule" d="M250 350.538L470 350.538" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
-<circle class="accent" cx="332.14" cy="350.54" r="6"/>
-<text class="ink" x="543" y="356.538" font-size="17" text-anchor="end" font-weight="600">786</text>
-<text class="muted" x="624" y="356.538" font-size="16" text-anchor="end">2.4%</text>
-<text class="ink" x="32" y="394.692" font-size="16.5" text-anchor="start">GitLab &amp; Institutional</text>
+<circle class="accent" cx="369.30" cy="350.54" r="6"/>
+<text class="ink" x="543" y="356.538" font-size="17" text-anchor="end" font-weight="600">762</text>
+<text class="muted" x="624" y="356.538" font-size="16" text-anchor="end">2.5%</text>
+<text class="ink" x="32" y="394.692" font-size="16.5" text-anchor="start">Peer-Reviewed Journals</text>
 <path class="rule" d="M250 388.692L470 388.692" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
-<circle class="accent" cx="326.18" cy="388.69" r="6"/>
-<text class="ink" x="543" y="394.692" font-size="17" text-anchor="end" font-weight="600">666</text>
+<circle class="accent" cx="364.66" cy="388.69" r="6"/>
+<text class="ink" x="543" y="394.692" font-size="17" text-anchor="end" font-weight="600">636</text>
 <text class="muted" x="624" y="394.692" font-size="16" text-anchor="end">2.1%</text>
-<text class="ink" x="32" y="432.846" font-size="16.5" text-anchor="start">Peer-Reviewed Journals</text>
+<text class="ink" x="32" y="432.846" font-size="16.5" text-anchor="start">CRAN &amp; Bioconductor</text>
 <path class="rule" d="M250 426.846L470 426.846" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
-<circle class="accent" cx="324.58" cy="426.85" r="6"/>
-<text class="ink" x="543" y="432.846" font-size="17" text-anchor="end" font-weight="600">637</text>
-<text class="muted" x="624" y="432.846" font-size="16" text-anchor="end">2.0%</text>
-<text class="ink" x="32" y="471" font-size="16.5" text-anchor="start">CRAN &amp; Bioconductor</text>
+<circle class="accent" cx="362.47" cy="426.85" r="6"/>
+<text class="ink" x="543" y="432.846" font-size="17" text-anchor="end" font-weight="600">584</text>
+<text class="muted" x="624" y="432.846" font-size="16" text-anchor="end">1.9%</text>
+<text class="ink" x="32" y="471" font-size="16.5" text-anchor="start">GitLab &amp; Institutional</text>
 <path class="rule" d="M250 465L470 465" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
-<circle class="accent" cx="321.58" cy="465.00" r="6"/>
-<text class="ink" x="543" y="471" font-size="17" text-anchor="end" font-weight="600">586</text>
-<text class="muted" x="624" y="471" font-size="16" text-anchor="end">1.8%</text>
+<circle class="accent" cx="356.06" cy="465.00" r="6"/>
+<text class="ink" x="543" y="471" font-size="17" text-anchor="end" font-weight="600">455</text>
+<text class="muted" x="624" y="471" font-size="16" text-anchor="end">1.5%</text>
 <text class="ink" x="32" y="509.154" font-size="16.5" text-anchor="start">NMRbox / ms-utils / AiiDA</text>
 <path class="rule" d="M250 503.154L470 503.154" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
-<circle class="accent" cx="317.97" cy="503.15" r="6"/>
-<text class="ink" x="543" y="509.154" font-size="17" text-anchor="end" font-weight="600">530</text>
-<text class="muted" x="624" y="509.154" font-size="16" text-anchor="end">1.6%</text>
+<circle class="accent" cx="353.01" cy="503.15" r="6"/>
+<text class="ink" x="543" y="509.154" font-size="17" text-anchor="end" font-weight="600">404</text>
+<text class="muted" x="624" y="509.154" font-size="16" text-anchor="end">1.3%</text>
 <text class="ink" x="32" y="547.308" font-size="16.5" text-anchor="start">Conda &amp; PyPI</text>
 <path class="rule" d="M250 541.308L470 541.308" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
-<circle class="accent" cx="310.12" cy="541.31" r="6"/>
-<text class="ink" x="543" y="547.308" font-size="17" text-anchor="end" font-weight="600">426</text>
-<text class="muted" x="624" y="547.308" font-size="16" text-anchor="end">1.3%</text>
-<text class="ink" x="32" y="585.462" font-size="16.5" text-anchor="start">Maven Central</text>
+<circle class="accent" cx="342.46" cy="541.31" r="6"/>
+<text class="ink" x="543" y="547.308" font-size="17" text-anchor="end" font-weight="600">268</text>
+<text class="muted" x="624" y="547.308" font-size="16" text-anchor="end">0.9%</text>
+<text class="ink" x="32" y="585.462" font-size="16.5" text-anchor="start">SourceForge</text>
 <path class="rule" d="M250 579.462L470 579.462" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
-<circle class="accent" cx="295.53" cy="579.46" r="6"/>
-<text class="ink" x="543" y="585.462" font-size="17" text-anchor="end" font-weight="600">284</text>
-<text class="muted" x="624" y="585.462" font-size="16" text-anchor="end">0.9%</text>
-<text class="ink" x="32" y="623.615" font-size="16.5" text-anchor="start">SourceForge</text>
+<circle class="accent" cx="341.19" cy="579.46" r="6"/>
+<text class="ink" x="543" y="585.462" font-size="17" text-anchor="end" font-weight="600">255</text>
+<text class="muted" x="624" y="585.462" font-size="16" text-anchor="end">0.8%</text>
+<text class="ink" x="32" y="623.615" font-size="16.5" text-anchor="start">Julia &amp; MATLAB</text>
 <path class="rule" d="M250 617.615L470 617.615" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
-<circle class="accent" cx="295.15" cy="617.62" r="6"/>
-<text class="ink" x="543" y="623.615" font-size="17" text-anchor="end" font-weight="600">281</text>
-<text class="muted" x="624" y="623.615" font-size="16" text-anchor="end">0.9%</text>
-<text class="ink" x="32" y="661.769" font-size="16.5" text-anchor="start">Julia &amp; MATLAB</text>
+<circle class="accent" cx="323.68" cy="617.62" r="6"/>
+<text class="ink" x="543" y="623.615" font-size="17" text-anchor="end" font-weight="600">129</text>
+<text class="muted" x="624" y="623.615" font-size="16" text-anchor="end">0.4%</text>
+<text class="ink" x="32" y="661.769" font-size="16.5" text-anchor="start">Academic &amp; Standalone</text>
 <path class="rule" d="M250 655.769L470 655.769" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
-<circle class="accent" cx="272.34" cy="655.77" r="6"/>
-<text class="ink" x="543" y="661.769" font-size="17" text-anchor="end" font-weight="600">149</text>
-<text class="muted" x="624" y="661.769" font-size="16" text-anchor="end">0.5%</text>
-<text class="ink" x="32" y="699.923" font-size="16.5" text-anchor="start">Academic &amp; Standalone</text>
+<circle class="accent" cx="316.88" cy="655.77" r="6"/>
+<text class="ink" x="543" y="661.769" font-size="17" text-anchor="end" font-weight="600">99</text>
+<text class="muted" x="624" y="661.769" font-size="16" text-anchor="end">0.3%</text>
+<text class="ink" x="32" y="699.923" font-size="16.5" text-anchor="start">Maven Central</text>
 <path class="rule" d="M250 693.923L470 693.923" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
-<circle class="accent" cx="262.71" cy="693.92" r="6"/>
-<text class="ink" x="543" y="699.923" font-size="17" text-anchor="end" font-weight="600">114</text>
-<text class="muted" x="624" y="699.923" font-size="16" text-anchor="end">0.4%</text>
+<circle class="accent" cx="271.63" cy="693.92" r="6"/>
+<text class="ink" x="543" y="699.923" font-size="17" text-anchor="end" font-weight="600">17</text>
+<text class="muted" x="624" y="699.923" font-size="16" text-anchor="end">0.1%</text>
 <path class="rule" d="M651 143L651 713" fill="none" stroke="currentColor" stroke-width="1"/>
 <text class="accent" x="678" y="158" font-size="18" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-weight="600">B</text>
 <text class="ink" x="707" y="158" font-size="20" text-anchor="start" font-weight="600">Top 10 language labels</text>
 <path class="rule" d="M827 182L827 402" fill="none" stroke="currentColor" stroke-width="1"/>
 <text class="ink" x="678" y="198" font-size="16" text-anchor="start">Python</text>
 <rect class="bar" x="827" y="188" width="166.00" height="10"></rect>
-<text class="ink" x="1068" y="198" font-size="16" text-anchor="end" font-weight="600">13,663</text>
+<text class="ink" x="1068" y="198" font-size="16" text-anchor="end" font-weight="600">13,053</text>
 <text class="ink" x="678" y="220" font-size="16" text-anchor="start">Other</text>
-<rect class="bar" x="827" y="210" width="55.09" height="10"></rect>
-<text class="ink" x="1068" y="220" font-size="16" text-anchor="end" font-weight="600">4,534</text>
+<rect class="bar" x="827" y="210" width="52.27" height="10"></rect>
+<text class="ink" x="1068" y="220" font-size="16" text-anchor="end" font-weight="600">4,110</text>
 <text class="ink" x="678" y="242" font-size="16" text-anchor="start">Jupyter Notebook</text>
-<rect class="bar" x="827" y="232" width="33.14" height="10"></rect>
-<text class="ink" x="1068" y="242" font-size="16" text-anchor="end" font-weight="600">2,728</text>
+<rect class="bar" x="827" y="232" width="34.60" height="10"></rect>
+<text class="ink" x="1068" y="242" font-size="16" text-anchor="end" font-weight="600">2,721</text>
 <text class="ink" x="678" y="264" font-size="16" text-anchor="start">R</text>
-<rect class="bar" x="827" y="254" width="19.96" height="10"></rect>
-<text class="ink" x="1068" y="264" font-size="16" text-anchor="end" font-weight="600">1,643</text>
+<rect class="bar" x="827" y="254" width="19.36" height="10"></rect>
+<text class="ink" x="1068" y="264" font-size="16" text-anchor="end" font-weight="600">1,522</text>
 <text class="ink" x="678" y="286" font-size="16" text-anchor="start">HTML</text>
-<rect class="bar" x="827" y="276" width="15.62" height="10"></rect>
-<text class="ink" x="1068" y="286" font-size="16" text-anchor="end" font-weight="600">1,286</text>
+<rect class="bar" x="827" y="276" width="16.01" height="10"></rect>
+<text class="ink" x="1068" y="286" font-size="16" text-anchor="end" font-weight="600">1,259</text>
 <text class="ink" x="678" y="308" font-size="16" text-anchor="start">JavaScript</text>
-<rect class="bar" x="827" y="298" width="14.63" height="10"></rect>
-<text class="ink" x="1068" y="308" font-size="16" text-anchor="end" font-weight="600">1,204</text>
+<rect class="bar" x="827" y="298" width="14.00" height="10"></rect>
+<text class="ink" x="1068" y="308" font-size="16" text-anchor="end" font-weight="600">1,101</text>
 <text class="ink" x="678" y="330" font-size="16" text-anchor="start">C++</text>
-<rect class="bar" x="827" y="320" width="13.51" height="10"></rect>
-<text class="ink" x="1068" y="330" font-size="16" text-anchor="end" font-weight="600">1,112</text>
+<rect class="bar" x="827" y="320" width="13.44" height="10"></rect>
+<text class="ink" x="1068" y="330" font-size="16" text-anchor="end" font-weight="600">1,057</text>
 <text class="ink" x="678" y="352" font-size="16" text-anchor="start">TypeScript</text>
-<rect class="bar" x="827" y="342" width="10.93" height="10"></rect>
-<text class="ink" x="1068" y="352" font-size="16" text-anchor="end" font-weight="600">900</text>
-<text class="ink" x="678" y="374" font-size="16" text-anchor="start">Java</text>
-<rect class="bar" x="827" y="364" width="9.45" height="10"></rect>
-<text class="ink" x="1068" y="374" font-size="16" text-anchor="end" font-weight="600">778</text>
-<text class="ink" x="678" y="396" font-size="16" text-anchor="start">Fortran</text>
-<rect class="bar" x="827" y="386" width="6.62" height="10"></rect>
-<text class="ink" x="1068" y="396" font-size="16" text-anchor="end" font-weight="600">545</text>
+<rect class="bar" x="827" y="342" width="9.47" height="10"></rect>
+<text class="ink" x="1068" y="352" font-size="16" text-anchor="end" font-weight="600">745</text>
+<text class="ink" x="678" y="374" font-size="16" text-anchor="start">MATLAB</text>
+<rect class="bar" x="827" y="364" width="6.64" height="10"></rect>
+<text class="ink" x="1068" y="374" font-size="16" text-anchor="end" font-weight="600">522</text>
+<text class="ink" x="678" y="396" font-size="16" text-anchor="start">Java</text>
+<rect class="bar" x="827" y="386" width="5.95" height="10"></rect>
+<text class="ink" x="1068" y="396" font-size="16" text-anchor="end" font-weight="600">468</text>
 <text class="accent" x="678" y="459" font-size="18" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-weight="600">C</text>
 <text class="ink" x="707" y="459" font-size="20" text-anchor="start" font-weight="600">Top 10 license labels</text>
 <path class="rule" d="M827 483L827 703" fill="none" stroke="currentColor" stroke-width="1"/>
 <text class="ink" x="678" y="499" font-size="16" text-anchor="start">Unspecified</text>
-<rect class="bar" x="827" y="489" width="158.32" height="10"></rect>
-<text class="ink" x="1068" y="499" font-size="16" text-anchor="end" font-weight="600">13,031</text>
+<rect class="bar" x="827" y="489" width="153.16" height="10"></rect>
+<text class="ink" x="1068" y="499" font-size="16" text-anchor="end" font-weight="600">12,043</text>
 <text class="ink" x="678" y="521" font-size="16" text-anchor="start">MIT</text>
-<rect class="bar" x="827" y="511" width="124.72" height="10"></rect>
-<text class="ink" x="1068" y="521" font-size="16" text-anchor="end" font-weight="600">10,265</text>
+<rect class="bar" x="827" y="511" width="124.43" height="10"></rect>
+<text class="ink" x="1068" y="521" font-size="16" text-anchor="end" font-weight="600">9,784</text>
 <text class="ink" x="678" y="543" font-size="16" text-anchor="start">GPL-3.0</text>
-<rect class="bar" x="827" y="533" width="29.90" height="10"></rect>
-<text class="ink" x="1068" y="543" font-size="16" text-anchor="end" font-weight="600">2,461</text>
+<rect class="bar" x="827" y="533" width="30.59" height="10"></rect>
+<text class="ink" x="1068" y="543" font-size="16" text-anchor="end" font-weight="600">2,405</text>
 <text class="ink" x="678" y="565" font-size="16" text-anchor="start">Apache-2.0</text>
-<rect class="bar" x="827" y="555" width="25.25" height="10"></rect>
-<text class="ink" x="1068" y="565" font-size="16" text-anchor="end" font-weight="600">2,078</text>
+<rect class="bar" x="827" y="555" width="24.62" height="10"></rect>
+<text class="ink" x="1068" y="565" font-size="16" text-anchor="end" font-weight="600">1,936</text>
 <text class="ink" x="678" y="587" font-size="16" text-anchor="start">BSD-3-Clause</text>
-<rect class="bar" x="827" y="577" width="11.86" height="10"></rect>
-<text class="ink" x="1068" y="587" font-size="16" text-anchor="end" font-weight="600">976</text>
+<rect class="bar" x="827" y="577" width="12.02" height="10"></rect>
+<text class="ink" x="1068" y="587" font-size="16" text-anchor="end" font-weight="600">945</text>
 <text class="ink" x="678" y="609" font-size="16" text-anchor="start">CC-BY-4.0</text>
-<rect class="bar" x="827" y="599" width="9.87" height="10"></rect>
-<text class="ink" x="1068" y="609" font-size="16" text-anchor="end" font-weight="600">812</text>
+<rect class="bar" x="827" y="599" width="10.20" height="10"></rect>
+<text class="ink" x="1068" y="609" font-size="16" text-anchor="end" font-weight="600">802</text>
 <text class="ink" x="678" y="631" font-size="16" text-anchor="start">GPL-2.0</text>
-<rect class="bar" x="827" y="621" width="6.54" height="10"></rect>
-<text class="ink" x="1068" y="631" font-size="16" text-anchor="end" font-weight="600">538</text>
-<text class="ink" x="678" y="653" font-size="16" text-anchor="start">LGPL-2.1</text>
-<rect class="bar" x="827" y="643" width="3.86" height="10"></rect>
-<text class="ink" x="1068" y="653" font-size="16" text-anchor="end" font-weight="600">318</text>
-<text class="ink" x="678" y="675" font-size="16" text-anchor="start">AGPL-3.0</text>
-<rect class="bar" x="827" y="665" width="3.61" height="10"></rect>
-<text class="ink" x="1068" y="675" font-size="16" text-anchor="end" font-weight="600">297</text>
-<text class="ink" x="678" y="697" font-size="16" text-anchor="start">LGPL-3.0</text>
-<rect class="bar" x="827" y="687" width="3.12" height="10"></rect>
-<text class="ink" x="1068" y="697" font-size="16" text-anchor="end" font-weight="600">257</text>
+<rect class="bar" x="827" y="621" width="6.35" height="10"></rect>
+<text class="ink" x="1068" y="631" font-size="16" text-anchor="end" font-weight="600">499</text>
+<text class="ink" x="678" y="653" font-size="16" text-anchor="start">AGPL-3.0</text>
+<rect class="bar" x="827" y="643" width="3.54" height="10"></rect>
+<text class="ink" x="1068" y="653" font-size="16" text-anchor="end" font-weight="600">278</text>
+<text class="ink" x="678" y="675" font-size="16" text-anchor="start">LGPL-3.0</text>
+<rect class="bar" x="827" y="665" width="3.17" height="10"></rect>
+<text class="ink" x="1068" y="675" font-size="16" text-anchor="end" font-weight="600">249</text>
+<text class="ink" x="678" y="697" font-size="16" text-anchor="start">CC0-1.0</text>
+<rect class="bar" x="827" y="687" width="1.88" height="10"></rect>
+<text class="ink" x="1068" y="697" font-size="16" text-anchor="end" font-weight="600">148</text>
 <path class="rule" d="M678 422L1068 422" fill="none" stroke="currentColor" stroke-width="1"/>
 <path class="rule" d="M32 733L1068 733" fill="none" stroke="currentColor" stroke-width="1"/>
 <text class="muted" x="32" y="770" font-size="16" text-anchor="start">A   Dots show entry counts on a base-10 log scale.</text>

@@ -31,6 +31,12 @@ EXTRA_CACHE_PATH = CACHE_DIR / "niche_topics_extra.json"
 CHECKPOINT_PATH = CACHE_DIR / "crawl_checkpoint.json"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from http_utils import (  # noqa: E402
+    ResponseTooLargeError,
+    UnsafeURLError,
+    read_response_bytes,
+    safe_urlopen,
+)
 from crawl_github_chem import (  # noqa: E402
     HIGH_VOLUME_TOPICS,
     SOURCES,
@@ -132,10 +138,10 @@ class RestSearchClient:
             req = urllib.request.Request(url, headers=headers, method="GET")
             try:
                 self.calls += 1
-                with urllib.request.urlopen(req, timeout=25) as resp:
+                with safe_urlopen(req, timeout=25) as resp:
                     rem = resp.headers.get("X-RateLimit-Remaining")
                     reset = resp.headers.get("X-RateLimit-Reset")
-                    raw = resp.read().decode("utf-8", errors="replace")
+                    raw = read_response_bytes(resp).decode("utf-8", errors="replace")
                     data = json.loads(raw)
                     if rem is not None and rem.isdigit() and int(rem) <= 1 and reset and reset.isdigit():
                         wait_s = max(2, int(reset) - int(time.time()) + 2)
@@ -143,6 +149,8 @@ class RestSearchClient:
                         print(f"  [RateLimit] search remaining={rem}, sleeping {wait_s}s until reset...")
                         time.sleep(wait_s)
                     return data
+            except (UnsafeURLError, ResponseTooLargeError):
+                return None
             except urllib.error.HTTPError as e:
                 status = e.code
                 if status in (404, 422):

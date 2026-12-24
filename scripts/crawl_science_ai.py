@@ -40,8 +40,15 @@ ROOT_DIR = Path(__file__).resolve().parents[1]
 DEFAULT_OUT = ROOT_DIR / ".cache" / "ext_science_ai.json"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from http_utils import write_json_atomic  # noqa: E402
-from normalizers import extract_doi, normalize_homepage  # noqa: E402
+from http_utils import (  # noqa: E402
+    DEFAULT_MAX_BYTES,
+    ResponseTooLargeError,
+    UnsafeURLError,
+    read_response_bytes,
+    safe_urlopen,
+    write_json_atomic,
+)
+from normalizers import extract_doi, normalize_homepage, sanitize_install_cmd  # noqa: E402
 from normalizers import normalize_language as canon_language  # noqa: E402
 from normalizers import normalize_license as canon_license  # noqa: E402
 
@@ -410,7 +417,8 @@ def make_record(
     is_peer_reviewed: bool = False,
 ) -> dict[str, Any]:
     clean_topics = norm_topics(topics or [], limit=10)
-    resolved_lang = canon_language(language, platform=platform, url=url, topics=clean_topics, install_cmd=install_cmd)
+    clean_install_cmd = sanitize_install_cmd(install_cmd)
+    resolved_lang = canon_language(language, platform=platform, url=url, topics=clean_topics, install_cmd=clean_install_cmd)
     if resolved_lang == "Other":
         resolved_lang = infer_lang_from_text(description) or "Other"
     return {
@@ -431,7 +439,7 @@ def make_record(
         "release_tag": str(release_tag or "").strip()[:32],
         "created_at": norm_date(created_at),
         "pushed_at": norm_date(pushed_at or created_at),
-        "install_cmd": str(install_cmd or "").strip()[:140],
+        "install_cmd": clean_install_cmd,
         "is_peer_reviewed": bool(is_peer_reviewed),
     }
 
@@ -447,6 +455,9 @@ def http_get_text(
     retries: int = 2,
     headers: dict[str, str] | None = None,
     return_headers: bool = False,
+    max_bytes: int = DEFAULT_MAX_BYTES,
+    allow_http: bool = False,
+    allowed_hosts: set[str] | frozenset[str] | tuple[str, ...] | None = None,
 ) -> tuple[str, dict[str, str]] | str:
     hdrs = {
         "User-Agent": USER_AGENT,
@@ -458,10 +469,17 @@ def http_get_text(
     for attempt in range(retries + 1):
         try:
             req = urllib.request.Request(url, headers=hdrs)
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                raw = resp.read().decode("utf-8", errors="replace")
+            with safe_urlopen(
+                req,
+                timeout=timeout,
+                allow_http=allow_http,
+                allowed_hosts=allowed_hosts,
+            ) as resp:
+                raw = read_response_bytes(resp, max_bytes=max_bytes).decode("utf-8", errors="replace")
                 resp_hdrs = {k.lower(): v for k, v in resp.headers.items()}
                 return (raw, resp_hdrs) if return_headers else raw
+        except (UnsafeURLError, ResponseTooLargeError):
+            raise
         except urllib.error.HTTPError as e:
             last_err = e
             if e.code == 429 and attempt < retries:
@@ -504,6 +522,9 @@ def http_post_json(
     *,
     timeout: int = 20,
     retries: int = 2,
+    max_bytes: int = DEFAULT_MAX_BYTES,
+    allow_http: bool = False,
+    allowed_hosts: set[str] | frozenset[str] | tuple[str, ...] | None = None,
 ) -> Any:
     data = json.dumps(payload).encode("utf-8")
     hdrs = {
@@ -515,8 +536,15 @@ def http_post_json(
     for attempt in range(retries + 1):
         try:
             req = urllib.request.Request(url, data=data, headers=hdrs, method="POST")
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                return json.loads(resp.read().decode("utf-8", errors="replace"))
+            with safe_urlopen(
+                req,
+                timeout=timeout,
+                allow_http=allow_http,
+                allowed_hosts=allowed_hosts,
+            ) as resp:
+                return json.loads(read_response_bytes(resp, max_bytes=max_bytes).decode("utf-8", errors="replace"))
+        except (UnsafeURLError, ResponseTooLargeError):
+            raise
         except urllib.error.HTTPError as e:
             last_err = e
             if e.code in (429, 500, 502, 503, 504) and attempt < retries:

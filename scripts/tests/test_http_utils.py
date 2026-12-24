@@ -5,6 +5,7 @@ import tempfile
 import threading
 import unittest
 import urllib.error
+import urllib.request
 from email.message import Message
 from pathlib import Path
 from unittest import mock
@@ -104,6 +105,217 @@ class HttpUtilsTests(unittest.TestCase):
             data = json.loads(out.read_text(encoding="utf-8"))
             self.assertEqual(len(data["connectors"]), 8)
             self.assertEqual(data["connectors"]["conn-3"]["records"], 30)
+
+    def test_validate_url_rejects_non_http_schemes_and_empty_hosts(self):
+        for bad_url in (
+            "",
+            "file:///etc/passwd",
+            "ftp://example.org/file.txt",
+            "data:text/plain;base64,SGVsbG8=",
+            "javascript:alert(1)",
+            "https:///missing-host",
+            "http://api.example.org/x",  # http disallowed by default
+        ):
+            with self.assertRaises(http_utils.UnsafeURLError, msg=f"Should reject {bad_url!r}"):
+                http_utils.validate_url(bad_url, resolve_dns=False)
+
+        # http allowed only when explicitly opted in
+        parsed = http_utils.validate_url("http://api.example.org/x", allow_http=True, resolve_dns=False)
+        self.assertEqual(parsed.scheme, "http")
+
+    def test_validate_url_rejects_loopback_private_link_local_multicast_unspecified(self):
+        for bad_url in (
+            "https://127.0.0.1/secret",
+            "https://[::1]/secret",
+            "https://localhost/secret",
+            "https://sub.localhost/secret",
+            "https://10.0.0.1/internal",
+            "https://172.16.0.1/internal",
+            "https://192.168.1.1/internal",
+            "https://169.254.169.254/latest/meta-data/",
+            "https://[fe80::1]/internal",
+            "https://224.0.0.1/multicast",
+            "https://0.0.0.0/unspecified",
+            "https://[::]/unspecified",
+            "https://[::ffff:127.0.0.1]/mapped",
+        ):
+            with self.assertRaises(http_utils.UnsafeURLError, msg=f"Should reject {bad_url!r}"):
+                http_utils.validate_url(bad_url, resolve_dns=False)
+
+    def test_validate_url_rejects_dns_resolving_to_private_ip(self):
+        fake_addrinfo = [(2, 1, 6, "", ("169.254.169.254", 443))]
+        with mock.patch("socket.getaddrinfo", return_value=fake_addrinfo):
+            with self.assertRaises(http_utils.UnsafeURLError):
+                http_utils.validate_url("https://rebind.example.org/data", resolve_dns=True)
+
+        public_addrinfo = [(2, 1, 6, "", ("93.184.216.34", 443))]
+        with mock.patch("socket.getaddrinfo", return_value=public_addrinfo):
+            parsed = http_utils.validate_url("https://api.example.org/data", resolve_dns=True)
+            self.assertEqual(parsed.hostname, "api.example.org")
+
+    def test_validate_url_allowed_hosts(self):
+        parsed = http_utils.validate_url(
+            "https://api.github.com/repos/a/b",
+            allowed_hosts={"api.github.com"},
+            resolve_dns=False,
+        )
+        self.assertEqual(parsed.hostname, "api.github.com")
+        with self.assertRaises(http_utils.UnsafeURLError):
+            http_utils.validate_url(
+                "https://evil.example.org/repos/a/b",
+                allowed_hosts={"api.github.com"},
+                resolve_dns=False,
+            )
+
+    def test_http_fetch_bytes_rejects_file_and_ftp_without_reading(self):
+        with tempfile.TemporaryDirectory() as td:
+            canary = Path(td) / "canary.txt"
+            canary.write_text("SECRET_CANARY", encoding="utf-8")
+            raw = http_utils.http_fetch_bytes(canary.as_uri(), retries=0, timeout=5.0)
+            self.assertIsNone(raw)
+        self.assertIsNone(http_utils.http_fetch_bytes("ftp://example.org/a.txt", retries=0, timeout=5.0))
+
+    def test_safe_redirect_handler_blocks_downgrade_and_private_targets(self):
+        handler = http_utils.SafeRedirectHandler(allow_http=True, resolve_dns=False)
+        req = urllib.request.Request(
+            "https://api.example.org/start",
+            headers={"Authorization": "Bearer SECRET", "PRIVATE-TOKEN": "GLSECRET"},
+        )
+        # HTTPS -> HTTP downgrade must be blocked even when allow_http=True
+        with self.assertRaises(http_utils.UnsafeURLError):
+            handler.redirect_request(req, None, 302, "Found", Message(), "http://api.example.org/downgraded")
+
+        # Redirect to file:// must be blocked
+        with self.assertRaises(http_utils.UnsafeURLError):
+            handler.redirect_request(req, None, 302, "Found", Message(), "file:///etc/passwd")
+
+        # Redirect to loopback / metadata IP must be blocked
+        for target in (
+            "https://127.0.0.1/sink",
+            "https://localhost/sink",
+            "https://169.254.169.254/latest/meta-data/",
+            "https://10.0.0.5/internal",
+        ):
+            with self.assertRaises(http_utils.UnsafeURLError, msg=f"Should block redirect to {target}"):
+                handler.redirect_request(req, None, 302, "Found", Message(), target)
+
+    def test_safe_redirect_handler_strips_sensitive_headers_cross_origin(self):
+        handler = http_utils.SafeRedirectHandler(allow_http=False, resolve_dns=False)
+        base_headers = {
+            "Authorization": "Bearer TOKEN",
+            "Proxy-Authorization": "Basic PROXY",
+            "PRIVATE-TOKEN": "GL_TOKEN",
+            "Cookie": "session=abc",
+            "User-Agent": "test-agent/1.0",
+        }
+
+        # Different host -> sensitive headers stripped, User-Agent preserved
+        req_host = urllib.request.Request("https://api.example.org/v1/a", headers=dict(base_headers))
+        redirected_host = handler.redirect_request(
+            req_host, None, 302, "Found", Message(), "https://other.example.org/v1/b"
+        )
+        self.assertIsNotNone(redirected_host)
+        lower_keys = {k.lower() for k in redirected_host.headers} | {k.lower() for k in redirected_host.unredirected_hdrs}
+        self.assertNotIn("authorization", lower_keys)
+        self.assertNotIn("proxy-authorization", lower_keys)
+        self.assertNotIn("private-token", lower_keys)
+        self.assertNotIn("cookie", lower_keys)
+        self.assertIn("user-agent", lower_keys)
+
+        # Different port -> sensitive headers stripped
+        req_port = urllib.request.Request("https://api.example.org:443/v1/a", headers=dict(base_headers))
+        redirected_port = handler.redirect_request(
+            req_port, None, 302, "Found", Message(), "https://api.example.org:8443/v1/b"
+        )
+        lower_keys_port = {k.lower() for k in redirected_port.headers} | {k.lower() for k in redirected_port.unredirected_hdrs}
+        self.assertNotIn("authorization", lower_keys_port)
+        self.assertNotIn("private-token", lower_keys_port)
+
+        # Same origin -> sensitive headers preserved
+        req_same = urllib.request.Request("https://api.example.org/v1/a", headers=dict(base_headers))
+        redirected_same = handler.redirect_request(
+            req_same, None, 302, "Found", Message(), "https://api.example.org/v1/b"
+        )
+        lower_keys_same = {k.lower() for k in redirected_same.headers}
+        self.assertIn("authorization", lower_keys_same)
+        self.assertIn("private-token", lower_keys_same)
+
+    def test_response_size_limit_enforced_without_unbounded_read(self):
+        class _BoundedFakeResponse:
+            def __init__(self, data: bytes):
+                self._buf = io.BytesIO(data)
+                self.read_sizes: list[int | None] = []
+
+            def read(self, size: int = -1) -> bytes:
+                self.read_sizes.append(size)
+                return self._buf.read(size)
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, exc_type, exc, tb):
+                return False
+
+        oversized = _BoundedFakeResponse(b"A" * 1024)
+        with mock.patch("urllib.request.urlopen", return_value=oversized):
+            with self.assertRaises(http_utils.ResponseTooLargeError):
+                http_utils.http_fetch_bytes("https://api.example.org/large", retries=0, max_bytes=16)
+        self.assertEqual(oversized.read_sizes, [17])
+
+        exact = _BoundedFakeResponse(b"A" * 16)
+        with mock.patch("urllib.request.urlopen", return_value=exact):
+            data = http_utils.http_fetch_bytes("https://api.example.org/exact", retries=0, max_bytes=16)
+        self.assertEqual(data, b"A" * 16)
+
+    def test_loopback_redirect_blocked_against_local_server(self):
+        from http.server import BaseHTTPRequestHandler, HTTPServer
+
+        sink_headers: list[dict[str, str]] = []
+
+        class _SinkHandler(BaseHTTPRequestHandler):
+            def do_GET(self):
+                sink_headers.append({k.lower(): v for k, v in self.headers.items()})
+                self.send_response(200)
+                self.end_headers()
+                self.wfile.write(b"leaked")
+
+            def log_message(self, format, *args):
+                return
+
+        sink_srv = HTTPServer(("127.0.0.1", 0), _SinkHandler)
+        sink_port = sink_srv.server_address[1]
+
+        class _RedirectHandler(BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.send_response(302)
+                self.send_header("Location", f"http://localhost:{sink_port}/sink")
+                self.end_headers()
+
+            def log_message(self, format, *args):
+                return
+
+        redir_srv = HTTPServer(("127.0.0.1", 0), _RedirectHandler)
+        redir_port = redir_srv.server_address[1]
+
+        t1 = threading.Thread(target=sink_srv.serve_forever, daemon=True)
+        t2 = threading.Thread(target=redir_srv.serve_forever, daemon=True)
+        t1.start()
+        t2.start()
+        try:
+            res = http_utils.http_fetch_bytes(
+                f"http://127.0.0.1:{redir_port}/auth-test",
+                headers={"Authorization": "Bearer INERT_AUTH_MARKER", "PRIVATE-TOKEN": "INERT_GL_MARKER"},
+                retries=0,
+                timeout=5.0,
+                allow_http=True,
+            )
+            self.assertIsNone(res)
+            self.assertEqual(sink_headers, [])
+        finally:
+            redir_srv.shutdown()
+            sink_srv.shutdown()
+            redir_srv.server_close()
+            sink_srv.server_close()
 
 
 if __name__ == "__main__":

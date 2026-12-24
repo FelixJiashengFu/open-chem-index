@@ -1,13 +1,27 @@
+import { useEffect } from 'react';
 import { AlertTriangle, FlaskConical, RotateCcw } from 'lucide-react';
 import { t } from '../i18n/translations';
 import type { Lang } from '../types/catalog';
+import { useLiveAnnouncer } from './LiveAnnouncer';
 
-export function LoadingView({ lang }: { lang: Lang }) {
+export function LoadingView({ lang, announceOnMount = false }: { lang: Lang; announceOnMount?: boolean }) {
+  const { announce } = useLiveAnnouncer();
+
+  useEffect(() => {
+    if (announceOnMount) {
+      announce(t(lang, 'loadingTitle'), 'polite');
+    }
+  }, [announceOnMount, announce, lang]);
+
   return (
-    <div className="relative max-w-[1360px] mx-auto px-4 sm:px-8 py-12 space-y-6" aria-busy="true">
+    <div
+      role="status"
+      aria-busy="true"
+      className="relative max-w-[1360px] mx-auto px-4 sm:px-8 py-12 space-y-6"
+    >
       <div className="text-center space-y-2">
         <FlaskConical className="w-8 h-8 mx-auto animate-pulse" style={{ color: 'var(--accent-primary)' }} aria-hidden="true" />
-        <h2 className="text-base font-semibold">{t(lang, 'loadingTitle')}</h2>
+        <h1 className="text-base font-semibold">{t(lang, 'loadingTitle')}</h1>
         <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
           {t(lang, 'loadingDesc')}
         </p>
@@ -33,7 +47,7 @@ export function ErrorView({ lang, message, onRetry }: { lang: Lang; message: str
       style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
     >
       <AlertTriangle className="w-8 h-8 mx-auto" style={{ color: 'var(--accent-amber)' }} aria-hidden="true" />
-      <h2 className="text-base font-semibold">{t(lang, 'errorTitle')}</h2>
+      <h1 className="text-base font-semibold">{t(lang, 'errorTitle')}</h1>
       <p className="text-xs font-mono-num break-words" style={{ color: 'var(--text-muted)' }}>
         {message}
       </p>
@@ -45,6 +59,36 @@ export function ErrorView({ lang, message, onRetry }: { lang: Lang; message: str
       >
         {t(lang, 'retry')}
       </button>
+    </div>
+  );
+}
+
+export function HydratingListView({ lang }: { lang: Lang }) {
+  return (
+    <div
+      role="status"
+      aria-busy="true"
+      className="space-y-4"
+    >
+      <div
+        className="p-6 sm:p-8 rounded-3xl border text-center space-y-2"
+        style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
+      >
+        <FlaskConical className="w-7 h-7 mx-auto animate-pulse" style={{ color: 'var(--accent-primary)' }} aria-hidden="true" />
+        <h3 className="text-sm font-semibold">{t(lang, 'hydratingFullTitle')}</h3>
+        <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
+          {t(lang, 'hydratingFullDesc')}
+        </p>
+      </div>
+      <div className="space-y-3">
+        {Array.from({ length: 4 }).map((_, i) => (
+          <div
+            key={i}
+            className="h-24 rounded-2xl border animate-pulse"
+            style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
+          />
+        ))}
+      </div>
     </div>
   );
 }

@@ -4,7 +4,7 @@
 
 **OpenChemIndex** 是一套覆盖 **13 大全球代码与科研平台、27 条发现通道、14 大化学学科与 62 个子方向** 的确定性开源化学软件发现、跨平台去重与毫秒级双语检索系统。[`public/data/repos.json`](../public/data/repos.json) 中的每一条记录均经过显式的统计学边界、位掩码代数不变式与跨平台同态去重校验（核心实现见 [`scripts/`](../scripts/) 与 [`src/`](../src/)）。
 
-下文全部数学公式、参数阈值与全库实证统计指标均由 [`scripts/verify_methodology.py`](../scripts/verify_methodology.py) 执行 **20 项自动化数值复算**，全部 TeX 公式均由 [`scripts/check_math.mjs`](../scripts/check_math.mjs) 通过 MathJax 语法与排版宽度检验。
+下文全部数学公式、参数阈值与全库实证统计指标均由 [`scripts/verify_methodology.py`](../scripts/verify_methodology.py) 执行 **{{methodology_checks_n}} 项自动化数值复算**，全部 TeX 公式均由 [`scripts/check_math.mjs`](../scripts/check_math.mjs) 通过 MathJax 语法与排版宽度检验。
 
 ---
 
