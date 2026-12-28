@@ -317,6 +317,177 @@ class HttpUtilsTests(unittest.TestCase):
             redir_srv.server_close()
             sink_srv.server_close()
 
+    def test_keepalive_pool_reuses_single_tcp_connection_for_50_requests(self):
+        from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+        class _CountingServer(ThreadingHTTPServer):
+            allow_reuse_address = True
+
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, **kwargs)
+                self.connection_count = 0
+
+            def get_request(self):
+                conn, addr = super().get_request()
+                self.connection_count += 1
+                return conn, addr
+
+        class _KeepAliveHandler(BaseHTTPRequestHandler):
+            protocol_version = "HTTP/1.1"
+
+            def do_GET(self):
+                body = b'{"ok":true}'
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(body)))
+                self.send_header("Connection", "keep-alive")
+                self.end_headers()
+                self.wfile.write(body)
+
+            def log_message(self, format, *args):
+                return
+
+        srv = _CountingServer(("127.0.0.1", 0), _KeepAliveHandler)
+        port = srv.server_address[1]
+        t = threading.Thread(target=srv.serve_forever, daemon=True)
+        t.start()
+        http_utils.close_pooled_connections()
+        try:
+            url = f"http://127.0.0.1:{port}/ping"
+            with mock.patch.object(http_utils, "_is_disallowed_ip", return_value=False):
+                for _ in range(50):
+                    raw = http_utils.http_fetch_bytes(url, allow_http=True, retries=0, timeout=5.0)
+                    self.assertEqual(raw, b'{"ok":true}')
+                self.assertEqual(srv.connection_count, 1)
+        finally:
+            http_utils.close_pooled_connections()
+            srv.shutdown()
+            srv.server_close()
+
+    def test_keepalive_transparently_retries_once_on_stale_socket(self):
+        from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+        class _CountingServer(ThreadingHTTPServer):
+            allow_reuse_address = True
+
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, **kwargs)
+                self.connection_count = 0
+
+            def get_request(self):
+                conn, addr = super().get_request()
+                self.connection_count += 1
+                return conn, addr
+
+        class _DropAfterFirstHandler(BaseHTTPRequestHandler):
+            protocol_version = "HTTP/1.1"
+
+            def do_GET(self):
+                body = b"ok"
+                self.send_response(200)
+                self.send_header("Content-Length", str(len(body)))
+                self.send_header("Connection", "keep-alive")
+                self.end_headers()
+                self.wfile.write(body)
+                self.wfile.flush()
+                self.close_connection = True
+
+            def log_message(self, format, *args):
+                return
+
+        srv = _CountingServer(("127.0.0.1", 0), _DropAfterFirstHandler)
+        port = srv.server_address[1]
+        t = threading.Thread(target=srv.serve_forever, daemon=True)
+        t.start()
+        http_utils.close_pooled_connections()
+        try:
+            url = f"http://127.0.0.1:{port}/stale"
+            with mock.patch.object(http_utils, "_is_disallowed_ip", return_value=False):
+                self.assertEqual(http_utils.http_fetch_bytes(url, allow_http=True, retries=0, timeout=5.0), b"ok")
+                self.assertEqual(http_utils.http_fetch_bytes(url, allow_http=True, retries=0, timeout=5.0), b"ok")
+                self.assertEqual(srv.connection_count, 2)
+        finally:
+            http_utils.close_pooled_connections()
+            srv.shutdown()
+            srv.server_close()
+
+    def test_keepalive_gzip_and_cross_origin_redirect_header_stripping(self):
+        import gzip
+        from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+        received_headers: list[dict[str, str]] = []
+        payload = b'{"compressed": true, "items": [1, 2, 3]}'
+        gz_payload = gzip.compress(payload)
+
+        class _TargetHandler(BaseHTTPRequestHandler):
+            protocol_version = "HTTP/1.1"
+
+            def do_GET(self):
+                received_headers.append({k.lower(): v for k, v in self.headers.items()})
+                self.send_response(200)
+                self.send_header("Content-Encoding", "gzip")
+                self.send_header("Content-Length", str(len(gz_payload)))
+                self.send_header("Connection", "keep-alive")
+                self.end_headers()
+                self.wfile.write(gz_payload)
+
+            def log_message(self, format, *args):
+                return
+
+        target_srv = ThreadingHTTPServer(("127.0.0.1", 0), _TargetHandler)
+        target_port = target_srv.server_address[1]
+
+        class _RedirectHandler(BaseHTTPRequestHandler):
+            protocol_version = "HTTP/1.1"
+
+            def do_GET(self):
+                self.send_response(302)
+                self.send_header("Location", f"http://127.0.0.1:{target_port}/final")
+                self.send_header("Content-Length", "0")
+                self.send_header("Connection", "keep-alive")
+                self.end_headers()
+
+            def log_message(self, format, *args):
+                return
+
+        redir_srv = ThreadingHTTPServer(("127.0.0.1", 0), _RedirectHandler)
+        redir_port = redir_srv.server_address[1]
+
+        t1 = threading.Thread(target=target_srv.serve_forever, daemon=True)
+        t2 = threading.Thread(target=redir_srv.serve_forever, daemon=True)
+        t1.start()
+        t2.start()
+        http_utils.close_pooled_connections()
+        try:
+            with mock.patch.object(http_utils, "_is_disallowed_ip", return_value=False):
+                data = http_utils.http_fetch_bytes(
+                    f"http://127.0.0.1:{redir_port}/start",
+                    headers={"Authorization": "Bearer SECRET", "PRIVATE-TOKEN": "GLSECRET"},
+                    allow_http=True,
+                    retries=0,
+                    timeout=5.0,
+                )
+                self.assertEqual(data, payload)
+                self.assertEqual(len(received_headers), 1)
+                self.assertNotIn("authorization", received_headers[0])
+                self.assertNotIn("private-token", received_headers[0])
+                self.assertIn("user-agent", received_headers[0])
+
+                with self.assertRaises(http_utils.ResponseTooLargeError):
+                    http_utils.http_fetch_bytes(
+                        f"http://127.0.0.1:{target_port}/final",
+                        allow_http=True,
+                        retries=0,
+                        timeout=5.0,
+                        max_bytes=10,
+                    )
+        finally:
+            http_utils.close_pooled_connections()
+            redir_srv.shutdown()
+            target_srv.shutdown()
+            redir_srv.server_close()
+            target_srv.server_close()
+
 
 if __name__ == "__main__":
     unittest.main()

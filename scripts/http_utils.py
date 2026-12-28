@@ -6,6 +6,7 @@ connector health telemetry for OpenChemIndex (Python 3.12 stdlib only).
 from __future__ import annotations
 
 import http.client
+import io
 import ipaddress
 import json
 import os
@@ -17,6 +18,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import zlib
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -31,6 +33,17 @@ _SENSITIVE_HEADERS = frozenset({
     "private-token",
     "cookie",
 })
+_REDIRECT_STATUSES = frozenset({301, 302, 303, 307, 308})
+_STALE_KEEPALIVE_ERRORS = (
+    http.client.RemoteDisconnected,
+    http.client.BadStatusLine,
+    http.client.CannotSendRequest,
+    http.client.ResponseNotReady,
+    ConnectionResetError,
+    BrokenPipeError,
+    ConnectionAbortedError,
+    ssl.SSLEOFError,
+)
 
 
 class UnsafeURLError(ValueError):
@@ -210,6 +223,366 @@ def read_response_bytes(resp: Any, max_bytes: int = DEFAULT_MAX_BYTES) -> bytes:
     return data
 
 
+class _PooledHTTPResponse:
+    """Context-managed HTTP response backed by a thread-local KeepAliveConnectionPool."""
+
+    def __init__(
+        self,
+        resp: http.client.HTTPResponse,
+        pool: KeepAliveConnectionPool,
+        key: tuple[str, str, int, int],
+        conn: http.client.HTTPConnection,
+        url: str,
+    ) -> None:
+        self._resp = resp
+        self._pool = pool
+        self._key = key
+        self._conn = conn
+        self.url = url
+        self.status = resp.status
+        self.code = resp.status
+        self.reason = resp.reason
+        self.headers = resp.headers
+        self._closed = False
+        self._fully_read = False
+        content_encoding = (resp.getheader("Content-Encoding") or "").lower()
+        self._is_gzip = "gzip" in content_encoding
+        self._decomp = zlib.decompressobj(16 + zlib.MAX_WBITS) if self._is_gzip else None
+        self._gz_buf = bytearray()
+        self._raw_eof = False
+
+    def geturl(self) -> str:
+        return self.url
+
+    def info(self) -> Any:
+        return self.headers
+
+    def _read_gzip(self, size: int) -> bytes:
+        assert self._decomp is not None
+        if size < 0:
+            chunks: list[bytes] = []
+            if self._gz_buf:
+                chunks.append(bytes(self._gz_buf))
+                self._gz_buf.clear()
+            if self._decomp.unconsumed_tail:
+                chunks.append(self._decomp.decompress(self._decomp.unconsumed_tail))
+            while not self._raw_eof:
+                raw = self._resp.read(65536)
+                if not raw:
+                    self._raw_eof = True
+                    break
+                chunks.append(self._decomp.decompress(raw))
+            chunks.append(self._decomp.flush())
+            self._fully_read = True
+            return b"".join(chunks)
+
+        if size == 0:
+            return b""
+
+        while len(self._gz_buf) < size:
+            need = size - len(self._gz_buf)
+            if self._decomp.unconsumed_tail:
+                self._gz_buf.extend(self._decomp.decompress(self._decomp.unconsumed_tail, need))
+                continue
+            if self._raw_eof:
+                flushed = self._decomp.flush()
+                if flushed:
+                    self._gz_buf.extend(flushed)
+                break
+            raw = self._resp.read(65536)
+            if not raw:
+                self._raw_eof = True
+                flushed = self._decomp.flush()
+                if flushed:
+                    self._gz_buf.extend(flushed)
+                break
+            self._gz_buf.extend(self._decomp.decompress(raw, need))
+
+        out = bytes(self._gz_buf[:size])
+        del self._gz_buf[:size]
+        if self._raw_eof and not self._gz_buf and not self._decomp.unconsumed_tail:
+            self._fully_read = True
+        return out
+
+    def read(self, size: int = -1) -> bytes:
+        if self._is_gzip:
+            return self._read_gzip(size)
+        if size is None or size < 0:
+            data = self._resp.read()
+            self._fully_read = True
+            return data
+        data = self._resp.read(size)
+        if self._resp.isclosed() or len(data) < size:
+            self._fully_read = True
+        return data
+
+    def close(self) -> None:
+        if self._closed:
+            return
+        self._closed = True
+        conn_hdr = (self._resp.getheader("Connection") or "").lower()
+        reusable = self._fully_read and not self._resp.will_close and "close" not in conn_hdr
+        try:
+            self._resp.close()
+        finally:
+            if not reusable:
+                self._pool._discard(self._key, self._conn)
+
+    def __enter__(self) -> _PooledHTTPResponse:
+        return self
+
+    def __exit__(self, exc_type: Any, exc: Any, tb: Any) -> bool:
+        self.close()
+        return False
+
+
+class KeepAliveConnectionPool:
+    """Thread-local HTTP/HTTPS keep-alive connection pool built on stdlib http.client."""
+
+    def __init__(self, max_per_thread: int = 32) -> None:
+        self._max_per_thread = max(1, int(max_per_thread))
+        self._local = threading.local()
+
+    def _conns(self) -> dict[tuple[str, str, int, int], http.client.HTTPConnection]:
+        conns = getattr(self._local, "conns", None)
+        if conns is None:
+            conns = {}
+            self._local.conns = conns
+        return conns
+
+    def _create_connection(
+        self,
+        scheme: str,
+        host: str,
+        port: int,
+        timeout: float,
+        ssl_context: ssl.SSLContext,
+    ) -> http.client.HTTPConnection:
+        if scheme == "https":
+            return http.client.HTTPSConnection(host, port=port, timeout=timeout, context=ssl_context)
+        return http.client.HTTPConnection(host, port=port, timeout=timeout)
+
+    def _get_connection(
+        self,
+        key: tuple[str, str, int, int],
+        scheme: str,
+        host: str,
+        port: int,
+        timeout: float,
+        ssl_context: ssl.SSLContext,
+    ) -> tuple[http.client.HTTPConnection, bool]:
+        conns = self._conns()
+        existing = conns.get(key)
+        if existing is not None:
+            existing.timeout = timeout
+            if existing.sock is not None:
+                try:
+                    existing.sock.settimeout(timeout)
+                except OSError:
+                    pass
+            return existing, True
+        if len(conns) >= self._max_per_thread:
+            oldest_key = next(iter(conns))
+            oldest_conn = conns.pop(oldest_key)
+            try:
+                oldest_conn.close()
+            except Exception:
+                pass
+        conn = self._create_connection(scheme, host, port, timeout, ssl_context)
+        conns[key] = conn
+        return conn, False
+
+    def _discard(
+        self,
+        key: tuple[str, str, int, int],
+        conn: http.client.HTTPConnection,
+    ) -> None:
+        conns = self._conns()
+        if conns.get(key) is conn:
+            del conns[key]
+        try:
+            conn.close()
+        except Exception:
+            pass
+
+    def close_thread_connections(self) -> None:
+        conns = self._conns()
+        for conn in list(conns.values()):
+            try:
+                conn.close()
+            except Exception:
+                pass
+        conns.clear()
+
+    def _send_with_reconnect(
+        self,
+        key: tuple[str, str, int, int],
+        scheme: str,
+        host: str,
+        port: int,
+        timeout: float,
+        ssl_context: ssl.SSLContext,
+        method: str,
+        target: str,
+        body: bytes | None,
+        headers: dict[str, str],
+    ) -> tuple[http.client.HTTPConnection, http.client.HTTPResponse]:
+        conn, reused = self._get_connection(key, scheme, host, port, timeout, ssl_context)
+        try:
+            conn.request(method, target, body=body, headers=headers)
+            resp = conn.getresponse()
+            return conn, resp
+        except _STALE_KEEPALIVE_ERRORS:
+            self._discard(key, conn)
+            if not reused:
+                raise
+            # Transparently reconnect once when a pooled keep-alive socket closed server-side
+            fresh = self._create_connection(scheme, host, port, timeout, ssl_context)
+            self._conns()[key] = fresh
+            try:
+                fresh.request(method, target, body=body, headers=headers)
+                resp = fresh.getresponse()
+                return fresh, resp
+            except Exception:
+                self._discard(key, fresh)
+                raise
+        except Exception:
+            self._discard(key, conn)
+            raise
+
+    def open(
+        self,
+        req_or_url: str | urllib.request.Request,
+        *,
+        timeout: float = 25.0,
+        ssl_context: ssl.SSLContext | None = None,
+        allow_http: bool = False,
+        allowed_hosts: set[str] | frozenset[str] | tuple[str, ...] | None = None,
+        resolve_dns: bool = True,
+        max_redirects: int = 10,
+    ) -> _PooledHTTPResponse:
+        if isinstance(req_or_url, urllib.request.Request):
+            current_url = req_or_url.full_url
+            method = req_or_url.get_method()
+            body = req_or_url.data if isinstance(req_or_url.data, (bytes, bytearray)) else None
+            raw_headers: dict[str, str] = {}
+            for k, v in req_or_url.header_items():
+                raw_headers[k] = v
+        else:
+            current_url = req_or_url
+            method = "GET"
+            body = None
+            raw_headers = {}
+
+        ctx = ssl_context or _SSL_CTX
+        headers = dict(raw_headers)
+
+        for _ in range(max_redirects + 1):
+            parsed = validate_url(
+                current_url,
+                allow_http=allow_http,
+                allowed_hosts=allowed_hosts,
+                resolve_dns=resolve_dns,
+            )
+            scheme = (parsed.scheme or "").lower()
+            host = (parsed.hostname or "").lower().rstrip(".")
+            port = parsed.port or (443 if scheme == "https" else 80)
+            target = parsed.path or "/"
+            if parsed.params:
+                target = f"{target};{parsed.params}"
+            if parsed.query:
+                target = f"{target}?{parsed.query}"
+
+            send_headers = dict(headers)
+            lower_keys = {k.lower() for k in send_headers}
+            if "connection" not in lower_keys:
+                send_headers["Connection"] = "keep-alive"
+            if "accept-encoding" not in lower_keys:
+                send_headers["Accept-Encoding"] = "gzip"
+
+            key = (scheme, host, port, id(ctx))
+            conn, resp = self._send_with_reconnect(
+                key, scheme, host, port, timeout, ctx, method, target, body, send_headers
+            )
+
+            status = resp.status
+            location = resp.getheader("Location")
+            if status in _REDIRECT_STATUSES and location:
+                conn_hdr = (resp.getheader("Connection") or "").lower()
+                try:
+                    resp.read(65536)
+                except Exception:
+                    self._discard(key, conn)
+                else:
+                    reusable = resp.isclosed() and not resp.will_close and "close" not in conn_hdr
+                    resp.close()
+                    if not reusable:
+                        self._discard(key, conn)
+
+                resolved_newurl = urllib.parse.urljoin(current_url, location)
+                new_parsed = urllib.parse.urlparse(resolved_newurl)
+                if scheme == "https" and (new_parsed.scheme or "").lower() != "https":
+                    raise UnsafeURLError(
+                        f"Blocked HTTPS-to-{(new_parsed.scheme or '').lower()!r} redirect downgrade"
+                    )
+                validate_url(
+                    resolved_newurl,
+                    allow_http=allow_http,
+                    allowed_hosts=allowed_hosts,
+                    resolve_dns=resolve_dns,
+                )
+                if _origin_key(parsed) != _origin_key(new_parsed):
+                    for k in list(headers.keys()):
+                        if k.lower() in _SENSITIVE_HEADERS:
+                            del headers[k]
+                if status in (301, 302, 303) and method not in ("GET", "HEAD"):
+                    method = "GET"
+                    body = None
+                    for k in list(headers.keys()):
+                        if k.lower() in ("content-length", "content-type"):
+                            del headers[k]
+                current_url = resolved_newurl
+                continue
+
+            if status >= 400:
+                conn_hdr = (resp.getheader("Connection") or "").lower()
+                try:
+                    err_body = resp.read(65536)
+                except Exception:
+                    err_body = b""
+                    self._discard(key, conn)
+                else:
+                    reusable = resp.isclosed() and not resp.will_close and "close" not in conn_hdr
+                    resp.close()
+                    if not reusable:
+                        self._discard(key, conn)
+                raise urllib.error.HTTPError(
+                    current_url,
+                    status,
+                    resp.reason,
+                    resp.headers,
+                    io.BytesIO(err_body),
+                )
+
+            return _PooledHTTPResponse(resp, self, key, conn, current_url)
+
+        raise urllib.error.HTTPError(
+            current_url,
+            310,
+            "Too many redirects",
+            http.client.HTTPMessage(),
+            io.BytesIO(b""),
+        )
+
+
+_CONNECTION_POOL = KeepAliveConnectionPool()
+
+
+def close_pooled_connections() -> None:
+    """Close all keep-alive connections cached for the current thread."""
+    _CONNECTION_POOL.close_thread_connections()
+
+
 def safe_urlopen(
     req_or_url: str | urllib.request.Request,
     *,
@@ -219,25 +592,41 @@ def safe_urlopen(
     allowed_hosts: set[str] | frozenset[str] | tuple[str, ...] | None = None,
     resolve_dns: bool = True,
 ) -> Any:
-    """Validate URL and open via the hardened opener (delegating when urlopen is mocked)."""
+    """Validate URL and open via the keep-alive pool (delegating when urlopen is mocked)."""
     url = req_or_url.full_url if isinstance(req_or_url, urllib.request.Request) else req_or_url
     is_mocked = urllib.request.urlopen is not _ORIG_URLOPEN
-    validate_url(
+    if is_mocked:
+        validate_url(
+            url,
+            allow_http=allow_http,
+            allowed_hosts=allowed_hosts,
+            resolve_dns=False,
+        )
+        ctx = ssl_context or _SSL_CTX
+        return urllib.request.urlopen(req_or_url, timeout=timeout, context=ctx)
+    parsed = validate_url(
         url,
         allow_http=allow_http,
         allowed_hosts=allowed_hosts,
-        resolve_dns=(resolve_dns and not is_mocked),
+        resolve_dns=resolve_dns,
     )
-    if is_mocked:
-        ctx = ssl_context or _SSL_CTX
-        return urllib.request.urlopen(req_or_url, timeout=timeout, context=ctx)
-    opener = build_safe_opener(
+    proxies = urllib.request.getproxies()
+    if proxies.get((parsed.scheme or "").lower()):
+        opener = build_safe_opener(
+            ssl_context=ssl_context,
+            allow_http=allow_http,
+            allowed_hosts=allowed_hosts,
+            resolve_dns=resolve_dns,
+        )
+        return opener.open(req_or_url, timeout=timeout)
+    return _CONNECTION_POOL.open(
+        req_or_url,
+        timeout=timeout,
         ssl_context=ssl_context,
         allow_http=allow_http,
         allowed_hosts=allowed_hosts,
         resolve_dns=resolve_dns,
     )
-    return opener.open(req_or_url, timeout=timeout)
 
 
 class HostRateLimiter:

@@ -57,14 +57,20 @@ jobs:
           # 1. Core GitHub crawler (hard requirement)
           python -u scripts/crawl_github_chem.py --mode "$MODE"
 
-          # 2. Non-GitHub code forges & package registries (fault-tolerant per connector)
-          python -u scripts/crawl_forges_pkgs.py --mode "$MODE" || echo "::warning::crawl_forges_pkgs.py exited non-zero; continuing with previous snapshot & remaining connectors"
+          # 2-3. Run disjoint external crawlers concurrently (fault-tolerant per connector):
+          #      - Non-GitHub code forges & package registries
+          #      - Extended ecosystems (PyPI, Julia, MATLAB, DebiChem, Spack)
+          #      - Science archives, AI Hub, bio.tools, vertical directories & journals
+          ( python -u scripts/crawl_forges_pkgs.py --mode "$MODE" ) &
+          PID_FORGES=$!
+          ( python -u scripts/crawl_ecosystems_ext.py --mode "$MODE" ) &
+          PID_ECOSYSTEMS=$!
+          ( python -u scripts/crawl_science_ai.py --mode "$MODE" ) &
+          PID_SCIENCE=$!
 
-          # 2b. Extended ecosystems (PyPI, Julia, MATLAB, DebiChem, Spack; fault-tolerant)
-          python -u scripts/crawl_ecosystems_ext.py --mode "$MODE" || echo "::warning::crawl_ecosystems_ext.py exited non-zero; continuing with previous snapshot & remaining connectors"
-
-          # 3. Science archives, AI Hub, bio.tools, vertical directories & journals (fault-tolerant)
-          python -u scripts/crawl_science_ai.py --mode "$MODE" || echo "::warning::crawl_science_ai.py exited non-zero; continuing with previous snapshot & remaining connectors"
+          wait "$PID_FORGES" || echo "::warning::crawl_forges_pkgs.py exited non-zero; continuing with previous snapshot & remaining connectors"
+          wait "$PID_ECOSYSTEMS" || echo "::warning::crawl_ecosystems_ext.py exited non-zero; continuing with previous snapshot & remaining connectors"
+          wait "$PID_SCIENCE" || echo "::warning::crawl_science_ai.py exited non-zero; continuing with previous snapshot & remaining connectors"
 
           # 4. Smart cross-platform merge & v2 catalog build + strict verification gates & visual refresh
           RECLASSIFY_FLAG=""
