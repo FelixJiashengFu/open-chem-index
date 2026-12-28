@@ -31,6 +31,15 @@ class TestTopRowsShard(unittest.TestCase):
         self.assertEqual(shard["fields"], V2_FIELDS)
         self.assertEqual([r[0] for r in shard["rows"]], ["org/active-1", "org/active-2"])
 
+    def test_only_matching_translations_are_included(self) -> None:
+        shard = build_top_rows_shard(
+            [_make_row("Org/Active"), _make_row("Org/Archived", archived=True)],
+            generated_at="2026-12-21",
+            translations={"org/active": "featured", "org/archived": "excluded"},
+        )
+        self.assertEqual(shard["generated_at"], "2026-12-21")
+        self.assertEqual(shard["descZhMap"], {"org/active": "featured"})
+
     def test_caps_at_top_shard_limit(self) -> None:
         rows = [_make_row(f"org/repo-{i}", archived=(i % 7 == 0)) for i in range(TOP_SHARD_LIMIT + 100)]
         shard = build_top_rows_shard(rows, V2_FIELDS)

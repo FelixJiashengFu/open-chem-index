@@ -20,7 +20,7 @@ import { safeHttpUrl } from './data/safeUrl';
 import { exportReposAsCsv, filterAndSortRepos } from './data/searchEngine';
 import { useCatalog } from './hooks/useCatalog';
 import { useTheme } from './hooks/useTheme';
-import { useUrlFilters } from './hooks/useUrlFilters';
+import { DEFAULT_FILTERS, useUrlFilters } from './hooks/useUrlFilters';
 import { t, toBcp47 } from './i18n/translations';
 import type { Guide, Lang, RepoRecord } from './types/catalog';
 
@@ -42,9 +42,30 @@ function triggerDownload(content: string, filename: string, mime: string) {
 
 function AppContent() {
   const { dark, toggleTheme } = useTheme();
-  const { catalog, changelog, loading, isHydratingFull, error, reload } = useCatalog();
   const { filters, activeTab, setActiveTab, updateFilters, resetFilters, guide, setGuide, repoParam, setRepoParam } =
     useUrlFilters();
+  const previewOnEntry = useRef(
+    activeTab === 'catalog' &&
+      !repoParam &&
+      !guide &&
+      filters.q === DEFAULT_FILTERS.q &&
+      filters.domain === DEFAULT_FILTERS.domain &&
+      filters.sub === DEFAULT_FILTERS.sub &&
+      filters.platform === DEFAULT_FILTERS.platform &&
+      filters.preset === DEFAULT_FILTERS.preset &&
+      filters.lang === DEFAULT_FILTERS.lang &&
+      filters.stars === DEFAULT_FILTERS.stars &&
+      filters.freshness === DEFAULT_FILTERS.freshness &&
+      filters.hideArchived === DEFAULT_FILTERS.hideArchived &&
+      filters.source === DEFAULT_FILTERS.source &&
+      filters.license === DEFAULT_FILTERS.license &&
+      filters.sort === DEFAULT_FILTERS.sort &&
+      filters.page === DEFAULT_FILTERS.page,
+  );
+  const { catalog, changelog, changelogLoading, loading, isHydratingFull, error, reload } = useCatalog(
+    previewOnEntry.current,
+    activeTab === 'weekly',
+  );
   const { announce } = useLiveAnnouncer();
   const [retryingLoad, setRetryingLoad] = useState(false);
 
@@ -514,6 +535,7 @@ function AppContent() {
             <main id="main-content" tabIndex={-1} className="relative flex-1 min-w-0 scroll-mt-[var(--header-offset)]">
               <WeeklyView
                 changelog={changelog}
+                loading={changelogLoading}
                 catalog={catalog}
                 lang={lang}
                 bilingualDesc={bilingualDesc}

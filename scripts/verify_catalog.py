@@ -146,6 +146,13 @@ def main() -> int:
     top_data = json.loads(top_raw_bytes.decode("utf-8"))
     top_rows = top_data.get("rows") or []
     top_fields = top_data.get("fields") or []
+    desc_path = PUBLIC_DATA / "desc_zh.json"
+    translations = json.loads(desc_path.read_text(encoding="utf-8")) if desc_path.exists() else {}
+    names = [str(row[0]).lower() for row in top_rows]
+    expected_zh = {key: translations[key] for key in names if key in translations}
+    if top_data.get("generated_at") != meta.get("generated_at") or top_data.get("descZhMap") != expected_zh:
+        print("FAIL: repos_top.json contains outdated metadata or translations")
+        return 1
     if top_data.get("v") != 2 or top_fields != fields:
         print(f"FAIL: repos_top.json schema mismatch (v={top_data.get('v')}, fields={len(top_fields)})")
         return 1
