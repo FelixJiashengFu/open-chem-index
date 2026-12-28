@@ -67,6 +67,42 @@ function fail(msg) {
   }
 }
 
+// 0a2. topicsVocab unit & regression checks (indexed rows, legacy raw string rows, out-of-bounds guards)
+{
+  const vocab = ['Python', 'Cheminformatics', 'RDKit'];
+  const baseRow = [
+    'org/topics-test', 'Sample desc', 42, 5, 0, 0, 3, '2025-01-01',
+    0, 0, 1, [], 1, [0, 1, 2], '', '', 0, 80, 0, '', '',
+  ];
+  const rawStringRow = [...baseRow];
+  rawStringRow[13] = ['Python', 'Cheminformatics', 'RDKit'];
+  const oobRow = [...baseRow];
+  oobRow[0] = 'org/topics-oob';
+  oobRow[13] = [-1, 0, 3, 999, 1.5, null, 'Fallback-Tag', 2];
+
+  const indexedCat = hydrateCatalog(meta, { v: 2, fields: raw.fields, topicsVocab: vocab, rows: [baseRow, oobRow] }, {});
+  const legacyCat = hydrateCatalog(meta, { v: 2, fields: raw.fields, rows: [rawStringRow] }, {});
+
+  const idxRec = indexedCat.repos[0];
+  const legRec = legacyCat.repos[0];
+  if (JSON.stringify(idxRec.topics) !== JSON.stringify(legRec.topics) || idxRec.topicsLower !== legRec.topicsLower) {
+    fail(`topicsVocab parity mismatch: indexed=${JSON.stringify(idxRec.topics)} vs legacy=${JSON.stringify(legRec.topics)}`);
+  }
+  const oobRec = indexedCat.repos[1];
+  if (JSON.stringify(oobRec.topics) !== JSON.stringify(['Python', 'Fallback-Tag', 'RDKit']) || oobRec.topicsLower !== 'python fallback-tag rdkit') {
+    fail(`topicsVocab out-of-bounds guard failed: got ${JSON.stringify(oobRec.topics)} (${oobRec.topicsLower})`);
+  }
+  if (!Array.isArray(raw.topicsVocab) || raw.topicsVocab.length === 0) {
+    fail('Regression: public/data/repos.json is missing non-empty topicsVocab');
+  } else {
+    const sampleWithTopics = raw.rows.find((row) => Array.isArray(row[13]) && row[13].length > 0);
+    if (!sampleWithTopics || typeof sampleWithTopics[13][0] !== 'number') {
+      fail('Regression: public/data/repos.json column 13 reverted to raw topic strings');
+    }
+  }
+  console.log('  [topicsVocab] Indexed decoding, legacy fallback, out-of-bounds guards, and regression check passed');
+}
+
 // 0b. Hydrate Stage 1 shard (repos_top.json) and measure parse + hydration latency
 const tStage1Start = performance.now();
 const rawTop = JSON.parse(rawTopText);

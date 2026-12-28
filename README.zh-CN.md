@@ -50,7 +50,7 @@
     <td align="center" width="25%"><h3>30,068</h3><sub>已核验化学开源工具<br>23,956 GitHub · 6,112 非 GitHub</sub></td>
     <td align="center" width="25%"><h3>13 × 27</h3><sub>集成代码与科研平台<br>覆盖 27 条独立发现通道</sub></td>
     <td align="center" width="25%"><h3>16,107</h3><sub>活跃小众宝藏 (&lt;60★)<br>从 G = 0.8999 长尾中发掘</sub></td>
-    <td align="center" width="25%"><h3>6.24 ms</h3><sub>30 组真实检索平均耗时<br>9.42 MB 列式压缩索引 (1.68×)</sub></td>
+    <td align="center" width="25%"><h3>6.24 ms</h3><sub>30 组真实检索平均耗时<br>8.09 MB 列式压缩索引 (1.84×)</sub></td>
   </tr>
 </table>
 
@@ -59,7 +59,7 @@
 | **在线检索与多维筛选 30,068 个工具** | [**Live Web Atlas**](https://felixjiashengfu.github.io/open-chem-index/)（[`src/`](src/)） | 毫秒级结构化检索（`lang:`、`license:`、`stars:>`、`-排除` 与 40 组中英同义词）、14 学科/13 平台筛选、数据卫生度与 Lorenz 洞察、CSV/JSON 导出 |
 | **从任务出发，而不是从关键词出发** | [**任务指南**](https://felixjiashengfu.github.io/open-chem-index/?tab=guides) · [`data/guides.json`](data/guides.json) | 26 条中英双语精选路线（分子 DFT、分子动力学、自由能、机器学习势、分子对接、NMR、代谢组学、XRD、电池、MOF、实验室自动化…），串起 169 个工具，并写明每个工具为什么在这里 |
 | **研读 8 章数理与架构专题白皮书** | [`docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md`](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md) | 从 27 位溯源掩码、Gini $`G=0.8999`$ 到 $`s^\star=2{,}153\star`$ 对数饱和拐点推导 + 21 项核验 |
-| **编程直接读取紧凑压缩索引** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21 列位掩码编码（`1.68×` 压缩比）+ 1,153 条精编中文简介 [`desc_zh.json`](public/data/desc_zh.json) |
+| **编程直接读取紧凑压缩索引** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21 列位掩码编码（`1.84×` 压缩比）+ 1,153 条精编中文简介 [`desc_zh.json`](public/data/desc_zh.json) |
 | **推荐新工具或本地运行增量刷新** | [推荐收录表单](https://github.com/FelixJiashengFu/open-chem-index/issues/new?template=submit-repo.yml) · [`scripts/sync_refresh.py`](scripts/sync_refresh.py) | 支持全 13 大平台提交与 GraphQL 批量实时刷新 |
 
 三条核心工程准则：
@@ -178,7 +178,7 @@ G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = 0.8999
 | [`data/guides.json`](data/guides.json) | 26 条中英双语任务指南（“任务指南”页），单元测试确保每个工具都在目录中 |
 | [`scripts/verify_catalog.py`](scripts/verify_catalog.py) · [`verify_methodology.py`](scripts/verify_methodology.py) | 多平台卫生度与准入门禁 + 21 项数理、守恒律、Gini 与种子覆盖率核验套件 |
 | [`scripts/gen_visuals.py`](scripts/gen_visuals.py) · [`check_math.mjs`](scripts/check_math.mjs) | 纯 Python 确定性中英双语 SVG 生成器（`docs/assets/`）与 MathJax/链接核查器 |
-| [`data/`](data/) · [`public/data/`](public/data/) | 367 条 GitHub 种子、241 条非 GitHub 种子、189 严格主题、`repos.json`（`9.42 MB`）、`desc_zh.json`（`1,153` 条精编中文） |
+| [`data/`](data/) · [`public/data/`](public/data/) | 367 条 GitHub 种子、241 条非 GitHub 种子、189 严格主题、`repos.json`（`8.09 MB`）、`desc_zh.json`（`1,153` 条精编中文） |
 | [`src/`](src/) | React 19 + TypeScript + Tailwind v4 在线图谱（内置目录可靠度与卫生度遥测、Lorenz / 协议分析、结构化算子与双语同义词检索 6.24 ms 均值）；搜索框与切换控件采用 [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass) 的 WebGL2 液态玻璃组件（MIT，见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)） |
 | [`.github/workflows/`](.github/workflows/) | [`ci.yml`](.github/workflows/ci.yml)（全链路校验）与 [`weekly-sync.yml`](.github/workflows/weekly-sync.yml)（每周一 `03:00 UTC` 自动同步与 Pages 部署） |
 

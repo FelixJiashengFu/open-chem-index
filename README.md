@@ -50,7 +50,7 @@ Core chemistry software does not live solely under GitHub's `chemistry` topic. E
     <td align="center" width="25%"><h3>30,068</h3><sub>Verified Chemistry Tools<br>23,956 GitHub · 6,112 Beyond-GitHub</sub></td>
     <td align="center" width="25%"><h3>13 × 27</h3><sub>Integrated Global Platforms<br>Across 27 Discovery Channels</sub></td>
     <td align="center" width="25%"><h3>16,107</h3><sub>Active Niche Gems (&lt;60★)<br>Surfaced From G = 0.8999 Long Tail</sub></td>
-    <td align="center" width="25%"><h3>6.24 ms</h3><sub>Mean Search Latency (30 Queries)<br>9.42 MB Columnar Index (1.68×)</sub></td>
+    <td align="center" width="25%"><h3>6.24 ms</h3><sub>Mean Search Latency (30 Queries)<br>8.09 MB Columnar Index (1.84×)</sub></td>
   </tr>
 </table>
 
@@ -59,7 +59,7 @@ Core chemistry software does not live solely under GitHub's `chemistry` topic. E
 | **Explore & filter all 30,068 tools interactively** | [**Live Web Atlas**](https://felixjiashengfu.github.io/open-chem-index/) (`src/`) | Sub-60ms search (`lang:`, `license:`, `stars:>`, `-negation`, 40 ZH↔EN synonym groups), 14 domains, 13 platforms, Reliability/Lorenz analytics, CSV/JSON export |
 | **Start from a task, not a keyword** | [**Guides tab**](https://felixjiashengfu.github.io/open-chem-index/?tab=guides) · [`data/guides.json`](data/guides.json) | 26 curated bilingual routes (molecular DFT, MD, free energy, ML potentials, docking, NMR, metabolomics, XRD, batteries, MOFs, lab automation …) through 169 tools, each with the reason it is there |
 | **Read the 8-chapter math & architecture monograph** | [`docs/METHODOLOGY_AND_ARCHITECTURE.md`](docs/METHODOLOGY_AND_ARCHITECTURE.md) | Derivations from 27-bit provenance & Gini $`G=0.8999`$ to $`s^\star=2{,}153\star`$ saturation + 21 checks |
-| **Query the compact index programmatically** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21-column dictionary/bitmask schema (`1.68×` compression) + 1,153 curated [`desc_zh.json`](public/data/desc_zh.json) summaries |
+| **Query the compact index programmatically** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21-column dictionary/bitmask schema (`1.84×` compression) + 1,153 curated [`desc_zh.json`](public/data/desc_zh.json) summaries |
 | **Submit a missing chemistry tool or run local sync** | [Submit Issue](https://github.com/FelixJiashengFu/open-chem-index/issues/new?template=submit-repo.yml) · [`scripts/sync_refresh.py`](scripts/sync_refresh.py) | Multi-platform submission across all 13 forges/registries + batched GraphQL live refresh |
 
 Three strict engineering guarantees:
@@ -178,7 +178,7 @@ Every record packs a 27-bit source mask $`\sigma_i`$: **26,207 entries (`87.2%`)
 | [`data/guides.json`](data/guides.json) | 26 curated bilingual task guides for the Guides tab; unit tests check that every tool is in the catalog |
 | [`scripts/verify_catalog.py`](scripts/verify_catalog.py) · [`verify_methodology.py`](scripts/verify_methodology.py) | Strict schema/hygiene/benchmark gate + 21-check mathematical, conservation & empirical verification suite |
 | [`scripts/gen_visuals.py`](scripts/gen_visuals.py) · [`check_math.mjs`](scripts/check_math.mjs) | Pure-Python deterministic EN/ZH SVG figure generator (`docs/assets/`) & MathJax/link linter |
-| [`data/`](data/) · [`public/data/`](public/data/) | 367 GitHub seeds, 241 non-GitHub seeds, 189 strict topics, `repos.json` (`9.42 MB`), `meta.json`, `desc_zh.json` (`1,153` curated ZH) |
+| [`data/`](data/) · [`public/data/`](public/data/) | 367 GitHub seeds, 241 non-GitHub seeds, 189 strict topics, `repos.json` (`8.09 MB`), `meta.json`, `desc_zh.json` (`1,153` curated ZH) |
 | [`src/`](src/) | React 19 + TypeScript + Tailwind v4 web atlas (`InsightsView` reliability/hygiene, Lorenz & license analytics, structured operator & ZH↔EN synonym search `6.24 ms` avg); WebGL2 glass controls from [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass) (MIT, [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)) |
 | [`.github/workflows/`](.github/workflows/) | [`ci.yml`](.github/workflows/ci.yml) (Python/MathJax/SVG/Vite verification) & [`weekly-sync.yml`](.github/workflows/weekly-sync.yml) (Monday `03:00 UTC` auto-sync + Pages deploy) |
 

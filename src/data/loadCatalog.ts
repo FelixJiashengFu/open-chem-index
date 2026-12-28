@@ -26,6 +26,7 @@ export interface LoadedCatalog {
 export interface RawReposJson {
   v: number;
   fields: string[];
+  topicsVocab?: string[];
   rows: any[][];
 }
 
@@ -166,6 +167,9 @@ export function hydrateCatalog(
     return joined;
   };
 
+  const rawTopicsVocab = Array.isArray(raw.topicsVocab) ? raw.topicsVocab : null;
+  const topicsVocabLen = rawTopicsVocab ? rawTopicsVocab.length : 0;
+
   const repos: RepoRecord[] = raw.rows.map((row, idx) => {
     const fullName = String(row[0] || '');
     const desc = String(row[1] || '');
@@ -181,7 +185,26 @@ export function hydrateCatalog(
     const domMask = Number(row[10] || 0);
     const subIdxs = Array.isArray(row[11]) ? (row[11] as number[]) : [];
     const srcMask = Number(row[12] || 0);
-    const topics = Array.isArray(row[13]) ? (row[13] as string[]) : [];
+    const rawTopics = row[13];
+    let topics: string[];
+    if (!Array.isArray(rawTopics) || rawTopics.length === 0) {
+      topics = [];
+    } else if (rawTopicsVocab) {
+      topics = [];
+      for (let ti = 0; ti < rawTopics.length; ti++) {
+        const entry = rawTopics[ti];
+        if (typeof entry === 'number') {
+          if (Number.isInteger(entry) && entry >= 0 && entry < topicsVocabLen) {
+            const term = rawTopicsVocab[entry];
+            if (typeof term === 'string') topics.push(term);
+          }
+        } else if (typeof entry === 'string') {
+          topics.push(entry);
+        }
+      }
+    } else {
+      topics = rawTopics as string[];
+    }
     const rawHomepage = String(row[14] || '');
     const homepage = rawHomepage.trim();
     const releaseTag = String(row[15] || '');

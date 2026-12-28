@@ -209,6 +209,54 @@ V2_FIELDS = [
 TOP_SHARD_LIMIT = 200
 
 
+def decode_row_topics(
+    raw_topics: Any,
+    topics_vocab: list[str] | None = None,
+) -> list[str]:
+    """Decode column 13 (`topics`) from either topicsVocab integer indices or raw string lists."""
+    if not isinstance(raw_topics, list) or not raw_topics:
+        return []
+    if isinstance(topics_vocab, list):
+        vocab_len = len(topics_vocab)
+        out: list[str] = []
+        for item in raw_topics:
+            if isinstance(item, int) and not isinstance(item, bool):
+                if 0 <= item < vocab_len and isinstance(topics_vocab[item], str):
+                    out.append(topics_vocab[item])
+            elif isinstance(item, str):
+                out.append(item)
+        return out
+    return [str(t) for t in raw_topics if t is not None]
+
+
+def build_topics_vocab(rows: list[list[Any]], topics_col: int = 13) -> tuple[list[str], dict[str, int]]:
+    """Build a frequency-sorted topicsVocab list (descending frequency, lexicographic tie-break)."""
+    counts: dict[str, int] = {}
+    for row in rows:
+        if len(row) > topics_col and isinstance(row[topics_col], list):
+            for term in row[topics_col]:
+                s = str(term)
+                counts[s] = counts.get(s, 0) + 1
+    vocab = [term for term, _ in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))]
+    vocab_idx = {term: idx for idx, term in enumerate(vocab)}
+    return vocab, vocab_idx
+
+
+def encode_topics_for_repos_json(
+    rows: list[list[Any]],
+    topics_col: int = 13,
+) -> tuple[list[str], list[list[Any]]]:
+    """Return (topics_vocab, indexed_rows) without mutating the caller's raw-topic rows."""
+    vocab, vocab_idx = build_topics_vocab(rows, topics_col=topics_col)
+    indexed_rows: list[list[Any]] = []
+    for row in rows:
+        encoded = list(row)
+        if len(encoded) > topics_col and isinstance(encoded[topics_col], list):
+            encoded[topics_col] = [vocab_idx[str(t)] for t in encoded[topics_col]]
+        indexed_rows.append(encoded)
+    return vocab, indexed_rows
+
+
 def build_top_rows_shard(
     rows: list[list[Any]],
     fields: list[str] = V2_FIELDS,
@@ -297,6 +345,7 @@ def _load_existing_catalog(
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
     raw = json.loads(repos_path.read_text(encoding="utf-8"))
     rows = raw.get("rows") or []
+    topics_vocab = raw.get("topicsVocab") if isinstance(raw.get("topicsVocab"), list) else None
 
     langs = [entry["name"] for entry in (meta.get("languages") or [])]
     lics = [entry["name"] for entry in (meta.get("licenses") or [])]
@@ -346,7 +395,7 @@ def _load_existing_catalog(
 
         url = str(row[19]) if len(row) > 19 and row[19] else ""
         install_cmd = sanitize_install_cmd(str(row[20])) if len(row) > 20 and row[20] else ""
-        topics = [str(t) for t in (row[13] or [])[:10]]
+        topics = decode_row_topics(row[13], topics_vocab)[:10]
         homepage = normalize_homepage(str(row[14] or ""))
 
         rec = {
@@ -1319,10 +1368,12 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None, rebu
         "insights": compute_insights_analytics(verified_records),
     }
 
+    topics_vocab, indexed_rows = encode_topics_for_repos_json(rows)
     repos_out = {
         "v": 2,
         "fields": V2_FIELDS,
-        "rows": rows,
+        "topicsVocab": topics_vocab,
+        "rows": indexed_rows,
     }
     repos_top_out = build_top_rows_shard(rows, V2_FIELDS)
 

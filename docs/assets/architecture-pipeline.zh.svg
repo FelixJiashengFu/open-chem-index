@@ -62,5 +62,5 @@
 <text class="ink" x="381" y="481" font-size="16.5" text-anchor="start">生成图表和文档，构建静态站点。</text>
 <path class="rule" d="M32 517L1068 517" fill="none" stroke="currentColor" stroke-width="1"/>
 <text class="muted" x="32" y="554" font-size="16" text-anchor="start">13 个平台，27 个发现渠道</text>
-<text class="muted" x="1068" y="554" font-size="15" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">public/data/repos.json   9.42 MiB</text>
+<text class="muted" x="1068" y="554" font-size="15" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">public/data/repos.json   8.09 MiB</text>
 </svg>

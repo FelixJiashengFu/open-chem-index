@@ -149,7 +149,7 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.89
 ## 7. 21 列紧凑编码与客户端亚 60 ms 检索引擎（`loadCatalog.ts`, `searchEngine.ts`）
 
 为在零后端服务器上实现全库 30,068 条记录的浏览器端秒开与毫秒级多面检索，[`public/data/repos.json`](../public/data/repos.json) 采用 **21 元组列式压缩编码**（字典映射语言/协议索引 + 整数位掩码）：
-- **存储压缩**：`9.42 MB`（对比等价带键名 JSON 对象数组约 `15.8 MB`，**压缩比 1.68×**，体积直降 **40.5%**，Gzip 后约 `3 MB`）；
+- **存储压缩**：`8.09 MB`（对比等价带键名 JSON 对象数组约 `14.0 MB`，**压缩比 1.84×**，体积直降 **45.5%**，Gzip 后约 `3 MB`）；
 - **前端加载解析**（[`hydrateCatalog`](../src/data/loadCatalog.ts#L38)）：预构建统一检索字符串（`searchAllLower`）、执行安全链接过滤（`safeHttpUrl`）、缓存掩码展开表并融入 `1,153` 条 [`desc_zh.json`](../public/data/desc_zh.json) 精编中文摘要，全库水合耗时 **`67.18 ms`**（含退避重试加载保障）；
 - **位运算与结构化检索延迟**（[`filterAndSortRepos`](../src/data/searchEngine.ts#L24)）：支持 `lang:`、`license:`、`platform:`、`domain:`、`stars:>`、`-排除` 与 `"精确短语"` 结构化算子及 40 组中英化学同义词扩展，30 组双语与跨平台查询实测 **平均 `6.24 ms`、峰值 `26.22 ms`**（严格低于 `60 ms` 门禁）。
 
@@ -169,4 +169,4 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.89
 | 星标 Lorenz 与 Gini | $`G = \frac{\sum (2i-N-1)s_{(i)}}{N\sum s_{(i)}} = 0.8999`$ | [`InsightsView.tsx`](../src/components/InsightsView.tsx) | [`verify_methodology.py`](../scripts/verify_methodology.py) #11, #12 |
 | 全库分区守恒律 | 平台数和 = 语言数和 = 协议数和 = $`30{,}068`$ | [`merge_all_platforms.py`](../scripts/merge_all_platforms.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) #5–#7, #15 |
 | 跨平台规范去重 | `extract_github_slug` + DOI + URL/主页等价映射 | [`normalizers.py`](../scripts/normalizers.py), [`merge_all_platforms.py`](../scripts/merge_all_platforms.py) | [`test_merge_dedup.py`](../scripts/tests/test_merge_dedup.py), #13 |
-| 列式编码与亚 60ms 检索 | 21 列数组 (`1.68×`) + 算子与位掩码过滤 (`6.24 ms` 均值) | [`loadCatalog.ts`](../src/data/loadCatalog.ts), [`searchEngine.ts`](../src/data/searchEngine.ts) | [`verify_frontend.mjs`](../scripts/verify_frontend.mjs), #19 |
+| 列式编码与亚 60ms 检索 | 21 列数组 (`1.84×`) + 算子与位掩码过滤 (`6.24 ms` 均值) | [`loadCatalog.ts`](../src/data/loadCatalog.ts), [`searchEngine.ts`](../src/data/searchEngine.ts) | [`verify_frontend.mjs`](../scripts/verify_frontend.mjs), #19 |
