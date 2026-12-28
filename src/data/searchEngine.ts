@@ -379,24 +379,90 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
   return out;
 }
 
-export function findSimilarRepos(catalog: LoadedCatalog, target: RepoRecord, limit = 6): RepoRecord[] {
-  const targetSubSet = new Set(target.subIdxs);
-  const scored: { repo: RepoRecord; sim: number }[] = [];
+// Build posting lists lazily. Most users never open the related-repos drawer, and a
+// preview catalog must not contribute candidates to the full catalog.
+interface RelatedIndex {
+  domains: number[][];
+  subs: number[][];
+}
+const relatedIndexes = new WeakMap<LoadedCatalog, RelatedIndex>();
 
-  for (const r of catalog.repos) {
-    if (r.id === target.id) continue;
-    let sim = 0;
-    if (r.primaryDomIdx === target.primaryDomIdx) sim += 3;
-    for (const s of r.subIdxs) {
-      if (targetSubSet.has(s)) sim += 4;
+function getRelatedIndex(catalog: LoadedCatalog): RelatedIndex {
+  const cached = relatedIndexes.get(catalog);
+  if (cached) return cached;
+  const domains: number[][] = [];
+  const subs: number[][] = [];
+  for (let idx = 0; idx < catalog.repos.length; idx++) {
+    const r = catalog.repos[idx];
+    (domains[r.primaryDomIdx] ??= []).push(idx);
+    for (const sub of r.subIdxs) {
+      (subs[sub] ??= []).push(idx);
     }
-    if (sim > 0) {
-      scored.push({ repo: r, sim: sim * 10 + Math.min(10, Math.log10(r.stars + 1) * 2) });
+  }
+  const index = { domains, subs };
+  relatedIndexes.set(catalog, index);
+  return index;
+}
+
+export function findSimilarRepos(catalog: LoadedCatalog, target: RepoRecord, limit = 6): RepoRecord[] {
+  if (!Number.isFinite(limit) || limit < 1) return [];
+  limit = Math.floor(limit);
+
+  const repos = catalog.repos;
+  const { domains, subs } = getRelatedIndex(catalog);
+  const overlap = new Uint8Array(repos.length);
+  const subCandidates: number[] = [];
+
+  for (const sub of new Set(target.subIdxs)) {
+    const bucket = subs[sub];
+    if (!bucket) continue;
+    for (let i = 0; i < bucket.length; i++) {
+      const idx = bucket[i];
+      if (overlap[idx]++ === 0) subCandidates.push(idx);
     }
   }
 
-  scored.sort((a, b) => b.sim - a.sim);
-  return scored.slice(0, limit).map((x) => x.repo);
+  const top: { repo: RepoRecord; sim: number; idx: number }[] = [];
+  const insertTop = (repo: RepoRecord, sim: number, idx: number) => {
+    if (top.length === limit) {
+      const tail = top[limit - 1];
+      if (sim < tail.sim || (sim === tail.sim && idx >= tail.idx)) return;
+    }
+    let at = top.length;
+    while (at > 0 && (sim > top[at - 1].sim || (sim === top[at - 1].sim && idx < top[at - 1].idx))) {
+      at--;
+    }
+    if (at >= limit) return;
+    top.splice(at, 0, { repo, sim, idx });
+    if (top.length > limit) top.pop();
+  };
+
+  for (let i = 0; i < subCandidates.length; i++) {
+    const idx = subCandidates[i];
+    const r = repos[idx];
+    if (r.id === target.id) continue;
+    const baseSim = (r.primaryDomIdx === target.primaryDomIdx ? 3 : 0) + overlap[idx] * 4;
+    if (top.length === limit && baseSim * 10 + 10 < top[limit - 1].sim) continue;
+    const score = baseSim * 10 + Math.min(10, Math.log10(r.stars + 1) * 2);
+    insertTop(r, score, idx);
+  }
+
+  // Maximum possible domain-only score is 3 * 10 + 10 = 40.
+  if (top.length < limit || top[limit - 1].sim <= 40) {
+    const domBucket = domains[target.primaryDomIdx];
+    if (domBucket) {
+      for (let i = 0; i < domBucket.length; i++) {
+        const idx = domBucket[i];
+        if (overlap[idx] !== 0) continue;
+        const r = repos[idx];
+        if (r.id === target.id) continue;
+        const score = 30 + Math.min(10, Math.log10(r.stars + 1) * 2);
+        insertTop(r, score, idx);
+      }
+    }
+  }
+
+  return top.map((x) => x.repo);
 }
 
 /**
