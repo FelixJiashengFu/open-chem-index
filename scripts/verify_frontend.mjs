@@ -684,6 +684,126 @@ if (!meta.insights || typeof meta.insights !== 'object') {
   }
 }
 
+// 14. Lazy pre-sorted Int32Array cache parity, zero-sort regression, preview isolation & warm latency
+{
+  const nonQualityModes = ['stars', 'citations', 'pushed', 'rising', 'created', 'name'];
+  const refCompare = (a, b, mode) => {
+    if (mode === 'stars') {
+      const sa = a.metric === 'citations' ? -1 : a.stars;
+      const sb = b.metric === 'citations' ? -1 : b.stars;
+      return sb - sa || b.quality - a.quality;
+    }
+    if (mode === 'citations') {
+      const ca = a.metric === 'citations' ? a.stars : -1;
+      const cb = b.metric === 'citations' ? b.stars : -1;
+      return cb - ca || b.quality - a.quality;
+    }
+    if (mode === 'pushed') return a.pushedDays - b.pushedDays || b.stars - a.stars;
+    if (mode === 'rising') return b.starsDelta - a.starsDelta || a.pushedDays - b.pushedDays || b.stars - a.stars;
+    if (mode === 'created') return b.createdDateNum - a.createdDateNum || b.stars - a.stars;
+    if (mode === 'name') return a.fullNameLower < b.fullNameLower ? -1 : a.fullNameLower > b.fullNameLower ? 1 : 0;
+    return 0;
+  };
+
+  // Preview catalog must never pollute full catalog sort cache
+  const previewByName = filterAndSortRepos(stage1Catalog, { ...DEFAULT_FILTERS, sort: 'name' });
+  if (previewByName.length === 0 || previewByName.some((r) => r.id >= stage1Catalog.repos.length)) {
+    fail('Preview catalog non-quality sort returned invalid records');
+  }
+
+  // Narrow queries (M <= 1024) must not build full-catalog Int32Array index
+  {
+    const freshCatalog = { ...catalog };
+    const origTypedSort = Int32Array.prototype.sort;
+    let typedSortCalls = 0;
+    Int32Array.prototype.sort = function (...args) {
+      typedSortCalls++;
+      return origTypedSort.apply(this, args);
+    };
+    try {
+      const narrowHits = filterAndSortRepos(freshCatalog, { ...DEFAULT_FILTERS, q: 'rdkit', sort: 'name' });
+      if (narrowHits.length === 0 || narrowHits.length > 1024) {
+        fail(`Expected narrow query for sort-cache threshold test (got ${narrowHits.length})`);
+      }
+      if (typedSortCalls !== 0) {
+        fail(`Narrow query (M=${narrowHits.length}) unexpectedly triggered Int32Array.prototype.sort (${typedSortCalls}x)`);
+      }
+    } finally {
+      Int32Array.prototype.sort = origTypedSort;
+    }
+  }
+
+  const baseDefault = filterAndSortRepos(catalog, DEFAULT_FILTERS);
+  const baseAll = filterAndSortRepos(catalog, { ...DEFAULT_FILTERS, hideArchived: false });
+  const baseDomain = filterAndSortRepos(catalog, { ...DEFAULT_FILTERS, domain: meta.domains[0].id });
+
+  const sortSummary = [];
+  for (const mode of nonQualityModes) {
+    const warmDefault = filterAndSortRepos(catalog, { ...DEFAULT_FILTERS, sort: mode });
+
+    const expectedDefault = baseDefault.slice().sort((a, b) => refCompare(a, b, mode));
+    if (
+      warmDefault.length !== expectedDefault.length ||
+      warmDefault.some((r, idx) => r.id !== expectedDefault[idx].id)
+    ) {
+      fail(`Sort parity mismatch for DEFAULT_FILTERS sort="${mode}"`);
+    }
+
+    const warmAll = filterAndSortRepos(catalog, { ...DEFAULT_FILTERS, hideArchived: false, sort: mode });
+    const expectedAll = baseAll.slice().sort((a, b) => refCompare(a, b, mode));
+    if (warmAll.length !== expectedAll.length || warmAll.some((r, idx) => r.id !== expectedAll[idx].id)) {
+      fail(`Sort parity mismatch for hideArchived=false sort="${mode}"`);
+    }
+
+    const warmDomain = filterAndSortRepos(catalog, { ...DEFAULT_FILTERS, domain: meta.domains[0].id, sort: mode });
+    const expectedDomain = baseDomain.slice().sort((a, b) => refCompare(a, b, mode));
+    if (
+      warmDomain.length !== expectedDomain.length ||
+      warmDomain.some((r, idx) => r.id !== expectedDomain[idx].id)
+    ) {
+      fail(`Sort parity mismatch for domain=${meta.domains[0].id} sort="${mode}"`);
+    }
+
+    const origArrSort = Array.prototype.sort;
+    const origTypedSort = Int32Array.prototype.sort;
+    let arrSortCalls = 0;
+    let typedSortCalls = 0;
+    Array.prototype.sort = function (...args) {
+      arrSortCalls++;
+      return origArrSort.apply(this, args);
+    };
+    Int32Array.prototype.sort = function (...args) {
+      typedSortCalls++;
+      return origTypedSort.apply(this, args);
+    };
+    const samples = [];
+    try {
+      for (let iter = 0; iter < 5; iter++) {
+        const t0 = performance.now();
+        filterAndSortRepos(catalog, { ...DEFAULT_FILTERS, sort: mode });
+        samples.push(performance.now() - t0);
+      }
+    } finally {
+      Array.prototype.sort = origArrSort;
+      Int32Array.prototype.sort = origTypedSort;
+    }
+
+    if (arrSortCalls !== 0 || typedSortCalls !== 0) {
+      fail(
+        `Warm broad sort="${mode}" invoked sort (Array=${arrSortCalls}, Int32Array=${typedSortCalls}); expected 0`
+      );
+    }
+
+    samples.sort((a, b) => a - b);
+    const medianMs = samples[Math.floor(samples.length / 2)];
+    sortSummary.push(`${mode}=${medianMs.toFixed(2)}ms`);
+    if (medianMs >= 60) {
+      fail(`Warm sort="${mode}" median latency >= 60ms: ${medianMs.toFixed(2)} ms`);
+    }
+  }
+  console.log(`  [sort-cache] parity & 0-sort verified; warm medians: ${sortSummary.join(', ')}`);
+}
+
 if (failures.length > 0) {
   console.error(`\nFAILED: ${failures.length} frontend v2 verification check(s) failed.`);
   process.exit(1);
