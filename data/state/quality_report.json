@@ -1,27 +1,43 @@
 {
-  "generated_at": "2026-12-21T10:44:17Z",
+  "generated_at": "2026-12-28T11:28:37Z",
   "mode": "weekly",
   "reclassified": false,
-  "total_repos": 30068,
-  "github_count": 23956,
-  "non_github_count": 6112,
-  "github_before_reclassify": 23956,
+  "total_repos": 31049,
+  "github_count": 24868,
+  "non_github_count": 6181,
+  "github_before_reclassify": 25272,
   "github_purged_count": 0,
-  "carried_over_non_github": 6112,
+  "carried_over_non_github": 3967,
   "carried_over_purged": 0,
-  "filtered_out_count": 1257,
-  "top_reject_reasons": {},
+  "filtered_out_count": 605,
+  "top_reject_reasons": {
+    "off_topic_in_mixed_org": 167,
+    "homonym:orca_software": 116,
+    "homonym:ark_survival": 38,
+    "non_github_no_chem_evidence": 38,
+    "org_plumbing": 30,
+    "hf_quantised_reupload": 24,
+    "profile_page": 22,
+    "api_company_profile": 18,
+    "homonym:topspin_game": 6,
+    "download_bait": 5,
+    "hf_account_name_match": 4,
+    "homonym:ansible_molecule": 2,
+    "homonym:xps_laptop": 1,
+    "journal_not_software": 1,
+    "trap:nmr_crypto": 1
+  },
   "top_dropped_github_samples": [],
   "hygiene": {
-    "unspecified_license_count": 12043,
-    "unspecified_license_pct": 40.05,
-    "other_language_count": 4110,
-    "other_language_pct": 13.67,
+    "unspecified_license_count": 12402,
+    "unspecified_license_pct": 39.94,
+    "other_language_count": 4211,
+    "other_language_pct": 13.56,
     "malformed_homepage_count": 0,
     "case_duplicate_licenses": 0,
     "case_duplicate_languages": 0,
-    "unique_full_names": 30068,
-    "no_subfield_count": 1696
+    "unique_full_names": 31049,
+    "no_subfield_count": 1710
   },
   "tool_consolidation": {
     "unrelated_npm_installs": 3,
@@ -31,71 +47,68 @@
       "xingwang0/chemometrics-agent-skill: npm install dsh-research-ml-modeling"
     ],
     "noise": {
-      "homonym:orca_software": 344,
-      "off_topic_in_mixed_org": 177,
-      "hf_account_name_match": 113,
-      "api_company_profile": 68,
-      "homonym:xps_laptop": 67,
-      "hf_quantised_reupload": 57,
-      "org_plumbing": 46,
-      "profile_page": 44,
-      "homonym:ark_survival": 41,
-      "homonym:threat_intel_cif": 13,
-      "download_bait": 12,
-      "homonym:topspin_game": 11,
-      "homonym:ansible_molecule": 7,
-      "homonym:ab_initio_etl": 2,
-      "homonym:torrent_combustion": 1
+      "off_topic_in_mixed_org": 167,
+      "download_bait": 5,
+      "homonym:orca_software": 116,
+      "homonym:xps_laptop": 1,
+      "profile_page": 22,
+      "homonym:ark_survival": 38,
+      "org_plumbing": 30,
+      "api_company_profile": 18,
+      "homonym:topspin_game": 6,
+      "homonym:ansible_molecule": 2,
+      "hf_quantised_reupload": 24,
+      "hf_account_name_match": 4
     },
-    "unofficial_copies": 216,
+    "unofficial_copies": 132,
     "copy_samples": [
-      "lorenzopattofatto10-wq/prospector-for-pymol",
       "myzc1000/Model-To-PMX",
-      "taeheekim2024-star/pikaxps",
-      "teamcobleio-cyber/Peptide-Chemistry-Toolkit",
-      "alexandrova-lab-ucla/CP2Ksol",
-      "SMTG-Bham/mace-scf",
-      "Chester75321/DockCoV2",
-      "pmiddend/amarcord",
-      "SVVenugopalRao/Chemistry-Lectures",
-      "jabirali/thermopack",
+      "gitlab:hpqc-labs/OpenMolcas",
+      "gitlab:light-and-molecules/ulamdyn",
+      "gitlab:lucasboistay/molecular_dynamics",
+      "gitlab:Molcas/Mirrors/Block",
+      "gitlab:Molcas/Mirrors/CheMPS2",
+      "gitlab:susilehtola/OpenMolcas",
+      "gitlab:wangenau/variational_mesh",
       "gitlab:YoshioNishimoto/OpenMolcas",
-      "gitlab:susilehtola/OpenMolcas"
+      "gitlab-desy:alexandra.tolstikova/crystfel",
+      "gitlab-desy:egor.sobolev/crystfel",
+      "gitlab-desy:james.wrigley/crystfel"
     ],
-    "model_family_members": 84,
-    "packages_folded": 554,
-    "maven_modules": 261
+    "model_family_members": 20,
+    "packages_folded": 397,
+    "maven_modules": 250
   },
   "platforms": {
-    "github": 23956,
-    "gitlab": 455,
-    "huggingface": 762,
-    "zenodo": 786,
+    "github": 24868,
+    "gitlab": 456,
+    "huggingface": 774,
+    "zenodo": 807,
     "cran-bioc": 584,
-    "conda-pypi": 268,
-    "biotools-rsd": 1717,
-    "spectro-dir": 404,
-    "journals": 636,
+    "conda-pypi": 266,
+    "biotools-rsd": 1731,
+    "spectro-dir": 410,
+    "journals": 652,
     "sourceforge": 255,
     "julia-matlab": 129,
-    "maven": 17,
+    "maven": 18,
     "academic-web": 99
   },
   "domains": {
-    "quantum-chemistry": 5089,
-    "molecular-dynamics": 3679,
-    "ml-ai-chemistry": 2072,
-    "cheminformatics": 5589,
-    "drug-discovery": 3160,
-    "spectroscopy-analytical": 7230,
-    "materials-crystallography": 4142,
-    "electrochemistry-energy": 960,
-    "synthesis-catalysis": 936,
-    "chem-eng-thermo": 2182,
-    "lab-automation-eln": 819,
-    "viz-plotting": 935,
-    "biochem-structural": 1164,
-    "education-curated": 1633
+    "quantum-chemistry": 5241,
+    "molecular-dynamics": 3780,
+    "ml-ai-chemistry": 2144,
+    "cheminformatics": 5763,
+    "drug-discovery": 3296,
+    "spectroscopy-analytical": 7441,
+    "materials-crystallography": 4310,
+    "electrochemistry-energy": 1011,
+    "synthesis-catalysis": 965,
+    "chem-eng-thermo": 2267,
+    "lab-automation-eln": 856,
+    "viz-plotting": 976,
+    "biochem-structural": 1219,
+    "education-curated": 1701
   },
   "thinnest_subcategories": [
     {
@@ -104,40 +117,40 @@
     },
     {
       "id": "reaction-energy-diagrams",
-      "count": 41
+      "count": 43
     },
     {
       "id": "reaction-prediction",
-      "count": 86
+      "count": 89
     },
     {
       "id": "reactors-separation",
-      "count": 90
+      "count": 94
     },
     {
       "id": "scientific-plotting",
-      "count": 95
-    },
-    {
-      "id": "awesome-directories",
       "count": 101
     },
     {
+      "id": "awesome-directories",
+      "count": 105
+    },
+    {
       "id": "nucleic-glycans",
-      "count": 120
+      "count": 119
     },
     {
       "id": "potentiostat-parsers",
-      "count": 123
+      "count": 126
     },
     {
       "id": "conformer-3d",
-      "count": 153
+      "count": 158
     },
     {
       "id": "self-driving-labs",
-      "count": 160
+      "count": 169
     }
   ],
-  "repos_json_bytes": 9877739
+  "repos_json_bytes": 10234777
 }
