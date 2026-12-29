@@ -188,9 +188,11 @@ export function GuidesView({
                       <button
                         type="button"
                         onClick={() => onInspect(repo)}
-                        className="hover:underline underline-offset-4 text-left cursor-pointer break-all"
+                        className="inline-flex min-h-6 min-w-6 items-center hover:underline underline-offset-4 text-left cursor-pointer break-all"
                       >
-                        <RepoName fullName={repo.fullName} query="" />
+                        <span>
+                          <RepoName fullName={repo.fullName} query="" />
+                        </span>
                       </button>
                     ) : (
                       <span className="break-all">{step.tool}</span>
@@ -225,7 +227,7 @@ export function GuidesView({
                       <button
                         type="button"
                         onClick={() => onInspect(repo)}
-                        className="press inline-flex items-center gap-0.5 font-sans font-medium cursor-pointer hover:underline underline-offset-4"
+                        className="press inline-flex min-h-6 min-w-6 items-center gap-0.5 px-1 font-sans font-medium cursor-pointer hover:underline underline-offset-4"
                         style={{ color: 'var(--text-secondary)' }}
                         aria-label={`${t(lang, 'guideDetails')}: ${repo.fullName}`}
                       >
