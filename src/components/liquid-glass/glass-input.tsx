@@ -224,7 +224,7 @@ export function GlassInput({
           onValueChange?.(next, details)
           queueMicrotask(() => setTyped(field.getValue() !== ''))
         }}
-        className={`h-full min-w-0 flex-1 bg-transparent font-medium outline-none placeholder:font-normal placeholder:text-current/50 disabled:cursor-not-allowed ${inputClassName}`}
+        className={`h-full min-w-0 flex-1 bg-transparent font-medium outline-none placeholder:font-normal placeholder:text-current/70 disabled:cursor-not-allowed ${inputClassName}`}
         {...rest}
       />
       {end && <span className="flex shrink-0 items-center whitespace-nowrap opacity-60 select-none">{end}</span>}

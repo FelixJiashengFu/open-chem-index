@@ -71,7 +71,7 @@ export function Pagination({ page, pageSize, totalItems, lang, onPageChange, onP
           onClick={() => onPageChange(page - 1)}
           aria-label={t(lang, 'pagePrev')}
           className={navBtn}
-          style={{ borderColor: 'var(--border-default)', color: 'var(--text-primary)', backgroundColor: 'var(--bg-surface)' }}
+          style={{ borderColor: 'var(--border-control)', color: 'var(--text-primary)', backgroundColor: 'var(--bg-surface)' }}
         >
           <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
           <span className="hidden sm:inline">{t(lang, 'pagePrev')}</span>
@@ -107,7 +107,7 @@ export function Pagination({ page, pageSize, totalItems, lang, onPageChange, onP
           onClick={() => onPageChange(page + 1)}
           aria-label={t(lang, 'pageNext')}
           className={navBtn}
-          style={{ borderColor: 'var(--border-default)', color: 'var(--text-primary)', backgroundColor: 'var(--bg-surface)' }}
+          style={{ borderColor: 'var(--border-control)', color: 'var(--text-primary)', backgroundColor: 'var(--bg-surface)' }}
         >
           <span className="hidden sm:inline">{t(lang, 'pageNext')}</span>
           <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />

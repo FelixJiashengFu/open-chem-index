@@ -19,6 +19,7 @@
   --bg-stage: #f4f4f5;
   --border-default: #e7e7ea;
   --border-strong: #d4d4d8;
+  --border-control: #8e8e98;
   --rail: #e7e7ea;
   --text-primary: #0a0a0a;
   --text-secondary: #3f3f46;
@@ -69,6 +70,7 @@
   --bg-stage: #141416;
   --border-default: #222226;
   --border-strong: #34343a;
+  --border-control: #63636e;
   --rail: #1d1d21;
   --text-primary: #fafafa;
   --text-secondary: #d4d4d8;

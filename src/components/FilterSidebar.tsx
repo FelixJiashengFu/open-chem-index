@@ -92,7 +92,7 @@ export function FilterSidebar({
             type="button"
             onClick={onReset}
             className="press inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[12px] hover:bg-[var(--accent-primary-soft)] cursor-pointer"
-            style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)' }}
+            style={{ borderColor: 'var(--border-control)', color: 'var(--text-secondary)' }}
           >
             <RotateCcw className="w-3 h-3" aria-hidden="true" />
             <span>{t(lang, 'resetFilters')}</span>
@@ -104,7 +104,7 @@ export function FilterSidebar({
               onClick={onCloseMobile}
               aria-label={t(lang, 'close')}
               className="lg:hidden p-1.5 rounded-full border cursor-pointer"
-              style={{ borderColor: 'var(--border-default)' }}
+              style={{ borderColor: 'var(--border-control)' }}
             >
               <X className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -359,7 +359,7 @@ export function FilterSidebar({
           className="pill-select w-full px-3 py-2 rounded-full border text-[13px]"
           style={{
             backgroundColor: 'var(--bg-canvas)',
-            borderColor: 'var(--border-default)',
+            borderColor: 'var(--border-control)',
             color: 'var(--text-primary)',
           }}
         >
@@ -391,7 +391,7 @@ export function FilterSidebar({
               type="button"
               onClick={() => onUpdate({ q: ex.includes('/') ? '核磁' : ex })}
               className="inline-flex items-center min-h-6 min-w-6 px-2 py-1 rounded border hover:bg-[var(--accent-primary-soft)] cursor-pointer"
-              style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)' }}
+              style={{ borderColor: 'var(--border-control)', color: 'var(--text-secondary)' }}
             >
               {ex}
             </button>
@@ -412,7 +412,7 @@ export function FilterSidebar({
             target="_blank"
             rel="noopener noreferrer"
             className="press mt-6 flex items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-[13px] font-medium"
-            style={{ borderColor: 'var(--border-default)', backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+            style={{ borderColor: 'var(--border-control)', backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
           >
             <span className="flex items-center gap-2">
               <span className="size-1.5 rounded-full" style={{ backgroundColor: 'var(--accent-green)' }} aria-hidden="true" />

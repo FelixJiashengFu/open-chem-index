@@ -106,7 +106,7 @@ export function RepoListToolbar({
             aria-controls="mobile-filter-drawer"
             onClick={onOpenMobileFilters}
             className="press lg:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-[13px] font-medium cursor-pointer shrink-0"
-            style={{ borderColor: 'var(--border-default)', color: 'var(--text-primary)' }}
+            style={{ borderColor: 'var(--border-control)', color: 'var(--text-primary)' }}
           >
             <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
             <span>{t(lang, 'filtersBtn')}</span>
@@ -137,7 +137,7 @@ export function RepoListToolbar({
               className="pill-select h-8 px-3 rounded-full border text-[13px] font-medium max-w-full cursor-pointer"
               style={{
                 backgroundColor: 'var(--bg-canvas)',
-                borderColor: 'var(--border-default)',
+                borderColor: 'var(--border-control)',
                 color: 'var(--text-primary)',
               }}
             >
@@ -158,7 +158,7 @@ export function RepoListToolbar({
             className="press h-8 px-3 rounded-full border text-[13px] font-medium cursor-pointer transition-colors"
             style={{
               backgroundColor: bilingualDesc ? 'var(--accent-primary)' : 'var(--bg-surface)',
-              borderColor: bilingualDesc ? 'var(--accent-primary)' : 'var(--border-default)',
+              borderColor: bilingualDesc ? 'var(--accent-primary)' : 'var(--border-control)',
               color: bilingualDesc ? 'var(--accent-primary-fg)' : 'var(--text-secondary)',
             }}
           >
@@ -183,7 +183,7 @@ export function RepoListToolbar({
               aria-describedby={isExportCapped ? exportCapId : undefined}
               aria-busy={exportPending || undefined}
               className="press inline-flex h-8 items-center gap-1.5 px-3 rounded-full border text-[13px] font-medium hover:bg-[var(--accent-primary-soft)] cursor-pointer"
-              style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)', backgroundColor: 'var(--bg-surface)' }}
+              style={{ borderColor: 'var(--border-control)', color: 'var(--text-secondary)', backgroundColor: 'var(--bg-surface)' }}
             >
               <Download className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{t(lang, 'exportCsv')}</span>
@@ -194,7 +194,7 @@ export function RepoListToolbar({
               aria-describedby={isExportCapped ? exportCapId : undefined}
               aria-busy={exportPending || undefined}
               className="press inline-flex h-8 items-center gap-1.5 px-3 rounded-full border text-[13px] font-medium hover:bg-[var(--accent-primary-soft)] cursor-pointer"
-              style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)', backgroundColor: 'var(--bg-surface)' }}
+              style={{ borderColor: 'var(--border-control)', color: 'var(--text-secondary)', backgroundColor: 'var(--bg-surface)' }}
             >
               <Download className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{t(lang, 'exportJson')}</span>

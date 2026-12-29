@@ -213,7 +213,7 @@ export function RepoDrawer({
             onClick={onClose}
             aria-label={t(lang, 'close')}
             className="press p-2 rounded-full border shrink-0 cursor-pointer hover:bg-[var(--accent-primary-soft)]"
-            style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)' }}
+            style={{ borderColor: 'var(--border-control)', color: 'var(--text-secondary)' }}
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -241,7 +241,7 @@ export function RepoDrawer({
               target="_blank"
               rel="noopener noreferrer"
               className="press inline-flex items-center gap-1.5 h-10 px-4 rounded-full text-[13px] font-semibold border hover:bg-[var(--accent-primary-soft)]"
-              style={{ borderColor: 'var(--border-default)', color: 'var(--text-primary)' }}
+              style={{ borderColor: 'var(--border-control)', color: 'var(--text-primary)' }}
             >
               <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{t(lang, 'openHomepage')}</span>
@@ -266,7 +266,7 @@ export function RepoDrawer({
                 }
               }}
               className="press inline-flex items-center gap-1.5 h-10 px-4 rounded-full text-[13px] font-semibold border cursor-pointer hover:bg-[var(--accent-primary-soft)]"
-              style={{ borderColor: 'var(--border-default)', color: 'var(--text-primary)' }}
+              style={{ borderColor: 'var(--border-control)', color: 'var(--text-primary)' }}
             >
               {copiedCmd === 'link' ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Link2 className="w-3.5 h-3.5" aria-hidden="true" />}
               <span>{copiedCmd === 'link' ? t(lang, 'linkCopied') : t(lang, 'copyLink')}</span>
@@ -360,7 +360,7 @@ export function RepoDrawer({
                   }
                   onClick={() => copy(item.cmd, item.kind)}
                   className="press shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] cursor-pointer hover:bg-[var(--accent-primary-soft)]"
-                  style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)' }}
+                  style={{ borderColor: 'var(--border-control)', color: 'var(--text-secondary)' }}
                 >
                   {copiedCmd === item.kind ? (
                     <Check className="w-3 h-3" aria-hidden="true" />
@@ -403,7 +403,7 @@ export function RepoDrawer({
                       aria-label={`${copiedCmd === `pkg:${p.href}` ? t(lang, 'copied') : t(lang, 'copy')}: ${p.cmd}`}
                       title={p.cmd}
                       className="press ml-auto inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border text-[11px] font-mono-num max-w-full cursor-pointer hover:bg-[var(--accent-primary-soft)]"
-                      style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)' }}
+                      style={{ borderColor: 'var(--border-control)', color: 'var(--text-secondary)' }}
                     >
                       {copiedCmd === `pkg:${p.href}` ? <Check className="w-3 h-3 shrink-0" aria-hidden="true" /> : <Copy className="w-3 h-3 shrink-0" aria-hidden="true" />}
                       <span className="truncate">{p.cmd}</span>
@@ -429,7 +429,7 @@ export function RepoDrawer({
                     onClose();
                   }}
                   className="press inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border cursor-pointer hover:bg-[var(--accent-primary-soft)]"
-                  style={{ borderColor: 'var(--border-default)', color: 'var(--text-primary)' }}
+                  style={{ borderColor: 'var(--border-control)', color: 'var(--text-primary)' }}
                 >
                   <MapIcon className="w-3 h-3" aria-hidden="true" />
                   {g.title[lang]}

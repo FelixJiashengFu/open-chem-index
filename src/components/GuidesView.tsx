@@ -89,7 +89,7 @@ export function GuidesView({
           type="button"
           onClick={onRetry}
           className="press px-4 py-2 rounded-full border text-[13px] font-semibold cursor-pointer hover:bg-[var(--accent-primary-soft)]"
-          style={{ borderColor: 'var(--border-default)' }}
+          style={{ borderColor: 'var(--border-control)' }}
         >
           {t(lang, 'retry')}
         </button>
@@ -117,7 +117,7 @@ export function GuidesView({
           type="button"
           onClick={() => onSelectGuide('')}
           className="press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-[13px] font-medium cursor-pointer hover:bg-[var(--accent-primary-soft)]"
-          style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)' }}
+          style={{ borderColor: 'var(--border-control)', color: 'var(--text-secondary)' }}
         >
           <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
           {t(lang, 'guideBack')}
@@ -260,7 +260,7 @@ export function GuidesView({
               type="button"
               onClick={() => onSelectGuide(g.id)}
               className="press inline-flex items-center h-10 px-4 rounded-full border text-[13px] font-medium cursor-pointer hover:bg-[var(--accent-primary-soft)]"
-              style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)' }}
+              style={{ borderColor: 'var(--border-control)', color: 'var(--text-secondary)' }}
             >
               {g.title[lang]}
             </button>
@@ -296,7 +296,7 @@ export function GuidesView({
           onChange={(e) => setFilter(e.target.value)}
           placeholder={t(lang, 'guidesFilterPlaceholder')}
           className="w-full h-10 pl-10 pr-4 rounded-full border text-[13.5px] outline-none focus-visible:ring-2 focus-visible:ring-[#3291FF]"
-          style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)', color: 'var(--text-primary)' }}
+          style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-control)', color: 'var(--text-primary)' }}
         />
       </label>
 
