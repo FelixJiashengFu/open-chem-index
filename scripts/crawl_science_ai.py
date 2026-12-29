@@ -1921,11 +1921,10 @@ def crawl_openalex(mode: str) -> list[dict[str, Any]]:
                 "select": select_fields,
                 "mailto": "openchemindex@users.noreply.github.com",
             }
-            if api_key:
-                qparams["api_key"] = api_key
+            auth = {"Authorization": f"Bearer {api_key}"} if api_key else None
             url = f"https://api.openalex.org/works?{urllib.parse.urlencode(qparams)}"
             try:
-                data = http_get_json(url, timeout=25, retries=2)
+                data = http_get_json(url, timeout=25, retries=2, headers=auth)
             except Exception as e:
                 print(f"  [openalex] warn {journal_slug} p={page}: {e}", flush=True)
                 break

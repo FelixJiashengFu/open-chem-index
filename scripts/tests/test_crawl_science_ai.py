@@ -1,11 +1,18 @@
+import io
+import json
 import sys
 import unittest
+import urllib.parse
 from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import crawl_science_ai as csa
+
+
+class _FakeResponse(io.BytesIO):
+    headers: dict[str, str] = {}
 
 
 class CrawlScienceAiTests(unittest.TestCase):
@@ -55,6 +62,45 @@ class CrawlScienceAiTests(unittest.TestCase):
         self.assertEqual(w1["github_url"], "https://github.com/org/molprep")
         self.assertEqual(w1["install_cmd"], "DOI: 10.1021/acs.jcim.4c00001")
         self.assertFalse(any(r["id"] == "openalex:W1002" for r in recs))
+
+    def test_openalex_sends_api_key_in_authorization_header(self):
+        secret = "INERT_TEST_KEY+1/="
+        captured = []
+
+        def fake_urlopen(req, **kwargs):
+            captured.append(req)
+            return _FakeResponse(json.dumps({"results": []}).encode("utf-8"))
+
+        with mock.patch.dict("os.environ", {"OPENALEX_API_KEY": secret}), mock.patch.object(
+            csa, "safe_urlopen", side_effect=fake_urlopen
+        ):
+            csa.crawl_openalex("weekly")
+
+        self.assertGreaterEqual(len(captured), 1)
+        for req in captured:
+            qs = urllib.parse.parse_qs(urllib.parse.urlparse(req.full_url).query)
+            self.assertNotIn("api_key", qs)
+            self.assertNotIn(secret, req.full_url)
+            self.assertNotIn(urllib.parse.quote(secret), req.full_url)
+            self.assertEqual(req.get_header("Authorization"), f"Bearer {secret}")
+
+    def test_openalex_omits_authorization_header_when_api_key_unset(self):
+        captured = []
+
+        def fake_urlopen(req, **kwargs):
+            captured.append(req)
+            return _FakeResponse(json.dumps({"results": []}).encode("utf-8"))
+
+        with mock.patch.dict("os.environ", {"OPENALEX_API_KEY": ""}), mock.patch.object(
+            csa, "safe_urlopen", side_effect=fake_urlopen
+        ):
+            csa.crawl_openalex("weekly")
+
+        self.assertGreaterEqual(len(captured), 1)
+        for req in captured:
+            qs = urllib.parse.parse_qs(urllib.parse.urlparse(req.full_url).query)
+            self.assertNotIn("api_key", qs)
+            self.assertIsNone(req.get_header("Authorization"))
 
     def test_huggingface_filters_non_chem_lora_and_accepts_mlip(self):
         good = {
