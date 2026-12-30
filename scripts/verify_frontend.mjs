@@ -956,6 +956,14 @@ if (!meta.insights || typeof meta.insights !== 'object') {
   console.log(`  [sort-cache] parity & 0-sort verified; warm medians: ${sortSummary.join(', ')}`);
 }
 
+// Lazy-loaded secondary views regression check
+try {
+  const { verifyLazyViews } = await import('./verify_lazy_views.mjs');
+  verifyLazyViews();
+} catch (err) {
+  fail(err instanceof Error ? err.message : String(err));
+}
+
 if (failures.length > 0) {
   console.error(`\nFAILED: ${failures.length} frontend v2 verification check(s) failed.`);
   process.exit(1);
