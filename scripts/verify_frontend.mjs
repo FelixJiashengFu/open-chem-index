@@ -27,7 +27,7 @@ async function importTsModule(relPath) {
 }
 
 const { fetchInitialCatalogData, hydrateCatalog } = await importTsModule('src/data/loadCatalog.ts');
-const { DEFAULT_FILTERS, exportReposAsCsv, filterAndSortRepos } = await importTsModule('src/data/searchEngine.ts');
+const { DEFAULT_FILTERS, exportReposAsCsv, filterAndSortRepos, findSimilarRepos } = await importTsModule('src/data/searchEngine.ts');
 const { getBilingualDescription } = await importTsModule('src/data/bilingualDesc.ts');
 const { fastHttpUrl, safeGitCloneUrl, safeHttpUrl, safeInstallCmd } = await importTsModule('src/data/safeUrl.ts');
 const { computeInsightsAnalytics, resolveInsightsAnalytics } = await importTsModule('src/data/insightsAnalytics.ts');
@@ -696,6 +696,104 @@ if (!meta.insights || typeof meta.insights !== 'object') {
     )
   ) {
     fail('meta.insights.lorenzPts diverged from fallback computation');
+  }
+}
+
+// 16. findSimilarRepos posting-list & bounded top-K parity + edge cases
+{
+  const bruteForceSimilar = (cat, target, limit = 6) => {
+    if (!Number.isFinite(limit) || limit < 1) return [];
+    const cap = Math.floor(limit);
+    const targetSubSet = new Set(target.subIdxs);
+    const scored = [];
+    for (const r of cat.repos) {
+      if (r.id === target.id) continue;
+      let sim = 0;
+      if (r.primaryDomIdx === target.primaryDomIdx) sim += 3;
+      for (const s of r.subIdxs) {
+        if (targetSubSet.has(s)) sim += 4;
+      }
+      if (sim > 0) {
+        scored.push({ repo: r, sim: sim * 10 + Math.min(10, Math.log10(r.stars + 1) * 2) });
+      }
+    }
+    scored.sort((a, b) => b.sim - a.sim);
+    return scored.slice(0, cap).map((x) => x.repo);
+  };
+
+  // Sample 50 real catalog records for exact top-6 parity and warm latency check
+  const sampleCount = 50;
+  const step = Math.max(1, Math.floor(catalog.repos.length / sampleCount));
+  const sampleTargets = [];
+  for (let i = 0; i < catalog.repos.length && sampleTargets.length < sampleCount; i += step) {
+    sampleTargets.push(catalog.repos[i]);
+  }
+  findSimilarRepos(catalog, sampleTargets[0], 6);
+  const simTimes = [];
+  for (const target of sampleTargets) {
+    const t0 = performance.now();
+    const got = findSimilarRepos(catalog, target, 6);
+    simTimes.push(performance.now() - t0);
+    const exp = bruteForceSimilar(catalog, target, 6);
+    if (got.length !== exp.length || got.some((r, idx) => r.id !== exp[idx].id)) {
+      fail(`findSimilarRepos top-6 parity mismatch for repo id=${target.id} (${target.fullName})`);
+      break;
+    }
+  }
+  simTimes.sort((a, b) => a - b);
+  const warmMedian = simTimes[Math.floor(simTimes.length / 2)];
+  console.log(`  [findSimilarRepos] 50/50 top-6 parity verified, warm median=${warmMedian.toFixed(2)} ms`);
+
+  // Edge cases: limit <= 0, NaN, duplicate subIdxs, empty subIdxs, score=40 cross-posting-list tie, non-contiguous IDs
+  const baseRepo = catalog.repos[0];
+  if (
+    findSimilarRepos(catalog, baseRepo, 0).length !== 0 ||
+    findSimilarRepos(catalog, baseRepo, -2).length !== 0 ||
+    findSimilarRepos(catalog, baseRepo, Number.NaN).length !== 0
+  ) {
+    fail('findSimilarRepos did not return [] for limit <= 0 or NaN');
+  }
+
+  const mkSynth = (id, primaryDomIdx, subIdxs, stars) => ({
+    ...baseRepo,
+    id,
+    primaryDomIdx,
+    subIdxs,
+    stars,
+  });
+  const synthCatalog = {
+    ...catalog,
+    repos: [
+      mkSynth(500, 0, [], 150000), // idx 0, domain-only score=40
+      mkSynth(900, 1, [1], 0), // idx 1, subfield-only score=40
+      mkSynth(120, 0, [], 200000), // idx 2, domain-only score=40
+      mkSynth(777, 0, [1, 1, 999], 50), // idx 3, target (duplicate + missing sub)
+      mkSynth(888, 1, [], 10), // idx 4, empty subIdxs target
+    ],
+  };
+  for (const idx of [3, 4]) {
+    for (const lim of [1, 2, 6]) {
+      const got = findSimilarRepos(synthCatalog, synthCatalog.repos[idx], lim);
+      const exp = bruteForceSimilar(synthCatalog, synthCatalog.repos[idx], lim);
+      if (got.length !== exp.length || got.some((r, i) => r.id !== exp[i].id)) {
+        fail(`findSimilarRepos synthetic tie/edge-case mismatch (targetIdx=${idx}, limit=${lim})`);
+      }
+    }
+  }
+
+  // Preview-to-full catalog isolation
+  const s1Hits = findSimilarRepos(stage1Catalog, stage1Catalog.repos[0], 6);
+  const s1Exp = bruteForceSimilar(stage1Catalog, stage1Catalog.repos[0], 6);
+  if (s1Hits.length !== s1Exp.length || s1Hits.some((r, i) => r.id !== s1Exp[i].id)) {
+    fail('findSimilarRepos stage1Catalog parity failed');
+  }
+  const fullTarget = catalog.repos.find((r) => r.fullNameLower === stage1Catalog.repos[0].fullNameLower);
+  if (fullTarget) {
+    const fullHits = findSimilarRepos(catalog, fullTarget, 6);
+    const fullExp = bruteForceSimilar(catalog, fullTarget, 6);
+    if (fullHits.length !== fullExp.length || fullHits.some((r, i) => r.id !== fullExp[i].id)) {
+      fail('findSimilarRepos preview-to-full catalog isolation failed');
+    }
   }
 }
 
