@@ -387,6 +387,7 @@ def load_public_catalog_into_state(state: CrawlerState) -> int:
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
     repos_data = json.loads(repos_path.read_text(encoding="utf-8"))
     rows = repos_data.get("rows") or []
+    topics_vocab = repos_data.get("topicsVocab") if isinstance(repos_data.get("topicsVocab"), list) else None
 
     langs = [entry["name"] for entry in (meta.get("languages") or [])]
     lics = [entry["name"] for entry in (meta.get("licenses") or [])]
@@ -441,6 +442,16 @@ def load_public_catalog_into_state(state: CrawlerState) -> int:
         if not sigs:
             sigs = {"topic"}
 
+        raw_topics = row[13] or []
+        if topics_vocab is not None:
+            decoded_topics = [
+                topics_vocab[t]
+                for t in raw_topics
+                if isinstance(t, int) and not isinstance(t, bool) and 0 <= t < len(topics_vocab)
+            ] + [t for t in raw_topics if isinstance(t, str)]
+        else:
+            decoded_topics = list(raw_topics)
+
         reconstructed = {
             "full_name": full_name,
             "description": row[1] or "",
@@ -453,7 +464,7 @@ def load_public_catalog_into_state(state: CrawlerState) -> int:
             "created_at": created_at,
             "pushed_at": pushed_at,
             "homepage": row[14] or "",
-            "topics": list(row[13] or []),
+            "topics": decoded_topics,
             "release_tag": row[15] or "",
             "release_date": release_dates.get(key, ""),
         }

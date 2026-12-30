@@ -504,6 +504,7 @@ class InvertedIndexParityAndRegressionTests(unittest.TestCase):
             payload = json.load(f)
         fields = payload["fields"]
         idx = {name: i for i, name in enumerate(fields)}
+        topics_vocab = payload.get("topicsVocab")
         rows = payload["rows"][:500]
         self.assertGreaterEqual(len(rows), 500)
 
@@ -512,7 +513,11 @@ class InvertedIndexParityAndRegressionTests(unittest.TestCase):
                 {
                     "full_name": row[idx["fullName"]],
                     "description": row[idx["desc"]],
-                    "topics": row[idx["topics"]] or [],
+                    "topics": (
+                        [topics_vocab[t] for t in (row[idx["topics"]] or []) if isinstance(t, int) and 0 <= t < len(topics_vocab)]
+                        if isinstance(topics_vocab, list)
+                        else (row[idx["topics"]] or [])
+                    ),
                     "url": row[idx["url"]],
                     "readme_snippet": "",
                 },
