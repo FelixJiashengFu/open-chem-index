@@ -1,16 +1,15 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { createInputController } from '@ui-sdk/react/input';
 import { DomainAtlas } from './components/DomainAtlas';
 import { FilterSidebar } from './components/FilterSidebar';
-import { GuidesView } from './components/GuidesView';
 import { Divider, Rails } from './components/Frame';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
-import { InsightsView, WeeklyView } from './components/InsightsView';
+import { lazyWithRetry } from './components/lazyWithRetry';
 import { LiveAnnouncerProvider, useLiveAnnouncer } from './components/LiveAnnouncer';
 import { Pagination } from './components/Pagination';
+import { PanelErrorBoundary } from './components/PanelErrorBoundary';
 import { RepoCard } from './components/RepoCard';
-import { RepoDrawer } from './components/RepoDrawer';
 import { RepoListToolbar } from './components/RepoListToolbar';
 import { RepoRow } from './components/RepoRow';
 import { SiteFooter } from './components/SiteFooter';
@@ -20,12 +19,17 @@ import { safeHttpUrl } from './data/safeUrl';
 import { exportReposAsCsv, filterAndSortRepos } from './data/searchEngine';
 import { useCatalog } from './hooks/useCatalog';
 import { useTheme } from './hooks/useTheme';
-import { useUrlFilters } from './hooks/useUrlFilters';
+import { DEFAULT_FILTERS, useUrlFilters } from './hooks/useUrlFilters';
 import { t, toBcp47 } from './i18n/translations';
 import type { Guide, Lang, RepoRecord } from './types/catalog';
 
 const APP_VERSION = __APP_VERSION__;
 const EXPORT_LIMIT = 5000;
+
+const GuidesView = lazyWithRetry(() => import('./components/GuidesView').then((m) => m.GuidesView));
+const WeeklyView = lazyWithRetry(() => import('./components/WeeklyView').then((m) => m.WeeklyView));
+const InsightsView = lazyWithRetry(() => import('./components/InsightsView').then((m) => m.InsightsView));
+const RepoDrawer = lazyWithRetry(() => import('./components/RepoDrawer').then((m) => m.RepoDrawer));
 
 function triggerDownload(content: string, filename: string, mime: string) {
   const blob = new Blob([content], { type: mime });
@@ -42,9 +46,30 @@ function triggerDownload(content: string, filename: string, mime: string) {
 
 function AppContent() {
   const { dark, toggleTheme } = useTheme();
-  const { catalog, changelog, loading, isHydratingFull, error, reload } = useCatalog();
   const { filters, activeTab, setActiveTab, updateFilters, resetFilters, guide, setGuide, repoParam, setRepoParam } =
     useUrlFilters();
+  const previewOnEntry = useRef(
+    activeTab === 'catalog' &&
+      !repoParam &&
+      !guide &&
+      filters.q === DEFAULT_FILTERS.q &&
+      filters.domain === DEFAULT_FILTERS.domain &&
+      filters.sub === DEFAULT_FILTERS.sub &&
+      filters.platform === DEFAULT_FILTERS.platform &&
+      filters.preset === DEFAULT_FILTERS.preset &&
+      filters.lang === DEFAULT_FILTERS.lang &&
+      filters.stars === DEFAULT_FILTERS.stars &&
+      filters.freshness === DEFAULT_FILTERS.freshness &&
+      filters.hideArchived === DEFAULT_FILTERS.hideArchived &&
+      filters.source === DEFAULT_FILTERS.source &&
+      filters.license === DEFAULT_FILTERS.license &&
+      filters.sort === DEFAULT_FILTERS.sort &&
+      filters.page === DEFAULT_FILTERS.page,
+  );
+  const { catalog, changelog, changelogLoading, loading, isHydratingFull, error, reload } = useCatalog(
+    previewOnEntry.current,
+    activeTab === 'weekly',
+  );
   const { announce } = useLiveAnnouncer();
   const [retryingLoad, setRetryingLoad] = useState(false);
 
@@ -487,88 +512,112 @@ function AppContent() {
 
           {activeTab === 'guides' && (
             <main id="main-content" tabIndex={-1} className="relative flex-1 min-w-0 scroll-mt-[var(--header-offset)]">
-              <GuidesView
-                guides={guides}
-                failed={guidesFailed}
-                catalog={catalog}
-                lang={lang}
-                bilingualDesc={bilingualDesc}
-                isHydratingFull={isHydratingFull}
-                selectedId={guide}
-                onSelectGuide={openGuide}
-                onInspect={setInspectedRepo}
-                onBrowseDomain={(domId) => {
-                  setActiveTab('catalog');
-                  updateFilters({ domain: domId, sub: '' });
-                  requestAnimationFrame(scrollToMain);
-                }}
-                onRetry={() => {
-                  setGuidesFailed(false);
-                  setGuidesAttempt((n) => n + 1);
-                }}
-              />
+              <PanelErrorBoundary lang={lang} resetKey={activeTab}>
+                <Suspense fallback={<LoadingView lang={lang} />}>
+                  <GuidesView
+                    guides={guides}
+                    failed={guidesFailed}
+                    catalog={catalog}
+                    lang={lang}
+                    bilingualDesc={bilingualDesc}
+                    isHydratingFull={isHydratingFull}
+                    selectedId={guide}
+                    onSelectGuide={openGuide}
+                    onInspect={setInspectedRepo}
+                    onBrowseDomain={(domId) => {
+                      setActiveTab('catalog');
+                      updateFilters({ domain: domId, sub: '' });
+                      requestAnimationFrame(scrollToMain);
+                    }}
+                    onRetry={() => {
+                      setGuidesFailed(false);
+                      setGuidesAttempt((n) => n + 1);
+                    }}
+                  />
+                </Suspense>
+              </PanelErrorBoundary>
             </main>
           )}
 
           {activeTab === 'weekly' && (
             <main id="main-content" tabIndex={-1} className="relative flex-1 min-w-0 scroll-mt-[var(--header-offset)]">
-              <WeeklyView
-                changelog={changelog}
-                catalog={catalog}
-                lang={lang}
-                bilingualDesc={bilingualDesc}
-                onJumpToRepo={handleJumpToRepo}
-              />
+              <PanelErrorBoundary lang={lang} resetKey={activeTab}>
+                <Suspense fallback={<LoadingView lang={lang} />}>
+                  <WeeklyView
+                    changelog={changelog}
+                    loading={changelogLoading}
+                    catalog={catalog}
+                    lang={lang}
+                    bilingualDesc={bilingualDesc}
+                    onJumpToRepo={handleJumpToRepo}
+                  />
+                </Suspense>
+              </PanelErrorBoundary>
             </main>
           )}
 
           {activeTab === 'insights' && (
             <main id="main-content" tabIndex={-1} className="relative flex-1 min-w-0 scroll-mt-[var(--header-offset)]">
-              <InsightsView
-                catalog={catalog}
-                lang={lang}
-                onFilterPlatform={(platform) => {
-                  setActiveTab('catalog');
-                  updateFilters({ platform });
-                }}
-                onFilterDomain={(domain) => {
-                  setActiveTab('catalog');
-                  updateFilters({ domain, sub: '' });
-                }}
-                onFilterLang={(langName) => {
-                  setActiveTab('catalog');
-                  updateFilters({ lang: langName });
-                }}
-                onFilterSource={(source) => {
-                  setActiveTab('catalog');
-                  updateFilters({ source });
-                }}
-                onFilterLicense={(license) => {
-                  setActiveTab('catalog');
-                  updateFilters({ license });
-                }}
-              />
+              <PanelErrorBoundary lang={lang} resetKey={activeTab}>
+                <Suspense fallback={<LoadingView lang={lang} />}>
+                  <InsightsView
+                    catalog={catalog}
+                    lang={lang}
+                    onFilterPlatform={(platform) => {
+                      setActiveTab('catalog');
+                      updateFilters({ platform });
+                    }}
+                    onFilterDomain={(domain) => {
+                      setActiveTab('catalog');
+                      updateFilters({ domain, sub: '' });
+                    }}
+                    onFilterLang={(langName) => {
+                      setActiveTab('catalog');
+                      updateFilters({ lang: langName });
+                    }}
+                    onFilterSource={(source) => {
+                      setActiveTab('catalog');
+                      updateFilters({ source });
+                    }}
+                    onFilterLicense={(license) => {
+                      setActiveTab('catalog');
+                      updateFilters({ license });
+                    }}
+                  />
+                </Suspense>
+              </PanelErrorBoundary>
             </main>
           )}
 
-          <RepoDrawer
-            repo={activeInspectedRepo}
-            catalog={catalog}
-            lang={lang}
-            isHydratingFull={isHydratingFull}
-            onClose={() => setInspectedRepo(null)}
-            onInspect={setInspectedRepo}
-            guides={guides}
-            onOpenGuide={openGuide}
-            onSelectDomain={(domId) => {
-              setActiveTab('catalog');
-              updateFilters({ domain: domId, sub: '' });
-            }}
-            onSelectPlatform={(platformId) => {
-              setActiveTab('catalog');
-              updateFilters({ platform: platformId });
-            }}
-          />
+          {activeInspectedRepo && (
+            <PanelErrorBoundary
+              scope="overlay"
+              lang={lang}
+              resetKey={activeInspectedRepo.id}
+              onReset={() => setInspectedRepo(null)}
+            >
+              <Suspense fallback={null}>
+                <RepoDrawer
+                  repo={activeInspectedRepo}
+                  catalog={catalog}
+                  lang={lang}
+                  isHydratingFull={isHydratingFull}
+                  onClose={() => setInspectedRepo(null)}
+                  onInspect={setInspectedRepo}
+                  guides={guides}
+                  onOpenGuide={openGuide}
+                  onSelectDomain={(domId) => {
+                    setActiveTab('catalog');
+                    updateFilters({ domain: domId, sub: '' });
+                  }}
+                  onSelectPlatform={(platformId) => {
+                    setActiveTab('catalog');
+                    updateFilters({ platform: platformId });
+                  }}
+                />
+              </Suspense>
+            </PanelErrorBoundary>
+          )}
         </>
       )}
 

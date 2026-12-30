@@ -24,7 +24,10 @@ import os
 import re
 import subprocess
 import sys
+import threading
 import time
+from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -112,6 +115,33 @@ query($q: String!, $cursor: String) {
 SOURCES = ["topic", "readme", "org", "awesome", "joss", "crates", "npm", "seed"]
 SOURCE_BIT = {s: (1 << i) for i, s in enumerate(SOURCES)}
 
+SEARCH_WORKERS = max(1, int(os.environ.get("CRAWLER_SEARCH_WORKERS", "4")))
+SEARCH_INTERVAL = float(os.environ.get("CRAWLER_SEARCH_INTERVAL", "0.7"))
+HYDRATE_WORKERS = max(1, int(os.environ.get("CRAWLER_HYDRATE_WORKERS", "4")))
+HYDRATE_BATCH_SIZE = max(1, min(100, int(os.environ.get("CRAWLER_HYDRATE_BATCH_SIZE", "80"))))
+DISCOVERY_WORKERS = max(1, int(os.environ.get("CRAWLER_DISCOVERY_WORKERS", "4")))
+
+_DISCOVERY_DEADLINE: float | None = None
+_DEADLINE_NOTED = [False]
+_DEADLINE_LOCK = threading.Lock()
+
+
+def set_discovery_budget(minutes: float) -> None:
+    global _DISCOVERY_DEADLINE
+    with _DEADLINE_LOCK:
+        _DISCOVERY_DEADLINE = time.monotonic() + minutes * 60 if minutes > 0 else None
+        _DEADLINE_NOTED[0] = False
+
+
+def past_deadline() -> bool:
+    if _DISCOVERY_DEADLINE is None or time.monotonic() < _DISCOVERY_DEADLINE:
+        return False
+    with _DEADLINE_LOCK:
+        if not _DEADLINE_NOTED[0]:
+            _DEADLINE_NOTED[0] = True
+            print("::warning::Discovery budget spent; skipping remaining search channels and moving to hydration.", flush=True)
+    return True
+
 
 def get_github_token() -> str:
     for env_key in ("CRAWLER_TOKEN", "GH_PAT", "GITHUB_TOKEN"):
@@ -131,14 +161,74 @@ class HttpClient:
     def __init__(self, token: str):
         self.token = token
         self.gql_remaining = 5000
-        self._last_search_ts = 0.0
+        self.gql_reset_at = ""
+        self.search_calls = 0
+        self._next_search_ts = 0.0
+        self._pace_lock = threading.Lock()
+        self._gql_lock = threading.Lock()
+        self._gql_backoff_until = 0.0
+        self._next_gql_ts = 0.0
 
-    def search_pace(self, min_interval: float = 2.08) -> None:
-        now = time.monotonic()
-        elapsed = now - self._last_search_ts
-        if elapsed < min_interval:
-            time.sleep(min_interval - elapsed)
-        self._last_search_ts = time.monotonic()
+    def search_pace(self, min_interval: float = SEARCH_INTERVAL) -> None:
+        with self._pace_lock:
+            now = time.monotonic()
+            start = max(now, self._next_search_ts)
+            self._next_search_ts = start + min_interval
+            self.search_calls += 1
+        if start > now:
+            time.sleep(start - now)
+
+    def _adaptive_gql_interval(self, remaining: int) -> float:
+        if remaining >= 500:
+            return 0.0
+        if remaining >= 200:
+            return 0.15
+        if remaining >= 60:
+            return 0.5
+        return 1.0
+
+    def wait_for_gql_budget(self) -> None:
+        with self._gql_lock:
+            now = time.monotonic()
+            start = max(now, self._gql_backoff_until, self._next_gql_ts)
+            interval = self._adaptive_gql_interval(self.gql_remaining)
+            self._next_gql_ts = start + interval
+        if start > now:
+            time.sleep(start - now)
+
+    def record_gql_backoff(self, wait_seconds: float, reason: str = "") -> float:
+        wait_seconds = max(0.0, float(wait_seconds))
+        log_msg = ""
+        with self._gql_lock:
+            now = time.monotonic()
+            target = now + wait_seconds
+            if target > self._gql_backoff_until:
+                self._gql_backoff_until = target
+                if reason:
+                    log_msg = f"  [GraphQL] {reason}; pausing workers for {int(wait_seconds)}s..."
+            effective_wait = max(0.0, self._gql_backoff_until - now)
+        if log_msg:
+            print(log_msg, flush=True)
+        return effective_wait
+
+    def update_gql_rate_limit(self, rl: dict[str, Any]) -> None:
+        sleep_for = 0.0
+        with self._gql_lock:
+            if rl.get("remaining") is not None:
+                self.gql_remaining = int(rl["remaining"])
+            if rl.get("resetAt"):
+                self.gql_reset_at = str(rl["resetAt"])
+            remaining = self.gql_remaining
+            reset_at = rl.get("resetAt")
+        if remaining < 60 and reset_at:
+            try:
+                reset = datetime.strptime(str(reset_at), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+                wait = min(3700, max(5, int((reset - datetime.now(timezone.utc)).total_seconds()) + 5))
+                sleep_for = self.record_gql_backoff(wait, f"point budget low ({remaining})")
+            except ValueError:
+                pass
+        if sleep_for > 0:
+            time.sleep(sleep_for)
 
     def request_json(
         self,
@@ -164,7 +254,7 @@ class HttpClient:
         for attempt in range(retries):
             req = urllib.request.Request(url, data=data, headers=headers, method=method)
             try:
-                with safe_urlopen(req, timeout=25) as resp:
+                with safe_urlopen(req, timeout=30) as resp:
                     raw = read_response_bytes(resp).decode("utf-8", errors="replace")
                     return json.loads(raw)
             except (UnsafeURLError, ResponseTooLargeError):
@@ -176,15 +266,21 @@ class HttpClient:
                 if status in (403, 429, 500, 502, 503, 504):
                     wait = min(20, 2 ** (attempt + 1))
                     if status in (403, 429):
-                        retry_after = e.headers.get("Retry-After")
+                        retry_after = e.headers.get("Retry-After") if e.headers else None
+                        reset = e.headers.get("X-RateLimit-Reset") if e.headers else None
+                        remaining = e.headers.get("X-RateLimit-Remaining") if e.headers else None
                         if retry_after and retry_after.isdigit():
-                            wait = min(35, int(retry_after) + 1)
+                            wait = min(90, int(retry_after) + 1)
+                        elif remaining == "0" and reset and reset.isdigit():
+                            wait = max(5, min(900, int(reset) - int(time.time()) + 2))
                         else:
-                            wait = 15
-                    print(f"  [HTTP {status}] waiting {wait}s before retry ({attempt + 1}/{retries})...")
+                            wait = 30
+                    if github_auth and status in (403, 429) and url == "https://api.github.com/graphql":
+                        wait = self.record_gql_backoff(wait, f"HTTP {status} rate limit")
+                    print(f"  [HTTP {status}] waiting {int(wait)}s before retry ({attempt + 1}/{retries})...", flush=True)
                     time.sleep(wait)
                     continue
-                raise
+                return None
             except Exception:
                 if attempt == retries - 1:
                     return None
@@ -192,18 +288,30 @@ class HttpClient:
         return None
 
     def graphql(self, query: str, variables: dict[str, Any] | None = None, is_search: bool = False) -> dict[str, Any]:
-        if is_search:
-            self.search_pace()
         payload: dict[str, Any] = {"query": query}
         if variables:
             payload["variables"] = variables
-        res = self.request_json("https://api.github.com/graphql", method="POST", body=payload, github_auth=True)
-        if not isinstance(res, dict):
-            return {}
-        rl = (res.get("data") or {}).get("rateLimit")
-        if rl and isinstance(rl, dict):
-            self.gql_remaining = int(rl.get("remaining", self.gql_remaining))
-        return res
+        for attempt in range(3):
+            self.wait_for_gql_budget()
+            if is_search:
+                self.search_pace()
+            res = self.request_json("https://api.github.com/graphql", method="POST", body=payload, github_auth=True)
+            if not isinstance(res, dict):
+                return {}
+            errs = res.get("errors") or []
+            if errs and not res.get("data") and any(
+                "rate limit" in str(e.get("message", "")).lower() or "abuse" in str(e.get("message", "")).lower()
+                for e in errs
+            ):
+                wait = self.record_gql_backoff(60.0, "secondary rate limit")
+                if wait > 0:
+                    time.sleep(wait)
+                continue
+            rl = (res.get("data") or {}).get("rateLimit")
+            if rl and isinstance(rl, dict):
+                self.update_gql_rate_limit(rl)
+            return res
+        return {}
 
 
 def normalize_repo_node(node: dict[str, Any]) -> dict[str, Any] | None:
@@ -292,8 +400,15 @@ class CrawlerState:
         self.signals: dict[str, set[str]] = {}
         self.pending_slugs: dict[str, set[str]] = {}
         self.channel_counts: dict[str, int] = {s: 0 for s in SOURCES}
+        self.aliases: dict[str, str] = {}
+        self.unresolved: set[str] = set()
+        self.lock = threading.RLock()
 
     def add_repo(self, repo: dict[str, Any], signal: str) -> None:
+        with self.lock:
+            self._add_repo(repo, signal)
+
+    def _add_repo(self, repo: dict[str, Any], signal: str) -> None:
         slug = repo["full_name"]
         key = slug.lower()
         existing = self.repos.get(key)
@@ -311,9 +426,30 @@ class CrawlerState:
 
     def queue_slug(self, slug: str, signal: str) -> None:
         key = slug.lower()
-        self.signals.setdefault(key, set()).add(signal)
-        if key not in self.repos:
-            self.pending_slugs.setdefault(key, set()).add(slug)
+        with self.lock:
+            canonical = self.aliases.get(key)
+            if canonical:
+                self.signals.setdefault(canonical, set()).add(signal)
+                if canonical in self.repos:
+                    return
+            self.signals.setdefault(key, set()).add(signal)
+            if key not in self.repos and key not in self.unresolved:
+                self.pending_slugs.setdefault(key, set()).add(slug)
+
+    def mark_unresolved(self, slug: str) -> None:
+        with self.lock:
+            self.unresolved.add(slug.lower())
+
+    def record_hydrated_repo(self, requested_slug: str, norm: dict[str, Any], default_signal: str | None = None) -> None:
+        with self.lock:
+            old_key = requested_slug.lower()
+            sigs = set(self.signals.get(old_key, set()))
+            new_key = norm["full_name"].lower()
+            if new_key != old_key:
+                self.aliases[old_key] = new_key
+                self.signals.setdefault(new_key, set()).update(sigs)
+            for sig in (sigs or {default_signal or "seed"}):
+                self._add_repo(norm, sig)
 
 
 # ---------------------------------------------------------------------------
@@ -531,26 +667,62 @@ def channel_topics(client: HttpClient, cfg: dict[str, Any], state: CrawlerState,
     since_date = (datetime.now(timezone.utc) - timedelta(days=14)).strftime("%Y-%m-%d")
 
     if mode == "weekly":
-        print(f"[Channel 5 - Weekly] Incremental individual topic scan across {len(strict_topics)} topics (pushed:>={since_date})...")
-        for idx, t in enumerate(strict_topics, 1):
+        print(
+            f"[Channel 5 - Weekly] Incremental individual topic scan across {len(strict_topics)} topics "
+            f"(pushed:>={since_date}, {SEARCH_WORKERS} workers)...",
+            flush=True,
+        )
+        done = [0]
+
+        def one_weekly_topic(t: str) -> None:
+            if past_deadline():
+                return
             q = f"topic:{t} pushed:>={since_date} fork:false"
             max_pages = 4 if t in HIGH_VOLUME_TOPICS else 2
             _, items, _ = run_graphql_search_all(client, q, max_pages=max_pages)
             for it in items:
                 state.add_repo(it, "topic")
-            if idx % 20 == 0 or idx == len(strict_topics):
-                print(f"  [WeeklyTopic {idx}/{len(strict_topics)}] unique={len(state.repos)} gql_rem={client.gql_remaining}")
+            with state.lock:
+                done[0] += 1
+                k = done[0]
+                unique = len(state.repos)
+            if k % 20 == 0 or k == len(strict_topics):
+                print(
+                    f"  [WeeklyTopic {k}/{len(strict_topics)}] unique={unique} gql_rem={getattr(client, 'gql_remaining', 5000)}",
+                    flush=True,
+                )
+
+        with ThreadPoolExecutor(max_workers=SEARCH_WORKERS) as pool:
+            list(pool.map(one_weekly_topic, strict_topics))
         return
 
     high_vol = [t for t in strict_topics if t in HIGH_VOLUME_TOPICS]
     niche_topics = [t for t in strict_topics if t not in HIGH_VOLUME_TOPICS]
 
-    print(f"[Channel 5 - Full] High-volume topics ({len(high_vol)}) + individual niche topics ({len(niche_topics)}) + qualified ({len(ambig_topics)})...")
-    for idx, t in enumerate(high_vol, 1):
-        cnt = sharded_graphql_search(client, f"topic:{t}", state, "topic", min_stars=0, max_pages_per_bucket=4)
-        print(f"  [HighVol {idx}/{len(high_vol)}] {t}: +{cnt} (unique={len(state.repos)}) gql_rem={client.gql_remaining}")
+    print(
+        f"[Channel 5 - Full] High-volume topics ({len(high_vol)}) + individual niche topics ({len(niche_topics)}) "
+        f"+ qualified ({len(ambig_topics)}) ({SEARCH_WORKERS} workers)...",
+        flush=True,
+    )
+    hv_done = [0]
+    niche_done = [0]
 
-    for idx, t in enumerate(niche_topics, 1):
+    def one_high_vol(t: str) -> None:
+        if past_deadline():
+            return
+        cnt = sharded_graphql_search(client, f"topic:{t}", state, "topic", min_stars=0, max_pages_per_bucket=4)
+        with state.lock:
+            hv_done[0] += 1
+            k = hv_done[0]
+            unique = len(state.repos)
+        print(
+            f"  [HighVol {k}/{len(high_vol)}] {t}: +{cnt} (unique={unique}) gql_rem={getattr(client, 'gql_remaining', 5000)}",
+            flush=True,
+        )
+
+    def one_niche(t: str) -> None:
+        if past_deadline():
+            return
         q = f"topic:{t} fork:false"
         total, items, next_cur = run_graphql_search_all(client, q, max_pages=1)
         if total <= 900:
@@ -562,73 +734,164 @@ def channel_topics(client: HttpClient, cfg: dict[str, Any], state: CrawlerState,
                     state.add_repo(it, "topic")
         else:
             sharded_graphql_search(client, f"topic:{t}", state, "topic", min_stars=0, max_pages_per_bucket=3)
-        if idx % 10 == 0 or idx == len(niche_topics):
-            print(f"  [NicheTopic {idx}/{len(niche_topics)}] {t} (total={total}): unique={len(state.repos)} gql_rem={client.gql_remaining}")
+        with state.lock:
+            niche_done[0] += 1
+            k = niche_done[0]
+            unique = len(state.repos)
+        if k % 10 == 0 or k == len(niche_topics):
+            print(
+                f"  [NicheTopic {k}/{len(niche_topics)}] {t} (total={total}): unique={unique} gql_rem={getattr(client, 'gql_remaining', 5000)}",
+                flush=True,
+            )
 
-    for item in ambig_topics:
+    def one_qualified(item: dict[str, str]) -> None:
+        if past_deadline():
+            return
         t = item["topic"]
         qual = _cap_or_qualifier(item["qualifier"], max_terms=6)
         cnt = sharded_graphql_search(client, f"topic:{t} ({qual})", state, "topic", min_stars=2, max_pages_per_bucket=3)
-        print(f"  [Qualified topic:{t}] +{cnt} (unique={len(state.repos)})")
+        print(f"  [Qualified topic:{t}] +{cnt} (unique={len(state.repos)})", flush=True)
+
+    with ThreadPoolExecutor(max_workers=SEARCH_WORKERS) as pool:
+        list(pool.map(one_high_vol, high_vol))
+        list(pool.map(one_niche, niche_topics))
+        list(pool.map(one_qualified, ambig_topics))
 
 
 def channel_readme_deep_scan(client: HttpClient, queries: list[str], state: CrawlerState, mode: str) -> None:
     if mode == "weekly":
         since_date = (datetime.now(timezone.utc) - timedelta(days=14)).strftime("%Y-%m-%d")
-        print(f"[Channel 6 - Weekly] Running {min(20, len(queries))} precision README queries (pushed:>={since_date})...")
-        for q in queries[:20]:
+        weekly_queries = queries[:20]
+        print(
+            f"[Channel 6 - Weekly] Running {len(weekly_queries)} precision README queries "
+            f"(pushed:>={since_date}, {SEARCH_WORKERS} workers)...",
+            flush=True,
+        )
+
+        def one_weekly_query(q: str) -> None:
+            if past_deadline():
+                return
             _, items, _ = run_graphql_search_all(client, f"{q} pushed:>={since_date} fork:false", max_pages=2)
             for it in items:
                 state.add_repo(it, "readme")
+
+        with ThreadPoolExecutor(max_workers=SEARCH_WORKERS) as pool:
+            list(pool.map(one_weekly_query, weekly_queries))
         return
 
-    print(f"[Channel 6 - Full] Running {len(queries)} precision README queries (top 200 each)...")
-    for idx, q in enumerate(queries, 1):
+    print(f"[Channel 6 - Full] Running {len(queries)} precision README queries (top 200 each, {SEARCH_WORKERS} workers)...", flush=True)
+
+    def one_query(q: str) -> None:
+        if past_deadline():
+            return
         _, items, _ = run_graphql_search_all(client, f"{q} fork:false", max_pages=2)
         for it in items:
             state.add_repo(it, "readme")
-        if idx % 10 == 0 or idx == len(queries):
-            print(f"  [README {idx}/{len(queries)}] unique_candidates={len(state.repos)} gql_rem={client.gql_remaining}")
+
+    with ThreadPoolExecutor(max_workers=SEARCH_WORKERS) as pool:
+        for idx, _ in enumerate(pool.map(one_query, queries), 1):
+            if idx % 10 == 0 or idx == len(queries):
+                print(
+                    f"  [README {idx}/{len(queries)}] unique_candidates={len(state.repos)} gql_rem={getattr(client, 'gql_remaining', 5000)}",
+                    flush=True,
+                )
 
 
-def hydrate_slugs_graphql(client: HttpClient, slugs: list[str], state: CrawlerState, default_signal: str | None = None) -> None:
+def _build_hydrate_query(chunk: list[str]) -> str:
+    parts = ["rateLimit { remaining resetAt }"]
+    for idx, slug in enumerate(chunk):
+        owner, name = slug.split("/", 1)
+        parts.append(
+            f'r{idx}: repository(owner: "{owner}", name: "{name}") {{ '
+            "nameWithOwner description stargazerCount forkCount isArchived isFork "
+            "createdAt pushedAt homepageUrl primaryLanguage { name } "
+            "licenseInfo { spdxId } "
+            "repositoryTopics(first: 15) { nodes { topic { name } } } "
+            "latestRelease { tagName publishedAt } "
+            "}"
+        )
+    return "query {\n" + "\n".join(parts) + "\n}"
+
+
+def hydrate_slugs_graphql(
+    client: HttpClient,
+    slugs: list[str],
+    state: CrawlerState,
+    default_signal: str | None = None,
+    batch_size: int | None = None,
+    max_workers: int | None = None,
+) -> None:
     """
-    Hydrate repo metadata in batches of 40 via GraphQL aliases.
-    Handles partial errors gracefully (deleted/renamed repos return null in data).
+    Hydrate repo metadata in configurable batches via GraphQL aliases using a bounded worker pool.
+    Handles partial errors gracefully (deleted/renamed repos return null in data) and automatically
+    splits batches into smaller chunks on complexity, timeout, or partial response failures.
     """
     valid_slugs = [s.strip() for s in slugs if VALID_SLUG_RE.match(str(s or "").strip())]
     if not valid_slugs:
         return
-    print(f"[Channel 7] Hydrating {len(valid_slugs)} repos in batches of 40 via GraphQL...")
-    batch_size = 40
-    for i in range(0, len(valid_slugs), batch_size):
-        chunk = valid_slugs[i : i + batch_size]
-        parts = ["rateLimit { remaining }"]
+    bsize = max(1, min(100, int(batch_size if batch_size is not None else HYDRATE_BATCH_SIZE)))
+    workers = max(1, int(max_workers if max_workers is not None else HYDRATE_WORKERS))
+    chunks = [valid_slugs[i : i + bsize] for i in range(0, len(valid_slugs), bsize)]
+    print(
+        f"[Channel 7] Hydrating {len(valid_slugs)} repos in {len(chunks)} batches "
+        f"(batch_size={bsize}, workers={min(workers, len(chunks))}) via GraphQL...",
+        flush=True,
+    )
+
+    progress = [0, 0]
+
+    def process_chunk(chunk: list[str]) -> None:
+        res = client.graphql(_build_hydrate_query(chunk))
+        data = res.get("data") if isinstance(res, dict) else None
+        if not isinstance(data, dict) or not data:
+            if len(chunk) > 1:
+                mid = len(chunk) // 2
+                process_chunk(chunk[:mid])
+                process_chunk(chunk[mid:])
+            return
+
+        missing: list[str] = []
         for idx, slug in enumerate(chunk):
-            owner, name = slug.split("/", 1)
-            parts.append(
-                f'r{idx}: repository(owner: "{owner}", name: "{name}") {{ '
-                "nameWithOwner description stargazerCount forkCount isArchived isFork "
-                "createdAt pushedAt homepageUrl primaryLanguage { name } "
-                "licenseInfo { spdxId } "
-                "repositoryTopics(first: 15) { nodes { topic { name } } } "
-                "latestRelease { tagName publishedAt } "
-                "}"
-            )
-        query = "query {\n" + "\n".join(parts) + "\n}"
-        res = client.graphql(query)
-        data = res.get("data") or {}
-        for idx, slug in enumerate(chunk):
-            node = data.get(f"r{idx}")
-            if node:
+            alias = f"r{idx}"
+            if alias not in data:
+                missing.append(slug)
+                continue
+            node = data.get(alias)
+            if node is None:
+                state.mark_unresolved(slug)
+            else:
                 norm = normalize_repo_node(node)
                 if norm:
-                    sigs = state.signals.get(slug.lower(), set())
-                    sig = next(iter(sigs)) if sigs else (default_signal or "seed")
-                    state.add_repo(norm, sig)
-        if (i // batch_size + 1) % 25 == 0:
-            print(f"  [Hydrate {min(i + batch_size, len(valid_slugs))}/{len(valid_slugs)}] total_repos={len(state.repos)} gql_rem={client.gql_remaining}")
-        time.sleep(0.2)
+                    state.record_hydrated_repo(slug, norm, default_signal=default_signal)
+
+        if missing:
+            if len(missing) < len(chunk):
+                process_chunk(missing)
+            elif len(chunk) > 1:
+                mid = len(chunk) // 2
+                process_chunk(chunk[:mid])
+                process_chunk(chunk[mid:])
+
+    def run_top_batch(chunk: list[str]) -> None:
+        process_chunk(chunk)
+        with state.lock:
+            progress[0] += 1
+            progress[1] += len(chunk)
+            done_batches, done_slugs = progress[0], progress[1]
+            total_repos = len(state.repos)
+        if done_batches % 25 == 0 or done_batches == len(chunks):
+            print(
+                f"  [Hydrate {done_slugs}/{len(valid_slugs)}] batches={done_batches}/{len(chunks)} "
+                f"total_repos={total_repos} gql_rem={getattr(client, 'gql_remaining', 5000)}",
+                flush=True,
+            )
+
+    if workers <= 1 or len(chunks) <= 1:
+        for chunk in chunks:
+            run_top_batch(chunk)
+    else:
+        with ThreadPoolExecutor(max_workers=min(workers, len(chunks))) as pool:
+            list(pool.map(run_top_batch, chunks))
 
 
 def enrich_sparse_readmes(client: HttpClient, slugs: list[str], state: CrawlerState) -> None:
@@ -964,6 +1227,24 @@ def save_checkpoint(state: CrawlerState, phase: str) -> None:
     (CACHE_DIR / "crawl_checkpoint.json").write_text(json.dumps(cp, ensure_ascii=False), encoding="utf-8")
 
 
+def run_discovery_channels(
+    tasks: list[tuple[str, Callable[[], None]]],
+    max_workers: int | None = None,
+) -> None:
+    """Execute independent discovery channels concurrently with a bounded worker pool."""
+    if not tasks:
+        return
+    workers = max(1, int(max_workers if max_workers is not None else DISCOVERY_WORKERS))
+    if workers <= 1 or len(tasks) <= 1:
+        for _, fn in tasks:
+            fn()
+        return
+    with ThreadPoolExecutor(max_workers=min(workers, len(tasks))) as pool:
+        futures = [pool.submit(fn) for _, fn in tasks]
+        for fut in futures:
+            fut.result()
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="OpenChemIndex 7-Channel GitHub Chemistry Crawler")
     parser.add_argument("--mode", choices=["full", "weekly"], default="full")
@@ -977,6 +1258,7 @@ def main() -> None:
     cfg: dict[str, Any] = json.loads((DATA_DIR / "sources_config.json").read_text(encoding="utf-8"))
     chem_orgs = set(cfg.get("chem_orgs", []))
 
+    set_discovery_budget(float(os.environ.get("CRAWLER_DISCOVERY_BUDGET_MIN", "60" if args.mode == "weekly" else "170")))
     state = CrawlerState()
 
     # In weekly mode, pre-load existing catalog slugs so we refresh & preserve all existing verified repos
@@ -1001,9 +1283,15 @@ def main() -> None:
 
     # Run discovery channels
     channel_seeds(seeds_list, state)
-    channel_awesome_lists(client, cfg.get("awesome_lists", []), state)
-    channel_chem_orgs(client, cfg.get("chem_orgs", []), state)
-    channel_external_registries(client, cfg, state)
+
+    def _github_discovery() -> None:
+        channel_awesome_lists(client, cfg.get("awesome_lists", []), state)
+        channel_chem_orgs(client, cfg.get("chem_orgs", []), state)
+
+    run_discovery_channels([
+        ("github_discovery", _github_discovery),
+        ("external_registries", lambda: channel_external_registries(client, cfg, state)),
+    ])
     if args.mode == "full":
         save_checkpoint(state, "channels_1_4")
 

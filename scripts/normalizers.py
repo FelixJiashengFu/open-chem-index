@@ -518,58 +518,68 @@ _INSTALL_CMD_EXACT_TEMPLATES = (
     re.compile(r"""^PackageManager: InstallPackage\("[A-Za-z0-9_.-]+"\);$"""),
     re.compile(r"""^isabelle build -d '\$AFP' [A-Za-z0-9_.-]+$"""),
 )
-_INSTALL_CMD_GIT_CLONE_RE = re.compile(
-    r"^git clone https://[A-Za-z0-9.-]+(?::\d+)?/[A-Za-z0-9._~/%+-]+(?: --recursive)?$"
-)
-_INSTALL_CMD_SAFE_PREFIXES = (
-    "pip install ",
-    "pip3 install ",
-    "conda install ",
-    "spack install ",
-    "sudo apt install ",
-    "apt-get install ",
-    "apt install ",
-    "cargo add ",
-    "cargo install ",
-    "npm install ",
-    "go get ",
-    "gem install ",
-    "cabal install ",
-    "dotnet add package ",
-    "Install-Package ",
-    "ssc install ",
-    "opam install ",
-    "pkg install ",
-    "hf download ",
-    "huggingface-cli download ",
-    "nextflow run ",
-    "shed-tools install ",
-    "curl -O https://",
-    "darcs get https://",
-    "darcs get http://",
-    "install.packages(",
-    "BiocManager::install(",
-    "] add ",
-    "Pkg.add(",
-    "implementation '",
-    'implementation "',
-    'require "',
-    'needsPackage "',
-    "DOI:",
-    "Cite: https://",
-    "Download from https://",
-    "Download from http://",
-    "Install from ",
-    "Add-On Explorer",
-    "See https://",
+_INSTALL_CMD_PATTERNS = (
+    # Python (pip / pip3)
+    re.compile(r"^pip3? install [A-Za-z0-9][A-Za-z0-9._-]*(?: [A-Za-z0-9][A-Za-z0-9._-]*)?(?: --index-url https://pypi\.org/simple)?$"),
+    re.compile(r"^pip3? install -i https://pypi\.anaconda\.org/[A-Za-z0-9][A-Za-z0-9._-]*/simple [A-Za-z0-9][A-Za-z0-9._-]*$"),
+    re.compile(r"^pip install (?:lhapdf \(or build from source\)|pyhepmc \(Python\) or build from source)$"),
+    # Non-executable citations & references
+    re.compile(r"^Cite: https://[A-Za-z0-9][A-Za-z0-9.-]*(?::\d+)?(?:/[A-Za-z0-9._~/%+:,@()=#?-]*)?$"),
+    # Conda
+    re.compile(r"^conda install(?: -c [A-Za-z0-9][A-Za-z0-9._-]*)? [A-Za-z0-9][A-Za-z0-9._-]*$"),
+    # R (CRAN, r-universe, Bioconductor)
+    re.compile(r'^install\.packages\("[A-Za-z][A-Za-z0-9_.-]*"\)$'),
+    re.compile(r'^install\.packages\("[A-Za-z][A-Za-z0-9_.-]*", repos = c\("https://[A-Za-z0-9-]+\.r-universe\.dev", "https://cloud\.r-project\.org"\)\)$'),
+    re.compile(r'^BiocManager::install\("[A-Za-z][A-Za-z0-9_.-]*"\)$'),
+    # JavaScript / npm
+    re.compile(r"^npm install (?:@[A-Za-z0-9._-]+/)?[A-Za-z0-9][A-Za-z0-9._-]*$"),
+    # DOI
+    re.compile(r"^DOI: 10\.\d{4,9}/[A-Za-z0-9._()/:+-]+$"),
+    # Hugging Face CLI
+    re.compile(r"^hf download [A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9._-]+(?: --repo-type (?:dataset|model|space)| --repo-(?:t|ty|typ|type|type d|type da|type dat|type data|type datas))?$"),
+    re.compile(r"^huggingface-cli download (?:[A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9._-]+(?: --repo-type (?:dataset|model|space))?|--repo-type (?:dataset|model|space) [A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9._-]+)$"),
+    # Non-executable download / install hints
+    re.compile(r"^Download from https?://[A-Za-z0-9][A-Za-z0-9.-]*(?::\d+)?(?:/[A-Za-z0-9._~/%+:,@()=#?-]*)?(?: \((?:or )?pip install [A-Za-z0-9][A-Za-z0-9._-]*\))?$"),
+    re.compile(r"^Install from the Galaxy ToolShed: [A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9._-]+$"),
+    re.compile(r"^Install from MATLAB File Exchange #\d+ \([A-Za-z0-9 ._+/'-]+\)$"),
+    re.compile(r"^Install from your distribution(?: or https://[A-Za-z0-9][A-Za-z0-9.-]*/[A-Za-z0-9._/-]*)?$"),
+    re.compile(r"^Add-On Explorer in MATLAB, or download from File Exchange$"),
+    re.compile(r"^See https://[A-Za-z0-9][A-Za-z0-9.-]*(?::\d+)?(?:/[A-Za-z0-9._~/%+:,@()=#?-]*)?(?: \((?:or )?pip install [A-Za-z0-9][A-Za-z0-9._-]*\))?$"),
+    # Git clone
+    re.compile(r"^git clone https://[A-Za-z0-9][A-Za-z0-9.-]*(?::\d+)?/[A-Za-z0-9._~/%+-]+(?: --recursive)?$"),
+    # Rust / Spack / APT
+    re.compile(r"^cargo (?:add|install) [A-Za-z0-9][A-Za-z0-9._-]*$"),
+    re.compile(r"^spack install [A-Za-z0-9][A-Za-z0-9._-]*$"),
+    re.compile(r"^(?:sudo )?apt(?:-get)? install [A-Za-z0-9][A-Za-z0-9._+-]*$"),
+    re.compile(r"^apt install (?:gchempaint \(GNOME Chemistry Utils\)|cod-tools \(or query https://www\.crystallography\.net/cod/\))$"),
+    # Lean / Netlib / Julia / NuGet / OCaml / Macaulay2
+    re.compile(r'^require "[A-Za-z0-9._-]+" / "[A-Za-z0-9._ -]+"$'),
+    re.compile(r"^curl -O https://www\.netlib\.org/[A-Za-z0-9._/-]+$"),
+    re.compile(r'^Pkg\.add\("[A-Za-z][A-Za-z0-9_.-]*"\)$'),
+    re.compile(r"^\] add [A-Za-z][A-Za-z0-9_.-]*$"),
+    re.compile(r"^Install-Package [A-Za-z0-9][A-Za-z0-9._-]*$"),
+    re.compile(r"^dotnet add package [A-Za-z0-9][A-Za-z0-9._-]*$"),
+    re.compile(r"^opam install [A-Za-z0-9][A-Za-z0-9._-]*$"),
+    re.compile(r'^needsPackage "[A-Za-z0-9._-]+"$'),
+    # Go / Haskell / Nextflow / Galaxy shed-tools / Octave / Stata / Ruby / Gradle / Darcs
+    re.compile(r"^go get [A-Za-z0-9][A-Za-z0-9.-]*(?:/[A-Za-z0-9._~@-]+)+$"),
+    re.compile(r"^cabal install [A-Za-z0-9][A-Za-z0-9._-]*$"),
+    re.compile(r"^nextflow run [A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9._-]+(?: -profile [A-Za-z0-9][A-Za-z0-9._,-]*)?(?: -r [A-Za-z0-9][A-Za-z0-9._-]*)?$"),
+    re.compile(r"^shed-tools install --name [A-Za-z0-9][A-Za-z0-9._-]* --owner [A-Za-z0-9][A-Za-z0-9._-]*$"),
+    re.compile(r"^pkg install(?: -forge)? [A-Za-z0-9][A-Za-z0-9._-]*$"),
+    re.compile(r"^ssc install [A-Za-z0-9][A-Za-z0-9._-]*$"),
+    re.compile(r"^gem install [A-Za-z0-9][A-Za-z0-9._-]*(?: -s https://(?:rubygems\.org|gem\.coop))?$"),
+    re.compile(r"""^implementation '[A-Za-z0-9._-]+:[A-Za-z0-9._-]+:[A-Za-z0-9._+-]+'$"""),
+    re.compile(r"""^implementation "[A-Za-z0-9._-]+:[A-Za-z0-9._-]+:[A-Za-z0-9._+-]+"$"""),
+    re.compile(r"^darcs get https?://[A-Za-z0-9][A-Za-z0-9.-]*/[A-Za-z0-9._/-]+$"),
 )
 
 
 def sanitize_install_cmd(raw: str | None) -> str:
-    """Validate and sanitize an install command string against clipboard shell injection.
+    """Validate and sanitize an install command string against clipboard shell/argument injection.
 
     Rejects ASCII control characters (including CR/LF), disallowed shell metacharacters,
-    and strings outside the known safe command prefix / template allowlist.
+    and strings that do not match a strict full-string ecosystem template.
     """
     if not raw:
         return ""
@@ -584,9 +594,8 @@ def sanitize_install_cmd(raw: str | None) -> str:
             return s
     if _INSTALL_CMD_SHELL_META_RE.search(s):
         return ""
-    if s.startswith("git clone "):
-        return s if _INSTALL_CMD_GIT_CLONE_RE.fullmatch(s) else ""
-    if any(s.startswith(prefix) for prefix in _INSTALL_CMD_SAFE_PREFIXES):
-        return s
+    for pat in _INSTALL_CMD_PATTERNS:
+        if pat.fullmatch(s):
+            return s
     return ""
 

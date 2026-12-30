@@ -149,7 +149,7 @@ For non-GitHub repositories, the activity horizon extends to $`\Delta t \le 540`
 ## 7. Columnar Bitmask Encoding & Sub-60ms Client-Side Retrieval (`loadCatalog.ts`, `searchEngine.ts`)
 
 To deliver instant filtering across 31,049 entries in the browser with zero backend servers, `public/data/repos.json` packs each record into a compact **21-element columnar tuple** with dictionary-encoded language (`langIdx`) and license (`licIdx`) indices plus integer bitmasks (`flags`, `domMask`, `srcMask`). Measured across the entire live catalog:
-- Columnar `repos.json`: **`9.76 MB`** vs equivalent keyed object JSON (**`16.3 MB`**) — a **1.68× compression ratio** (**40.5% payload reduction**, ~`3 MB` over gzip).
+- Columnar `repos.json`: **`8.37 MB`** vs equivalent keyed object JSON (**`14.5 MB`**) — a **1.83× compression ratio** (**45.5% payload reduction**, ~`3 MB` over gzip).
 - Client hydration ([`hydrateCatalog`](../src/data/loadCatalog.ts#L38)): pre-lowers strings, builds unified search haystacks (`searchAllLower`), sanitizes URLs (`safeHttpUrl`), caches mask-to-metadata expansion maps (`domMetaCache`, `srcMetaCache`), and merges `public/data/desc_zh.json` (`1,153` curated entries) in **`67.18 ms`** (with retry-backoff fetch resilience).
 - Query execution ([`filterAndSortRepos`](../src/data/searchEngine.ts#L24)): parses structured operators (`lang:`, `license:`, `platform:`, `domain:`, `stars:>`, `-negation`, `"exact"`) and 40 ZH↔EN chemistry synonym groups alongside bitwise `AND` predicates (`domMask & domBit`, `srcMask & srcBit`) in **`6.24 ms` average (`26.22 ms` max)** across 30 benchmark queries (Check gate: `< 60 ms`).
 
@@ -169,4 +169,4 @@ Every Monday at `03:00 UTC`, [`.github/workflows/weekly-sync.yml`](../.github/wo
 | Star Lorenz & Gini | $`G = \frac{\sum (2i-N-1)s_{(i)}}{N\sum s_{(i)}} = 0.9029`$ | [`InsightsView.tsx`](../src/components/InsightsView.tsx) | [`verify_methodology.py`](../scripts/verify_methodology.py) #11, #12 |
 | Partition Conservation | Platforms = Languages = Licenses = $`31{,}049`$ | [`merge_all_platforms.py`](../scripts/merge_all_platforms.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) #5–#7, #15 |
 | Canonical Dedup | `extract_github_slug` + DOI + normalized URL/homepage | [`normalizers.py`](../scripts/normalizers.py), [`merge_all_platforms.py`](../scripts/merge_all_platforms.py) | [`test_merge_dedup.py`](../scripts/tests/test_merge_dedup.py), #13 |
-| Columnar Client Retrieval | 21-col tuple (`1.68×`), operators + bitmask filter (`6.24 ms` avg) | [`loadCatalog.ts`](../src/data/loadCatalog.ts), [`searchEngine.ts`](../src/data/searchEngine.ts) | [`verify_frontend.mjs`](../scripts/verify_frontend.mjs), #19 |
+| Columnar Client Retrieval | 21-col tuple (`1.83×`), operators + bitmask filter (`6.24 ms` avg) | [`loadCatalog.ts`](../src/data/loadCatalog.ts), [`searchEngine.ts`](../src/data/searchEngine.ts) | [`verify_frontend.mjs`](../scripts/verify_frontend.mjs), #19 |

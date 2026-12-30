@@ -2,6 +2,25 @@
 
 All notable releases and catalog milestones of **OpenChemIndex** are documented here.
 
+## [v2.5.0] — 2026-12-29
+
+### Frontend startup & bundle performance
+- **Frequency-sorted `topicsVocab` dictionary** (`public/data/repos.json`, `scripts/merge_all_platforms.py`, `src/data/catalogHydration.ts`): encodes column 13 (`topics`) as integer indices into a deduplicated, frequency-sorted `topicsVocab` table while keeping `public/data/repos_top.json` self-contained with raw strings, shrinking raw `repos.json` by ~14% and lowering parse latency and heap usage.
+- **Chunked Web Worker catalog hydration** (`src/data/catalogWorker.ts`, `src/data/catalogHydration.ts`, `src/data/loadCatalog.ts`): offloads `repos.json` fetch, `JSON.parse`, and hydration to a dedicated module worker streaming 1,000-row batches (with `topicsVocab` decoding and metadata parity validation), falling back automatically to time-sliced hydration when `Worker` is unavailable.
+- **Parallel boot & lazy weekly changelog** (`src/data/loadCatalog.ts`, `src/hooks/useCatalog.ts`, `public/data/repos_top.json`): embeds `generated_at` and top-200 Chinese descriptions (`descZhMap`) directly into `repos_top.json`, starts `meta.json`, `repos_top.json`, `repos.json`, and `desc_zh.json` in parallel, and fetches `weekly_changelog.json` on demand when the Weekly tab is opened. Fixed `merge_all_platforms.py --rebuild` so `repos_top.json` uses the restored snapshot `generated_at`.
+- **Lazy-loaded secondary views** (`src/App.tsx`, `src/components/WeeklyView.tsx`, `src/components/PanelErrorBoundary.tsx`, `src/components/lazyWithRetry.tsx`): split `WeeklyView` out of `InsightsView` and lazy-load `InsightsView`, `WeeklyView`, `GuidesView`, and `RepoDrawer` with retryable error boundaries, verified by `scripts/verify_lazy_views.mjs`.
+- **Faster client sorting & related tools** (`src/data/searchEngine.ts`): added a lazy per-catalog `Int32Array` pre-sorted index cache for broad non-quality sorts (`stars`, `citations`, `pushed`, `rising`, `created`, `name`) and domain/subfield posting lists with bounded top-K insertion in `findSimilarRepos`.
+
+### Crawler speed & reliability
+- **Stdlib HTTP keep-alive pool & parallel external crawlers** (`scripts/http_utils.py`, `.github/workflows/weekly-sync.yml`): added thread-local keep-alive connection pooling with single reconnect on stale sockets and ran `crawl_forges_pkgs.py`, `crawl_ecosystems_ext.py`, and `crawl_science_ai.py` concurrently during weekly syncs.
+- **Concurrent GitHub hydration & discovery** (`scripts/crawl_github_chem.py`): raised default GraphQL hydration batches from 40 to 80 with automatic split-and-retry, added thread-safe `CrawlerState` locking and shared adaptive rate-limit backoff, and enabled bounded worker pools for discovery and hydration.
+- **OpenAlex header authentication** (`scripts/crawl_science_ai.py`): sends `OPENALEX_API_KEY` in the `Authorization: Bearer` header instead of the URL query string.
+
+### Security & accessibility
+- **Strict install-command templates** (`scripts/normalizers.py`, `src/data/safeUrl.ts`): replaced prefix-only allowlists with synchronized full-string anchored regex templates per ecosystem to block CLI argument and inline R/Julia injection in copyable install commands.
+- **Target sizes** (`src/components/GuidesView.tsx`): enforced the 24×24 px minimum target size (WCAG 2.2 SC 2.5.8) on guide step tool and Details buttons.
+- **PR triage**: merged 11 automated pull requests (#29–#38, #41) and closed 7 (#10, #18, #19, #22, #26, #39, #40) that edit vendored `src/components/liquid-glass/` files, remove the `/` search shortcut, redesign borders wholesale, or duplicate/rewrite already-merged work.
+
 ## [v2.4.0] — 2026-12-23
 
 ### Task guides

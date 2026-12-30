@@ -1,4 +1,4 @@
-import type { FilterState, RepoRecord } from '../types/catalog';
+import type { FilterState, RepoRecord, SortKey } from '../types/catalog';
 import type { LoadedCatalog } from './loadCatalog';
 import { safeHttpUrl } from './safeUrl';
 
@@ -176,6 +176,76 @@ export const DEFAULT_FILTERS: FilterState = {
   page: 1,
   pageSize: 30,
 };
+
+const SORT_CACHE_THRESHOLD = 1024;
+type CachedSortKey = Exclude<SortKey, 'quality'>;
+const sortOrderCache = new WeakMap<LoadedCatalog, Partial<Record<CachedSortKey, Int32Array>>>();
+let sortMaskScratch = new Uint8Array(0);
+function getSortMaskBuffer(len: number): Uint8Array {
+  if (sortMaskScratch.length < len) sortMaskScratch = new Uint8Array(len);
+  return sortMaskScratch;
+}
+
+function compareRecords(a: RepoRecord, b: RepoRecord, sort: CachedSortKey): number {
+  if (sort === 'stars') {
+    // Stars and citations are different units: rank repository stars/likes first, papers by citations after.
+    const sa = a.metric === 'citations' ? -1 : a.stars;
+    const sb = b.metric === 'citations' ? -1 : b.stars;
+    return sb - sa || b.quality - a.quality;
+  }
+  if (sort === 'citations') {
+    const ca = a.metric === 'citations' ? a.stars : -1;
+    const cb = b.metric === 'citations' ? b.stars : -1;
+    return cb - ca || b.quality - a.quality;
+  }
+  if (sort === 'pushed') {
+    return a.pushedDays - b.pushedDays || b.stars - a.stars;
+  }
+  if (sort === 'rising') {
+    return b.starsDelta - a.starsDelta || a.pushedDays - b.pushedDays || b.stars - a.stars;
+  }
+  if (sort === 'created') {
+    return b.createdDateNum - a.createdDateNum || b.stars - a.stars;
+  }
+  if (sort === 'name') {
+    // Plain code-unit order: localeCompare costs ~100+ ms on large catalogs
+    return a.fullNameLower < b.fullNameLower ? -1 : a.fullNameLower > b.fullNameLower ? 1 : 0;
+  }
+  return 0;
+}
+
+function getSortedOrder(catalog: LoadedCatalog, sort: CachedSortKey): Int32Array {
+  let byMode = sortOrderCache.get(catalog);
+  const cached = byMode?.[sort];
+  if (cached) return cached;
+  const list = catalog.repos;
+  const order = new Int32Array(list.length);
+  for (let i = 0; i < list.length; i++) order[i] = i;
+  order.sort((a, b) => compareRecords(list[a], list[b], sort) || a - b);
+  if (!byMode) {
+    byMode = {};
+    sortOrderCache.set(catalog, byMode);
+  }
+  byMode[sort] = order;
+  return order;
+}
+
+function sortWithCachedOrder(catalog: LoadedCatalog, out: RepoRecord[], sort: CachedSortKey): RepoRecord[] {
+  const list = catalog.repos;
+  const order = getSortedOrder(catalog, sort);
+  if (out.length === list.length) {
+    for (let i = 0; i < order.length; i++) out[i] = list[order[i]];
+    return out;
+  }
+  const mask = getSortMaskBuffer(list.length);
+  mask.fill(0, 0, list.length);
+  for (let i = 0; i < out.length; i++) mask[out[i].id] = 1;
+  for (let i = 0, k = 0; i < order.length; i++) {
+    const id = order[i];
+    if (mask[id]) out[k++] = list[id];
+  }
+  return out;
+}
 
 export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState): RepoRecord[] {
   const pq = parseSearchQuery(filters.q, catalog);
@@ -358,45 +428,101 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
       if (diff !== 0) return diff;
       return b.quality - a.quality || b.stars - a.stars;
     });
-  } else if (filters.sort === 'stars') {
-    // Stars and citations are different units: rank repository stars/likes first, papers by citations after.
-    const starOf = (r: RepoRecord) => (r.metric === 'citations' ? -1 : r.stars);
-    out.sort((a, b) => starOf(b) - starOf(a) || b.quality - a.quality);
-  } else if (filters.sort === 'citations') {
-    const citeOf = (r: RepoRecord) => (r.metric === 'citations' ? r.stars : -1);
-    out.sort((a, b) => citeOf(b) - citeOf(a) || b.quality - a.quality);
-  } else if (filters.sort === 'pushed') {
-    out.sort((a, b) => a.pushedDays - b.pushedDays || b.stars - a.stars);
-  } else if (filters.sort === 'rising') {
-    out.sort((a, b) => b.starsDelta - a.starsDelta || a.pushedDays - b.pushedDays || b.stars - a.stars);
-  } else if (filters.sort === 'created') {
-    out.sort((a, b) => b.createdDateNum - a.createdDateNum || b.stars - a.stars);
-  } else if (filters.sort === 'name') {
-    // Plain code-unit order: localeCompare costs ~100+ ms on large catalogs
-    out.sort((a, b) => (a.fullNameLower < b.fullNameLower ? -1 : a.fullNameLower > b.fullNameLower ? 1 : 0));
+  } else {
+    const sort = filters.sort;
+    if (out.length > SORT_CACHE_THRESHOLD) {
+      return sortWithCachedOrder(catalog, out, sort);
+    }
+    out.sort((a, b) => compareRecords(a, b, sort));
   }
 
   return out;
 }
 
-export function findSimilarRepos(catalog: LoadedCatalog, target: RepoRecord, limit = 6): RepoRecord[] {
-  const targetSubSet = new Set(target.subIdxs);
-  const scored: { repo: RepoRecord; sim: number }[] = [];
+// Build posting lists lazily. Most users never open the related-repos drawer, and a
+// preview catalog must not contribute candidates to the full catalog.
+interface RelatedIndex {
+  domains: number[][];
+  subs: number[][];
+}
+const relatedIndexes = new WeakMap<LoadedCatalog, RelatedIndex>();
 
-  for (const r of catalog.repos) {
-    if (r.id === target.id) continue;
-    let sim = 0;
-    if (r.primaryDomIdx === target.primaryDomIdx) sim += 3;
-    for (const s of r.subIdxs) {
-      if (targetSubSet.has(s)) sim += 4;
+function getRelatedIndex(catalog: LoadedCatalog): RelatedIndex {
+  const cached = relatedIndexes.get(catalog);
+  if (cached) return cached;
+  const domains: number[][] = [];
+  const subs: number[][] = [];
+  for (let idx = 0; idx < catalog.repos.length; idx++) {
+    const r = catalog.repos[idx];
+    (domains[r.primaryDomIdx] ??= []).push(idx);
+    for (const sub of r.subIdxs) {
+      (subs[sub] ??= []).push(idx);
     }
-    if (sim > 0) {
-      scored.push({ repo: r, sim: sim * 10 + Math.min(10, Math.log10(r.stars + 1) * 2) });
+  }
+  const index = { domains, subs };
+  relatedIndexes.set(catalog, index);
+  return index;
+}
+
+export function findSimilarRepos(catalog: LoadedCatalog, target: RepoRecord, limit = 6): RepoRecord[] {
+  if (!Number.isFinite(limit) || limit < 1) return [];
+  limit = Math.floor(limit);
+
+  const repos = catalog.repos;
+  const { domains, subs } = getRelatedIndex(catalog);
+  const overlap = new Uint8Array(repos.length);
+  const subCandidates: number[] = [];
+
+  for (const sub of new Set(target.subIdxs)) {
+    const bucket = subs[sub];
+    if (!bucket) continue;
+    for (let i = 0; i < bucket.length; i++) {
+      const idx = bucket[i];
+      if (overlap[idx]++ === 0) subCandidates.push(idx);
     }
   }
 
-  scored.sort((a, b) => b.sim - a.sim);
-  return scored.slice(0, limit).map((x) => x.repo);
+  const top: { repo: RepoRecord; sim: number; idx: number }[] = [];
+  const insertTop = (repo: RepoRecord, sim: number, idx: number) => {
+    if (top.length === limit) {
+      const tail = top[limit - 1];
+      if (sim < tail.sim || (sim === tail.sim && idx >= tail.idx)) return;
+    }
+    let at = top.length;
+    while (at > 0 && (sim > top[at - 1].sim || (sim === top[at - 1].sim && idx < top[at - 1].idx))) {
+      at--;
+    }
+    if (at >= limit) return;
+    top.splice(at, 0, { repo, sim, idx });
+    if (top.length > limit) top.pop();
+  };
+
+  for (let i = 0; i < subCandidates.length; i++) {
+    const idx = subCandidates[i];
+    const r = repos[idx];
+    if (r.id === target.id) continue;
+    const baseSim = (r.primaryDomIdx === target.primaryDomIdx ? 3 : 0) + overlap[idx] * 4;
+    if (top.length === limit && baseSim * 10 + 10 < top[limit - 1].sim) continue;
+    const score = baseSim * 10 + Math.min(10, Math.log10(r.stars + 1) * 2);
+    insertTop(r, score, idx);
+  }
+
+  // Maximum possible domain-only score is 3 * 10 + 10 = 40.
+  if (top.length < limit || top[limit - 1].sim <= 40) {
+    const domBucket = domains[target.primaryDomIdx];
+    if (domBucket) {
+      for (let i = 0; i < domBucket.length; i++) {
+        const idx = domBucket[i];
+        if (overlap[idx] !== 0) continue;
+        const r = repos[idx];
+        if (r.id === target.id) continue;
+        const score = 30 + Math.min(10, Math.log10(r.stars + 1) * 2);
+        insertTop(r, score, idx);
+      }
+    }
+  }
+
+  return top.map((x) => x.repo);
 }
 
 /**
