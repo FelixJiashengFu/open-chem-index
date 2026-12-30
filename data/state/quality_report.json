@@ -5,34 +5,18 @@
   "total_repos": 31049,
   "github_count": 24868,
   "non_github_count": 6181,
-  "github_before_reclassify": 25272,
+  "github_before_reclassify": 24868,
   "github_purged_count": 0,
-  "carried_over_non_github": 3967,
+  "carried_over_non_github": 6181,
   "carried_over_purged": 0,
   "filtered_out_count": 605,
-  "top_reject_reasons": {
-    "off_topic_in_mixed_org": 167,
-    "homonym:orca_software": 116,
-    "homonym:ark_survival": 38,
-    "non_github_no_chem_evidence": 38,
-    "org_plumbing": 30,
-    "hf_quantised_reupload": 24,
-    "profile_page": 22,
-    "api_company_profile": 18,
-    "homonym:topspin_game": 6,
-    "download_bait": 5,
-    "hf_account_name_match": 4,
-    "homonym:ansible_molecule": 2,
-    "homonym:xps_laptop": 1,
-    "journal_not_software": 1,
-    "trap:nmr_crypto": 1
-  },
+  "top_reject_reasons": {},
   "top_dropped_github_samples": [],
   "hygiene": {
     "unspecified_license_count": 12402,
     "unspecified_license_pct": 39.94,
-    "other_language_count": 4211,
-    "other_language_pct": 13.56,
+    "other_language_count": 4207,
+    "other_language_pct": 13.55,
     "malformed_homepage_count": 0,
     "case_duplicate_licenses": 0,
     "case_duplicate_languages": 0,
@@ -48,17 +32,17 @@
     ],
     "noise": {
       "off_topic_in_mixed_org": 167,
-      "download_bait": 5,
       "homonym:orca_software": 116,
-      "homonym:xps_laptop": 1,
-      "profile_page": 22,
       "homonym:ark_survival": 38,
       "org_plumbing": 30,
+      "hf_quantised_reupload": 24,
+      "profile_page": 22,
       "api_company_profile": 18,
       "homonym:topspin_game": 6,
+      "download_bait": 5,
+      "hf_account_name_match": 4,
       "homonym:ansible_molecule": 2,
-      "hf_quantised_reupload": 24,
-      "hf_account_name_match": 4
+      "homonym:xps_laptop": 1
     },
     "unofficial_copies": 132,
     "copy_samples": [
@@ -152,5 +136,5 @@
       "count": 169
     }
   ],
-  "repos_json_bytes": 10234777
+  "repos_json_bytes": 8778066
 }

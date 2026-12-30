@@ -430,5 +430,4 @@ export function fetchWeeklyChangelog(
       },
     );
   });
->>>>>>> pr-35
 }

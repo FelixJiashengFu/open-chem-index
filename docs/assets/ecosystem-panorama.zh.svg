@@ -95,20 +95,20 @@
 <rect class="bar" x="827" y="188" width="166.00" height="10"></rect>
 <text class="ink" x="1068" y="198" font-size="16" text-anchor="end" font-weight="600">13,556</text>
 <text class="ink" x="678" y="220" font-size="16" text-anchor="start">其他</text>
-<rect class="bar" x="827" y="210" width="51.57" height="10"></rect>
-<text class="ink" x="1068" y="220" font-size="16" text-anchor="end" font-weight="600">4,211</text>
+<rect class="bar" x="827" y="210" width="51.52" height="10"></rect>
+<text class="ink" x="1068" y="220" font-size="16" text-anchor="end" font-weight="600">4,207</text>
 <text class="ink" x="678" y="242" font-size="16" text-anchor="start">Jupyter Notebook</text>
 <rect class="bar" x="827" y="232" width="33.90" height="10"></rect>
 <text class="ink" x="1068" y="242" font-size="16" text-anchor="end" font-weight="600">2,768</text>
 <text class="ink" x="678" y="264" font-size="16" text-anchor="start">R</text>
-<rect class="bar" x="827" y="254" width="18.80" height="10"></rect>
-<text class="ink" x="1068" y="264" font-size="16" text-anchor="end" font-weight="600">1,535</text>
+<rect class="bar" x="827" y="254" width="18.82" height="10"></rect>
+<text class="ink" x="1068" y="264" font-size="16" text-anchor="end" font-weight="600">1,537</text>
 <text class="ink" x="678" y="286" font-size="16" text-anchor="start">HTML</text>
 <rect class="bar" x="827" y="276" width="16.35" height="10"></rect>
 <text class="ink" x="1068" y="286" font-size="16" text-anchor="end" font-weight="600">1,335</text>
 <text class="ink" x="678" y="308" font-size="16" text-anchor="start">JavaScript</text>
-<rect class="bar" x="827" y="298" width="14.00" height="10"></rect>
-<text class="ink" x="1068" y="308" font-size="16" text-anchor="end" font-weight="600">1,143</text>
+<rect class="bar" x="827" y="298" width="14.02" height="10"></rect>
+<text class="ink" x="1068" y="308" font-size="16" text-anchor="end" font-weight="600">1,145</text>
 <text class="ink" x="678" y="330" font-size="16" text-anchor="start">C++</text>
 <rect class="bar" x="827" y="320" width="13.23" height="10"></rect>
 <text class="ink" x="1068" y="330" font-size="16" text-anchor="end" font-weight="600">1,080</text>
