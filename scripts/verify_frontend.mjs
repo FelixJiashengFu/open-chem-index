@@ -453,6 +453,15 @@ if (!safeOk || !safeLocal || !safeBadJs || !safeBadProtoRel || !safeBadAuth || !
     'git clone https://gitlab.example.org/org/repo.git;echo_INERT_MARKER_SEMI',
     'julia -e \'using Pkg; Pkg.add("Molly"); run(`id`)\'',
     'bash -c "echo evil"',
+    'pip install --index-url https://example.invalid/simple inert-pkg',
+    'pip install inert-pkg --extra-index-url https://example.invalid/simple',
+    'install.packages("inert", message("INERT_MARKER"))',
+    'BiocManager::install("inert", update = FALSE)',
+    'Pkg.add("inert"), println("INERT_MARKER")',
+    'gem install inert -s https://example.invalid',
+    'curl -O https://example.invalid/payload.sh',
+    'hf download org/repo --local-dir /tmp/evil',
+    'npm install --registry=https://example.invalid inert',
   ];
   for (const bad of poisonedCmds) {
     if (safeInstallCmd(bad) !== '') {
@@ -461,9 +470,15 @@ if (!safeOk || !safeLocal || !safeBadJs || !safeBadProtoRel || !safeBadAuth || !
   }
   const safeCmds = [
     'pip install pysam',
+    'pip install pysam --index-url https://pypi.org/simple',
     'conda install -c bioconda samtools',
+    'gem install bio -s https://gem.coop',
+    'hf download org/dataset --repo-type dataset',
+    'nextflow run nf-core/rnaseq -profile docker -r 3.14.0',
+    'shed-tools install --name fastqc --owner devteam',
     'install.packages("quanteda")',
     'BiocManager::install("DESeq2")',
+    'Pkg.add("Molly")',
     'git clone https://gitlab.cern.ch/lhcb/Moore.git',
     'julia -e \'using Pkg; Pkg.add("Molly")\'',
     'DOI: 10.1021/acs.jcim.3c00100',

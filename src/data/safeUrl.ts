@@ -52,51 +52,62 @@ const INSTALL_CMD_EXACT_TEMPLATES: readonly RegExp[] = [
   /^PackageManager: InstallPackage\("[A-Za-z0-9_.-]+"\);$/,
   /^isabelle build -d '\$AFP' [A-Za-z0-9_.-]+$/,
 ];
-const INSTALL_CMD_GIT_CLONE_RE =
-  /^git clone https:\/\/[A-Za-z0-9.-]+(?::\d+)?\/[A-Za-z0-9._~/%+-]+(?: --recursive)?$/;
 const SAFE_GIT_CLONE_URL_RE =
   /^https:\/\/[A-Za-z0-9.-]+(?::\d+)?\/[A-Za-z0-9._~/%+-]+$/;
-const INSTALL_CMD_SAFE_PREFIXES: readonly string[] = [
-  'pip install ',
-  'pip3 install ',
-  'conda install ',
-  'spack install ',
-  'sudo apt install ',
-  'apt-get install ',
-  'apt install ',
-  'cargo add ',
-  'cargo install ',
-  'npm install ',
-  'go get ',
-  'gem install ',
-  'cabal install ',
-  'dotnet add package ',
-  'Install-Package ',
-  'ssc install ',
-  'opam install ',
-  'pkg install ',
-  'hf download ',
-  'huggingface-cli download ',
-  'nextflow run ',
-  'shed-tools install ',
-  'curl -O https://',
-  'darcs get https://',
-  'darcs get http://',
-  'install.packages(',
-  'BiocManager::install(',
-  '] add ',
-  'Pkg.add(',
-  "implementation '",
-  'implementation "',
-  'require "',
-  'needsPackage "',
-  'DOI:',
-  'Cite: https://',
-  'Download from https://',
-  'Download from http://',
-  'Install from ',
-  'Add-On Explorer',
-  'See https://',
+const INSTALL_CMD_PATTERNS: readonly RegExp[] = [
+  // Python (pip / pip3)
+  /^pip3? install [A-Za-z0-9][A-Za-z0-9._-]*(?: [A-Za-z0-9][A-Za-z0-9._-]*)?(?: --index-url https:\/\/pypi\.org\/simple)?$/,
+  /^pip3? install -i https:\/\/pypi\.anaconda\.org\/[A-Za-z0-9][A-Za-z0-9._-]*\/simple [A-Za-z0-9][A-Za-z0-9._-]*$/,
+  /^pip install (?:lhapdf \(or build from source\)|pyhepmc \(Python\) or build from source)$/,
+  // Non-executable citations & references
+  /^Cite: https:\/\/[A-Za-z0-9][A-Za-z0-9.-]*(?::\d+)?(?:\/[A-Za-z0-9._~/%+:,@()=#?-]*)?$/,
+  // Conda
+  /^conda install(?: -c [A-Za-z0-9][A-Za-z0-9._-]*)? [A-Za-z0-9][A-Za-z0-9._-]*$/,
+  // R (CRAN, r-universe, Bioconductor)
+  /^install\.packages\("[A-Za-z][A-Za-z0-9_.-]*"\)$/,
+  /^install\.packages\("[A-Za-z][A-Za-z0-9_.-]*", repos = c\("https:\/\/[A-Za-z0-9-]+\.r-universe\.dev", "https:\/\/cloud\.r-project\.org"\)\)$/,
+  /^BiocManager::install\("[A-Za-z][A-Za-z0-9_.-]*"\)$/,
+  // JavaScript / npm
+  /^npm install (?:@[A-Za-z0-9._-]+\/)?[A-Za-z0-9][A-Za-z0-9._-]*$/,
+  // DOI
+  /^DOI: 10\.\d{4,9}\/[A-Za-z0-9._()/:+-]+$/,
+  // Hugging Face CLI
+  /^hf download [A-Za-z0-9][A-Za-z0-9._-]*\/[A-Za-z0-9._-]+(?: --repo-type (?:dataset|model|space)| --repo-(?:t|ty|typ|type|type d|type da|type dat|type data|type datas))?$/,
+  /^huggingface-cli download (?:[A-Za-z0-9][A-Za-z0-9._-]*\/[A-Za-z0-9._-]+(?: --repo-type (?:dataset|model|space))?|--repo-type (?:dataset|model|space) [A-Za-z0-9][A-Za-z0-9._-]*\/[A-Za-z0-9._-]+)$/,
+  // Non-executable download / install hints
+  /^Download from https?:\/\/[A-Za-z0-9][A-Za-z0-9.-]*(?::\d+)?(?:\/[A-Za-z0-9._~/%+:,@()=#?-]*)?(?: \((?:or )?pip install [A-Za-z0-9][A-Za-z0-9._-]*\))?$/,
+  /^Install from the Galaxy ToolShed: [A-Za-z0-9][A-Za-z0-9._-]*\/[A-Za-z0-9._-]+$/,
+  /^Install from MATLAB File Exchange #\d+ \([A-Za-z0-9 ._+/'-]+\)$/,
+  /^Install from your distribution(?: or https:\/\/[A-Za-z0-9][A-Za-z0-9.-]*\/[A-Za-z0-9._/-]*)?$/,
+  /^Add-On Explorer in MATLAB, or download from File Exchange$/,
+  /^See https:\/\/[A-Za-z0-9][A-Za-z0-9.-]*(?::\d+)?(?:\/[A-Za-z0-9._~/%+:,@()=#?-]*)?(?: \((?:or )?pip install [A-Za-z0-9][A-Za-z0-9._-]*\))?$/,
+  // Git clone
+  /^git clone https:\/\/[A-Za-z0-9][A-Za-z0-9.-]*(?::\d+)?\/[A-Za-z0-9._~/%+-]+(?: --recursive)?$/,
+  // Rust / Spack / APT
+  /^cargo (?:add|install) [A-Za-z0-9][A-Za-z0-9._-]*$/,
+  /^spack install [A-Za-z0-9][A-Za-z0-9._-]*$/,
+  /^(?:sudo )?apt(?:-get)? install [A-Za-z0-9][A-Za-z0-9._+-]*$/,
+  /^apt install (?:gchempaint \(GNOME Chemistry Utils\)|cod-tools \(or query https:\/\/www\.crystallography\.net\/cod\/\))$/,
+  // Lean / Netlib / Julia / NuGet / OCaml / Macaulay2
+  /^require "[A-Za-z0-9._-]+" \/ "[A-Za-z0-9._ -]+"$/,
+  /^curl -O https:\/\/www\.netlib\.org\/[A-Za-z0-9._/-]+$/,
+  /^Pkg\.add\("[A-Za-z][A-Za-z0-9_.-]*"\)$/,
+  /^\] add [A-Za-z][A-Za-z0-9_.-]*$/,
+  /^Install-Package [A-Za-z0-9][A-Za-z0-9._-]*$/,
+  /^dotnet add package [A-Za-z0-9][A-Za-z0-9._-]*$/,
+  /^opam install [A-Za-z0-9][A-Za-z0-9._-]*$/,
+  /^needsPackage "[A-Za-z0-9._-]+"$/,
+  // Go / Haskell / Nextflow / Galaxy shed-tools / Octave / Stata / Ruby / Gradle / Darcs
+  /^go get [A-Za-z0-9][A-Za-z0-9.-]*(?:\/[A-Za-z0-9._~@-]+)+$/,
+  /^cabal install [A-Za-z0-9][A-Za-z0-9._-]*$/,
+  /^nextflow run [A-Za-z0-9][A-Za-z0-9._-]*\/[A-Za-z0-9._-]+(?: -profile [A-Za-z0-9][A-Za-z0-9._,-]*)?(?: -r [A-Za-z0-9][A-Za-z0-9._-]*)?$/,
+  /^shed-tools install --name [A-Za-z0-9][A-Za-z0-9._-]* --owner [A-Za-z0-9][A-Za-z0-9._-]*$/,
+  /^pkg install(?: -forge)? [A-Za-z0-9][A-Za-z0-9._-]*$/,
+  /^ssc install [A-Za-z0-9][A-Za-z0-9._-]*$/,
+  /^gem install [A-Za-z0-9][A-Za-z0-9._-]*(?: -s https:\/\/(?:rubygems\.org|gem\.coop))?$/,
+  /^implementation '[A-Za-z0-9._-]+:[A-Za-z0-9._-]+:[A-Za-z0-9._+-]+'$/,
+  /^implementation "[A-Za-z0-9._-]+:[A-Za-z0-9._-]+:[A-Za-z0-9._+-]+"$/,
+  /^darcs get https?:\/\/[A-Za-z0-9][A-Za-z0-9.-]*\/[A-Za-z0-9._/-]+$/,
 ];
 
 /**
@@ -122,9 +133,9 @@ export function safeGitCloneUrl(raw: string | undefined | null): string {
 }
 
 /**
- * Validate and sanitize an install command string against hidden clipboard shell injection.
+ * Validate and sanitize an install command string against hidden clipboard shell/argument injection.
  * Rejects ASCII control characters (including CR/LF), disallowed shell metacharacters,
- * and strings outside the known safe command prefix / template allowlist.
+ * and strings that do not match a strict full-string ecosystem template.
  */
 export function safeInstallCmd(raw: string | undefined | null): string {
   if (!raw) return '';
@@ -135,11 +146,8 @@ export function safeInstallCmd(raw: string | undefined | null): string {
     if (pat.test(s)) return s;
   }
   if (INSTALL_CMD_SHELL_META_RE.test(s)) return '';
-  if (s.startsWith('git clone ')) {
-    return INSTALL_CMD_GIT_CLONE_RE.test(s) ? s : '';
-  }
-  if (INSTALL_CMD_SAFE_PREFIXES.some((prefix) => s.startsWith(prefix))) {
-    return s;
+  for (const pat of INSTALL_CMD_PATTERNS) {
+    if (pat.test(s)) return s;
   }
   return '';
 }
