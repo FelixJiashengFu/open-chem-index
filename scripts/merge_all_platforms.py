@@ -31,6 +31,7 @@ import socket
 import sys
 import urllib.parse
 from datetime import datetime, timedelta, timezone
+from itertools import islice
 from pathlib import Path
 from typing import Any
 
@@ -261,11 +262,18 @@ def build_top_rows_shard(
     rows: list[list[Any]],
     fields: list[str] = V2_FIELDS,
     limit: int = TOP_SHARD_LIMIT,
+    *,
+    generated_at: str = "",
+    translations: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """Return the first `limit` non-archived v2 rows in the exact pre-sorted catalog order."""
-    top_rows = [row for row in rows if (int(row[8]) & 1) == 0][:limit]
+    top_rows = list(islice((row for row in rows if (int(row[8]) & 1) == 0), limit))
+    names = [str(row[0]).lower() for row in top_rows]
+    translations = translations or {}
     return {
         "v": 2,
+        "generated_at": generated_at,
+        "descZhMap": {key: translations[key] for key in names if key in translations},
         "fields": list(fields),
         "rows": top_rows,
     }
@@ -1375,7 +1383,6 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None, rebu
         "topicsVocab": topics_vocab,
         "rows": indexed_rows,
     }
-    repos_top_out = build_top_rows_shard(rows, V2_FIELDS)
 
     changelog_path = PUBLIC_DATA_DIR / "weekly_changelog.json"
     prev_history_log: list[dict[str, Any]] = []
@@ -1408,6 +1415,11 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None, rebu
         now_iso, mode = meta_out["generated_at"], meta_out["run_mode"]
         sync_entry = {**sync_entry, "date": prev_history_log[0]["date"], "mode": prev_history_log[0]["mode"]}
         sync_history = [sync_entry] + prev_history_log[1:]
+
+    # Build repos_top.json after rebuild restores now_iso so generated_at matches meta.json.
+    translations_path = PUBLIC_DATA_DIR / "desc_zh.json"
+    translations = json.loads(translations_path.read_text(encoding="utf-8")) if translations_path.exists() else {}
+    repos_top_out = build_top_rows_shard(rows, V2_FIELDS, generated_at=now_iso, translations=translations)
 
     def compact_digest(r: dict[str, Any]) -> dict[str, Any]:
         return {

@@ -187,37 +187,97 @@ async function fetchJsonWithRetry<T>(
   throw lastError instanceof Error ? lastError : new Error(String(lastError));
 }
 
-export async function fetchInitialCatalogData(signal?: AbortSignal): Promise<InitialCatalogData> {
-  const [meta, rawTop, changelog, descZhMap] = await Promise.all([
-    fetchJsonWithRetry<CatalogMeta>('./data/meta.json', { signal }),
-    fetchJsonWithRetry<RawReposJson>('./data/repos_top.json', { signal, optional: true }),
-    fetchJsonWithRetry<WeeklyChangelog>('./data/weekly_changelog.json', { signal, optional: true }),
-    fetchJsonWithRetry<Record<string, string>>('./data/desc_zh.json', { signal, optional: true }),
-  ]);
+interface CatalogPreview extends RawReposJson {
+  generated_at: string;
+  descZhMap: Record<string, string>;
+}
 
+type DescriptionMap = Record<string, string>;
+type CatalogData = Omit<InitialCatalogData, 'isPartial'>;
+
+function fetchPreview(signal?: AbortSignal) {
+  return fetchJsonWithRetry<CatalogPreview>('./data/repos_top.json', { signal, optional: true }, 0);
+}
+
+function hydratePreview(meta: CatalogMeta | null, preview: CatalogPreview | null) {
+  if (
+    !meta || !preview || preview.generated_at !== meta.generated_at || preview.v !== meta.v ||
+    !Array.isArray(preview.rows) || preview.rows.length !== Math.min(200, meta.total_repos) ||
+    !Array.isArray(preview.fields) || preview.fields.length !== 21 ||
+    !preview.rows.every(
+      (row) => Array.isArray(row) && row.length === preview.fields.length &&
+        typeof row[0] === 'string' && !(Number(row[8]) & 1),
+    )
+  ) {
+    return null;
+  }
+  return hydrateCatalog(meta, preview, preview.descZhMap ?? {});
+}
+
+function fetchContext(signal?: AbortSignal) {
+  const metadata = fetchJsonWithRetry<CatalogMeta>('./data/meta.json', { signal });
+  const context = Promise.all([
+    metadata,
+    fetchJsonWithRetry<DescriptionMap>('./data/desc_zh.json', { signal, optional: true }),
+  ]).then(([meta, descZhMap]) => {
+    if (!meta) throw new Error('Failed to load catalog metadata');
+    return {
+      meta,
+      descZhMap: descZhMap ?? {},
+    };
+  });
+  return { metadata, context };
+}
+
+function validateFullRaw(meta: CatalogMeta, raw: RawReposJson | null): asserts raw is RawReposJson {
+  if (!raw || raw.v !== meta.v || !Array.isArray(raw.rows) || raw.rows.length !== meta.total_repos) {
+    throw new Error('Catalog metadata and repository rows do not match');
+  }
+}
+
+export async function fetchInitialCatalogData(signal?: AbortSignal): Promise<InitialCatalogData> {
+  const [meta, preview] = await Promise.all([
+    fetchJsonWithRetry<CatalogMeta>('./data/meta.json', { signal }),
+    fetchPreview(signal),
+  ]);
+  signal?.throwIfAborted();
   if (!meta) {
     throw new Error('Failed to load catalog metadata');
   }
-
-  const resolvedDescZh = descZhMap ?? {};
-  if (rawTop && Array.isArray(rawTop.rows) && rawTop.rows.length > 0) {
-    return {
-      catalog: hydrateCatalog(meta, rawTop, resolvedDescZh),
-      changelog,
-      isPartial: true,
-    };
+  const catalog = hydratePreview(meta, preview);
+  if (catalog) {
+    return { catalog, isPartial: true };
   }
-
+  if (canUseCatalogWorker()) {
+    const session = startCatalogWorkerSession('./data/repos.json', signal);
+    void session.promise.catch(() => {});
+    try {
+      const descZhMap = await fetchJsonWithRetry<DescriptionMap>('./data/desc_zh.json', { signal, optional: true });
+      signal?.throwIfAborted();
+      session.hydrate(meta, descZhMap ?? {});
+      const fullCatalog = await session.promise;
+      signal?.throwIfAborted();
+      return { catalog: fullCatalog, isPartial: false };
+    } catch (err) {
+      session.cancel();
+      throw err;
+    }
+  }
+  const [rawFull, descZhMap] = await Promise.all([
+    fetchJsonWithRetry<RawReposJson>('./data/repos.json', { signal }),
+    fetchJsonWithRetry<DescriptionMap>('./data/desc_zh.json', { signal, optional: true }),
+  ]);
+  signal?.throwIfAborted();
+  validateFullRaw(meta, rawFull);
   return {
-    catalog: await fetchFullCatalogData(meta, resolvedDescZh, signal),
-    changelog,
+    catalog: await hydrateCatalogTimeSliced(meta, rawFull, descZhMap ?? {}, signal),
     isPartial: false,
   };
 }
 
 export async function fetchFullCatalogData(
   meta: CatalogMeta,
-  descZhMap: Record<string, string> = {},
+  descZhMap: DescriptionMap = {},
   signal?: AbortSignal,
 ): Promise<LoadedCatalog> {
   signal?.throwIfAborted();
@@ -227,54 +287,148 @@ export async function fetchFullCatalogData(
     return session.promise;
   }
   const rawRepos = await fetchJsonWithRetry<RawReposJson>('./data/repos.json', { signal });
-  if (!rawRepos) {
-    throw new Error('Failed to load full catalog repository rows');
-  }
   signal?.throwIfAborted();
+  validateFullRaw(meta, rawRepos);
   return hydrateCatalogTimeSliced(meta, rawRepos, descZhMap, signal);
 }
 
-export async function fetchCatalogData(signal?: AbortSignal): Promise<{
-  catalog: LoadedCatalog;
-  changelog: WeeklyChangelog | null;
-}> {
+export async function fetchCatalogData(
+  signal?: AbortSignal,
+  onPreview?: (catalog: LoadedCatalog) => void,
+): Promise<CatalogData> {
+  const { metadata, context } = fetchContext(signal);
+  let finished = false;
+  if (onPreview) {
+    void Promise.all([metadata, fetchPreview(signal)]).then(([meta, preview]) => {
+      if (finished || signal?.aborted) return;
+      const catalog = hydratePreview(meta, preview);
+      if (catalog) onPreview(catalog);
+    }).catch(() => { /* A missing, stale or malformed preview must never delay the full catalog. */ });
+  }
+
   if (canUseCatalogWorker()) {
     const session = startCatalogWorkerSession('./data/repos.json', signal);
     void session.promise.catch(() => {});
     try {
-      const [meta, changelog, descZhMap] = await Promise.all([
-        fetchJsonWithRetry<CatalogMeta>('./data/meta.json', { signal }),
-        fetchJsonWithRetry<WeeklyChangelog>('./data/weekly_changelog.json', { signal, optional: true }),
-        fetchJsonWithRetry<Record<string, string>>('./data/desc_zh.json', { signal, optional: true }),
-      ]);
-      if (!meta) {
-        throw new Error('Failed to load catalog metadata or repository rows');
-      }
+      const { meta, descZhMap } = await context;
       signal?.throwIfAborted();
-      session.hydrate(meta, descZhMap ?? {});
+      session.hydrate(meta, descZhMap);
       const catalog = await session.promise;
       signal?.throwIfAborted();
-      return { catalog, changelog };
+      return { catalog };
     } catch (err) {
       session.cancel();
       throw err;
+    } finally {
+      finished = true;
     }
   }
 
-  const [meta, rawRepos, changelog, descZhMap] = await Promise.all([
-    fetchJsonWithRetry<CatalogMeta>('./data/meta.json', { signal }),
-    fetchJsonWithRetry<RawReposJson>('./data/repos.json', { signal }),
-    fetchJsonWithRetry<WeeklyChangelog>('./data/weekly_changelog.json', { signal, optional: true }),
-    fetchJsonWithRetry<Record<string, string>>('./data/desc_zh.json', { signal, optional: true }),
-  ]);
+  try {
+    const [{ meta, descZhMap }, raw] = await Promise.all([
+      context,
+      fetchJsonWithRetry<RawReposJson>('./data/repos.json', { signal }),
+    ]);
+    signal?.throwIfAborted();
+    validateFullRaw(meta, raw);
+    return { catalog: await hydrateCatalogTimeSliced(meta, raw, descZhMap, signal) };
+  } finally {
+    finished = true;
+  }
+}
 
-  if (!meta || !rawRepos) {
-    throw new Error('Failed to load catalog metadata or repository rows');
+interface ChangelogCacheEntry {
+  key: string;
+  value: WeeklyChangelog | null;
+}
+
+interface InflightChangelog {
+  key: string;
+  controller: AbortController;
+  waiters: number;
+  promise: Promise<WeeklyChangelog | null>;
+}
+
+let changelogCache: ChangelogCacheEntry | null = null;
+let inflightChangelog: InflightChangelog | null = null;
+
+export function clearWeeklyChangelogCache() {
+  inflightChangelog?.controller.abort();
+  inflightChangelog = null;
+  changelogCache = null;
+}
+
+export function fetchWeeklyChangelog(
+  meta: Pick<CatalogMeta, 'generated_at'>,
+  signal?: AbortSignal,
+): Promise<WeeklyChangelog | null> {
+  if (signal?.aborted) {
+    return Promise.reject(signal.reason ?? new DOMException('Aborted', 'AbortError'));
+  }
+  const key = meta.generated_at ?? '';
+  if (changelogCache && changelogCache.key === key) {
+    return Promise.resolve(changelogCache.value);
   }
 
-  signal?.throwIfAborted();
-  return {
-    catalog: await hydrateCatalogTimeSliced(meta, rawRepos, descZhMap ?? {}, signal),
-    changelog,
-  };
+  let entry = inflightChangelog;
+  if (!entry || entry.key !== key) {
+    entry?.controller.abort();
+    const controller = new AbortController();
+    const next: InflightChangelog = {
+      key,
+      controller,
+      waiters: 0,
+      promise: fetchJsonWithRetry<WeeklyChangelog>('./data/weekly_changelog.json', {
+        signal: controller.signal,
+        optional: true,
+      })
+        .then((raw) => {
+          const validated = raw && (!key || raw.generated_at === key) ? raw : null;
+          if (!controller.signal.aborted) {
+            changelogCache = { key, value: validated };
+          }
+          return validated;
+        })
+        .finally(() => {
+          if (inflightChangelog === next) {
+            inflightChangelog = null;
+          }
+        }),
+    };
+    inflightChangelog = next;
+    entry = next;
+  }
+
+  const active = entry;
+  active.waiters += 1;
+  return new Promise<WeeklyChangelog | null>((resolve, reject) => {
+    let settled = false;
+    const cleanup = () => {
+      if (settled) return;
+      settled = true;
+      signal?.removeEventListener('abort', onAbort);
+      active.waiters = Math.max(0, active.waiters - 1);
+    };
+    const onAbort = () => {
+      cleanup();
+      if (active.waiters === 0) {
+        active.controller.abort();
+      }
+      reject(signal?.reason ?? new DOMException('Aborted', 'AbortError'));
+    };
+    signal?.addEventListener('abort', onAbort, { once: true });
+    active.promise.then(
+      (value) => {
+        if (settled) return;
+        cleanup();
+        resolve(value);
+      },
+      (err) => {
+        if (settled) return;
+        cleanup();
+        reject(err);
+      },
+    );
+  });
+>>>>>>> pr-35
 }

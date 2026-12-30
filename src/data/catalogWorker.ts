@@ -58,8 +58,8 @@ async function runHydration() {
     const { meta, descZhMap } = hydrateConfig;
     hydrateConfig = null;
 
-    if (!raw || !Array.isArray(raw.rows)) {
-      throw new Error('Failed to load full catalog repository rows');
+    if (!raw || raw.v !== meta.v || !Array.isArray(raw.rows) || raw.rows.length !== meta.total_repos) {
+      throw new Error('Catalog metadata and repository rows do not match');
     }
 
     const totalRows = raw.rows.length;

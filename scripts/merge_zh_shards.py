@@ -55,6 +55,13 @@ def merge_shards(check_seeds: bool = False) -> int:
 
     ordered = {k: merged[k] for k in sorted(merged.keys())}
     write_json_atomic(desc_path, ordered, indent=2)
+    # Keep a translation-only refresh consistent with the checked-in preview.
+    preview_path = PUBLIC_DATA_DIR / "repos_top.json"
+    if preview_path.exists():
+        preview = json.loads(preview_path.read_text(encoding="utf-8"))
+        names = [str(row[0]).lower() for row in preview["rows"]]
+        preview["descZhMap"] = {key: ordered[key] for key in names if key in ordered}
+        write_json_atomic(preview_path, preview, compact=True)
     print(f"[merge_zh_shards] Merged {len(shard_files)} shard(s) -> {len(ordered)} curated entries in {desc_path}")
 
     if check_seeds:

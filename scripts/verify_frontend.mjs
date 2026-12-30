@@ -176,13 +176,16 @@ const hydrateMs = performance.now() - tHydrate0;
     if (requestedUrls.some((u) => u.endsWith('repos.json'))) {
       fail('Stage 1 fetchInitialCatalogData requested repos.json despite repos_top.json being available');
     }
+    if (requestedUrls.some((u) => u.endsWith('weekly_changelog.json') || u.endsWith('desc_zh.json'))) {
+      fail(`Stage 1 fetchInitialCatalogData must not block on weekly_changelog.json or desc_zh.json (got ${requestedUrls.join(', ')})`);
+    }
 
     const fallbackUrls = [];
-    const miniFull = { v: raw.v, fields: raw.fields, rows: raw.rows.slice(0, 50) };
+    const miniFull = { v: raw.v, fields: raw.fields, topicsVocab: raw.topicsVocab, rows: raw.rows.slice(0, 50) };
     globalThis.fetch = async (url) => {
       const s = String(url);
       fallbackUrls.push(s);
-      if (s.endsWith('meta.json')) return makeJsonResp(meta);
+      if (s.endsWith('meta.json')) return makeJsonResp({ ...meta, total_repos: miniFull.rows.length });
       if (s.endsWith('repos_top.json')) return { ok: false, status: 404, json: async () => null };
       if (s.endsWith('weekly_changelog.json')) return { ok: false, status: 404, json: async () => null };
       if (s.endsWith('desc_zh.json')) return makeJsonResp(descZhMap);
