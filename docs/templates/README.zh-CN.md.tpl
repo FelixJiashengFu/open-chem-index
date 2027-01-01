@@ -29,6 +29,8 @@
   <a href="#自动化校验ci-与开源协议">校验与协议</a>
 </p>
 
+<p align="center"><a href="https://github.com/FelixJiashengFu/open-chem-index#start-of-content" title="打开仓库后，点击右上角的 Star"><img src=".github/star-zh.svg" width="182" height="36" alt="在 GitHub 点星 · open-chem-index"></a></p>
+
 <img src="docs/assets/hero-preview.zh.svg" width="920" alt="各学科的收录量和学科交集。条形图列出 {{domains_n}} 个学科的数量与占比，热图显示每对学科共有的条目数。">
 
 <sub>图 A 的占比以全库 {{total}} 条记录为分母，同一条记录可归入多个学科。图 B 的行列沿用图 A 的学科编号，斜线表示同一学科。</sub>
