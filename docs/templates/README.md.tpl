@@ -18,6 +18,8 @@
 
 <p><b>English</b> · <a href="README.zh-CN.md">简体中文</a></p>
 
+<p align="center"><a href="https://github.com/FelixJiashengFu/open-chem-index#start-of-content" title="Open the repository and select Star at the top right"><img src=".github/star.svg" width="192" height="36" alt="Star on GitHub · open-chem-index"></a></p>
+
 <p>
   <a href="https://felixjiashengfu.github.io/open-chem-index/"><strong>▶ Live Web Atlas</strong></a> ·
   <a href="#what-this-is">What This Is</a> ·
@@ -28,8 +30,6 @@
   <a href="#quick-start--programmatic-usage">Quick Start</a> ·
   <a href="#verification-ci--license">Verification &amp; License</a>
 </p>
-
-<p align="center"><a href="https://github.com/FelixJiashengFu/open-chem-index#start-of-content" title="Open the repository and select Star at the top right"><img src=".github/star.svg" width="192" height="36" alt="Star on GitHub · open-chem-index"></a></p>
 
 <img src="docs/assets/hero-preview.svg" width="920" alt="Entry counts and shares for {{domains_n}} chemistry fields, with a heatmap of the number of entries shared by each pair.">
 
