@@ -2,13 +2,17 @@ import {
   hydrateCatalog,
   hydrateCatalogTimeSliced,
   parseCreatedDateNum,
-  type CatalogMetaTables,
   type InitialCatalogData,
   type LoadedCatalog,
   type RawReposJson,
 } from './catalogHydration';
-import type { WorkerOutboundMessage } from './catalogWorker';
-import type { CatalogMeta, RepoRecord, WeeklyChangelog } from '../types/catalog';
+import type {
+  WorkerExportResponse,
+  WorkerInboundMessage,
+  WorkerOutboundMessage,
+  WorkerQueryResponse,
+} from './catalogWorker';
+import type { CatalogMeta, FilterState, InsightsAnalytics, RepoRecord, WeeklyChangelog } from '../types/catalog';
 
 export {
   hydrateCatalog,
@@ -17,6 +21,16 @@ export {
   type LoadedCatalog,
   type RawReposJson,
 };
+
+export interface CatalogWorkerClient {
+  query(filters: FilterState, page: number, pageSize: number): Promise<WorkerQueryResponse>;
+  lookupByNames(names: string[]): Promise<Map<string, RepoRecord>>;
+  getCachedRepo(fullNameLower: string): RepoRecord | undefined;
+  findSimilar(fullNameLower: string, limit: number): Promise<RepoRecord[]>;
+  exportMatches(filters: FilterState, format: 'csv' | 'json', limit: number): Promise<WorkerExportResponse>;
+  getAnalytics(): Promise<InsightsAnalytics>;
+  dispose(): void;
+}
 
 function canUseCatalogWorker(): boolean {
   return typeof Worker !== 'undefined' && typeof location !== 'undefined';
@@ -39,6 +53,11 @@ interface WorkerHydrationSession {
   promise: Promise<LoadedCatalog>;
 }
 
+interface PendingRpc {
+  resolve: (value: any) => void;
+  reject: (err: unknown) => void;
+}
+
 function startCatalogWorkerSession(url: string, signal?: AbortSignal): WorkerHydrationSession {
   if (signal?.aborted) {
     return {
@@ -51,28 +70,39 @@ function startCatalogWorkerSession(url: string, signal?: AbortSignal): WorkerHyd
   const resolvedUrl = new URL(url, location.href).href;
   const worker = createCatalogWorker();
   let settled = false;
+  let disposed = false;
   let storedMeta: CatalogMeta | null = null;
   let storedDescZhMap: Record<string, string> = {};
-  let tables: CatalogMetaTables | null = null;
-  let repos: RepoRecord[] = [];
-  const repoByNameLower = new Map<string, RepoRecord>();
+  let nextRequestId = 1;
+  const pending = new Map<number, PendingRpc>();
+  const lookupCache = new Map<string, RepoRecord>();
 
   let resolvePromise!: (catalog: LoadedCatalog) => void;
   let rejectPromise!: (err: unknown) => void;
 
-  const cleanup = () => {
+  const disposeWorker = (reason?: unknown) => {
+    if (disposed) return;
+    disposed = true;
     worker.onmessage = null;
     worker.onerror = null;
     worker.onmessageerror = null;
     signal?.removeEventListener('abort', onAbort);
+    const err = reason ?? new Error('Catalog worker was terminated');
+    for (const entry of pending.values()) {
+      entry.reject(err);
+    }
+    pending.clear();
     worker.terminate();
   };
 
   const fail = (err: unknown) => {
-    if (settled) return;
-    settled = true;
-    cleanup();
-    rejectPromise(err);
+    if (!settled) {
+      settled = true;
+      disposeWorker(err);
+      rejectPromise(err);
+    } else {
+      disposeWorker(err);
+    }
   };
 
   const onAbort = () => {
@@ -88,8 +118,97 @@ function startCatalogWorkerSession(url: string, signal?: AbortSignal): WorkerHyd
     signal.addEventListener('abort', onAbort, { once: true });
   }
 
+  const sendRpc = <T,>(buildMsg: (requestId: number) => WorkerInboundMessage): Promise<T> => {
+    if (disposed) {
+      return Promise.reject(new Error('Catalog worker has been disposed'));
+    }
+    const requestId = nextRequestId++;
+    return new Promise<T>((resolve, reject) => {
+      pending.set(requestId, { resolve, reject });
+      worker.postMessage(buildMsg(requestId));
+    });
+  };
+
+  const client: CatalogWorkerClient = {
+    query(filters, page, pageSize) {
+      return sendRpc<WorkerQueryResponse>((requestId) => ({
+        type: 'query',
+        requestId,
+        filters,
+        page,
+        pageSize,
+      })).then((res) => {
+        for (const r of res.pageSlice) {
+          lookupCache.set(r.fullNameLower, r);
+        }
+        return res;
+      });
+    },
+    lookupByNames(names) {
+      const normalized = Array.from(new Set(names.map((n) => n.toLowerCase()).filter(Boolean)));
+      const missing = normalized.filter((n) => !lookupCache.has(n));
+      if (missing.length === 0) {
+        const result = new Map<string, RepoRecord>();
+        for (const n of normalized) {
+          const hit = lookupCache.get(n);
+          if (hit) result.set(n, hit);
+        }
+        return Promise.resolve(result);
+      }
+      return sendRpc<Record<string, RepoRecord>>((requestId) => ({
+        type: 'lookupByNames',
+        requestId,
+        names: missing,
+      })).then((repos) => {
+        for (const [k, v] of Object.entries(repos)) {
+          lookupCache.set(k, v);
+        }
+        const result = new Map<string, RepoRecord>();
+        for (const n of normalized) {
+          const hit = lookupCache.get(n);
+          if (hit) result.set(n, hit);
+        }
+        return result;
+      });
+    },
+    getCachedRepo(fullNameLower) {
+      return lookupCache.get(fullNameLower.toLowerCase());
+    },
+    findSimilar(fullNameLower, limit) {
+      return sendRpc<RepoRecord[]>((requestId) => ({
+        type: 'similar',
+        requestId,
+        fullNameLower,
+        limit,
+      })).then((repos) => {
+        for (const r of repos) {
+          lookupCache.set(r.fullNameLower, r);
+        }
+        return repos;
+      });
+    },
+    exportMatches(filters, format, limit) {
+      return sendRpc<WorkerExportResponse>((requestId) => ({
+        type: 'export',
+        requestId,
+        filters,
+        format,
+        limit,
+      }));
+    },
+    getAnalytics() {
+      return sendRpc<InsightsAnalytics>((requestId) => ({
+        type: 'analytics',
+        requestId,
+      }));
+    },
+    dispose() {
+      disposeWorker();
+    },
+  };
+
   worker.onmessage = (event: MessageEvent<WorkerOutboundMessage>) => {
-    if (settled) return;
+    if (disposed) return;
     if (signal?.aborted) {
       onAbort();
       return;
@@ -97,38 +216,82 @@ function startCatalogWorkerSession(url: string, signal?: AbortSignal): WorkerHyd
 
     const msg = event.data;
     switch (msg.type) {
-      case 'meta':
-        tables = msg.tables;
-        repos = new Array<RepoRecord>(msg.totalRows);
-        break;
-      case 'rows': {
-        const { offset, rows } = msg;
-        for (let i = 0; i < rows.length; i++) {
-          const r = rows[i];
-          repos[offset + i] = r;
-          repoByNameLower.set(r.fullNameLower, r);
-        }
-        break;
-      }
-      case 'done': {
-        if (!storedMeta || !tables) {
+      case 'ready': {
+        if (settled) return;
+        if (!storedMeta) {
           fail(new Error('Catalog worker completed without metadata'));
           return;
         }
         settled = true;
-        cleanup();
         resolvePromise({
           meta: storedMeta,
-          repos,
-          repoByNameLower,
+          repos: [],
+          repoByNameLower: new Map<string, RepoRecord>(),
           descZhMap: storedDescZhMap,
-          ...tables,
+          ...msg.tables,
+          workerClient: client,
         });
         break;
       }
-      case 'error':
-        fail(new Error(msg.message));
+      case 'queryResult': {
+        const entry = pending.get(msg.requestId);
+        if (entry) {
+          pending.delete(msg.requestId);
+          entry.resolve({
+            totalCount: msg.totalCount,
+            pageSlice: msg.pageSlice,
+          } satisfies WorkerQueryResponse);
+        }
         break;
+      }
+      case 'lookupResult': {
+        const entry = pending.get(msg.requestId);
+        if (entry) {
+          pending.delete(msg.requestId);
+          entry.resolve(msg.repos);
+        }
+        break;
+      }
+      case 'similarResult': {
+        const entry = pending.get(msg.requestId);
+        if (entry) {
+          pending.delete(msg.requestId);
+          entry.resolve(msg.repos);
+        }
+        break;
+      }
+      case 'exportResult': {
+        const entry = pending.get(msg.requestId);
+        if (entry) {
+          pending.delete(msg.requestId);
+          entry.resolve({
+            content: msg.content,
+            exportedCount: msg.exportedCount,
+            totalCount: msg.totalCount,
+          } satisfies WorkerExportResponse);
+        }
+        break;
+      }
+      case 'analyticsResult': {
+        const entry = pending.get(msg.requestId);
+        if (entry) {
+          pending.delete(msg.requestId);
+          entry.resolve(msg.analytics);
+        }
+        break;
+      }
+      case 'error': {
+        if (msg.requestId !== undefined) {
+          const entry = pending.get(msg.requestId);
+          if (entry) {
+            pending.delete(msg.requestId);
+            entry.reject(new Error(msg.message));
+          }
+        } else {
+          fail(new Error(msg.message));
+        }
+        break;
+      }
     }
   };
 
@@ -144,7 +307,7 @@ function startCatalogWorkerSession(url: string, signal?: AbortSignal): WorkerHyd
 
   return {
     hydrate: (meta, descZhMap) => {
-      if (settled) return;
+      if (settled || disposed) return;
       storedMeta = meta;
       storedDescZhMap = descZhMap;
       worker.postMessage({ type: 'hydrate', meta, descZhMap });
@@ -152,7 +315,7 @@ function startCatalogWorkerSession(url: string, signal?: AbortSignal): WorkerHyd
     cancel: () => {
       if (settled) return;
       settled = true;
-      cleanup();
+      disposeWorker();
     },
     promise,
   };
