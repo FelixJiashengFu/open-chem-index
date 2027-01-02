@@ -964,6 +964,14 @@ try {
   fail(err instanceof Error ? err.message : String(err));
 }
 
+// Heading hierarchy (WCAG 2.2 SC 1.3.1) regression check
+try {
+  const { verifyHeadingHierarchy } = await import('./verify_heading_hierarchy.mjs');
+  await verifyHeadingHierarchy();
+} catch (err) {
+  fail(err instanceof Error ? err.message : String(err));
+}
+
 if (failures.length > 0) {
   console.error(`\nFAILED: ${failures.length} frontend v2 verification check(s) failed.`);
   process.exit(1);

@@ -42,10 +42,10 @@ function DigestColumn({
       className="rounded-3xl border p-5 sm:p-6 space-y-4 min-w-0 atlas-panel"
       style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
     >
-      <h2 className="text-sm font-semibold flex items-center gap-2">
+      <h3 className="text-sm font-semibold flex items-center gap-2">
         {icon}
         <span>{title}</span>
-      </h2>
+      </h3>
       {items.length === 0 ? (
         <p className="text-xs py-6 text-center" style={{ color: 'var(--text-muted)' }}>
           {emptyText}
@@ -200,10 +200,10 @@ export function WeeklyView({ changelog, loading = false, catalog, lang, bilingua
           className="rounded-3xl border p-5 sm:p-6 atlas-panel"
           style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
         >
-          <h2 className="text-sm font-semibold mb-3 flex items-center gap-2">
+          <h3 className="text-sm font-semibold mb-3 flex items-center gap-2">
             <Calendar className="w-4 h-4 shrink-0" style={{ color: 'var(--accent-primary)' }} aria-hidden="true" />
             <span>{t(lang, 'syncHistoryTitle')}</span>
-          </h2>
+          </h3>
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left font-mono-num">
               <thead>
