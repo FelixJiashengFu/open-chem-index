@@ -513,7 +513,7 @@ function AppContent() {
           {activeTab === 'guides' && (
             <main id="main-content" tabIndex={-1} className="relative flex-1 min-w-0 scroll-mt-[var(--header-offset)]">
               <PanelErrorBoundary lang={lang} resetKey={activeTab}>
-                <Suspense fallback={<LoadingView lang={lang} />}>
+                <Suspense fallback={<LoadingView lang={lang} inline />}>
                   <GuidesView
                     guides={guides}
                     failed={guidesFailed}
@@ -542,7 +542,7 @@ function AppContent() {
           {activeTab === 'weekly' && (
             <main id="main-content" tabIndex={-1} className="relative flex-1 min-w-0 scroll-mt-[var(--header-offset)]">
               <PanelErrorBoundary lang={lang} resetKey={activeTab}>
-                <Suspense fallback={<LoadingView lang={lang} />}>
+                <Suspense fallback={<LoadingView lang={lang} inline />}>
                   <WeeklyView
                     changelog={changelog}
                     loading={changelogLoading}
@@ -559,7 +559,7 @@ function AppContent() {
           {activeTab === 'insights' && (
             <main id="main-content" tabIndex={-1} className="relative flex-1 min-w-0 scroll-mt-[var(--header-offset)]">
               <PanelErrorBoundary lang={lang} resetKey={activeTab}>
-                <Suspense fallback={<LoadingView lang={lang} />}>
+                <Suspense fallback={<LoadingView lang={lang} inline />}>
                   <InsightsView
                     catalog={catalog}
                     lang={lang}
