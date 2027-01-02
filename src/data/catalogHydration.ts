@@ -6,6 +6,7 @@ import type {
   RepoRecord,
   SubcategoryMeta,
 } from '../types/catalog';
+import type { CatalogWorkerClient } from './loadCatalog';
 
 export const ROW_BATCH_SIZE = 1000;
 
@@ -22,6 +23,8 @@ export interface LoadedCatalog {
   platformIdxById: Record<string, number>;
   subIdxById: Record<string, number>;
   sourceIdxById: Record<string, number>;
+  /** Present when the full hydrated catalog stays resident in catalogWorker.ts. */
+  workerClient?: CatalogWorkerClient;
 }
 
 export interface RawReposJson {

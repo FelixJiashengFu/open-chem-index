@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, Lightbulb, Search } from 'lucide-react';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { safeHttpUrl } from '../data/safeUrl';
+import { useResolvedRepos } from '../hooks/useResolvedRepos';
 import { t, toBcp47 } from '../i18n/translations';
 import type { BiText, Guide, Lang, RepoRecord } from '../types/catalog';
 import { DomainIcon } from './DomainIcon';
@@ -80,6 +81,12 @@ export function GuidesView({
   const domainsById = useMemo(() => new Map(catalog.meta.domains.map((d) => [d.id, d])), [catalog.meta.domains]);
   const needle = filter.trim().toLowerCase();
   const visible = useMemo(() => (guides ?? []).filter((g) => matches(g, needle)), [guides, needle]);
+  const selected = useMemo(
+    () => (guides && selectedId ? guides.find((g) => g.id === selectedId) : undefined),
+    [guides, selectedId],
+  );
+  const stepTools = useMemo(() => (selected ? selected.steps.map((s) => s.tool) : []), [selected]);
+  const { map: resolvedRepos } = useResolvedRepos(catalog, stepTools);
 
   if (failed) {
     return (
@@ -105,7 +112,6 @@ export function GuidesView({
     );
   }
 
-  const selected = selectedId ? guides.find((g) => g.id === selectedId) : undefined;
   const toolCount = new Set(guides.flatMap((g) => g.steps.map((s) => s.tool.toLowerCase()))).size;
 
   if (selected) {
@@ -164,7 +170,7 @@ export function GuidesView({
 
         <ol className="space-y-3">
           {selected.steps.map((step, i) => {
-            const repo = catalog.repoByNameLower.get(step.tool.toLowerCase());
+            const repo = resolvedRepos.get(step.tool.toLowerCase());
             const href = repo ? safeHttpUrl(repo.url) : '';
             const showMetric = repo && (!repo.isNonGithub || repo.stars > 0);
             return (

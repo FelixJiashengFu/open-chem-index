@@ -1,10 +1,11 @@
-import type { ReactNode } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { Calendar, Sparkles, Star, Tag, TrendingUp } from 'lucide-react';
 import { ExternalIconLink } from './ExternalIconLink';
 import { MetricCounter, weeklyDeltaLabel } from './MetricValue';
 import { BilingualDescription } from './BilingualDescription';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { safeHttpUrl } from '../data/safeUrl';
+import { useResolvedRepos } from '../hooks/useResolvedRepos';
 import { t } from '../i18n/translations';
 import type { DigestEntry, Lang, WeeklyChangelog } from '../types/catalog';
 
@@ -36,7 +37,8 @@ function DigestColumn({
   emptyText: string;
   onJump: (name: string) => void;
 }) {
-  const repoByName = catalog.repoByNameLower;
+  const itemNames = useMemo(() => items.slice(0, 25).map((item) => item.full_name), [items]);
+  const { map: repoByName } = useResolvedRepos(catalog, itemNames);
   return (
     <div
       className="rounded-3xl border p-5 sm:p-6 space-y-4 min-w-0 atlas-panel"
